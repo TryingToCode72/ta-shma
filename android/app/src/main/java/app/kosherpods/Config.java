@@ -1,0 +1,9 @@
+package app.kosherpods;
+
+/** Where the shared allowed list lives. */
+final class Config {
+    /** Public JSON file kept up to date by the GitHub job. */
+    static final String ALLOWLIST_URL = "https://raw.githubusercontent.com/TryingToCode72/ta-shma/main/allowlist.json";
+    /** How often the app re-downloads the list on its own. */
+    static final long SYNC_EVERY_MS = 6L * 60 * 60 * 1000;
+}

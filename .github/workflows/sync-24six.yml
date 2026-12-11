@@ -1,0 +1,46 @@
+name: Sync 24six shows
+
+on:
+  schedule:
+    - cron: "17 7 * * *"   # daily; scans 24six every 14 days, matches new shows in between
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Rescan every 24six id from the start"
+        type: boolean
+        default: false
+  push:
+    paths: ["manual.json", "blocked.json", "approved.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-24six
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Update the allowed list
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python scripts/sync_24six.py --build-only
+          elif [ "${{ inputs.full }}" = "true" ]; then
+            python scripts/sync_24six.py --full
+          else
+            python scripts/sync_24six.py
+          fi
+      - name: Save changes
+        run: |
+          git config user.name "allowlist-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Update allowed list $(date -u +%Y-%m-%d)"
+          git push

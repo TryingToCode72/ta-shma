@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="TaShma" parent="android:Theme.Material">
+        <item name="android:colorPrimary">@color/bg</item>
+        <item name="android:colorPrimaryDark">@color/bg</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:actionBarStyle">@style/TaShma.Bar</item>
+        <item name="android:alertDialogTheme">@style/TaShma.Dialog</item>
+    </style>
+    <style name="TaShma.Bar" parent="android:Widget.Material.ActionBar.Solid">
+        <item name="android:background">@color/bg</item>
+        <item name="android:elevation">0dp</item>
+        <item name="android:titleTextStyle">@style/TaShma.BarTitle</item>
+    </style>
+    <style name="TaShma.BarTitle" parent="android:TextAppearance.Material.Widget.ActionBar.Title">
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TaShma.Dialog" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:background">@color/card</item>
+    </style>
+</resources>
