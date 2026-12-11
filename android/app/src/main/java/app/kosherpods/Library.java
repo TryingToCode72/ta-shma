@@ -105,6 +105,8 @@ final class Library {
     void setSkipFwdSec(int s) { p.edit().putInt("skipFwd", s).apply(); }
     float defaultSpeed() { return p.getFloat("speed", 1f); }
     void setDefaultSpeed(float s) { p.edit().putFloat("speed", s).apply(); }
+    boolean trimSilence() { return p.getBoolean("trimSilence", false); }
+    void setTrimSilence(boolean b) { p.edit().putBoolean("trimSilence", b).apply(); }
     boolean boost() { return p.getBoolean("boost", false); }
     void setBoost(boolean b) { p.edit().putBoolean("boost", b).apply(); }
     boolean autoPlayNext() { return p.getBoolean("autoNext", true); }

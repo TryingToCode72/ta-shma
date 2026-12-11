@@ -122,8 +122,15 @@ public class PlayerActivity extends Activity implements PlayerService.Listener {
         root.addView(row2, Ui.matchWrap());
         LinearLayout row3 = Ui.horizontal(this);
         row3.setGravity(Gravity.CENTER);
+        trimBtn = Ui.button(this, "Trim");
+        chapBtn = Ui.button(this, "Chapters");
+        chapBtn.setVisibility(View.GONE);
+        row3.addView(trimBtn, cp2);
+        row3.addView(chapBtn, cp2);
         row3.addView(upNext, cp2);
         row3.addView(stop, cp2);
+        trimBtn.setOnClickListener(v -> toggleTrim());
+        chapBtn.setOnClickListener(v -> pickChapter());
         root.addView(row3, Ui.matchWrap());
         sleepBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { pickSleep(); }
@@ -143,7 +150,7 @@ public class PlayerActivity extends Activity implements PlayerService.Listener {
 
         setContentView(scroll);
         if (Ui.compact(this)) { title.setMaxLines(2); title.setEllipsize(android.text.TextUtils.TruncateAt.END); }
-        TextView keys = Ui.text(this, "5 play/pause \u00b7 4/6 skip \u00b7 1/3 \u00b12 min\n2 speed \u00b7 7 sleep \u00b7 8 boost \u00b7 9 Up Next", 12, Ui.SUBTLE, false);
+        TextView keys = Ui.text(this, "5 play/pause \u00b7 4/6 skip \u00b7 1/3 \u00b12 min\n2 speed \u00b7 7 sleep \u00b7 8 boost \u00b7 9 Up Next\n* trim silence \u00b7 # chapters", 12, Ui.SUBTLE, false);
         keys.setGravity(Gravity.CENTER);
         keys.setPadding(0, Ui.dp(this, 10), 0, 0);
         if (Ui.keypad(this)) ((LinearLayout) scroll.getChildAt(0)).addView(keys, ((LinearLayout) scroll.getChildAt(0)).indexOfChild(notes));
@@ -182,7 +189,29 @@ public class PlayerActivity extends Activity implements PlayerService.Listener {
     }
 
     private String shownEpisode;
-    private Button sleepBtn, boostBtn;
+    private Button sleepBtn, boostBtn, trimBtn, chapBtn;
+
+    private void toggleTrim() {
+        PlayerService s = PlayerService.get();
+        if (s == null) return;
+        s.setTrimSilence(!s.trimSilence());
+        Ui.toast(this, s.trimSilence() ? "Trim silence on" : "Trim silence off");
+    }
+
+    private void pickChapter() {
+        PlayerService s = PlayerService.get();
+        if (s == null) return;
+        final java.util.List<PlayerService.Chapter> ch = s.chapters();
+        if (ch.isEmpty()) { Ui.toast(this, "No chapters in this episode"); return; }
+        String[] items = new String[ch.size()];
+        for (int i = 0; i < items.length; i++) items[i] = Ui.time(ch.get(i).startMs) + "  " + ch.get(i).title;
+        new android.app.AlertDialog.Builder(this).setTitle("Chapters")
+                .setSingleChoiceItems(items, s.currentChapter(), (d, w) -> {
+                    d.dismiss();
+                    PlayerService p = PlayerService.get();
+                    if (p != null) p.seekTo((int) ch.get(w).startMs);
+                }).setNegativeButton("Cancel", null).show();
+    }
 
     private void pickSpeed() {
         final PlayerService s = PlayerService.get();
@@ -233,6 +262,9 @@ public class PlayerActivity extends Activity implements PlayerService.Listener {
         sleepBtn.setTextColor(sl.isEmpty() ? Ui.TEXT : Ui.ACCENT);
         boostBtn.setText(s.boost() ? "Boost ✓" : "Boost");
         boostBtn.setTextColor(s.boost() ? Ui.ACCENT : Ui.TEXT);
+        trimBtn.setText(s.trimSilence() ? "Trim ✓" : "Trim");
+        trimBtn.setTextColor(s.trimSilence() ? Ui.ACCENT : Ui.TEXT);
+        chapBtn.setVisibility(s.chapters().isEmpty() ? View.GONE : View.VISIBLE);
         if (s.error() != null) { err.setText(s.error()); err.setVisibility(View.VISIBLE); }
         else err.setVisibility(View.GONE);
         updateProgress();
@@ -284,6 +316,8 @@ public class PlayerActivity extends Activity implements PlayerService.Listener {
                 case android.view.KeyEvent.KEYCODE_1: s.seekBy(-120000); return true;
                 case android.view.KeyEvent.KEYCODE_3: s.seekBy(120000); return true;
                 case android.view.KeyEvent.KEYCODE_0: s.cycleSpeed(); onStateChanged(); return true;
+                case android.view.KeyEvent.KEYCODE_STAR: toggleTrim(); return true;
+                case android.view.KeyEvent.KEYCODE_POUND: pickChapter(); return true;
                 default: break;
             }
         }

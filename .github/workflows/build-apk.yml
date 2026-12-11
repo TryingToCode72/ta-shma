@@ -26,8 +26,8 @@ jobs:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
         run: |
           if [ -z "$KEYSTORE_B64" ]; then
-            echo "::error::Add the repo secret KEYSTORE_B64 (the app's signing key) so updates install over the old app."
-            exit 1
+            echo "::warning::No KEYSTORE_B64 secret: building unsigned, nothing will be published."
+            exit 0
           fi
           echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"
           echo "KEYSTORE_FILE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
@@ -38,7 +38,12 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           VERSION_CODE=$((VERSION_CODE + 10)) gradle --no-daemon assembleRelease
-          cp app/build/outputs/apk/release/app-release.apk ../TaShma.apk
+          cp app/build/outputs/apk/release/app-release*.apk ../TaShma.apk
+      - name: Require signing key
+        if: env.KEYSTORE_FILE == ''
+        run: |
+          echo "::error::Add the repo secret KEYSTORE_B64 (the app's signing key) so updates install over the old app."
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: TaShma

@@ -10,8 +10,15 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
-import android.media.MediaPlayer;
-import android.media.PlaybackParams;
+import androidx.media3.common.C;
+import androidx.media3.common.MediaItem;
+import androidx.media3.common.Metadata;
+import androidx.media3.common.PlaybackException;
+import androidx.media3.common.Player;
+import androidx.media3.exoplayer.ExoPlayer;
+import androidx.media3.extractor.metadata.id3.ChapterFrame;
+import androidx.media3.extractor.metadata.id3.Id3Frame;
+import androidx.media3.extractor.metadata.id3.TextInformationFrame;
 import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
@@ -25,7 +32,7 @@ import java.util.List;
  * Plays one episode at a time in the foreground. Refuses anything whose feed
  * is not on the allowlist.
  */
-public class PlayerService extends Service implements AudioManager.OnAudioFocusChangeListener {
+public class PlayerService extends Service {
     static final String ACTION_PLAY = "app.kosherpods.PLAY";
     static final String ACTION_TOGGLE = "app.kosherpods.TOGGLE";
     static final String ACTION_STOP = "app.kosherpods.STOP";
@@ -61,7 +68,10 @@ public class PlayerService extends Service implements AudioManager.OnAudioFocusC
         c.startService(i);
     }
 
-    private MediaPlayer mp;
+    private ExoPlayer mp;
+    /** Chapter marks read from the episode's ID3 tags: start ms and title. */
+    static final class Chapter { final long startMs; final String title; Chapter(long s, String t) { startMs = s; title = t; } }
+    private final List<Chapter> chapters = new ArrayList<>();
     private Show show;
     private Episode episode;
     private boolean prepared;
@@ -79,14 +89,9 @@ public class PlayerService extends Service implements AudioManager.OnAudioFocusC
             handler.postDelayed(this, 1000);
         }
     };
-    private AudioManager audio;
-    private boolean pausedForFocus;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private android.media.session.MediaSession session;
 
-    private final BroadcastReceiver noisy = new BroadcastReceiver() {
-        @Override public void onReceive(Context c, Intent i) { pause(); }
-    };
 
     private final Runnable saver = new Runnable() {
         @Override public void run() {
@@ -101,8 +106,6 @@ public class PlayerService extends Service implements AudioManager.OnAudioFocusC
         store = new Store(this);
         lib = new Library(this);
         handler.post(ticker);
-        audio = (AudioManager) getSystemService(AUDIO_SERVICE);
-        registerReceiver(noisy, new IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY));
         createChannel(this);
         // hardware media keys (keypad, wired/Bluetooth headset buttons)
         session = new android.media.session.MediaSession(this, "TaShma");
@@ -152,42 +155,54 @@ public class PlayerService extends Service implements AudioManager.OnAudioFocusC
         error = null;
         speed = lib.speedFor(s.feedUrl);
         startForeground(NOTIF_ID, buildNotification());
-        mp = new MediaPlayer();
-        mp.setWakeMode(getApplicationContext(), PowerManager.PARTIAL_WAKE_LOCK);
-        mp.setAudioAttributes(new AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_MEDIA)
-                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
-        mp.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
-            @Override public void onPrepared(MediaPlayer m) {
-                prepared = true;
-                preparing = false;
-                int pos = store.position(episode.audioUrl);
-                int intro = lib.introSec(show.feedUrl) * 1000;
-                if (pos > 0 && pos < m.getDuration() - 5000) m.seekTo(pos);
-                else if (intro > 0 && intro < m.getDuration()) m.seekTo(intro);
-                setupBoost();
-                resume();
+        chapters.clear();
+        mp = new ExoPlayer.Builder(this)
+                .setAudioAttributes(new androidx.media3.common.AudioAttributes.Builder()
+                        .setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_SPEECH).build(), true)
+                .setHandleAudioBecomingNoisy(true)
+                .setWakeMode(C.WAKE_MODE_NETWORK)
+                .setSeekBackIncrementMs(lib.skipBackSec() * 1000L)
+                .setSeekForwardIncrementMs(lib.skipFwdSec() * 1000L)
+                .build();
+        mp.setSkipSilenceEnabled(lib.trimSilence());
+        mp.addListener(new Player.Listener() {
+            @Override public void onPlaybackStateChanged(int state) {
+                if (state == Player.STATE_READY && !prepared) {
+                    prepared = true;
+                    preparing = false;
+                    long d = mp.getDuration();
+                    int pos = store.position(episode.audioUrl);
+                    int intro = lib.introSec(show.feedUrl) * 1000;
+                    if (pos > 0 && (d <= 0 || pos < d - 5000)) mp.seekTo(pos);
+                    else if (intro > 0 && (d <= 0 || intro < d)) mp.seekTo(intro);
+                    setupBoost();
+                    resume();
+                } else if (state == Player.STATE_ENDED) {
+                    finishEpisode();
+                } else {
+                    notifyListeners();
+                }
             }
-        });
-        mp.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
-            @Override public void onCompletion(MediaPlayer m) { finishEpisode(); }
-        });
-        mp.setOnErrorListener(new MediaPlayer.OnErrorListener() {
-            @Override public boolean onError(MediaPlayer m, int what, int extra) {
-                error = "Could not play this episode (" + what + "/" + extra + ")";
+            @Override public void onIsPlayingChanged(boolean playing) {
+                updateNotification();
+                notifyListeners();
+            }
+            @Override public void onAudioSessionIdChanged(int id) { setupBoost(); }
+            @Override public void onPlayerError(PlaybackException ex) {
+                error = "Could not play this episode (" + ex.getErrorCodeName() + ")";
                 preparing = false;
                 prepared = false;
                 handler.removeCallbacks(saver);
                 updateNotification();
                 notifyListeners();
-                return true;
             }
+            @Override public void onMetadata(Metadata m) { readChapters(m); }
         });
         try {
             java.io.File local = Downloads.local(this, e.audioUrl);
-            if (local != null) mp.setDataSource(local.getAbsolutePath());
-            else mp.setDataSource(e.audioUrl);
-            mp.prepareAsync();
+            android.net.Uri uri = local != null ? android.net.Uri.fromFile(local) : android.net.Uri.parse(e.audioUrl);
+            mp.setMediaItem(MediaItem.fromUri(uri));
+            mp.prepare();
         } catch (Exception ex) {
             error = "Could not open this episode: " + ex.getMessage();
             preparing = false;
@@ -195,13 +210,10 @@ public class PlayerService extends Service implements AudioManager.OnAudioFocusC
         notifyListeners();
     }
 
-    @SuppressWarnings("deprecation")
     void resume() {
         if (mp == null || !prepared) return;
-        int r = audio.requestAudioFocus(this, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN);
-        if (r != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return;
         applySpeed();
-        mp.start();
+        mp.play();
         store.setPlayed(episode.audioUrl, false);
         handler.removeCallbacks(saver);
         handler.postDelayed(saver, 5000);
@@ -227,7 +239,8 @@ public class PlayerService extends Service implements AudioManager.OnAudioFocusC
 
     void seekTo(int ms) {
         if (mp != null && prepared) {
-            mp.seekTo(Math.max(0, Math.min(ms, mp.getDuration())));
+            long d = mp.getDuration();
+            mp.seekTo(Math.max(0, d > 0 ? Math.min(ms, d) : ms));
             savePosition();
             notifyListeners();
         }
@@ -300,6 +313,7 @@ public class PlayerService extends Service implements AudioManager.OnAudioFocusC
     private void setupBoost() {
         try {
             if (enhancer != null) enhancer.release();
+            if (mp == null || mp.getAudioSessionId() == C.AUDIO_SESSION_ID_UNSET) { enhancer = null; return; }
             enhancer = new android.media.audiofx.LoudnessEnhancer(mp.getAudioSessionId());
             enhancer.setTargetGain(900);    // +9 dB
             enhancer.setEnabled(lib.boost());
@@ -317,7 +331,7 @@ public class PlayerService extends Service implements AudioManager.OnAudioFocusC
     boolean boost() { return lib.boost(); }
 
     void seekBy(int deltaMs) {
-        if (mp != null && prepared) seekTo(mp.getCurrentPosition() + deltaMs);
+        if (mp != null && prepared) seekTo((int) mp.getCurrentPosition() + deltaMs);
     }
 
     float cycleSpeed() {
@@ -330,34 +344,66 @@ public class PlayerService extends Service implements AudioManager.OnAudioFocusC
     }
 
     private void applySpeed() {
-        if (mp == null || !prepared) return;
-        boolean wasPlaying = mp.isPlaying();
-        try {
-            PlaybackParams p = mp.getPlaybackParams();
-            p.setSpeed(speed);
-            mp.setPlaybackParams(p);
-            if (!wasPlaying) mp.pause(); // setPlaybackParams starts playback on some devices
-        } catch (Exception ignored) {
+        if (mp == null) return;
+        mp.setPlaybackSpeed(speed);
+    }
+
+    /** Pocket Casts' "Trim silence": ExoPlayer skips quiet gaps. */
+    void setTrimSilence(boolean on) {
+        lib.setTrimSilence(on);
+        if (mp != null) mp.setSkipSilenceEnabled(on);
+        notifyListeners();
+    }
+
+    boolean trimSilence() { return lib.trimSilence(); }
+
+    private void readChapters(Metadata m) {
+        boolean added = false;
+        for (int i = 0; i < m.length(); i++) {
+            Metadata.Entry en = m.get(i);
+            if (!(en instanceof ChapterFrame)) continue;
+            ChapterFrame cf = (ChapterFrame) en;
+            String title = null;
+            for (int j = 0; j < cf.getSubFrameCount(); j++) {
+                Id3Frame f = cf.getSubFrame(j);
+                if (f instanceof TextInformationFrame && "TIT2".equals(f.id)) {
+                    TextInformationFrame t = (TextInformationFrame) f;
+                    if (!t.values.isEmpty()) title = t.values.get(0);
+                }
+            }
+            chapters.add(new Chapter(cf.startTimeMs, title != null ? title : "Chapter " + (chapters.size() + 1)));
+            added = true;
         }
+        if (added) {
+            java.util.Collections.sort(chapters, (x, y) -> Long.compare(x.startMs, y.startMs));
+            notifyListeners();
+        }
+    }
+
+    List<Chapter> chapters() { return new ArrayList<>(chapters); }
+
+    /** Index of the chapter playing now, or -1. */
+    int currentChapter() {
+        int pos = position(), idx = -1;
+        for (int i = 0; i < chapters.size(); i++) if (chapters.get(i).startMs <= pos) idx = i;
+        return idx;
     }
 
     float speed() { return speed; }
 
-    boolean isPlaying() {
-        try {
-            return mp != null && prepared && mp.isPlaying();
-        } catch (IllegalStateException e) {
-            return false;
-        }
-    }
+    boolean isPlaying() { return mp != null && prepared && mp.isPlaying(); }
 
     boolean isPreparing() { return preparing; }
 
     String error() { return error; }
 
-    int position() { return mp != null && prepared ? mp.getCurrentPosition() : 0; }
+    int position() { return mp != null && prepared ? (int) mp.getCurrentPosition() : 0; }
 
-    int duration() { return mp != null && prepared ? mp.getDuration() : 0; }
+    int duration() {
+        if (mp == null || !prepared) return 0;
+        long d = mp.getDuration();
+        return d == C.TIME_UNSET || d < 0 ? 0 : (int) d;
+    }
 
     Show show() { return show; }
 
@@ -365,10 +411,7 @@ public class PlayerService extends Service implements AudioManager.OnAudioFocusC
 
     private void savePosition() {
         if (mp != null && prepared && episode != null) {
-            try {
-                store.setPosition(episode.audioUrl, mp.getCurrentPosition());
-            } catch (IllegalStateException ignored) {
-            }
+            store.setPosition(episode.audioUrl, (int) mp.getCurrentPosition());
         }
     }
 
@@ -391,17 +434,6 @@ public class PlayerService extends Service implements AudioManager.OnAudioFocusC
         }
         prepared = false;
         preparing = false;
-    }
-
-    @Override public void onAudioFocusChange(int change) {
-        if (change == AudioManager.AUDIOFOCUS_LOSS) {
-            pause();
-        } else if (change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) {
-            if (isPlaying()) { pausedForFocus = true; pause(); }
-        } else if (change == AudioManager.AUDIOFOCUS_GAIN && pausedForFocus) {
-            pausedForFocus = false;
-            resume();
-        }
     }
 
     private void updateSession() {
@@ -490,8 +522,6 @@ public class PlayerService extends Service implements AudioManager.OnAudioFocusC
     @Override public void onDestroy() {
         savePosition();
         release();
-        try { unregisterReceiver(noisy); } catch (Exception ignored) { }
-        audio.abandonAudioFocus(this);
         handler.removeCallbacks(ticker);
         if (session != null) { session.setActive(false); session.release(); session = null; }
         instance = null;

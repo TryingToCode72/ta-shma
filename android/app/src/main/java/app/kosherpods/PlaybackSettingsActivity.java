@@ -38,6 +38,7 @@ public class PlaybackSettingsActivity extends Activity {
         adapter.add("Skip forward: " + lib.skipFwdSec() + " s");
         adapter.add("Default speed: " + Pickers.speed(lib.defaultSpeed()));
         adapter.add("Volume boost: " + onOff(lib.boost()));
+        adapter.add("Trim silence: " + onOff(lib.trimSilence()));
         adapter.add("Auto-play Up Next: " + onOff(lib.autoPlayNext()));
         adapter.add("Download on Wi-Fi only: " + onOff(lib.wifiOnly()));
         adapter.add("Delete downloads when played: " + onOff(lib.deleteWhenPlayed()));
@@ -54,10 +55,11 @@ public class PlaybackSettingsActivity extends Activity {
             case 2: Pickers.speed(this, "Default speed", lib.defaultSpeed(), null, new Pickers.FloatPick() {
                 @Override public void pick(float s) { if (s > 0) lib.setDefaultSpeed(s); refresh(); } }); break;
             case 3: lib.setBoost(!lib.boost()); break;
-            case 4: lib.setAutoPlayNext(!lib.autoPlayNext()); break;
-            case 5: lib.setWifiOnly(!lib.wifiOnly()); break;
-            case 6: lib.setDeleteWhenPlayed(!lib.deleteWhenPlayed()); break;
-            case 7: lib.setHidePlayed(!lib.hidePlayed()); break;
+            case 4: lib.setTrimSilence(!lib.trimSilence()); break;
+            case 5: lib.setAutoPlayNext(!lib.autoPlayNext()); break;
+            case 6: lib.setWifiOnly(!lib.wifiOnly()); break;
+            case 7: lib.setDeleteWhenPlayed(!lib.deleteWhenPlayed()); break;
+            case 8: lib.setHidePlayed(!lib.hidePlayed()); break;
         }
         refresh();
     }
