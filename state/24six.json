@@ -1,0 +1,82 @@
+{
+ "last_run": "2026-12-12T23:10:34.951913+00:00",
+ "last_scan": "2026-12-12T23:10:00.490697+00:00",
+ "scan_unfinished": false,
+ "shows": {
+  "157": {
+   "episodes": 326,
+   "first_seen": "2026-12-12",
+   "host": "Chanale חנה'לה פליג-הרל",
+   "host_slug": "chanale",
+   "match": {
+    "apple_id": 1896805324,
+    "author": "Chanale",
+    "feed": "https://anchor.fm/s/1148fca7c/podcast/rss",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/b1/bb/4a/b1bb4abe-fad4-38a5-7899-984712b16b0b/mza_14277192899889643438.jpg/600x600bb.jpg",
+    "title": "The Weekly Squeeze With Chanale"
+   },
+   "status": "matched",
+   "title": "The Weekly Squeeze With Chanale"
+  },
+  "36": {
+   "episodes": 252,
+   "first_seen": "2026-12-12",
+   "host": "Living Lchaim יעקב לנגר",
+   "host_slug": "living-lchaim",
+   "match": {
+    "apple_id": 1619028254,
+    "author": "Living Lchaim",
+    "feed": "https://anchor.fm/s/ff33dd08/podcast/rss",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/b9/43/64/b9436461-8fa5-6320-e1db-3acab9d2aaf9/mza_485183729396288167.jpg/600x600bb.jpg",
+    "title": "Inspiration for the Nation with Yaakov Langer"
+   },
+   "status": "matched",
+   "title": "Inspiration for the Nation with Yaakov Langer"
+  },
+  "37": {
+   "episodes": 126,
+   "first_seen": "2026-12-12",
+   "host": "Living Lchaim יעקב לנגר",
+   "host_slug": "living-lchaim",
+   "match": {
+    "apple_id": 1572928547,
+    "author": "Living Lchaim",
+    "feed": "https://anchor.fm/s/1002d5af4/podcast/rss",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/e1/2f/23/e12f239e-9ddb-8373-6852-a85b123da383/mza_15348027021321069341.jpg/600x600bb.jpg",
+    "title": "Kosher Money"
+   },
+   "status": "matched",
+   "title": "Kosher Money"
+  },
+  "39": {
+   "episodes": 58,
+   "first_seen": "2026-12-12",
+   "host": "Living Lchaim יעקב לנגר",
+   "host_slug": "living-lchaim",
+   "match": {
+    "apple_id": 1589642421,
+    "author": "Living Lchaim",
+    "feed": "https://anchor.fm/s/ff2e56f8/podcast/rss",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/a8/2b/3b/a82b3be5-61f7-7211-b695-a208daeeb178/mza_9599560118539594084.jpg/600x600bb.jpg",
+    "title": "The Spirit of the Song"
+   },
+   "status": "matched",
+   "title": "The Spirit of the Song"
+  },
+  "40": {
+   "episodes": 21,
+   "first_seen": "2026-12-12",
+   "host": "Living Lchaim יעקב לנגר",
+   "host_slug": "living-lchaim",
+   "match": {
+    "apple_id": 1595610582,
+    "author": "Living Lchaim x Charlene Aminoff",
+    "feed": "https://anchor.fm/s/fe8370f8/podcast/rss",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/b0/d4/84/b0d484a0-d274-1cb2-99c1-e188bb264644/mza_17974417285381535397.jpg/600x600bb.jpg",
+    "title": "Not Your Typical Podcast with Charlene Aminoff"
+   },
+   "status": "matched",
+   "title": "Not Your Typical Podcast with Charlene Aminoff"
+  }
+ }
+}

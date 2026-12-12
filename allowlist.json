@@ -1,5 +1,41 @@
 {
- "count": 0,
- "shows": [],
- "updated": "2026-12-11T08:12:45+00:00"
+ "count": 5,
+ "shows": [
+  {
+   "author": "Living Lchaim",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/b9/43/64/b9436461-8fa5-6320-e1db-3acab9d2aaf9/mza_485183729396288167.jpg/600x600bb.jpg",
+   "source": "24six:36",
+   "title": "Inspiration for the Nation with Yaakov Langer",
+   "url": "https://anchor.fm/s/ff33dd08/podcast/rss"
+  },
+  {
+   "author": "Living Lchaim",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/e1/2f/23/e12f239e-9ddb-8373-6852-a85b123da383/mza_15348027021321069341.jpg/600x600bb.jpg",
+   "source": "24six:37",
+   "title": "Kosher Money",
+   "url": "https://anchor.fm/s/1002d5af4/podcast/rss"
+  },
+  {
+   "author": "Living Lchaim x Charlene Aminoff",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/b0/d4/84/b0d484a0-d274-1cb2-99c1-e188bb264644/mza_17974417285381535397.jpg/600x600bb.jpg",
+   "source": "24six:40",
+   "title": "Not Your Typical Podcast with Charlene Aminoff",
+   "url": "https://anchor.fm/s/fe8370f8/podcast/rss"
+  },
+  {
+   "author": "Living Lchaim",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/a8/2b/3b/a82b3be5-61f7-7211-b695-a208daeeb178/mza_9599560118539594084.jpg/600x600bb.jpg",
+   "source": "24six:39",
+   "title": "The Spirit of the Song",
+   "url": "https://anchor.fm/s/ff2e56f8/podcast/rss"
+  },
+  {
+   "author": "Chanale",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/b1/bb/4a/b1bb4abe-fad4-38a5-7899-984712b16b0b/mza_14277192899889643438.jpg/600x600bb.jpg",
+   "source": "24six:157",
+   "title": "The Weekly Squeeze With Chanale",
+   "url": "https://anchor.fm/s/1148fca7c/podcast/rss"
+  }
+ ],
+ "updated": "2026-12-12T23:10:34+00:00"
 }
