@@ -1,6 +1,4031 @@
 {
- "count": 5,
+ "count": 580,
  "shows": [
+  {
+   "author": "Chabad.org: Yehoshua B. Gordon",
+   "image": "",
+   "source": "manual",
+   "title": "Tanya With Rabbi Gordon",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Rav Shlomo Katz on the Parsha",
+   "url": "https://feeds.transistor.fm/rav-shlomo-katz-on-the-parsha"
+  },
+  {
+   "author": "podcast@ou.org",
+   "image": "",
+   "source": "manual",
+   "title": "Daf Yomi with Rabbi Lebowitz",
+   "url": "https://feeds.feedburner.com/outorah/dafyomilebowitz"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Dirshu Mishna Berura Yomi With Rabbi Yaakov Levitin",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/491"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Magen Avot Halacha  & Parasha by Rabbi Lebhar",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/146"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Mishna Brura Yomi following the Dirshu program - R' Ami Maierovits",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/604"
+  },
+  {
+   "author": "Chabad.org: Yehoshua B. Gordon",
+   "image": "",
+   "source": "manual",
+   "title": "Rambam With Rabbi Gordon",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam1/variant/21311"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Walking Rebbe Nachman's Path with Rav Shlomo Katz",
+   "url": "https://feeds.transistor.fm/walking-rebbe-nachmans-path-with-rav-shlomo-katz"
+  },
+  {
+   "author": "Rabbi YY Jacobson",
+   "image": "",
+   "source": "manual",
+   "title": "Chassidus Morning Class by Rabbi YY Jacobson",
+   "url": "https://portal.theyeshiva.net/api/itunes/podcasts/32"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Even Shlomo - Rav Shlomo Carlebach zt\"l on the Weekly Parsha",
+   "url": "https://feeds.transistor.fm/even-shlomo-rav-shlomo-carlbach-zt-l-on-the-weekly-parsha"
+  },
+  {
+   "author": "Chabad.org: Yehoshua B. Gordon",
+   "image": "",
+   "source": "manual",
+   "title": "Parshah With Rabbi Gordon",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/chumash/variant/21297"
+  },
+  {
+   "author": "Chabad.org: Avraham Meyer Zajac",
+   "image": "",
+   "source": "manual",
+   "title": "Study Talmud with Rabbi Zajac",
+   "url": "https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/2712155/variant/21248/"
+  },
+  {
+   "author": "Rabbi Ami Maierovits",
+   "image": "",
+   "source": "manual",
+   "title": "Mishna Berura Shiur With The Dirshu Program",
+   "url": "https://feeds.transistor.fm/mishna-berura-shiur-with-the-dirshu-program"
+  },
+  {
+   "author": "Rabbi Moshe Dovid Cohen",
+   "image": "",
+   "source": "manual",
+   "title": "Dirshu Mishna Brurah Yomi",
+   "url": "https://podcast.shim.fish/rss.php?podcast_id=4"
+  },
+  {
+   "author": "Inside Chassidus Inc",
+   "image": "",
+   "source": "manual",
+   "title": "Daily Tanya with R' Yossi Paltiel",
+   "url": "https://feeds.transistor.fm/daily-tanya-with-r-yossi-paltiel"
+  },
+  {
+   "author": "Inside Chassidus",
+   "image": "",
+   "source": "manual",
+   "title": "Australian Daily Tanya with R' Yossi Paltiel",
+   "url": "https://feeds.transistor.fm/australian-daily-tanya-with-r-yossi-paltiel"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Daf Hayomi Shiurim in English & Yiddish         R' Ami Maierovits",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/605"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Beis Avraham of Slonim on the Parsha with Rav Shlomo Katz",
+   "url": "https://feeds.transistor.fm/beis-avraham-of-slonim-on-the-parsha-with-rav-shlomo-katz"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "The Wisdom of Rebbe Nachman of Breslov",
+   "url": "https://feeds.transistor.fm/the-wisdom-of-rebbe-nachman-of-breslov"
+  },
+  {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "",
+   "source": "manual",
+   "title": "ThePath4Life Daf Yomi",
+   "url": "https://anchor.fm/s/12bdd99c/podcast/rss"
+  },
+  {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "",
+   "source": "manual",
+   "title": "Halacha4life",
+   "url": "https://anchor.fm/s/353dbce4/podcast/rss"
+  },
+  {
+   "author": "TORCH",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Aryeh Wolbe Podcast Collection",
+   "url": "https://feeds.transistor.fm/rabbi-aryeh-wolbe-podcast-collection"
+  },
+  {
+   "author": "Inside Chassidus",
+   "image": "",
+   "source": "manual",
+   "title": "The Rebbe's Ma'amorim with Rabbi Yossi Paltiel",
+   "url": "https://feeds.transistor.fm/the-rebbes-maamorim-with-rabbi-yossi-paltiel"
+  },
+  {
+   "author": "The Rav Moshe Weinberger Library",
+   "image": "",
+   "source": "manual",
+   "title": "Recent Shiurim - Aish Kodesh",
+   "url": "https://feeds.captivate.fm/all-shiurim/"
+  },
+  {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "",
+   "source": "manual",
+   "title": "Gemara4Life",
+   "url": "https://anchor.fm/s/6d5033dc/podcast/rss"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "A Shot of Shabbos with Rabbi Shmuel Bernath",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/622"
+  },
+  {
+   "author": "podcast@ou.org",
+   "image": "",
+   "source": "manual",
+   "title": "Daf Yomi with Rabbi Elefant - Cycle 14",
+   "url": "http://feeds.feedburner.com/ElefantDY14"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Parsha Shiur by R' Chaim Ozer Geldzahler",
+   "url": "https://rss.jewishpodcasts.fm/rss/937"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "The Foundations of Chassidus with Rav Shlomo Katz",
+   "url": "https://feeds.transistor.fm/the-foundations-of-chassidus-with-rav-shlomo-katz"
+  },
+  {
+   "author": "Inside Chassidus Inc",
+   "image": "",
+   "source": "manual",
+   "title": "The Rebbe's Kapital with R' Yossi Paltiel",
+   "url": "https://feeds.transistor.fm/the-rebbes-kapital-with-r-yossi-paltiel"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "The Fire of the Aish Kodesh: Remembering the Piaseczner Rebbe with Rav Shlomo Katz",
+   "url": "https://feeds.transistor.fm/the-fire-of-the-aish-kodesh-remembering-the-piaseczner-rebbe-with-rav-shlomo-katz"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Gershon Schaffel's Shiurim",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/268"
+  },
+  {
+   "author": "Inside Chassidus",
+   "image": "",
+   "source": "manual",
+   "title": "Learn Tanya with Rabbi Yossi Paltiel",
+   "url": "https://feeds.transistor.fm/tanya-with-rabbi-yossi-paltiel"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Chassidic Tales with Rav Shlomo Katz",
+   "url": "https://feeds.transistor.fm/chassidic-tales-with-rav-shlomo-katz"
+  },
+  {
+   "author": "Inside Chassidus",
+   "image": "",
+   "source": "manual",
+   "title": "Text Based Tanya with Rabbi Yossi Paltiel",
+   "url": "https://feeds.transistor.fm/text-based-tanya-with-rabbi-yossi-paltiel"
+  },
+  {
+   "author": "Aryeh Rabinowitz",
+   "image": "",
+   "source": "manual",
+   "title": "Dirshu Mishnah Berurah Yomi with Aryeh Rabinowitz",
+   "url": "https://anchor.fm/s/e6d45fa8/podcast/rss"
+  },
+  {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "",
+   "source": "manual",
+   "title": "Mishnah4Life",
+   "url": "https://anchor.fm/s/3d7d0784/podcast/rss"
+  },
+  {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "",
+   "source": "manual",
+   "title": "ShulchanAruch4Life",
+   "url": "https://anchor.fm/s/5dca71d4/podcast/rss"
+  },
+  {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "",
+   "source": "manual",
+   "title": "Tehillim4Life",
+   "url": "https://anchor.fm/s/57ccd394/podcast/rss"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Uri Yehuda Greenspan - 1st Seder Bais Medrash",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/396"
+  },
+  {
+   "author": "podcast@ou.org",
+   "image": "",
+   "source": "manual",
+   "title": "The Quick Daf - Rabbi Zecharia Resnik",
+   "url": "https://feeds.feedburner.com/outorah/quickdafresnik"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Rebbe's Mussar Stories",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/410"
+  },
+  {
+   "author": "Chabad.org: Manis Friedman",
+   "image": "",
+   "source": "manual",
+   "title": "Hayom Yom with Rabbi Manis Friedman",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/23072/"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Living Torah with Rabbi Yehoshua Zitron",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/371"
+  },
+  {
+   "author": "Rabbi Eli Markowitz",
+   "image": "",
+   "source": "manual",
+   "title": "Mishnah Berura (Dirshu cycle)",
+   "url": "https://feeds.transistor.fm/mishnah-berura-dirshu-cycle"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Navi Shiur by R' Chaim Ozer Geldzahler",
+   "url": "https://rss.jewishpodcasts.fm/rss/922"
+  },
+  {
+   "author": "The Path4Life - Rav Nochum Malinowitz",
+   "image": "",
+   "source": "manual",
+   "title": "DafYomiBehalacha4Life",
+   "url": "https://anchor.fm/s/102d9ce7c/podcast/rss"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "The Rabbi Yaakov Harari Podcast",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/407"
+  },
+  {
+   "author": "Chabad.org: Avraham Meyer Zajac",
+   "image": "",
+   "source": "manual",
+   "title": "Rambam with Rabbi Zajac",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31301"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "R' Menachem Tendler and Shiurim from U. City Shul",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/257"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Shay Tahan",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/426"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Moshe Chaim Eade Likutei Moharan",
+   "url": "https://feeds.captivate.fm/r-moshe-chaim-eade-k/"
+  },
+  {
+   "author": "Inside Chassidus",
+   "image": "",
+   "source": "manual",
+   "title": "Special Dates - Yoma Depagra's - with Rabbi Yossi Paltiel",
+   "url": "https://feeds.transistor.fm/special-days-yoma-depagras-with-rabbi-yossi-paltiel"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "The Rabbi Yonah Sklare Podcast",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/434"
+  },
+  {
+   "author": "Aish Kodesh",
+   "image": "",
+   "source": "manual",
+   "title": "Chanukah Shiurim - Rav Moshe Weinberger",
+   "url": "https://feeds.captivate.fm/chanukah-shiurim-rav/"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Illuminating Parsha Insights with Rabbi Singer",
+   "url": "https://rss.jewishpodcasts.fm/rss/837"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "The Rav Kook Anthology | Rav Shlomo Katz",
+   "url": "https://feeds.transistor.fm/the-rav-kook-anthology-rav-shlomo-katz"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Yonatan Landau Podcast",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/597"
+  },
+  {
+   "author": "podcast@ou.org",
+   "image": "",
+   "source": "manual",
+   "title": "The Quick Mishnah with Rabbi Zecharia Resnik",
+   "url": "https://feeds.feedburner.com/outorah/resnikmishnahyomi"
+  },
+  {
+   "author": "Chabad.org: Avraham Meyer Zajac",
+   "image": "",
+   "source": "manual",
+   "title": "Rambam One Chapter with Rabbi Zajac",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam1/variant/31815"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Rav Dov Kahan Weekly Chovos Halevavos Shiur",
+   "url": "https://rss.jewishpodcasts.fm/rss/920"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "The Teachings of Reb Nosson of Breslov with Rav Shlomo Katz",
+   "url": "https://feeds.transistor.fm/the-teachings-of-reb-nosson-of-breslov-with-rav-shlomo-katz"
+  },
+  {
+   "author": "Chabad.org: Avraham Meyer Zajac",
+   "image": "",
+   "source": "manual",
+   "title": "Tanya Recap with Rabbi Zajac",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/31626"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Torah and Niggun with Rav Moshe Weinberger and Rav Shlomo Katz",
+   "url": "https://feeds.transistor.fm/torah-and-niggun-with-rav-moshe-weinberger-and-rav-shlomo-katz"
+  },
+  {
+   "author": "Yisroel Weiss",
+   "image": "",
+   "source": "manual",
+   "title": "Mishnah Berurah with Rabbi Yisroel Weiss",
+   "url": "https://www.spreaker.com/show/5850277/episodes/feed"
+  },
+  {
+   "author": "Unknown",
+   "image": "",
+   "source": "manual",
+   "title": "Meir Milim with Rabbi Benjy Kramer",
+   "url": "https://podcast.zenomedia.com/api/public/podcasts/65a0b511-06e1-4076-96c8-46ba7d43bcd5/rss"
+  },
+  {
+   "author": "Rabbi Dovid Kaplan",
+   "image": "",
+   "source": "manual",
+   "title": "The Rabbi Dovid Kaplan Podcast",
+   "url": "https://rss.libsyn.com/shows/374954/destinations/3081473.xml"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Roizman Thursday Night Shiur",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/650"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Rav Weinfeld on Parshah",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/454"
+  },
+  {
+   "author": "KMH - K'hal Mevakshei Hashem",
+   "image": "",
+   "source": "manual",
+   "title": "A Sicha of The Lubavitcher Rebbe ZY'A",
+   "url": "https://feeds.captivate.fm/a-sicha-of-the-lubavitz/"
+  },
+  {
+   "author": "TORCH",
+   "image": "",
+   "source": "manual",
+   "title": "Mussar Study · Ways of the Righteous · Rabbi Aryeh Wolbe",
+   "url": "https://feeds.transistor.fm/torch-mussar-study-righteous-rabbi-aryeh-wolbe"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Pesach with Rav Shlomo Katz",
+   "url": "https://feeds.transistor.fm/pesach"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Entering Chanukah with Rav Shlomo Katz",
+   "url": "https://feeds.transistor.fm/channukah"
+  },
+  {
+   "author": "podcast@ou.org",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Rosner on Nach",
+   "url": "http://feeds.feedburner.com/OuTorahNachSeriesRabbiRosnerOnNach"
+  },
+  {
+   "author": "TORCH",
+   "image": "",
+   "source": "manual",
+   "title": "Mussar Study · Shaar Habitachon · Rabbi Aryeh Wolbe",
+   "url": "https://feeds.transistor.fm/mussar-study-trust-bitachon-raw"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Walking Through Yemot HaMashiach with Rav Shlomo Katz",
+   "url": "https://feeds.transistor.fm/walking-through-yemot-hamashiach-with-rav-shlomo-katz"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Shiur on the Megillos by R' Chaim Ozer Geldzahler",
+   "url": "https://rss.jewishpodcasts.fm/rss/925"
+  },
+  {
+   "author": "Chabad.org: Berel Bell",
+   "image": "",
+   "source": "manual",
+   "title": "Sefer Hamitzvos with Rabbi Bell",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/21337"
+  },
+  {
+   "author": "Chabad.org: Shais Taub",
+   "image": "",
+   "source": "manual",
+   "title": "Sefer Hamitzvos with Rabbi Shais Taub",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/32632"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Entering Yom Kippur with Rav Shlomo Katz",
+   "url": "https://feeds.transistor.fm/yom-kippur"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Shabbos with the Belzer Rebbes",
+   "url": "https://rss.jewishpodcasts.fm/rss/930"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Daf Yomi by Rabbi Abish",
+   "url": "https://rss.jewishpodcasts.fm/rss/858"
+  },
+  {
+   "author": "TORCH",
+   "image": "",
+   "source": "manual",
+   "title": "Thinking Talmudist Podcast · Rabbi Aryeh Wolbe",
+   "url": "https://feeds.transistor.fm/thinking-talmudist-podcast-rabbi-aryeh-wolbe"
+  },
+  {
+   "author": "TORCH",
+   "image": "",
+   "source": "manual",
+   "title": "Likutei Moharan Podcast · Rabbi Lazer Brody",
+   "url": "https://feeds.transistor.fm/likutei-moharan"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Exploring Tanya with Rav Shlomo Katz",
+   "url": "https://feeds.transistor.fm/the-alter-rebbes-tanya-w-rav-shlomo-katz"
+  },
+  {
+   "author": "Inside Chassidus",
+   "image": "",
+   "source": "manual",
+   "title": "Questions and Answers with Rabbi Paltiel",
+   "url": "https://feeds.transistor.fm/questions-and-answers-with-rabbi-paltiel"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Shidduchim - Mine or Hashems?  Rav Chaim Kanievsky on Shidduchim",
+   "url": "https://rss.jewishpodcasts.fm/rss/871"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Entering Elul with Rav Shlomo Katz",
+   "url": "https://feeds.transistor.fm/elul"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "The 3 Weeks and Tisha B'Av",
+   "url": "https://feeds.transistor.fm/the-3-weeks-and-tisha-bav"
+  },
+  {
+   "author": "podcast@ou.org",
+   "image": "",
+   "source": "manual",
+   "title": "Daf Biyun with Rabbi Rosner",
+   "url": "http://feeds.ou.org/DafBiyunShiurByRabbiShalomRosner"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "The Laws of War and Peace with Rav Shlomo Katz",
+   "url": "https://feeds.transistor.fm/the-laws-of-war-and-peace-with-rav-shlomo-katz"
+  },
+  {
+   "author": "Aish Kodesh",
+   "image": "",
+   "source": "manual",
+   "title": "Rav Moshe Weinberger Moadim & Parsha",
+   "url": "https://feeds.captivate.fm/rav-moshe-weinbergerold/"
+  },
+  {
+   "author": "Chabad.org: Mendel Kaplan",
+   "image": "",
+   "source": "manual",
+   "title": "Sefer HaMitzvot with Rabbi Kaplan",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/21233/"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Purim",
+   "url": "https://feeds.transistor.fm/purim-87eab766-f66b-4f9a-9dc8-f354f1c4477c"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Yaakov Wohlgelernter - Likutei Moharan",
+   "url": "https://feeds.captivate.fm/r-wogi-likutei/"
+  },
+  {
+   "author": "podcast@ou.org",
+   "image": "",
+   "source": "manual",
+   "title": "Daf Sugya with Rabbi Elefant",
+   "url": "http://feeds.ou.org/DafSugyaWithRabbiElefant"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "The Power of Women’s Prayers with Rav Shlomo Katz",
+   "url": "https://feeds.transistor.fm/the-power-of-women-s-prayers"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Ephraim Wachsman",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/431"
+  },
+  {
+   "author": "Inside Chassidus",
+   "image": "",
+   "source": "manual",
+   "title": "The 12 Pesukim with Rabbi Yossi Paltiel",
+   "url": "https://feeds.transistor.fm/the-12-pesukim-with-rabbi-yossi-paltiel"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "The Parsha Spark with Rav Shea Horovitz",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/589"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Great Jewish Podcast",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/352"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Shabbos Illuminated: Learning Hilchot Shabbat with Rav Shlomo Katz",
+   "url": "https://feeds.transistor.fm/shabbos-illuminated-learning-hilchot-shabbat-with-rav-shlomo-katz"
+  },
+  {
+   "author": "Rabbi Eli Markowitz",
+   "image": "",
+   "source": "manual",
+   "title": "Amud Yomi",
+   "url": "https://feeds.transistor.fm/amud-yomi-7be62022-867c-4ff5-bb30-3c6354e541d2"
+  },
+  {
+   "author": "Chabad.org",
+   "image": "",
+   "source": "manual",
+   "title": "Chabad.org - Daily Torah Study",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailystudy_rss.xml"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Daf Yomi with Dovid Charnowitz",
+   "url": "https://rss.jewishpodcasts.fm/rss/5"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Daf Yomi with Maier Borenstein",
+   "url": "https://rss.jewishpodcasts.fm/rss/715"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Daf Yomi with Aaron Herzog",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/408"
+  },
+  {
+   "author": "Moshe Zeidman",
+   "image": "",
+   "source": "manual",
+   "title": "Dirshu Mishnah Berurah",
+   "url": "https://anchor.fm/s/9636a3e4/podcast/rss"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Mishna U'Mada - Clear and Thorough Mishna for the Intellectually Curious",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/552"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Rebbe Nachman's Treasure of Peace and Truth with Rav Shlomo Katz",
+   "url": "https://feeds.transistor.fm/rebbe-nachmans-treasure-of-peace-and-truth-with-rav-shlomo-katz"
+  },
+  {
+   "author": "ThePath4Life - R Nochum Malinowitz",
+   "image": "",
+   "source": "manual",
+   "title": "Chassidus4Life",
+   "url": "https://anchor.fm/s/db4c0b90/podcast/rss"
+  },
+  {
+   "author": "The Path4Life - R Nochum Malinowitz",
+   "image": "",
+   "source": "manual",
+   "title": "HilchosGeulah4Life",
+   "url": "https://anchor.fm/s/db4a85b8/podcast/rss"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "As Heard from Rabbi Avigdor Miller ZTL - by Rabbi Sam Gindi",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/438"
+  },
+  {
+   "author": "Chabad.org: Manis Friedman",
+   "image": "",
+   "source": "manual",
+   "title": "Daily Tanya",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya"
+  },
+  {
+   "author": "Chabad.org: Naftali Silberberg",
+   "image": "",
+   "source": "manual",
+   "title": "Let’s Talk Tanya",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/32570"
+  },
+  {
+   "author": "Chabad.org: Raleigh Resnick",
+   "image": "",
+   "source": "manual",
+   "title": "Learn Rambam in English",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/23820/"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "The Light by Rav Dovid Hekmatjah Braum",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/428"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "The Tani Talks Daf Minute",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/475"
+  },
+  {
+   "author": "Chabad.org: Avraham Meyer Zajac",
+   "image": "",
+   "source": "manual",
+   "title": "Talmud: Tractate Sotah",
+   "url": "https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/3109390/variant/24121"
+  },
+  {
+   "author": "Chabad.org: Levi Avtzon",
+   "image": "",
+   "source": "manual",
+   "title": "Tanya to Transform",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/32131"
+  },
+  {
+   "author": "Chabad.org: Levi Avtzon",
+   "image": "",
+   "source": "manual",
+   "title": "Daily Chumash in English",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/chumash/variant/32130"
+  },
+  {
+   "author": "Agudas Israel of St. Louis",
+   "image": "",
+   "source": "manual",
+   "title": "Aish Tamid",
+   "url": "https://anchor.fm/s/173f2cc8/podcast/rss"
+  },
+  {
+   "author": "Inside Chassidus",
+   "image": "",
+   "source": "manual",
+   "title": "Our History Through Sichos with Rabbi Yossi Paltiel",
+   "url": "https://feeds.transistor.fm/our-history-through-sichos-with-rabbi-yossi-paltiel"
+  },
+  {
+   "author": "Chabad.org: SIE Rambam",
+   "image": "",
+   "source": "manual",
+   "title": "Rambam - 3 Chapters a Day",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Goldwasser Shuirim",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/182"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Tani's Pirkei Avos Minute",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/476"
+  },
+  {
+   "author": "KMH - K'hal Mevakshei Hashem",
+   "image": "",
+   "source": "manual",
+   "title": "K'hal Mevakshei Hashem #2",
+   "url": "https://feeds.captivate.fm/kmh2/"
+  },
+  {
+   "author": "Chabad.org: Mendy Cohen",
+   "image": "",
+   "source": "manual",
+   "title": "In-Depth Rambam Insights",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31404"
+  },
+  {
+   "author": "Chabad.org: SIE Rambam",
+   "image": "",
+   "source": "manual",
+   "title": "Rambam - 1 Chapter a Day",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam1"
+  },
+  {
+   "author": "Chabad.org: Raleigh Resnick",
+   "image": "",
+   "source": "manual",
+   "title": "Learn Rambam in English: One Chapter a Day",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam1/variant/31113"
+  },
+  {
+   "author": "Chabad.org: Avraham Meyer Zajac",
+   "image": "",
+   "source": "manual",
+   "title": "Rambam Digest for 3 Chapters",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31302"
+  },
+  {
+   "author": "Chabad.org: Avraham Meyer Zajac",
+   "image": "",
+   "source": "manual",
+   "title": "Rambam Digest",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam1/variant/31941"
+  },
+  {
+   "author": "Chabad.org: Yosef Katzman",
+   "image": "",
+   "source": "manual",
+   "title": "Hayom Yom with Rabbi Yosef Katzman",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/32300"
+  },
+  {
+   "author": "Chabad.org: with Ronnie Fine",
+   "image": "",
+   "source": "manual",
+   "title": "Tanya in Five",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21283"
+  },
+  {
+   "author": "Inside Chassidus",
+   "image": "",
+   "source": "manual",
+   "title": "Featured Classes from Inside Chassidus",
+   "url": "https://feeds.transistor.fm/various-classes-from-inside-chassidus"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Remembering the Rebbe on Gimmel Tammuz with Rav Shlomo Katz",
+   "url": "https://feeds.transistor.fm/remembering-the-rebbe-on-gimmel-tammuz-with-rav-shlomo-katz"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Tehillim On Klaf Tefilah",
+   "url": "https://rss.jewishpodcasts.fm/rss/614"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Book of Psalms - A Deep Look Inside Each Tehillim",
+   "url": "https://rss.jewishpodcasts.fm/rss/880"
+  },
+  {
+   "author": "Shmuel Davidowitz",
+   "image": "",
+   "source": "manual",
+   "title": "Daily Tanya Supplement",
+   "url": "https://anchor.fm/s/10c1a4570/podcast/rss"
+  },
+  {
+   "author": "Thank You Hashem",
+   "image": "",
+   "source": "manual",
+   "title": "The Beis Shiur at KMH",
+   "url": "https://anchor.fm/s/1028b3500/podcast/rss"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Instant Insight with Rabbi Y. Feigenbaum",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/132"
+  },
+  {
+   "author": "Chabad.org: With Moshe Steiner",
+   "image": "",
+   "source": "manual",
+   "title": "Reflections on the Daily \"Hayom Yom\"",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/22004"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Shiurim Lectures Podcasts of Hayye Torah Ins.",
+   "url": "https://rss.jewishpodcasts.fm/rss/912"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Torah On One Foot",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/223"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "The Zichru Podcast with Rabbi Avraham Goldhar",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/312"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "The Rabbi Palacci Podcast",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/374"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Tani's Parsha Minute",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/477"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Seforim of the Rambam",
+   "url": "https://rss.jewishpodcasts.fm/rss/830"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Tea&Tehillim",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/12"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Sammy Adventures by Rabbi Yudkowsky",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/526"
+  },
+  {
+   "author": "Chabad.org: Berel Bell",
+   "image": "",
+   "source": "manual",
+   "title": "Daily Mitzvah (Rambam)",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah"
+  },
+  {
+   "author": "The Path4Life - R Nochum Malinowitz",
+   "image": "",
+   "source": "manual",
+   "title": "Synopsis Yerushalmi",
+   "url": "https://anchor.fm/s/d15d2844/podcast/rss"
+  },
+  {
+   "author": "8MinDaf by MDY",
+   "image": "",
+   "source": "manual",
+   "title": "8MinDaf by R’ Eli Stefansky",
+   "url": "https://anchor.fm/s/127f25a8/podcast/rss"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Shiurim To Inspire",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/535"
+  },
+  {
+   "author": "Meaningful Minute",
+   "image": "",
+   "source": "manual",
+   "title": "The Daily Thread",
+   "url": "https://feeds.transistor.fm/the-daily-thread"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Aaron L Raskin",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/142"
+  },
+  {
+   "author": "The Path4Life - R Nochum Malinowitz",
+   "image": "",
+   "source": "manual",
+   "title": "Tanya4Life",
+   "url": "https://anchor.fm/s/112caf450/podcast/rss"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "The Path of the Just: RaMCHal - Mesillat Yesharim",
+   "url": "https://rss.jewishpodcasts.fm/rss/876"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Pirkei Avos With Rabbi Yaakov Singer",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/507"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Learning From Reb Usher Freund zt\"l",
+   "url": "https://feeds.transistor.fm/learning-from-reb-usher-freund-zt-l"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "The Rabbi Dov Brezak Podcast",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/638"
+  },
+  {
+   "author": "Kalman (Keith) Flaks",
+   "image": "",
+   "source": "manual",
+   "title": "Halacha B'Simcha!",
+   "url": "https://feeds.transistor.fm/halacha-bsimcha"
+  },
+  {
+   "author": "Gedaliah Jaffe",
+   "image": "",
+   "source": "manual",
+   "title": "Mishna Berura Yomi",
+   "url": "https://anchor.fm/s/f1be8150/podcast/rss"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Yeshivah Bnei Avigdor -Amud HaYomi",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/527"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "The Rabbi Berel Wein Podcast",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/277"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Odom Silverstein Podcast",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/435"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Rav Yisroel Brog",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/663"
+  },
+  {
+   "author": "Rabbi Oster Chassidus Shiur Chabad",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Oster Daily Morning Chassidus Shiur",
+   "url": "https://anchor.fm/s/13040ea8/podcast/rss"
+  },
+  {
+   "author": "Rav Gershon Ribner",
+   "image": "",
+   "source": "manual",
+   "title": "Rav Gershon Ribner",
+   "url": "https://rss.libsyn.com/shows/252176/destinations/1904054.xml"
+  },
+  {
+   "author": "Rabbi Reuven Wolf",
+   "image": "",
+   "source": "manual",
+   "title": "The Parsha In My Life - By Rabbi Reuven Wolf - Maayon Yisroel",
+   "url": "https://maayonyisroel.com/category/classes/the-parsha-in-my-life/feed/"
+  },
+  {
+   "author": "Rabbi Laibl Wolf",
+   "image": "",
+   "source": "manual",
+   "title": "Chassidic Parsha Meditations",
+   "url": "https://feeds.transistor.fm/parshah-meditations"
+  },
+  {
+   "author": "Rabbi Eli Reingold",
+   "image": "",
+   "source": "manual",
+   "title": "Parsha Inspiration",
+   "url": "https://feeds.transistor.fm/parsha-inspiration"
+  },
+  {
+   "author": "Yaakov Klein",
+   "image": "",
+   "source": "manual",
+   "title": "Sichos HaRan - Class Trip with Rebbe Nachman of Breslov",
+   "url": "https://feed.podbean.com/yaakovklein/feed.xml"
+  },
+  {
+   "author": "keremchochma",
+   "image": "",
+   "source": "manual",
+   "title": "Daf Yomi - Yiddish - Rabbi Yonason Marton",
+   "url": "https://feed.podbean.com/keremchochma/feed.xml"
+  },
+  {
+   "author": "Reb Yirmi",
+   "image": "",
+   "source": "manual",
+   "title": "Likutei Moharan & Sichos HaRan  Rebbe Nachman",
+   "url": "https://feeds.captivate.fm/likutei-moharan-rebbe/"
+  },
+  {
+   "author": "Rabbi Chaim Wolosow",
+   "image": "",
+   "source": "manual",
+   "title": "Rulings and insights from the Lubavitcher Rebbe - Rabbi Chaim Wolosow",
+   "url": "https://www.torahrecordings.com/show/halachik-rulings-and-insights-lubavitcher-rebbe/apple_feed/"
+  },
+  {
+   "author": "Rabbi Elyahu Silberberg",
+   "image": "",
+   "source": "manual",
+   "title": "Time for Torah with Rabbi Silberberg: Weekly Torah Portion",
+   "url": "https://feeds.transistor.fm/time-for-torah-with-rabbi-silberberg-weekly-torah-portion"
+  },
+  {
+   "author": "Rabbi Eli Reingold",
+   "image": "",
+   "source": "manual",
+   "title": "Daily Dvar Halacha",
+   "url": "https://feeds.transistor.fm/daily-dvar-halacha"
+  },
+  {
+   "author": "Rabbi Moshe Levin",
+   "image": "",
+   "source": "manual",
+   "title": "Chassidus In Depth",
+   "url": "https://rss.buzzsprout.com/264977.rss"
+  },
+  {
+   "author": "Various Distinguished Maggidei Shiur",
+   "image": "",
+   "source": "manual",
+   "title": "Detailed Daf Overview - Project Likkutei Torah",
+   "url": "https://feeds.transistor.fm/detailed-daf-overview-project-likkutei-torah"
+  },
+  {
+   "author": "LikuteiMoharanAmudYomi",
+   "image": "",
+   "source": "manual",
+   "title": "Likutei Moharan Amud Yomi | Rabbi Yaakov Klein",
+   "url": "https://feed.podbean.com/LikuteiMoharanAmudYomi/feed.xml"
+  },
+  {
+   "author": "Yakov Bronsteyn",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Yakov Bronsteyn - Parsha Classes",
+   "url": "https://anchor.fm/s/10fbfbfc/podcast/rss"
+  },
+  {
+   "author": "Rabbi Reuven Wolf",
+   "image": "",
+   "source": "manual",
+   "title": "The Thursday Night Shiur - Maayon Yisroel - Rabbi Reuven Wolf",
+   "url": "https://maayonyisroel.com/category/classes/the-thursday-night-shiur/feed/"
+  },
+  {
+   "author": "Rabbi Meir Riber",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Meir Riber",
+   "url": "https://feeds.redcircle.com/c4aed94a-c633-43a4-b630-5c15339b6a9a"
+  },
+  {
+   "author": "Rabbi Shmuel Zirkind",
+   "image": "",
+   "source": "manual",
+   "title": "Chassidus to Nourish Your Soul",
+   "url": "https://anchor.fm/s/79ee7784/podcast/rss"
+  },
+  {
+   "author": "Rabbi Eli Reingold",
+   "image": "",
+   "source": "manual",
+   "title": "Parsha Perspectives",
+   "url": "https://feeds.transistor.fm/parsha-perspectives"
+  },
+  {
+   "author": "Rabbi Simon Jacobson",
+   "image": "",
+   "source": "manual",
+   "title": "MyLife: Chassidus Applied",
+   "url": "https://feeds.transistor.fm/mylife-chassidus-applied"
+  },
+  {
+   "author": "Rabbi Moshe Levin",
+   "image": "",
+   "source": "manual",
+   "title": "Practical Halacha In Depth Series - Rabbi Moshe Levin",
+   "url": "https://rss.buzzsprout.com/1482475.rss"
+  },
+  {
+   "author": "Yeshivas Ohr Reuven",
+   "image": "",
+   "source": "manual",
+   "title": "Parsha Shiurim from the Yeshiva of Rabbi Bezalel Rudinsky",
+   "url": "http://www.ohrreuvenapp.com/rss/parsha"
+  },
+  {
+   "author": "Rabbi Ari Mirzoeff",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Ari Mirzoeff — Torah Shiurim",
+   "url": "https://www.shiurbank.org/feeds/teachers/76571d83-0095-47f3-a0b8-3c0125b95d29.xml"
+  },
+  {
+   "author": "The Beinhazmanimer Rebbe",
+   "image": "",
+   "source": "manual",
+   "title": "Bava Bonanza - Working for Higher",
+   "url": "https://anchor.fm/s/f016f274/podcast/rss"
+  },
+  {
+   "author": "Institute for Jewish Continuity",
+   "image": "",
+   "source": "manual",
+   "title": "Daf Yomi with Rabbi Shmuel Silber",
+   "url": "https://anchor.fm/s/10b4e4c40/podcast/rss"
+  },
+  {
+   "author": "YGW Bais Medrash",
+   "image": "",
+   "source": "manual",
+   "title": "Rav Aaron Lopiansky Tisha B'Av Kinnos",
+   "url": "https://feeds.transistor.fm/rav-ahron-lopiansky-tisha-bav-kinnos"
+  },
+  {
+   "author": "Rabbi Shmuel Wagner",
+   "image": "",
+   "source": "manual",
+   "title": "Chassidus Explained",
+   "url": "https://anchor.fm/s/c4efdc8c/podcast/rss"
+  },
+  {
+   "author": "By Rabbi Avrohom Piekarski",
+   "image": "",
+   "source": "manual",
+   "title": "Parsha in 2",
+   "url": "https://anchor.fm/s/5f4163c4/podcast/rss"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Nachman Fried Likutei Moharan",
+   "url": "https://feeds.captivate.fm/r-nachman-fried-koll/"
+  },
+  {
+   "author": "Rabbi Yehuda Brickman",
+   "image": "",
+   "source": "manual",
+   "title": "Halacha Deep Dive",
+   "url": "https://anchor.fm/s/d898311c/podcast/rss"
+  },
+  {
+   "author": "Chabad.org: הרב שניאור אשכנזי",
+   "image": "",
+   "source": "manual",
+   "title": "לומדים תניא - עם הרב שניאור אשכנזי",
+   "url": "https://he.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/5287961/variant/30977"
+  },
+  {
+   "author": "Rabbi Daniel Altschuler",
+   "image": "",
+   "source": "manual",
+   "title": "The Daily Virtual Kollel (The DVK)",
+   "url": "https://anchor.fm/s/113c53e88/podcast/rss"
+  },
+  {
+   "author": "Rabbi Avtzon",
+   "image": "",
+   "source": "manual",
+   "title": "The Moshiach Podcast · Rabbi Avtzon",
+   "url": "https://anchor.fm/s/56600bfc/podcast/rss"
+  },
+  {
+   "author": "AK Publishers",
+   "image": "",
+   "source": "manual",
+   "title": "Time for Torah: By Rabbi Elimelech Kohn Zt\"l",
+   "url": "https://anchor.fm/s/fe91f24/podcast/rss"
+  },
+  {
+   "author": "Inside Chassidus",
+   "image": "",
+   "source": "manual",
+   "title": "Hachana (הכנה) with Rabbi Yossi Paltiel",
+   "url": "https://feeds.transistor.fm/hachana-with-rabbi-yossi-paltiel"
+  },
+  {
+   "author": "Rabbi Elyahu Silberberg",
+   "image": "",
+   "source": "manual",
+   "title": "Time for Torah with Rabbi Silberberg: Chassidic Insights into the Parshah",
+   "url": "https://feeds.transistor.fm/chassidic-insights-into-the-parshah"
+  },
+  {
+   "author": "The Rav Moshe Weinberger Library",
+   "image": "",
+   "source": "manual",
+   "title": "B'Yam Darkecha",
+   "url": "https://feeds.captivate.fm/c6ebef90d768f8d0a3225b/"
+  },
+  {
+   "author": "Rav Yoel Usher Labin and Rav Yitzchok Lowy",
+   "image": "",
+   "source": "manual",
+   "title": "Rambam Yomi",
+   "url": "https://yitzchoklowy.com/feed/podcast/rambam-yomi/"
+  },
+  {
+   "author": "Rabbi Yoel Lebovits",
+   "image": "",
+   "source": "manual",
+   "title": "Chok L’Yisrael with Reb Yoel Lebovits",
+   "url": "https://anchor.fm/s/10b182c00/podcast/rss"
+  },
+  {
+   "author": "Ezra Balsam",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Ezra Balsam All Shiurim Podcast",
+   "url": "https://anchor.fm/s/10de88ba0/podcast/rss"
+  },
+  {
+   "author": "Rabbi Dovid Faiden",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Dovid Faiden's Chassidus Class",
+   "url": "https://feeds.transistor.fm/rabbi-dovid-dicks-chassidus-class"
+  },
+  {
+   "author": "Rabbi Chaim Wolosow",
+   "image": "",
+   "source": "manual",
+   "title": "Sefer Hamitzvos Daily study - Rabbi Chaim Wolosow",
+   "url": "https://www.torahrecordings.com/show/rambam-sefer-hamitzvos-daily-study/apple_feed/"
+  },
+  {
+   "author": "Rabbi Hertzka Greenfeld",
+   "image": "",
+   "source": "manual",
+   "title": "23 Minutes a Daf!",
+   "url": "https://rss.libsyn.com/shows/271217/destinations/2069555.xml"
+  },
+  {
+   "author": "Rabbi Aryeh Shulman",
+   "image": "",
+   "source": "manual",
+   "title": "Derech HaShem with Rabbi Aryeh Shulman",
+   "url": "https://pinecast.com/feed/derech-hashem"
+  },
+  {
+   "author": "Rabbi Elyahu Silberberg",
+   "image": "",
+   "source": "manual",
+   "title": "Time for Torah with Rabbi Silberberg: Rambam",
+   "url": "https://feeds.transistor.fm/time-for-torah-rambam"
+  },
+  {
+   "author": "Hosted by Rabbi Binyomin Bitton",
+   "image": "",
+   "source": "manual",
+   "title": "Tzfunot",
+   "url": "https://anchor.fm/s/addfa284/podcast/rss"
+  },
+  {
+   "author": "Rabbi Yerachmiel Rabin",
+   "image": "",
+   "source": "manual",
+   "title": "15 Minutes of Chassidus with Rabbi Yerachmiel Rabin",
+   "url": "https://anchor.fm/s/11a39c3d8/podcast/rss"
+  },
+  {
+   "author": "A Kent",
+   "image": "",
+   "source": "manual",
+   "title": "Dirshu Mishnah Berurah (& Gemara)",
+   "url": "https://anchor.fm/s/100b7798c/podcast/rss"
+  },
+  {
+   "author": "Ohr Somayach Sandton",
+   "image": "",
+   "source": "manual",
+   "title": "OSS Parsha Powerup",
+   "url": "https://anchor.fm/s/f65cc4b0/podcast/rss"
+  },
+  {
+   "author": "KMH - Khal Mevakshei Hashem",
+   "image": "",
+   "source": "manual",
+   "title": "Parsha Shiur",
+   "url": "https://feeds.captivate.fm/parsha-shiur/"
+  },
+  {
+   "author": "Thank You Hashem",
+   "image": "",
+   "source": "manual",
+   "title": "The Inner Light of Shabbos",
+   "url": "https://anchor.fm/s/f9ad5f44/podcast/rss"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Hilchos Ish",
+   "url": "https://rss.jewishpodcasts.fm/rss/777"
+  },
+  {
+   "author": "Aish Kodesh",
+   "image": "",
+   "source": "manual",
+   "title": "Lag Ba'omer Shiurim",
+   "url": "https://feeds.captivate.fm/lag-baomer-shiurim/"
+  },
+  {
+   "author": "KMH - Khal Mevakshei Hashem",
+   "image": "",
+   "source": "manual",
+   "title": "Kedushas Levi on the Parsha",
+   "url": "https://feeds.captivate.fm/kedushas-levi/"
+  },
+  {
+   "author": "Chabad of West Hempstead",
+   "image": "",
+   "source": "manual",
+   "title": "Hilchos Shabbos with Rabbi Menachem Brick",
+   "url": "https://anchor.fm/s/11a799e54/podcast/rss"
+  },
+  {
+   "author": "Rabbi Eliezer Lachman",
+   "image": "",
+   "source": "manual",
+   "title": "In-depth Gemara B'Iyun shiur",
+   "url": "https://feeds.transistor.fm/in-depth-gemara-biyun-shiur"
+  },
+  {
+   "author": "Rabbi Jonah Steinmetz",
+   "image": "",
+   "source": "manual",
+   "title": "Meshech Chochmah on the Parsha",
+   "url": "https://anchor.fm/s/10b0133ec/podcast/rss"
+  },
+  {
+   "author": "Rabbi Shmuel Zucker",
+   "image": "",
+   "source": "manual",
+   "title": "The Inner Depths of the Parsha with Rabbi Shmuel Zucker",
+   "url": "https://feeds.transistor.fm/the-inner-depths-of-the-parsha"
+  },
+  {
+   "author": "Denver Community Kollel",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Shmuli Halpern on the Parsha",
+   "url": "https://feeds.captivate.fm/denver-community-kollel/"
+  },
+  {
+   "author": "Rabbi Moshe B Perlstein",
+   "image": "",
+   "source": "manual",
+   "title": "In Depth Shiur on Ramabam and Talmud",
+   "url": "https://feeds.transistor.fm/in-depth-shiur-on-ramabam-and-talmud"
+  },
+  {
+   "author": "Rabbi Robby Charnoff",
+   "image": "",
+   "source": "manual",
+   "title": "Chassidus for Life",
+   "url": "https://rss.buzzsprout.com/2438983.rss"
+  },
+  {
+   "author": "Rabbi Eli Markowitz",
+   "image": "",
+   "source": "manual",
+   "title": "Chassidus",
+   "url": "https://feeds.transistor.fm/likkutei-maharan-dorach-kochav"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Yirmi Ginsberg Likutei Moharan",
+   "url": "https://feeds.captivate.fm/r-yirmi-ginsberg-kol/"
+  },
+  {
+   "author": "Rabbi Yosef Shusterman",
+   "image": "",
+   "source": "manual",
+   "title": "Daily Halacha",
+   "url": "https://feeds.transistor.fm/daily-halacha"
+  },
+  {
+   "author": "Rabbi Yosef Shusterman",
+   "image": "",
+   "source": "manual",
+   "title": "Daily Chassidus",
+   "url": "https://feeds.transistor.fm/daily-chassidus"
+  },
+  {
+   "author": "Rabbi Shmuel Wagner",
+   "image": "",
+   "source": "manual",
+   "title": "Conversations in Chassidus | Spreading the Springs",
+   "url": "https://anchor.fm/s/10c50ff98/podcast/rss"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Moshe Leventer - Likutei Moharan",
+   "url": "https://feeds.captivate.fm/r-moshe-leventer-likutei/"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Yaakov Klein Likutei Moharan",
+   "url": "https://feeds.captivate.fm/r-yaakov-klein-kolle/"
+  },
+  {
+   "author": "Rav Shloime Newman",
+   "image": "",
+   "source": "manual",
+   "title": "Chassidus on the Parsha",
+   "url": "https://feeds.transistor.fm/chassidus-on-the-parsha"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Moshe Mark - Likutei Moharan",
+   "url": "https://feeds.captivate.fm/r-moshe-mark-likutei/"
+  },
+  {
+   "author": "Rabbi Zakheim",
+   "image": "",
+   "source": "manual",
+   "title": "Weekly Shmuessim (Season 3)",
+   "url": "https://media.rss.com/weekly-shmuessim-season-3/feed.xml"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Yakov Danishefsky - Likutei Moharan",
+   "url": "https://feeds.captivate.fm/r-danishefsky-likutei/"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Dovid Firestone - Likutei Moharan",
+   "url": "https://feeds.captivate.fm/r-dovid-firestone/"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Shlomo Karmely - Likutei Moharan",
+   "url": "https://feeds.captivate.fm/r-karmely-likutei/"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Gedaliah Jaffe - Likutei Moharan",
+   "url": "https://feeds.captivate.fm/r-jaffe-likutei/"
+  },
+  {
+   "author": "Rabbi Daniel Sayani",
+   "image": "",
+   "source": "manual",
+   "title": "Sugyos HaParsha",
+   "url": "https://feeds.transistor.fm/sugyos-haparsha"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Yitzy Grunhut - Likutei Moharan",
+   "url": "https://feeds.captivate.fm/r-yitzy-grunhut-likutei/"
+  },
+  {
+   "author": "Rabbi Mendeli Allouche",
+   "image": "",
+   "source": "manual",
+   "title": "Chabad Chassidus",
+   "url": "https://anchor.fm/s/11700b438/podcast/rss"
+  },
+  {
+   "author": "Rabbi Jonah Steinmetz",
+   "image": "",
+   "source": "manual",
+   "title": "Maharal on the Parsha",
+   "url": "https://anchor.fm/s/10962dba8/podcast/rss"
+  },
+  {
+   "author": "Rabbi Jonah Steinmetz",
+   "image": "",
+   "source": "manual",
+   "title": "S'fas Emes on the Parsha",
+   "url": "https://anchor.fm/s/109685664/podcast/rss"
+  },
+  {
+   "author": "Nachman Fried",
+   "image": "",
+   "source": "manual",
+   "title": "Rav Kivak Torah Zmanis",
+   "url": "https://feeds.captivate.fm/rav-kivak-torah-zmanis/"
+  },
+  {
+   "author": "Rabbi Jonah Steinmetz",
+   "image": "",
+   "source": "manual",
+   "title": "Chanukah Shiurim with Rabbi Jonah Steinmetz",
+   "url": "https://anchor.fm/s/10cc0044c/podcast/rss"
+  },
+  {
+   "author": "Philadelphia Community Kollel",
+   "image": "",
+   "source": "manual",
+   "title": "Understanding Vidui · Rabbi Yechiel Biberfeld",
+   "url": "https://feeds.transistor.fm/rabbi-biberfeld"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Joey Rosenfeld - Kollel Toras Chaim",
+   "url": "https://feeds.captivate.fm/r-joey-rosenfeld-kol/"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Chaim Kramer- Kollel Toras Chaim",
+   "url": "https://feeds.captivate.fm/r-chaim-kramer-kollel/"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Dovid Firestone - Shaarei Orah",
+   "url": "https://feeds.captivate.fm/firestone-shaarei-orah/"
+  },
+  {
+   "author": "Rabbi Kelemen",
+   "image": "",
+   "source": "manual",
+   "title": "The Rabbi Kelemen Podcast",
+   "url": "https://anchor.fm/s/9a75298/podcast/rss"
+  },
+  {
+   "author": "Rabbi Elyahu Silberberg",
+   "image": "",
+   "source": "manual",
+   "title": "Time for Torah with Rabbi Silberberg: Moshiach and Geulah",
+   "url": "https://feeds.transistor.fm/time-for-torah-with-rabbi-silberberg-moshiach-and-geulah"
+  },
+  {
+   "author": "Rabbi Mendel Lipskier",
+   "image": "",
+   "source": "manual",
+   "title": "The Sefer HaSichos Podcast (5751-5752)",
+   "url": "https://feeds.transistor.fm/sefer-hasichos"
+  },
+  {
+   "author": "Rabbi Elyahu Silberberg",
+   "image": "",
+   "source": "manual",
+   "title": "Time for Torah: Tanya Review",
+   "url": "https://feeds.transistor.fm/torah-tanya-review"
+  },
+  {
+   "author": "Rabbi Eliezer Lachman",
+   "image": "",
+   "source": "manual",
+   "title": "Rambam",
+   "url": "https://feeds.transistor.fm/rambam"
+  },
+  {
+   "author": "Pnima",
+   "image": "",
+   "source": "manual",
+   "title": "Soul of the Week ✨ Rav Yonatan Attias",
+   "url": "https://feed.podbean.com/souloftheweek/feed.xml"
+  },
+  {
+   "author": "Eli Reisman",
+   "image": "",
+   "source": "manual",
+   "title": "Siddur and Sedrah From The Sources With Rabbi Eli Reisman",
+   "url": "https://anchor.fm/s/75f6b7e0/podcast/rss"
+  },
+  {
+   "author": "The Rav Moshe Weinberger Library",
+   "image": "",
+   "source": "manual",
+   "title": "Meshivas Nefesh",
+   "url": "https://feeds.captivate.fm/meshivas-nefesh/"
+  },
+  {
+   "author": "Rabbi Ya'akov Trump",
+   "image": "",
+   "source": "manual",
+   "title": "Nach Yomi II Melachim",
+   "url": "https://media.rss.com/nach-yomi-ii-melachim/feed.xml"
+  },
+  {
+   "author": "Rabbi Mendel Yusewitz",
+   "image": "",
+   "source": "manual",
+   "title": "3 Weeks Series",
+   "url": "https://anchor.fm/s/a88dadf8/podcast/rss"
+  },
+  {
+   "author": "Rabbi Elyahu Silberberg",
+   "image": "",
+   "source": "manual",
+   "title": "Time for Torah with Rabbi Silberberg: Purim",
+   "url": "https://feeds.transistor.fm/time-for-torah-with-rabbi-silberberg-purim"
+  },
+  {
+   "author": "Rabbi Chaim Schapiro",
+   "image": "",
+   "source": "manual",
+   "title": "Smicha Shiurim",
+   "url": "https://media.rss.com/smicha-shiurim/feed.xml"
+  },
+  {
+   "author": "Rabbi Yaakov Krasnianski",
+   "image": "",
+   "source": "manual",
+   "title": "Tanya in-depth",
+   "url": "https://rss.buzzsprout.com/2560684.rss"
+  },
+  {
+   "author": "Rabbi Yosef Shusterman",
+   "image": "",
+   "source": "manual",
+   "title": "Weekly Parasha",
+   "url": "https://feeds.transistor.fm/weekly-parasha"
+  },
+  {
+   "author": "Rabbi Eliezer Lachman",
+   "image": "",
+   "source": "manual",
+   "title": "Ramchal's Second Dialogue Between Neshama and Intellect; \"Daas Tevunos Cheilek Beis\"",
+   "url": "https://feeds.transistor.fm/ramchals-second-dialogue-between-neshama-and-intellect-daas-tevunos-cheilek-beis"
+  },
+  {
+   "author": "Rabbi Sholom Kesselman",
+   "image": "",
+   "source": "manual",
+   "title": "Chassidus Made Real",
+   "url": "https://feed.podbean.com/ChassidusChabad/feed.xml"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Avraham Gislason Likutei Moharan",
+   "url": "https://feeds.captivate.fm/r-avraham-gislason-k/"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Shavuot: Preparing for Sinai with Rav Shlomo Katz",
+   "url": "https://feeds.transistor.fm/shavuot-preparing-for-sinai-with-rav-shlomo-katz"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Yud Tes Kislev: From Darkness to Light with Rav Shlomo Katz",
+   "url": "https://feeds.transistor.fm/from-darkness-to-light-yud-tes-kislev-with-rav-shlomo-katz"
+  },
+  {
+   "author": "Minchas Asher",
+   "image": "",
+   "source": "manual",
+   "title": "Rav Asher Weiss - Shiurim & Divrei Torah",
+   "url": "https://anchor.fm/s/5cfcf6b4/podcast/rss"
+  },
+  {
+   "author": "Rabbi Oster's Shiur",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Oster's Gemara Shiur",
+   "url": "https://anchor.fm/s/12542ce0/podcast/rss"
+  },
+  {
+   "author": "Rabbi Aryeh Lebowitz",
+   "image": "",
+   "source": "manual",
+   "title": "Ten Minute Halacha",
+   "url": "https://feeds.redcircle.com/085dd9de-5df3-409a-b961-02101409d6c3"
+  },
+  {
+   "author": "Rabbi Yoni Ash",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Yoni Ash – Parsha, Torah Stories and Chizuk",
+   "url": "https://anchor.fm/s/11a01a5d4/podcast/rss"
+  },
+  {
+   "author": "Richard Hidary",
+   "image": "",
+   "source": "manual",
+   "title": "Text & Context: Daf Yomi by Rabbi Dr. Hidary",
+   "url": "https://anchor.fm/s/41523974/podcast/rss"
+  },
+  {
+   "author": "Rabbi Shmuel Wise, maggid shiur of Real Clear Daf",
+   "image": "",
+   "source": "manual",
+   "title": "Real Clear Mishnah",
+   "url": "https://anchor.fm/s/a9a9019c/podcast/rss"
+  },
+  {
+   "author": "Rabbi Moshe Walter",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Moshe Walter's Podcast",
+   "url": "https://anchor.fm/s/1ca6b1a4/podcast/rss"
+  },
+  {
+   "author": "Rabbi Eli Markowitz",
+   "image": "",
+   "source": "manual",
+   "title": "12 Minute Halacha",
+   "url": "https://feeds.transistor.fm/12-minute-halacha"
+  },
+  {
+   "author": "Rabbi Aaron Dov Friedman",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Aaron Dov Friedman Parsha Shiur",
+   "url": "https://feed.podbean.com/rabbifriedman/feed.xml"
+  },
+  {
+   "author": "Rabbi S Horowitz",
+   "image": "",
+   "source": "manual",
+   "title": "Gemara Markings Daf Yomi",
+   "url": "https://feeds.transistor.fm/gemara-markings-daf-yomi"
+  },
+  {
+   "author": "Rabbi Phil Karesh",
+   "image": "",
+   "source": "manual",
+   "title": "Daf Yomi with Rabbi Phil Karesh",
+   "url": "https://feed.podbean.com/philkaresh/feed.xml"
+  },
+  {
+   "author": "Institute for Jewish Continuity",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Shmuel Silber",
+   "url": "https://anchor.fm/s/5b25177c/podcast/rss"
+  },
+  {
+   "author": "Rabbi Shlomo Eisenberg",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Eisenberg !B'nai Israel of Norfolk VA-Torah!",
+   "url": "https://anchor.fm/s/ec93f958/podcast/rss"
+  },
+  {
+   "author": "Rabbi David Lapin",
+   "image": "",
+   "source": "manual",
+   "title": "Matmonim: Daf Yomi by Rabbi David Lapin",
+   "url": "https://rss.buzzsprout.com/1528778.rss"
+  },
+  {
+   "author": "Eli Markowitz",
+   "image": "",
+   "source": "manual",
+   "title": "Daf Yomi with Rabbi Eli Markowitz",
+   "url": "https://feeds.transistor.fm/daf-yomi-with-rabbi-eli-markowitz"
+  },
+  {
+   "author": "Virtual Halacha Program",
+   "image": "",
+   "source": "manual",
+   "title": "Virtual Halacha Program Bekiyut - Yoreh Deah by Rav Yaakov Thaler",
+   "url": "https://anchor.fm/s/eb9d3bb8/podcast/rss"
+  },
+  {
+   "author": "Zev Ritvo | Daf Chazarah",
+   "image": "",
+   "source": "manual",
+   "title": "Nothing But the Daf – Daf Yomi Shiur by Reb Eli Stefansky",
+   "url": "https://anchor.fm/s/1060e3bc8/podcast/rss"
+  },
+  {
+   "author": "Rabbi Levi Dubov",
+   "image": "",
+   "source": "manual",
+   "title": "Tanya: The Kabbalah of You | with Rabbi Levi Dubov",
+   "url": "https://anchor.fm/s/798def68/podcast/rss"
+  },
+  {
+   "author": "Rabbi Dovid Nissan Bressman",
+   "image": "",
+   "source": "manual",
+   "title": "Halacha with Rabbi Bressman",
+   "url": "https://feeds.transistor.fm/halacha-with-rabbi-bressman"
+  },
+  {
+   "author": "Rabbi Ami Maierovits",
+   "image": "",
+   "source": "manual",
+   "title": "Daf Yomi Shiur",
+   "url": "https://feeds.transistor.fm/daf-yomi-shiur"
+  },
+  {
+   "author": "Rabbi Yosef Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Mishna Yomi",
+   "url": "https://feeds.transistor.fm/mishna-yomi"
+  },
+  {
+   "author": "Virtual Halacha Program",
+   "image": "",
+   "source": "manual",
+   "title": "Virtual Halacha Program Bekiyut - Orach Chaim by Rav Ami Merzel",
+   "url": "https://anchor.fm/s/eb9b30ac/podcast/rss"
+  },
+  {
+   "author": "Mishnah Berurah Shiur",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Aryeh Beer",
+   "url": "https://feeds.transistor.fm/rabbi-aryea-beer"
+  },
+  {
+   "author": "Rabbi Bentzy Rosenberg",
+   "image": "",
+   "source": "manual",
+   "title": "Kitzur Shulchan Aruch - Halacha",
+   "url": "https://feeds.transistor.fm/kitzur-shulchan-aruch-halacha"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Rebbe Nachman's Wisdom - By Breslov Research Institute",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/560"
+  },
+  {
+   "author": "Rabbi Yaakov Trump",
+   "image": "",
+   "source": "manual",
+   "title": "Halacha in a Year",
+   "url": "https://media.rss.com/halacha-in-a-year/feed.xml"
+  },
+  {
+   "author": "Rabbi Mordechai Rhine",
+   "image": "",
+   "source": "manual",
+   "title": "Take Ten for Talmud",
+   "url": "https://feeds.transistor.fm/take-ten-for-talmud"
+  },
+  {
+   "author": "R. Aaron Weichbrod",
+   "image": "",
+   "source": "manual",
+   "title": "BiKitzur Shulchan Aruch",
+   "url": "https://feeds.castos.com/72g23"
+  },
+  {
+   "author": "Rav Yitzchak Etshalom",
+   "image": "",
+   "source": "manual",
+   "title": "Between the Lines of the Bible",
+   "url": "https://anchor.fm/s/1fedba38/podcast/rss"
+  },
+  {
+   "author": "Rabbi Mordechai Fishman",
+   "image": "",
+   "source": "manual",
+   "title": "Hilchos Shabbos - Shmiras Shabbos K’Hilchasa",
+   "url": "https://feed.podbean.com/hilchosshabbos/feed.xml"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "A Daily Dose of Rebbe Nachman - By Breslov Research Institute",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/548"
+  },
+  {
+   "author": "Rabbi Yisroel Reisman",
+   "image": "",
+   "source": "manual",
+   "title": "HaRav Yisroel Reisman",
+   "url": "https://feeds.redcircle.com/647b8862-bec8-4886-a04e-f180221caba8"
+  },
+  {
+   "author": "Rabbi Moshe Becker",
+   "image": "",
+   "source": "manual",
+   "title": "Jewish Thought and Halacha",
+   "url": "https://anchor.fm/s/f7a441cc/podcast/rss"
+  },
+  {
+   "author": "Rabbi Mordechai Fishman",
+   "image": "",
+   "source": "manual",
+   "title": "Mishnah Berurah Yomi",
+   "url": "https://feed.podbean.com/rabbifishman/feed.xml"
+  },
+  {
+   "author": "Rabbi Chaim Wolosow",
+   "image": "",
+   "source": "manual",
+   "title": "Rambam Mishnah Torah",
+   "url": "https://www.torahrecordings.com/show/rambam-mishnah-torah/apple_feed/"
+  },
+  {
+   "author": "Rabbi Dov Winston",
+   "image": "",
+   "source": "manual",
+   "title": "Halacha Yomit",
+   "url": "https://feeds.transistor.fm/halacha-yomit"
+  },
+  {
+   "author": "Rabbi Klibanoff",
+   "image": "",
+   "source": "manual",
+   "title": "Peninei Halacha For Everyone",
+   "url": "https://feed.podbean.com/Rabbiklibanoff/feed.xml"
+  },
+  {
+   "author": "Rabbi Yosef Rabbani",
+   "image": "",
+   "source": "manual",
+   "title": "Daily Halacha By R' Yosef Haim Rabbani",
+   "url": "https://anchor.fm/s/df5fa1c4/podcast/rss"
+  },
+  {
+   "author": "Tiferet Shaul",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Moshe Haber - Daily Mussar/Weekly Perasha /Nabi Class",
+   "url": "https://anchor.fm/s/ff9b4de4/podcast/rss"
+  },
+  {
+   "author": "Nitzotzos",
+   "image": "",
+   "source": "manual",
+   "title": "Nitzotzos: Inspiration to Keep Your Spark Alive with Rav Mordechai Burg",
+   "url": "https://anchor.fm/s/7a95b6c/podcast/rss"
+  },
+  {
+   "author": "Rabbi Zakheim",
+   "image": "",
+   "source": "manual",
+   "title": "Kol Shlomo (Ohr Shlomo Shiurim Podcast Network)",
+   "url": "https://media.rss.com/ohr-shlomo-shiurim-podcast-network/feed.xml"
+  },
+  {
+   "author": "R' Zecharia Resnik",
+   "image": "",
+   "source": "manual",
+   "title": "The Quick Daf",
+   "url": "https://rss.buzzsprout.com/815188.rss"
+  },
+  {
+   "author": "Rav Moti Novick",
+   "image": "",
+   "source": "manual",
+   "title": "Rambam Yomi: Mishneh Torah, a Perek a Day",
+   "url": "https://anchor.fm/s/10eaf0d34/podcast/rss"
+  },
+  {
+   "author": "Rabbi Eliyahu Rapoport",
+   "image": "",
+   "source": "manual",
+   "title": "Daled Amos shel Halacha with Rabbi Eliyahu Rapoport",
+   "url": "https://anchor.fm/s/32525c60/podcast/rss"
+  },
+  {
+   "author": "Rav Gav",
+   "image": "",
+   "source": "manual",
+   "title": "Daf Yomi - Quick and Clear",
+   "url": "https://anchor.fm/s/174ac524/podcast/rss"
+  },
+  {
+   "author": "Rabbi Nasanayl Braun",
+   "image": "",
+   "source": "manual",
+   "title": "CBI Weekday Gemara Podcast",
+   "url": "https://feeds.blubrry.com/feeds/3813857.xml"
+  },
+  {
+   "author": "Yeshiva Ateres Shimon",
+   "image": "",
+   "source": "manual",
+   "title": "Emuna Daily with Rabbi Mordechai Groner",
+   "url": "https://anchor.fm/s/1191b00e8/podcast/rss"
+  },
+  {
+   "author": "Rabbi Yaakov Pascal",
+   "image": "",
+   "source": "manual",
+   "title": "Shiurim By Rabbi Pascal",
+   "url": "https://anchor.fm/s/3511604/podcast/rss"
+  },
+  {
+   "author": "Rabbi Yosef Rabbani",
+   "image": "",
+   "source": "manual",
+   "title": "Insights from the Parsha (Weekly Torah Portion) with Rabbi Rabbani",
+   "url": "https://anchor.fm/s/107a1ea5c/podcast/rss"
+  },
+  {
+   "author": "Rabbi Aryeh Lebowitz",
+   "image": "",
+   "source": "manual",
+   "title": "From The Rabbi's Desk",
+   "url": "https://feeds.redcircle.com/0d9672ff-49e2-4c7b-bee3-1954cba8a47e"
+  },
+  {
+   "author": "Rabbi Eli Reingold",
+   "image": "",
+   "source": "manual",
+   "title": "Amud Yomi",
+   "url": "https://feeds.transistor.fm/amud-yomi"
+  },
+  {
+   "author": "Rabbi Zecharia Resnik",
+   "image": "",
+   "source": "manual",
+   "title": "The Quick Mishnah",
+   "url": "https://rss.buzzsprout.com/1898925.rss"
+  },
+  {
+   "author": "Rabbi Dov Winston",
+   "image": "",
+   "source": "manual",
+   "title": "Daily Mishnah",
+   "url": "https://feeds.transistor.fm/daily-mishnah"
+  },
+  {
+   "author": "Rabbi Yitzchak Hecht",
+   "image": "",
+   "source": "manual",
+   "title": "R. Hecht's Wednesday Night Shiur",
+   "url": "http://feeds.feedburner.com/RHechtsWednesdayNightShiur"
+  },
+  {
+   "author": "Rabbi Menachem Levine",
+   "image": "",
+   "source": "manual",
+   "title": "ThinkTorah.org",
+   "url": "https://thinktorah.org/feed/podcast/"
+  },
+  {
+   "author": "Rabbi Simon Basalely",
+   "image": "",
+   "source": "manual",
+   "title": "Shaare Talmud",
+   "url": "https://www.shiurbank.org/feeds/teachers/f7b44c78-e47b-4ab6-b80e-80983bf54c6b.xml"
+  },
+  {
+   "author": "Rabbi Zvi Herman",
+   "image": "",
+   "source": "manual",
+   "title": "Divrei Torah for the Growth-Oriented Jewish Teen",
+   "url": "https://media.rss.com/divrei-torah-for-the-growth-oriented-jewish-teen/feed.xml"
+  },
+  {
+   "author": "Elisha Friedman",
+   "image": "",
+   "source": "manual",
+   "title": "Rav Chaim Soloveitchik - Chidushei HaRambam",
+   "url": "https://anchor.fm/s/1148351e8/podcast/rss"
+  },
+  {
+   "author": "Rabbi Simon Jacobson",
+   "image": "",
+   "source": "manual",
+   "title": "Chassidus Shiurim - by Rabbi Simon Jacobson",
+   "url": "https://feeds.captivate.fm/simon/"
+  },
+  {
+   "author": "HaRav Shimshon Dovid Pincus",
+   "image": "",
+   "source": "manual",
+   "title": "HaRav Shimshon Pincus",
+   "url": "https://feeds.redcircle.com/8ec56547-31a9-4daa-8e33-4eae19237845"
+  },
+  {
+   "author": "Rabbi Leiby Burnham",
+   "image": "",
+   "source": "manual",
+   "title": "The Daily Parsha Piece with Rabbi Leiby Burnham",
+   "url": "https://feeds.transistor.fm/the-daily-parsha-piece"
+  },
+  {
+   "author": "Rabbi Shalom Baum",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Baum's Weekly Tefilla Shiur",
+   "url": "https://anchor.fm/s/3fed6e64/podcast/rss"
+  },
+  {
+   "author": "Rabbi Yosef Viener",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Yosef Viener — Contemporary Halacha & Hashkafa (5786)",
+   "url": "https://feeds.transistor.fm/ts-1"
+  },
+  {
+   "author": "R Yoel Pluchok",
+   "image": "",
+   "source": "manual",
+   "title": "The Sunday Shiur By Rabbi Yoel Plutchok",
+   "url": "https://feed.podbean.com/TheSundayShiur/feed.xml"
+  },
+  {
+   "author": "Rabbi Gad Bouskila",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Gad Bouskila’s Daily Halacha",
+   "url": "https://anchor.fm/s/10303b1ec/podcast/rss"
+  },
+  {
+   "author": "Rabbi Jordan Auerbach",
+   "image": "",
+   "source": "manual",
+   "title": "Kitzur Shulchan Aruch Yomi",
+   "url": "https://anchor.fm/s/10bda52bc/podcast/rss"
+  },
+  {
+   "author": "HaYeshiva HaGvohah Bnei - Netzarim",
+   "image": "",
+   "source": "manual",
+   "title": "The Parsha with Rabbi Hillel Odem - Rothkoff",
+   "url": "https://anchor.fm/s/473cee4c/podcast/rss"
+  },
+  {
+   "author": "Rabbi Uziel Milevsky zt'l",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Uziel Milevsky zt'l Shiurim",
+   "url": "https://media.rss.com/rabbi-uziel-milevskyzt-l-shiurim/feed.xml"
+  },
+  {
+   "author": "Torah Ohr with Rabbi Yisroel Noach Lipsker",
+   "image": "",
+   "source": "manual",
+   "title": "Torah Ohr with Rabbi Lipsker",
+   "url": "https://anchor.fm/s/75bbd60c/podcast/rss"
+  },
+  {
+   "author": "rabbiuga",
+   "image": "",
+   "source": "manual",
+   "title": "Daily Rambam with Dayan Refson",
+   "url": "https://feed.podbean.com/rabbiuga/feed.xml"
+  },
+  {
+   "author": "R' Zecharia Resnik",
+   "image": "",
+   "source": "manual",
+   "title": "The Quick Daf - Yerushalmi",
+   "url": "https://rss.buzzsprout.com/2070212.rss"
+  },
+  {
+   "author": "Rabbi Betzalel M. Mendel Bassman",
+   "image": "",
+   "source": "manual",
+   "title": "2 Minute Daily Halacha",
+   "url": "https://rss.buzzsprout.com/2211167.rss"
+  },
+  {
+   "author": "Rabbi Michoel Sorotzkin",
+   "image": "",
+   "source": "manual",
+   "title": "Navi Shiur",
+   "url": "https://feeds.transistor.fm/navi-shiur"
+  },
+  {
+   "author": "Kemp Mill Synagogue",
+   "image": "",
+   "source": "manual",
+   "title": "KMS Daily Halacha With Rabbi Weinberg",
+   "url": "https://www.spreaker.com/show/1564219/episodes/feed"
+  },
+  {
+   "author": "Rabbi Eytan Feiner",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Eytan Feiner (ACTIVE)",
+   "url": "https://anchor.fm/s/1e51ba58/podcast/rss"
+  },
+  {
+   "author": "Rabbi Joey Soffer",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Joey Soffer Shiurim",
+   "url": "https://feeds.soundcloud.com/users/soundcloud:users:1044681742/sounds.rss"
+  },
+  {
+   "author": "Rabbi Pinchas Gross",
+   "image": "",
+   "source": "manual",
+   "title": "Derech Chaim Shiurim",
+   "url": "https://rss.buzzsprout.com/2075186.rss"
+  },
+  {
+   "author": "Rabbi Chaim Wolosow",
+   "image": "",
+   "source": "manual",
+   "title": "Daf Yomi - Rabbi Chaim Wolosow",
+   "url": "https://www.torahrecordings.com/show/talmud-beitzah/apple_feed/"
+  },
+  {
+   "author": "Rabbi Mayer Twersky",
+   "image": "",
+   "source": "manual",
+   "title": "Divrei Hashkafa by Rav Mayer Twersky",
+   "url": "https://media.rss.com/divrei-hashkafa-by-rav-mayer-twersky/feed.xml"
+  },
+  {
+   "author": "Rabbi Efrem Goldberg",
+   "image": "",
+   "source": "manual",
+   "title": "Ten Minutes of Tanya",
+   "url": "https://rabbiefremgoldberg.org/rss?feed=category:175"
+  },
+  {
+   "author": "David Fuchs",
+   "image": "",
+   "source": "manual",
+   "title": "Rebbe Nachman's Stories In English",
+   "url": "https://anchor.fm/s/10b5b55c/podcast/rss"
+  },
+  {
+   "author": "Rabbi Yosef Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Shiurim from Yosef Katz",
+   "url": "https://feeds.transistor.fm/sunday-morning-shiur"
+  },
+  {
+   "author": "Rabbi Eli Reingold",
+   "image": "",
+   "source": "manual",
+   "title": "Sichos Mussar",
+   "url": "https://feeds.transistor.fm/sichos-mussar"
+  },
+  {
+   "author": "R Dov Tepler",
+   "image": "",
+   "source": "manual",
+   "title": "The Mishna Berura Podcast By Rabbi Dov Tepler",
+   "url": "https://feed.podbean.com/dnu6y5j7h2ync/feed.xml"
+  },
+  {
+   "author": "Chabad.org: Avraham Meyer Zajac",
+   "image": "",
+   "source": "manual",
+   "title": "Talmud Yerushalmi with Rabbi Zajac",
+   "url": "https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/6079998/variant/31925"
+  },
+  {
+   "author": "Rabbi Levi Avtzon",
+   "image": "",
+   "source": "manual",
+   "title": "The Tanach Project",
+   "url": "https://anchor.fm/s/2594baa4/podcast/rss"
+  },
+  {
+   "author": "Rabbi Dov Winston",
+   "image": "",
+   "source": "manual",
+   "title": "Nach Yomi",
+   "url": "https://feeds.transistor.fm/nach-yomi"
+  },
+  {
+   "author": "Rabbi Dr. Jonathan Schwartz",
+   "image": "",
+   "source": "manual",
+   "title": "Nach Yomi: A Deeper Look",
+   "url": "https://anchor.fm/s/f1a98700/podcast/rss"
+  },
+  {
+   "author": "Rabbi Reuven Wolf",
+   "image": "",
+   "source": "manual",
+   "title": "5 Minutes Daily Moshiach Ma'amar",
+   "url": "https://anchor.fm/s/fe6c02ec/podcast/rss"
+  },
+  {
+   "author": "Rabbi Yochanan Cohen",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Yochanan Cohen Shiurim",
+   "url": "https://www.shiurbank.org/feeds/teachers/7b370ee0-5434-507d-a09a-599acb43e39e.xml"
+  },
+  {
+   "author": "Rabbi Matt Schneeweiss",
+   "image": "",
+   "source": "manual",
+   "title": "The Mishlei Podcast",
+   "url": "https://rss.buzzsprout.com/1441969.rss"
+  },
+  {
+   "author": "R' Mendy Newman",
+   "image": "",
+   "source": "manual",
+   "title": "Daf From RBS",
+   "url": "https://feeds.transistor.fm/daf-from-rbs"
+  },
+  {
+   "author": "Rabbi Yitzhak Grossman",
+   "image": "",
+   "source": "manual",
+   "title": "Parashah Explorations",
+   "url": "https://feeds.transistor.fm/parashah-explorations"
+  },
+  {
+   "author": "Eytan Kleinberg",
+   "image": "",
+   "source": "manual",
+   "title": "Rambam Yomi with Rav Eytan",
+   "url": "https://anchor.fm/s/113a712b4/podcast/rss"
+  },
+  {
+   "author": "Rabbi Dov Winston",
+   "image": "",
+   "source": "manual",
+   "title": "Rambam Yomi",
+   "url": "https://feeds.transistor.fm/rambam-yomi"
+  },
+  {
+   "author": "Rabbi Raymond Haber",
+   "image": "",
+   "source": "manual",
+   "title": "Daily Halacha with Rabbi Raymond Haber",
+   "url": "https://anchor.fm/s/c58fc1c/podcast/rss"
+  },
+  {
+   "author": "Rabbi Yehoshua Rubenstein",
+   "image": "",
+   "source": "manual",
+   "title": "Kitzur Shulchan Aruch",
+   "url": "https://feeds.captivate.fm/kitzur-shulchan-aruch/"
+  },
+  {
+   "author": "Rabbi Yaakov Shapiro",
+   "image": "",
+   "source": "manual",
+   "title": "Divrei Torah",
+   "url": "https://rss.buzzsprout.com/1190621.rss"
+  },
+  {
+   "author": "Rabbi Yaacov Haber",
+   "image": "",
+   "source": "manual",
+   "title": "The Rabbi Yaacov Haber Podcast",
+   "url": "https://feed.podbean.com/rabbiyaacovhaber/feed.xml"
+  },
+  {
+   "author": "Shnayor Burton",
+   "image": "",
+   "source": "manual",
+   "title": "The Secrets of Chumash with Rabbi Shnayor Burton",
+   "url": "https://anchor.fm/s/121d3e60/podcast/rss"
+  },
+  {
+   "author": "Rabbi Freundlich",
+   "image": "",
+   "source": "manual",
+   "title": "Congregation Beth Sholom - Rabbi Yechezkel Freundlich",
+   "url": "https://anchor.fm/s/b2e7a81c/podcast/rss"
+  },
+  {
+   "author": "Rabbi Avi Lebowitz",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Avi Lebowitz’s Shiurim",
+   "url": "https://anchor.fm/s/10bbc06e0/podcast/rss"
+  },
+  {
+   "author": "Rabbi Yosef Sonnenschein Shiurim",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Yosef Sonnenschein Shiurim",
+   "url": "https://anchor.fm/s/1007a1c2c/podcast/rss"
+  },
+  {
+   "author": "Rabbi Moss",
+   "image": "",
+   "source": "manual",
+   "title": "Two Jews, Three Opinions",
+   "url": "https://anchor.fm/s/1f926d90/podcast/rss"
+  },
+  {
+   "author": "Rav Eitan Bendavid",
+   "image": "",
+   "source": "manual",
+   "title": "Torah With Rav Bendavid",
+   "url": "https://anchor.fm/s/a64b1e40/podcast/rss"
+  },
+  {
+   "author": "Partners In Torah of Cleveland & Yeshivas Ahavas Torah of Cleveland",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbis...",
+   "url": "https://torahcleveland.com/feed/podcast/rabbis-off-the-wall/"
+  },
+  {
+   "author": "Rabbi Avi Zakutinsky",
+   "image": "",
+   "source": "manual",
+   "title": "Hashevaynu Shiurim",
+   "url": "https://feeds.soundcloud.com/users/soundcloud:users:749441560/sounds.rss"
+  },
+  {
+   "author": "Avi Aghai",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Ezra Dayan",
+   "url": "https://anchor.fm/s/14c5c984/podcast/rss"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Nachman's Stories - By Breslov Research Institute",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/563"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Tzaddik, A Portrait of Rabbi Nachman - By Breslov Research Institute",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/559"
+  },
+  {
+   "author": "Rabbi Tzvi Benoff",
+   "image": "",
+   "source": "manual",
+   "title": "Nach Yomi",
+   "url": "https://feeds.transistor.fm/nach-yomi-c459b488-b248-4210-8f28-a6c210863fab"
+  },
+  {
+   "author": "Rabbi Matt Schneeweiss",
+   "image": "",
+   "source": "manual",
+   "title": "The Tefilah Podcast",
+   "url": "https://rss.buzzsprout.com/1603909.rss"
+  },
+  {
+   "author": "Rabbi Hillel Shaps",
+   "image": "",
+   "source": "manual",
+   "title": "On the Same Page",
+   "url": "https://feeds.transistor.fm/on-the-same-page"
+  },
+  {
+   "author": "Rabbi Shmuel Weinsein",
+   "image": "",
+   "source": "manual",
+   "title": "Davening Takeaways - Project Likkutei Torah",
+   "url": "https://feeds.transistor.fm/davening-takeaways-project-likkutei-torah"
+  },
+  {
+   "author": "Rabbi Alexander Coleman",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Alexander Coleman — Torah Shiurim",
+   "url": "https://www.shiurbank.org/feeds/teachers/eaa5f9d8-7523-4ebf-9552-2585a0e1288f.xml"
+  },
+  {
+   "author": "Rabbi Zev Cohen",
+   "image": "",
+   "source": "manual",
+   "title": "Shaylah of the Week - Yeshurun - Rabbi Zev Cohen",
+   "url": "https://feeds.simplecast.com/e2e8NNLx"
+  },
+  {
+   "author": "Rabbi Chaim Wolosow",
+   "image": "",
+   "source": "manual",
+   "title": "Chumash with Rashi - Rabbi Chaim Wolosow",
+   "url": "https://www.torahrecordings.com/show/chumash-rashi/apple_feed/"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Rav Chaim Soloveitchik - Chidushei HaRambam",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/483"
+  },
+  {
+   "author": "Rav Kivak",
+   "image": "",
+   "source": "manual",
+   "title": "R' Kivak Likutei Moharan",
+   "url": "https://feeds.captivate.fm/r-kivak-likutei-moharan/"
+  },
+  {
+   "author": "Rabbi Aaron Lopiansky",
+   "image": "",
+   "source": "manual",
+   "title": "Tanya",
+   "url": "https://shiurim.eshelpublications.com/category/podcasts/tanya-podcast/feed/podcast/"
+  },
+  {
+   "author": "Rabbi Dovid Orlofsky",
+   "image": "",
+   "source": "manual",
+   "title": "Parasha in 5",
+   "url": "https://aribennett1.github.io/rabbi-orlofsky-show-rss/parsha-in-5.xml"
+  },
+  {
+   "author": "Rabbi Shaya Sussman, LCSW",
+   "image": "",
+   "source": "manual",
+   "title": "Nach Daily",
+   "url": "https://feeds.soundcloud.com/users/soundcloud:users:194082181/sounds.rss"
+  },
+  {
+   "author": "Let's Daf with Yoel Gold",
+   "image": "",
+   "source": "manual",
+   "title": "Let's Daf with Rabbi Yoel Gold",
+   "url": "https://anchor.fm/s/102e2f4ac/podcast/rss"
+  },
+  {
+   "author": "Rav Akiva Zweig",
+   "image": "",
+   "source": "manual",
+   "title": "Rav Akiva Zweig's Podcast",
+   "url": "https://feed.podbean.com/ravzweig/feed.xml"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Reb Noson's Letters - Year 1 - By Breslov Research Institute",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/566"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Reb Noson's Letters - Year 2 - By Breslov Research Institute",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/567"
+  },
+  {
+   "author": "Rabbi Dovid Kopciel",
+   "image": "",
+   "source": "manual",
+   "title": "NACH in 13 minutes",
+   "url": "https://media.rss.com/nac-h-in-13-minutes/feed.xml"
+  },
+  {
+   "author": "Michael Gourarie",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Gourarie Parshas Hashavua",
+   "url": "https://feeds.castos.com/q48rn"
+  },
+  {
+   "author": "Chabad",
+   "image": "",
+   "source": "manual",
+   "title": "Daily Tanya with Rabbi Paltiel",
+   "url": "https://anchor.fm/s/5525f94/podcast/rss"
+  },
+  {
+   "author": "Yeshivas Ohr Reuven",
+   "image": "",
+   "source": "manual",
+   "title": "Nach Shiurim from the Yeshiva of Rabbi Bezalel Rudinsky",
+   "url": "http://www.ohrreuvenapp.com/rss/nach"
+  },
+  {
+   "author": "Rabbi Mendel Yusewitz",
+   "image": "",
+   "source": "manual",
+   "title": "Daily Rambam By Rabbi Mendel Yusewitz - 3 Chapters a day",
+   "url": "https://anchor.fm/s/2e5419f0/podcast/rss"
+  },
+  {
+   "author": "Rabbi Daniel Stein",
+   "image": "",
+   "source": "manual",
+   "title": "The Ridniker Reid",
+   "url": "https://feeds.soundcloud.com/users/soundcloud:users:121083132/sounds.rss"
+  },
+  {
+   "author": "Rabbi Moshe Kesselman",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Moshe Kesselman Weekly Shiurim",
+   "url": "https://anchor.fm/s/a90738d0/podcast/rss"
+  },
+  {
+   "author": "Rabbi Yankie Denburg",
+   "image": "",
+   "source": "manual",
+   "title": "The Parsha Overview",
+   "url": "https://anchor.fm/s/56192ef8/podcast/rss"
+  },
+  {
+   "author": "Rabbi Shlomo Agishtein",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Shlomo Agishtein's Shiurim",
+   "url": "https://anchor.fm/s/12653b48/podcast/rss"
+  },
+  {
+   "author": "Rabbi Yossi Gordon",
+   "image": "",
+   "source": "manual",
+   "title": "Midrashim on Tanach",
+   "url": "https://anchor.fm/s/3f77ebf8/podcast/rss"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Mishna Brura Amud Yomi - משנה ברורה עמוד יומי",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/545"
+  },
+  {
+   "author": "moshe perl",
+   "image": "",
+   "source": "manual",
+   "title": "משנה ברורה דרשו אידיש 15 מינוט Mishnah Berurah dirshu daily",
+   "url": "https://anchor.fm/s/e0737ce8/podcast/rss"
+  },
+  {
+   "author": "Dovid Steinberg",
+   "image": "",
+   "source": "manual",
+   "title": "Dirshu Mishnah Brurah Yomi - דרשו משנה ברורה יומי",
+   "url": "https://feed.podbean.com/mishnahbrurah/feed.xml"
+  },
+  {
+   "author": "Unknown",
+   "image": "",
+   "source": "manual",
+   "title": "JM in the AM with Nachum Segal",
+   "url": "https://podcast.zenomedia.com/api/public/podcasts/4f790ba4-ca24-4219-8d9f-b33e360a96b7/rss"
+  },
+  {
+   "author": "Orthodox Union",
+   "image": "",
+   "source": "manual",
+   "title": "The OU's Daily Tehillim and Chizuk Call",
+   "url": "http://feeds.feedburner.com/theousdailytehillimandchizukcall"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Hachana L'Shabbos with Rav Shlomo Katz",
+   "url": "https://feeds.transistor.fm/hachana-lshabbos"
+  },
+  {
+   "author": "Nachum Segal",
+   "image": "",
+   "source": "manual",
+   "title": "Thursday Live Lunch",
+   "url": "https://podcast.zenomedia.com/api/public/podcasts/988c6758-ddb7-4ed3-8ad0-a60dc4d1a46f/rss"
+  },
+  {
+   "author": "Kehilat Lev Ra’anana",
+   "image": "",
+   "source": "manual",
+   "title": "Weekly Parsha Shiur with Rav Elyada Goldwicht",
+   "url": "https://anchor.fm/s/108edd9c0/podcast/rss"
+  },
+  {
+   "author": "Rabbi Jonathan Morgenstern",
+   "image": "",
+   "source": "manual",
+   "title": "This Week’s Parsha: Uncovering The Hidden Dimension of the Weekly Torah Portion",
+   "url": "https://media.rss.com/thisweeksparsha/feed.xml"
+  },
+  {
+   "author": "Rabbi Shlomo & Yair Gemara",
+   "image": "",
+   "source": "manual",
+   "title": "Gemaras on the Parsha",
+   "url": "https://api.riverside.fm/hosting/djCKUiOs.rss"
+  },
+  {
+   "author": "BAYT (Beth Avraham Yoseph of Toronto) - Weekly Parsha Gems by Rabbi Korobkin",
+   "image": "",
+   "source": "manual",
+   "title": "Weekly Parsha Gems by Rabbi Daniel Korobkin",
+   "url": "https://anchor.fm/s/10d195d58/podcast/rss"
+  },
+  {
+   "author": "Rabbi Aaron Lopiansky",
+   "image": "",
+   "source": "manual",
+   "title": "Parsha Shiur",
+   "url": "https://shiurim.eshelpublications.com/category/podcasts/parsha-shiur-podcast/feed/podcast/"
+  },
+  {
+   "author": "Rabbi Shmuel Zucker",
+   "image": "",
+   "source": "manual",
+   "title": "Parsha Lessons for Life with Rabbi Shmuel Zucker",
+   "url": "https://feeds.transistor.fm/parsha-lessons-for-life"
+  },
+  {
+   "author": "Rabbi Dov Winston",
+   "image": "",
+   "source": "manual",
+   "title": "Top 5 Parsha Picks",
+   "url": "https://feeds.transistor.fm/top-5-parsha-picks-podcast"
+  },
+  {
+   "author": "Chabad.org: Rabbi Yosef Shusterman",
+   "image": "",
+   "source": "manual",
+   "title": "Practical Halachah on the Laws of Shabbat",
+   "url": "https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/2937666/variant/20763"
+  },
+  {
+   "author": "R' Yedidyah Pollack",
+   "image": "",
+   "source": "manual",
+   "title": "Philadelphia Community Kollel - Mishna Yomi",
+   "url": "https://media.rss.com/philadelphia-community-kollel-mishna-yomi/feed.xml"
+  },
+  {
+   "author": "Rabbi Jordan Auerbach",
+   "image": "",
+   "source": "manual",
+   "title": "Insights and Inspiration: Learning Parshas HaShavua",
+   "url": "https://anchor.fm/s/10bda7774/podcast/rss"
+  },
+  {
+   "author": "Rabbi Eliezer Lachman",
+   "image": "",
+   "source": "manual",
+   "title": "Parsha",
+   "url": "https://feeds.transistor.fm/parsha"
+  },
+  {
+   "author": "Ari Levisohn and Rav Jeremy Tibbetts",
+   "image": "",
+   "source": "manual",
+   "title": "Tehillim Unveiled",
+   "url": "https://anchor.fm/s/fc014be8/podcast/rss"
+  },
+  {
+   "author": "Rabbi Danny Eisenberg",
+   "image": "",
+   "source": "manual",
+   "title": "Parsha Inspiration Mini-Shiur",
+   "url": "https://anchor.fm/s/11359018c/podcast/rss"
+  },
+  {
+   "author": "Elisha Friedman",
+   "image": "",
+   "source": "manual",
+   "title": "Gemara Shiurim (Moed) - Rabbi Elisha Friedman",
+   "url": "https://anchor.fm/s/114e87cbc/podcast/rss"
+  },
+  {
+   "author": "Rabbi Dov Winston",
+   "image": "",
+   "source": "manual",
+   "title": "Contemporary Halacha",
+   "url": "https://feeds.transistor.fm/contemporary-halacha"
+  },
+  {
+   "author": "Rabbi Hillel Shaps",
+   "image": "",
+   "source": "manual",
+   "title": "Parsha Illuminated",
+   "url": "https://feeds.transistor.fm/parsha-illuminated"
+  },
+  {
+   "author": "Rabbi Shais Taub",
+   "image": "",
+   "source": "manual",
+   "title": "Parsha- SoulWords",
+   "url": "https://soulwords.org/category/parsha/feed/"
+  },
+  {
+   "author": "Mordy Aryeh",
+   "image": "",
+   "source": "manual",
+   "title": "Parsha Illuminated with Rabbi David Rubinoff",
+   "url": "https://anchor.fm/s/10ba19ad0/podcast/rss"
+  },
+  {
+   "author": "Tanya White",
+   "image": "",
+   "source": "manual",
+   "title": "Books & Beyond - The Rabbi Sacks Podcast with Dr. Tanya White",
+   "url": "https://feeds.simplecast.com/enlGKGIz"
+  },
+  {
+   "author": "Boca Jewish Center",
+   "image": "",
+   "source": "manual",
+   "title": "Boca Jewish Center: Halacha Gems with Rabbi Yaakov Gibber",
+   "url": "https://anchor.fm/s/10eab2980/podcast/rss"
+  },
+  {
+   "author": "Mordy Aryeh",
+   "image": "",
+   "source": "manual",
+   "title": "Daily Emunah with Rabbi Yonatan Sebban",
+   "url": "https://anchor.fm/s/10b8932c4/podcast/rss"
+  },
+  {
+   "author": "Rav Ari Solomon",
+   "image": "",
+   "source": "manual",
+   "title": "Rav Ari’s Tefillah Shiur- Gates Of Prayer",
+   "url": "https://anchor.fm/s/fdbb201c/podcast/rss"
+  },
+  {
+   "author": "Inside Chassidus",
+   "image": "",
+   "source": "manual",
+   "title": "Chassidic Glossary with Rabbi Paltiel",
+   "url": "https://feeds.transistor.fm/chassidic-glossary"
+  },
+  {
+   "author": "Rabbi Eisenberger",
+   "image": "",
+   "source": "manual",
+   "title": "Weekly Halacha & Marriage Insights with Rabbi Eisenberger",
+   "url": "https://feeds.simplecast.com/KE8xMWLq"
+  },
+  {
+   "author": "Mansour, Rabbi Eli",
+   "image": "",
+   "source": "manual",
+   "title": "Gemara",
+   "url": "https://api.itorah.com/api/v2/Podcast/Gemara"
+  },
+  {
+   "author": "Rabbi Eli Markowitz",
+   "image": "",
+   "source": "manual",
+   "title": "Money in Halacha",
+   "url": "https://feeds.transistor.fm/money-in-halacha"
+  },
+  {
+   "author": "Rav Of K'hal Hampshire Hills Jackson",
+   "image": "",
+   "source": "manual",
+   "title": "Rav Yoel Marton",
+   "url": "https://anchor.fm/s/f3c93184/podcast/rss"
+  },
+  {
+   "author": "Rabbi Zechariah Saltman",
+   "image": "",
+   "source": "manual",
+   "title": "Uplifted by The Parsha",
+   "url": "https://feeds.transistor.fm/uplifted-by-the-parsha"
+  },
+  {
+   "author": "Likutei Moharan",
+   "image": "",
+   "source": "manual",
+   "title": "R' Jonathan Rietti - Likutei Moharan",
+   "url": "https://feeds.captivate.fm/r-jonathan-rietti-li/"
+  },
+  {
+   "author": "Rabbi Eli Markowitz",
+   "image": "",
+   "source": "manual",
+   "title": "Yoreh Deah Shiur",
+   "url": "https://feeds.transistor.fm/yoreh-deah-shiur"
+  },
+  {
+   "author": "Rabbi Ya'akov Trump",
+   "image": "",
+   "source": "manual",
+   "title": "Nach Yomi Tehillim Book 1",
+   "url": "https://media.rss.com/nach-yomi-tehillim-book-1/feed.xml"
+  },
+  {
+   "author": "The Rav Moshe Weinberger Library",
+   "image": "",
+   "source": "manual",
+   "title": "The World of Rav Kook",
+   "url": "https://feeds.captivate.fm/the-world-of-rav-kook/"
+  },
+  {
+   "author": "Rabbi Ya'akov Trump",
+   "image": "",
+   "source": "manual",
+   "title": "Nach Yomi Tehillim Book 2",
+   "url": "https://media.rss.com/nach-yomi-tehillim-book-2/feed.xml"
+  },
+  {
+   "author": "Tiferet Shaul",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Moshe Haber Daily Halacha",
+   "url": "https://anchor.fm/s/119db0e88/podcast/rss"
+  },
+  {
+   "author": "Mansour, Rabbi Eli",
+   "image": "",
+   "source": "manual",
+   "title": "Daf Yomi Yerushalmi",
+   "url": "https://api.itorah.com/api/v2/Podcast/yerushalmi"
+  },
+  {
+   "author": "Rabbi Yoseph Vigler",
+   "image": "",
+   "source": "manual",
+   "title": "Weekly Parsha Shiur",
+   "url": "https://anchor.fm/s/10b203da0/podcast/rss"
+  },
+  {
+   "author": "Rabbi Yosef Raiz",
+   "image": "",
+   "source": "manual",
+   "title": "Weekly Vort on the Parsha",
+   "url": "https://feeds.transistor.fm/weekly-vort-on-the-parsha"
+  },
+  {
+   "author": "R' Yakov Danishefsky",
+   "image": "",
+   "source": "manual",
+   "title": "Gemara Chabura",
+   "url": "https://feeds.captivate.fm/gemara-chabura/"
+  },
+  {
+   "author": "Ematai - Rabbi Dr. Shlomo Brody",
+   "image": "",
+   "source": "manual",
+   "title": "Sacred Decisions: Human Stories at the Heart of Medicine & Halacha",
+   "url": "https://anchor.fm/s/108bb836c/podcast/rss"
+  },
+  {
+   "author": "Rabbi Ya'akov Trump",
+   "image": "",
+   "source": "manual",
+   "title": "Nach Yomi Tehillim Book 3",
+   "url": "https://media.rss.com/nach-yomi-tehillim-book-3/feed.xml"
+  },
+  {
+   "author": "Rabbi Ya'akov Trump",
+   "image": "",
+   "source": "manual",
+   "title": "Nach Yomi Tehillim Book 4",
+   "url": "https://media.rss.com/nach-yomi-tehillim-book-4/feed.xml"
+  },
+  {
+   "author": "Elisha Friedman",
+   "image": "",
+   "source": "manual",
+   "title": "Gemara Shiurim - Rabbi Elisha Friedman",
+   "url": "https://media.rss.com/gemara-shiurim/feed.xml"
+  },
+  {
+   "author": "R' Yanky Klein",
+   "image": "",
+   "source": "manual",
+   "title": "Deiah Chochmah L'nafeshecha - Parsha",
+   "url": "https://feeds.captivate.fm/deiah-chochmah/"
+  },
+  {
+   "author": "Motty Steinberg",
+   "image": "",
+   "source": "manual",
+   "title": "Amud Yomi with R' Motty Steinberg",
+   "url": "https://anchor.fm/s/1130121d8/podcast/rss"
+  },
+  {
+   "author": "Rabbi Mendel Wilhelm",
+   "image": "",
+   "source": "manual",
+   "title": "Glimpses of Shiur Gimmel: Rabbi Wilhelm's Classroom",
+   "url": "https://anchor.fm/s/da1a48f4/podcast/rss"
+  },
+  {
+   "author": "Rabbi Yosef Tropper",
+   "image": "",
+   "source": "manual",
+   "title": "Tehillim Themes",
+   "url": "https://pinecast.com/feed/tehillim-themes"
+  },
+  {
+   "author": "R' Micha Golshevsky",
+   "image": "",
+   "source": "manual",
+   "title": "Sha'ar Hakavanos - Rav Micha Golshevsky",
+   "url": "https://feeds.captivate.fm/shaar-hakavanos-koll/"
+  },
+  {
+   "author": "The Breslov Yeshiva",
+   "image": "",
+   "source": "manual",
+   "title": "Sichos Haran - With R' Moshe Leventer",
+   "url": "https://feeds.captivate.fm/sichos-haran-with-r/"
+  },
+  {
+   "author": "R' Eli Braun - A.B.C.D (Ohr Shlomo Yeshiva High School)",
+   "image": "",
+   "source": "manual",
+   "title": "A.B.C.D. with R' Eli Braun",
+   "url": "https://media.rss.com/a-b-c-d-r-eli-braun/feed.xml"
+  },
+  {
+   "author": "Rabbi Moshe Rothman",
+   "image": "",
+   "source": "manual",
+   "title": "Mishna Outlined",
+   "url": "https://feeds.transistor.fm/mishna-outlined"
+  },
+  {
+   "author": "Rabbi Dr. Yosef Bronstein",
+   "image": "",
+   "source": "manual",
+   "title": "MZH - Shiur Klali",
+   "url": "https://feeds.transistor.fm/mzh-shiur-klali"
+  },
+  {
+   "author": "Rabbi Jonah Steinmetz",
+   "image": "",
+   "source": "manual",
+   "title": "Shabbos Malkesa with Rabbi Steinmetz",
+   "url": "https://anchor.fm/s/10c21eba4/podcast/rss"
+  },
+  {
+   "author": "Rabbi Ya'akov Trump",
+   "image": "",
+   "source": "manual",
+   "title": "Nach Yomi Tehillim Book 5",
+   "url": "https://media.rss.com/nach-yomi-tehillim-book-5/feed.xml"
+  },
+  {
+   "author": "Rabbi Yisroel Meir Shalom",
+   "image": "",
+   "source": "manual",
+   "title": "Halachah Reid",
+   "url": "https://anchor.fm/s/f809b480/podcast/rss"
+  },
+  {
+   "author": "Ygettinger",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Gettinger Shiurim",
+   "url": "https://anchor.fm/s/118edf2ec/podcast/rss"
+  },
+  {
+   "author": "Boca Jewish Center",
+   "image": "",
+   "source": "manual",
+   "title": "Boca Jewish Center: Insights into the Weekly Parsha with Rabbi Yaakov Gibber",
+   "url": "https://anchor.fm/s/119e8f3f4/podcast/rss"
+  },
+  {
+   "author": "Rabbi Ikey Tawil",
+   "image": "",
+   "source": "manual",
+   "title": "Mishnah Bytes",
+   "url": "https://feeds.transistor.fm/mishnah-bytes"
+  },
+  {
+   "author": "Rabbi Avrohom Baruch Zachariash",
+   "image": "",
+   "source": "manual",
+   "title": "Ahavas Shalom Shiurim",
+   "url": "https://podcast.shim.fish/rss.php?podcast_id=2"
+  },
+  {
+   "author": "Elisha Friedman",
+   "image": "",
+   "source": "manual",
+   "title": "Chumash Shiurim - Rabbi Elisha Friedman",
+   "url": "https://anchor.fm/s/1148382bc/podcast/rss"
+  },
+  {
+   "author": "Rabbi Nuriel Klinger",
+   "image": "",
+   "source": "manual",
+   "title": "Living By The Code… Of Jewish Law",
+   "url": "https://media.rss.com/bythecode/feed.xml"
+  },
+  {
+   "author": "Boca Jewish Center",
+   "image": "",
+   "source": "manual",
+   "title": "Boca Jewish Center: Shiurim with Rabbi Dovid Bogopulsky",
+   "url": "https://anchor.fm/s/1184f531c/podcast/rss"
+  },
+  {
+   "author": "Lemaan Yilmedu",
+   "image": "",
+   "source": "manual",
+   "title": "Lemaan Yishmeu - Rabbi Braun",
+   "url": "https://feeds.transistor.fm/lemaan-yishmeu-rabbi-braun"
+  },
+  {
+   "author": "R' Yakov Danishefsky",
+   "image": "",
+   "source": "manual",
+   "title": "Living With the Parsha",
+   "url": "https://feeds.captivate.fm/living-with-the-parsha/"
+  },
+  {
+   "author": "Rabbi Ya'akov Trump",
+   "image": "",
+   "source": "manual",
+   "title": "Kitzur Yomi: Yom Tov",
+   "url": "https://media.rss.com/kitzur-yomi-yom-tov/feed.xml"
+  },
+  {
+   "author": "Rabbi Mendel Kaplan",
+   "image": "",
+   "source": "manual",
+   "title": "Chassidus With Rabbi Mendel Kaplan",
+   "url": "https://feeds.castos.com/3d2vp"
+  },
+  {
+   "author": "R. Eliezer Gerwitzman",
+   "image": "",
+   "source": "manual",
+   "title": "R. Eliezer Gewirtzman",
+   "url": "https://anchor.fm/s/ed15523c/podcast/rss"
+  },
+  {
+   "author": "Reb Yoel",
+   "image": "",
+   "source": "manual",
+   "title": "Study Chassidus with Rabbi Yoel Kahn",
+   "url": "https://anchor.fm/s/45ba83a4/podcast/rss"
+  },
+  {
+   "author": "Rabbi S Greenwald",
+   "image": "",
+   "source": "manual",
+   "title": "Chassidus with Rabbi S Greenwald",
+   "url": "https://feeds.captivate.fm/chassidus/"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Judah Klein Likutei Moharan",
+   "url": "https://feeds.captivate.fm/r-judah-klein-kollel/"
+  },
+  {
+   "author": "Rabbi Ya'akov Trump",
+   "image": "",
+   "source": "manual",
+   "title": "Nach Yomi Yeshayahu",
+   "url": "https://media.rss.com/nach-yomi-yeshayahu/feed.xml"
+  },
+  {
+   "author": "Rabbi Meir Bulman",
+   "image": "",
+   "source": "manual",
+   "title": "Illuminating the Essence of Purim",
+   "url": "https://feeds.transistor.fm/purim"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "Rav Moshe Weinberger Likutei Moharan",
+   "url": "https://feeds.captivate.fm/moshe-weinberger-koll/"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Mordechai Gottlieb Likutei Moharan",
+   "url": "https://feeds.captivate.fm/r-motti-gottlieb-kol/"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Binyomin Weinrib - Likutei Moharan",
+   "url": "https://feeds.captivate.fm/r-weinrib-likutei/"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Shlomo Pill- Likutei Moharan",
+   "url": "https://feeds.captivate.fm/r-shlomo-pill-likutei/"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Tzachi Diamond - Likutei Moharan",
+   "url": "https://feeds.captivate.fm/r-tzachi-diamond-lik/"
+  },
+  {
+   "author": "Rabbi Yaakov Krasnianski",
+   "image": "",
+   "source": "manual",
+   "title": "Hayom Yom by Project Chassidus",
+   "url": "https://rss.buzzsprout.com/2434644.rss"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Yisroel Yaakov Berman Likutei Moharan",
+   "url": "https://feeds.captivate.fm/r-yistoel-yaakov/"
+  },
+  {
+   "author": "Rabbi Ya'akov Trump",
+   "image": "",
+   "source": "manual",
+   "title": "Nach Yomi Yirmiyahu",
+   "url": "https://media.rss.com/nach-yomi-yirmiyahu/feed.xml"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Leibish Hundert - Likutei Moharan",
+   "url": "https://feeds.captivate.fm/r-leibosh-hundert-li/"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Rachamim Bitton - Likutei Moharan",
+   "url": "https://feeds.captivate.fm/r-bitton-likutei/"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Mordechai Kaplan Likutei Moharan",
+   "url": "https://feeds.captivate.fm/r-mordechai-kaplan-lik/"
+  },
+  {
+   "author": "Rabbi Ya'akov Trump",
+   "image": "",
+   "source": "manual",
+   "title": "Nach Yomi Yechezkel",
+   "url": "https://media.rss.com/nach-yomi-yechezkel/feed.xml"
+  },
+  {
+   "author": "Rav Yosef Chaim Hadad",
+   "image": "",
+   "source": "manual",
+   "title": "Pirkei Avos - Rav Yosef Chaim Hadad",
+   "url": "https://feeds.captivate.fm/pirkei-avos-rav-yosef/"
+  },
+  {
+   "author": "Rabbi Moshe Elazer Cohn",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Cohn on the Parsha",
+   "url": "https://feeds.transistor.fm/rabbi-cohn-on-the-parsha"
+  },
+  {
+   "author": "Rabbi Josh Rosenberg",
+   "image": "",
+   "source": "manual",
+   "title": "Tanach & Tea",
+   "url": "https://anchor.fm/s/10d2a38f8/podcast/rss"
+  },
+  {
+   "author": "Rabbi Menachem M. Shuchat",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi M. Shuchat - Kolel Torah Shiurim",
+   "url": "https://anchor.fm/s/10f2971a0/podcast/rss"
+  },
+  {
+   "author": "Rav Yosef Chaim Hadad",
+   "image": "",
+   "source": "manual",
+   "title": "Chanukah - Rav Yosef Chaim Hadad",
+   "url": "https://feeds.captivate.fm/chanukah-rav-yosef-chaim/"
+  },
+  {
+   "author": "Rabbi Yosef Hazdan",
+   "image": "",
+   "source": "manual",
+   "title": "Daily Rambam Insights",
+   "url": "https://anchor.fm/s/10eb43ee4/podcast/rss"
+  },
+  {
+   "author": "ABA",
+   "image": "",
+   "source": "manual",
+   "title": "The Chavrusa with Rabbi Levi",
+   "url": "https://anchor.fm/s/e710bc00/podcast/rss"
+  },
+  {
+   "author": "Rabbi Ya'akov Trump",
+   "image": "",
+   "source": "manual",
+   "title": "Nach Yomi I Shmuel",
+   "url": "https://media.rss.com/nach-yomi-i-shmuel/feed.xml"
+  },
+  {
+   "author": "Rabbi Ya'akov Trump",
+   "image": "",
+   "source": "manual",
+   "title": "Nach Yomi Mishlei",
+   "url": "https://media.rss.com/nach-yomi-mishlei/feed.xml"
+  },
+  {
+   "author": "Rav Sheftel Weinberg",
+   "image": "",
+   "source": "manual",
+   "title": "Rav Sheftel Weinberg",
+   "url": "https://anchor.fm/s/117f31124/podcast/rss"
+  },
+  {
+   "author": "Rabbi Ya'akov Trump",
+   "image": "",
+   "source": "manual",
+   "title": "Nach Yomi Yehoshua",
+   "url": "https://media.rss.com/nach-yomi-yehoshua/feed.xml"
+  },
+  {
+   "author": "Rabbi Ya'akov Trump",
+   "image": "",
+   "source": "manual",
+   "title": "Nach Yomi Shoftim",
+   "url": "https://media.rss.com/nach-yomi-shoftim/feed.xml"
+  },
+  {
+   "author": "Rabbi Ya'akov Trump",
+   "image": "",
+   "source": "manual",
+   "title": "Kitzur Yomi: Dietary Laws",
+   "url": "https://media.rss.com/kitzur-yomi-dietary-laws/feed.xml"
+  },
+  {
+   "author": "Rabbi Ya'akov Trump",
+   "image": "",
+   "source": "manual",
+   "title": "Nach Yomi Hoshea",
+   "url": "https://media.rss.com/nach-yomi-hoshea/feed.xml"
+  },
+  {
+   "author": "Rabbi Ya'akov Trump",
+   "image": "",
+   "source": "manual",
+   "title": "Kitzur Yomi: Pesach",
+   "url": "https://media.rss.com/kitzur-yomi-pesach/feed.xml"
+  },
+  {
+   "author": "Rabbi Yosef Tropper",
+   "image": "",
+   "source": "manual",
+   "title": "Toras Rav Asher",
+   "url": "https://pinecast.com/feed/toras-rav-asher"
+  },
+  {
+   "author": "Rabbi Josh Broide",
+   "image": "",
+   "source": "manual",
+   "title": "Tanya Around the World",
+   "url": "https://feeds.transistor.fm/tanya-around-the-world"
+  },
+  {
+   "author": "Rabbi Ya'akov Trump",
+   "image": "",
+   "source": "manual",
+   "title": "Nach Yomi Amos",
+   "url": "https://media.rss.com/nach-yomi-amos/feed.xml"
+  },
+  {
+   "author": "Rabbi Ya'akov Trump",
+   "image": "",
+   "source": "manual",
+   "title": "Nach Yomi Shir Hashirim",
+   "url": "https://media.rss.com/nach-yomi-shir-hashirim/feed.xml"
+  },
+  {
+   "author": "Rabbi Chay Amar",
+   "image": "",
+   "source": "manual",
+   "title": "Daily Rambam With Rabbi Chay Amar",
+   "url": "https://feeds.captivate.fm/daily-rambam-with-rabbi/"
+  },
+  {
+   "author": "Rabbi Ya'akov Trump",
+   "image": "",
+   "source": "manual",
+   "title": "Kitzur Yomi: Purim",
+   "url": "https://media.rss.com/kitzur-yomi-purim/feed.xml"
+  },
+  {
+   "author": "Rabbi Fromowitz",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Fromowitz on Mesillas Yesharim",
+   "url": "https://anchor.fm/s/10f3e78d4/podcast/rss"
+  },
+  {
+   "author": "Rabbi Betzalel Sochaczewski",
+   "image": "",
+   "source": "manual",
+   "title": "Mit a Klahrkeit!",
+   "url": "https://feeds.transistor.fm/mit-a-klahrkeit"
+  },
+  {
+   "author": "Rabbi Nachum Meth",
+   "image": "",
+   "source": "manual",
+   "title": "Jewish History With Rabbi Nachum Meth",
+   "url": "https://feeds.transistor.fm/jewish-history-with-rabbi-nachum-meth"
+  },
+  {
+   "author": "Gedaliah Jaffe",
+   "image": "",
+   "source": "manual",
+   "title": "Avodas Avodah from the Tosher Rebbe zt\"l",
+   "url": "https://anchor.fm/s/f1b71d20/podcast/rss"
+  },
+  {
+   "author": "Kollel Ohr Olam",
+   "image": "",
+   "source": "manual",
+   "title": "Otzros Chaim - Rav Micha Golshevsky",
+   "url": "https://feeds.captivate.fm/otzros-chaim-kollel-o/"
+  },
+  {
+   "author": "Kollel Ohr Olam",
+   "image": "",
+   "source": "manual",
+   "title": "Nishmas Adam - R' Micha Golshevsky",
+   "url": "https://feeds.captivate.fm/nishmas-adam-r-micha/"
+  },
+  {
+   "author": "Kollel Toras Chaim",
+   "image": "",
+   "source": "manual",
+   "title": "R' Shaya Sussman - Kollel Toras Chaim",
+   "url": "https://feeds.captivate.fm/r-shaya-sussman-koll/"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Teachings of the Lubavitcher Rebbe on the Parsha with Rabbi Levitin",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/278"
+  },
+  {
+   "author": "Rabbi Mendel Kaplan",
+   "image": "",
+   "source": "manual",
+   "title": "Purim With Rabbi Kaplan",
+   "url": "https://feeds.castos.com/244rj"
+  },
+  {
+   "author": "Rabbi Dovid Vigler",
+   "image": "",
+   "source": "manual",
+   "title": "Tanya: Foundational Jewish Wisdom",
+   "url": "https://media.rss.com/soul/feed.xml"
+  },
+  {
+   "author": "Rabbi Levi Slonim",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Levi Slonim",
+   "url": "https://anchor.fm/s/46b16b74/podcast/rss"
+  },
+  {
+   "author": "Rabbi Elyahu Silberberg",
+   "image": "",
+   "source": "manual",
+   "title": "Time for Torah with Rabbi Silberberg: Pesach",
+   "url": "https://feeds.transistor.fm/pesach-751b5a02-5d9b-4dba-8293-88a1e9f7b8d8"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "source": "manual",
+   "title": "Connecting to the Parsha with Rabbi Rubin",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/285"
+  },
+  {
+   "author": "Yeshivas Ner Yisroel",
+   "image": "",
+   "source": "manual",
+   "title": "The Weekly Parsha Shiur",
+   "url": "https://anchor.fm/s/ce0c84b4/podcast/rss"
+  },
+  {
+   "author": "Kollel Iyun Halacha",
+   "image": "",
+   "source": "manual",
+   "title": "Kollel Iyun Halacha",
+   "url": "https://anchor.fm/s/b6ca22d4/podcast/rss"
+  },
+  {
+   "author": "Bais Havaad",
+   "image": "",
+   "source": "manual",
+   "title": "Business Halacha Daily",
+   "url": "https://rss.buzzsprout.com/1568611.rss"
+  },
+  {
+   "author": "St. Louis Community Kollel",
+   "image": "",
+   "source": "manual",
+   "title": "STL TorahCast",
+   "url": "https://anchor.fm/s/10a0f8c4/podcast/rss"
+  },
+  {
+   "author": "Living Chassidus",
+   "image": "",
+   "source": "manual",
+   "title": "The Living Chassidus Podcast",
+   "url": "https://anchor.fm/s/4544e25c/podcast/rss"
+  },
+  {
+   "author": "Baruch Hecht",
+   "image": "",
+   "source": "manual",
+   "title": "Chassidic Insight with Rabbi Hecht",
+   "url": "https://anchor.fm/s/d8ce6868/podcast/rss"
+  },
+  {
+   "author": "Rabbi Chaim Wolosow",
+   "image": "",
+   "source": "manual",
+   "title": "The Rebbe’s advice  - Rabbi Chaim Wolosow",
+   "url": "https://www.torahrecordings.com/show/the-rebbes-advice/apple_feed/"
+  },
+  {
+   "author": "Yeshivas Ohr Reuven",
+   "image": "",
+   "source": "manual",
+   "title": "Recent Shiurim from Yeshivas Ohr Reuven",
+   "url": "http://www.ohrreuvenapp.com/rss/recents"
+  },
+  {
+   "author": "Portland Kollel",
+   "image": "",
+   "source": "manual",
+   "title": "Halacha On The Go",
+   "url": "https://podcast.portlandkollel.org/@Halacha_On_Go/feed.xml"
+  },
+  {
+   "author": "St. Louis Kollel",
+   "image": "",
+   "source": "manual",
+   "title": "Kinyan Hamasechta",
+   "url": "https://anchor.fm/s/c3c7d94/podcast/rss"
+  },
+  {
+   "author": "Toras Reb Levi Yitzchok / Rabbi Dovid Dubav",
+   "image": "",
+   "source": "manual",
+   "title": "Short Insights from Toras Reb Levi Yitzchok, The Rebbe's Father",
+   "url": "https://anchor.fm/s/308b38c0/podcast/rss"
+  },
+  {
+   "author": "Judah Klein",
+   "image": "",
+   "source": "manual",
+   "title": "Likutei Moharan - R’ Judah Klein",
+   "url": "https://feeds.captivate.fm/likutei-moharan-r-ju/"
+  },
+  {
+   "author": "Borehamwood Kollel",
+   "image": "",
+   "source": "manual",
+   "title": "Borehamwood Kollel Torah Podcast",
+   "url": "https://feed.podbean.com/rabbiburman/feed.xml"
+  },
+  {
+   "author": "Chabad of Forest Hills North",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi YYY Hecht on Rogatchover Gaon",
+   "url": "https://anchor.fm/s/1df38eec/podcast/rss"
+  },
+  {
+   "author": "YGW Bais Medrash",
+   "image": "",
+   "source": "manual",
+   "title": "Shiurim from the Bais Medrash of YGW - Tiferes Gedaliah",
+   "url": "https://feeds.transistor.fm/shiurim-from-the-bais-medrash-of-ygw-tiferes-gedaliah"
+  },
+  {
+   "author": "Moshe Gordon",
+   "image": "",
+   "source": "manual",
+   "title": "Shiuring is Caring",
+   "url": "https://media.rss.com/shiuring-is-caring/feed.xml"
+  },
+  {
+   "author": "Bais Havaad",
+   "image": "",
+   "source": "manual",
+   "title": "Bais HaVaad on the Parsha",
+   "url": "https://rss.buzzsprout.com/1606570.rss"
+  },
+  {
+   "author": "Rabbi Yitzchok Minkowicz",
+   "image": "",
+   "source": "manual",
+   "title": "Chassidic Discourses - Mamarim by Rabbi Yitzchok Minkowicz",
+   "url": "https://feeds.captivate.fm/chassidic-discourses/"
+  },
+  {
+   "author": "Ephraim Portnoy",
+   "image": "",
+   "source": "manual",
+   "title": "Likutei Moharan Amud Yomi",
+   "url": "https://anchor.fm/s/f960f140/podcast/rss"
+  },
+  {
+   "author": "Wellsprings of Chassidus",
+   "image": "",
+   "source": "manual",
+   "title": "Wellsprings of Chassidus",
+   "url": "https://anchor.fm/s/f8570fa0/podcast/rss"
+  },
+  {
+   "author": "The Soul House NY",
+   "image": "",
+   "source": "manual",
+   "title": "The Soul House Chassidus",
+   "url": "https://anchor.fm/s/db374534/podcast/rss"
+  },
+  {
+   "author": "Sarede",
+   "image": "",
+   "source": "manual",
+   "title": "It Is Taught Tanya Podcast",
+   "url": "https://rss.buzzsprout.com/1883130.rss"
+  },
+  {
+   "author": "Yechiel Krisch",
+   "image": "",
+   "source": "manual",
+   "title": "Legends of the Talmud",
+   "url": "https://anchor.fm/s/55c11c7c/podcast/rss"
+  },
+  {
+   "author": "A Little Bit of Light With Rabbi Yisroel Goldstein",
+   "image": "",
+   "source": "manual",
+   "title": "A Little Bit of Light With Rabbi Yisroel Goldstein",
+   "url": "https://anchor.fm/s/cf659760/podcast/rss"
+  },
+  {
+   "author": "Rebbe",
+   "image": "",
+   "source": "manual",
+   "title": "Sichos Kodesh",
+   "url": "https://anchor.fm/s/e86f690c/podcast/rss"
+  },
+  {
+   "author": "Simcha Fisch",
+   "image": "",
+   "source": "manual",
+   "title": "Lubavitcher Rebbe's Memoirs",
+   "url": "https://anchor.fm/s/11b82fac/podcast/rss"
+  },
+  {
+   "author": "Chabad of Tidewater - Rabbi Levi Brashevitzky",
+   "image": "",
+   "source": "manual",
+   "title": "Torah - Verse-A-Day",
+   "url": "https://anchor.fm/s/10f6e1648/podcast/rss"
+  },
+  {
+   "author": "Rabbi Zushe Greenberg",
+   "image": "",
+   "source": "manual",
+   "title": "Rabbi Zushe Greenberg",
+   "url": "https://anchor.fm/s/83ff4f0/podcast/rss"
+  },
+  {
+   "author": "Seth Helman",
+   "image": "",
+   "source": "manual",
+   "title": "The Pos-cast with Rabbi Shmuel Posner",
+   "url": "https://anchor.fm/s/e3867d2c/podcast/rss"
+  },
+  {
+   "author": "Beis Knesses Los Angeles",
+   "image": "",
+   "source": "manual",
+   "title": "The Rabbi Shoff Torah Podcast",
+   "url": "https://anchor.fm/s/f170e490/podcast/rss"
+  },
+  {
+   "author": "Rabbi Shais Taub",
+   "image": "",
+   "source": "manual",
+   "title": "Rebbe Letters",
+   "url": "https://soulwords.org/category/rebbe-letters/feed/"
+  },
+  {
+   "author": "Rabbi Zvi Gefen",
+   "image": "",
+   "source": "manual",
+   "title": "The Thinking Jewish Podcast",
+   "url": "https://anchor.fm/s/4b1eb748/podcast/rss"
+  },
+  {
+   "author": "18Forty",
+   "image": "",
+   "source": "manual",
+   "title": "Talmud Daily",
+   "url": "https://www.spreaker.com/show/7278642/episodes/feed"
+  },
+  {
+   "author": "Halacha Headlines",
+   "image": "",
+   "source": "manual",
+   "title": "Halacha Headlines",
+   "url": "http://podcast.headlinesbook.com/feed.xml"
+  },
+  {
+   "author": "podcast@ou.org",
+   "image": "",
+   "source": "manual",
+   "title": "Daf in Halacha",
+   "url": "http://feeds.ou.org/TheDafInHalacha"
+  },
+  {
+   "author": "podcast@ou.org",
+   "image": "",
+   "source": "manual",
+   "title": "Mishna Yomit",
+   "url": "http://feeds.feedburner.com/TheOuMishnaYomit"
+  },
+  {
+   "author": "Orthodox Union",
+   "image": "",
+   "source": "manual",
+   "title": "Daf Yomi Masechta Review",
+   "url": "http://feeds.ou.org/MasechtaReview"
+  },
+  {
+   "author": "podcast@ou.org",
+   "image": "",
+   "source": "manual",
+   "title": "Talmud Yerushalmi",
+   "url": "http://feeds.ou.org/Talmud_Yerushalmi"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Rectifying the State of Israel: Rav Shlomo Katz on Rav Ginsburgh's Tikkun HaMedinah",
+   "url": "https://feeds.transistor.fm/rectifying-the-state-of-israel-rav-shlomo-katz-on-rav-ginsburghs-tikkun-hamedinah"
+  },
+  {
+   "author": "podcast@ou.org",
+   "image": "",
+   "source": "manual",
+   "title": "Yerushalmi With Rabbi Shalom Rosner",
+   "url": "https://feeds.feedburner.com/outorah/yerushalmi_rosner"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Entering the Aseret Yemei Teshuvah with Rav Shlomo Katz",
+   "url": "https://feeds.transistor.fm/aseret-yemei-tshuvah"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Rav Kook & Chevron",
+   "url": "https://feeds.transistor.fm/rav-kook-chevron"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "",
+   "source": "manual",
+   "title": "Tu B'Shvat with Rav Shlomo Katz",
+   "url": "https://feeds.transistor.fm/tu-bshvat-with-rav-shlomo-katz"
+  },
   {
    "author": "Living Lchaim",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/b9/43/64/b9436461-8fa5-6320-e1db-3acab9d2aaf9/mza_485183729396288167.jpg/600x600bb.jpg",
@@ -37,5 +4062,5 @@
    "url": "https://anchor.fm/s/1148fca7c/podcast/rss"
   }
  ],
- "updated": "2026-12-12T23:10:34+00:00"
+ "updated": "2026-12-13T20:00:48+00:00"
 }
