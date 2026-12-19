@@ -1,6 +1,6 @@
 {
  "prevetted_csv": "lists/24six-prevetted.csv",
  "only_prevetted": true,
- "include_manual": false,
+ "include_manual": true,
  "scan_24six": false
 }

@@ -81,6 +81,7 @@ public class Store {
                 JSONObject o = a.getJSONObject(i);
                 Show s = new Show(o.optString("url", o.optString("feedUrl")), o.optString("title"),
                         o.optString("author"), o.optString("image"));
+                s.prevetted = o.optBoolean("prevetted", o.optString("source").startsWith("24six"));
                 if (!s.feedUrl.isEmpty()) out.add(s);
             }
         } catch (JSONException ignored) {

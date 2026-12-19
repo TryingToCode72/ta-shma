@@ -193,7 +193,7 @@ public class MainActivity extends Activity {
             frame.setTag(new Object[]{img, title, sub, pill});
         }
         title.setText(s.title.isEmpty() ? s.feedUrl : s.title);
-        sub.setText(s.author);
+        sub.setText(s.prevetted ? "24six ✓ · " + s.author : s.author);
         sub.setVisibility(s.author.isEmpty() ? View.GONE : View.VISIBLE);
         pill.setVisibility(new Store(a).isMine(s.feedUrl) ? View.VISIBLE : View.GONE);
         ImageLoader.load(a, s.imageUrl, img, Ui.dp(a, 60));

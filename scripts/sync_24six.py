@@ -283,16 +283,17 @@ def build(state):
             seen.add(k)
             out.append(entry)
 
-    for m in manual:
-        add({"url": m["url"], "title": m.get("title", ""), "author": m.get("author", ""),
-             "image": m.get("image", ""), "source": "manual"})
     for sid, s in sorted(state.get("shows", {}).items(), key=lambda kv: kv[1]["title"].lower()):
         if only_pre and not s.get("prevetted"):
             continue
         if s.get("status") == "matched" or (s.get("status") == "review" and sid in map(str, approved)):
             c = s["match"]
             add({"url": c["feed"], "title": c["title"] or s["title"], "author": c["author"] or s["host"],
-                 "image": c["image"], "source": f"24six:{sid}"})
+                 "image": c["image"], "source": f"24six:{sid}", "prevetted": bool(s.get("prevetted"))})
+    # 24six shows first, so a show on both lists keeps its pre-vetted mark
+    for m in manual:
+        add({"url": m["url"], "title": m.get("title", ""), "author": m.get("author", ""),
+             "image": m.get("image", ""), "source": "list", "prevetted": False})
     save(os.path.join(ROOT, "allowlist.json"),
          {"updated": now().isoformat(timespec="seconds"), "count": len(out), "shows": out})
 

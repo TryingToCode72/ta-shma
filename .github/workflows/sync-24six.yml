@@ -26,6 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main          # a queued run starts from the newest list, not the commit that queued it
           fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
