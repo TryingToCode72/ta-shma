@@ -10,7 +10,7 @@ on:
         type: boolean
         default: false
   push:
-    paths: ["manual.json", "blocked.json", "approved.json"]
+    paths: ["manual.json", "blocked.json", "approved.json", "config.json", "lists/**", "scripts/sync_24six.py"]
 
 permissions:
   contents: write
@@ -25,12 +25,14 @@ jobs:
     timeout-minutes: 345
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Update the allowed list
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
+          if [ "${{ github.event_name }}" = "push" ] && git diff --quiet HEAD~1 HEAD -- config.json lists scripts/sync_24six.py; then
             python scripts/sync_24six.py --build-only
           elif [ "${{ inputs.full }}" = "true" ]; then
             python scripts/sync_24six.py --full
@@ -43,4 +45,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git diff --cached --quiet || git commit -m "Update allowed list $(date -u +%Y-%m-%d)"
+          git pull --rebase -X theirs || true
           git push

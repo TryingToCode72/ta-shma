@@ -12,9 +12,13 @@ Keeps allowlist.json in step with the podcasts on 24six.
      - nothing public                           -> not-public.md (24six-only)
 3. BUILD allowlist.json = matched 24six shows + manual.json - blocked.json.
 
+config.json switches: "prevetted_csv" loads Raf's vetted 24six export (Title, Hebrew title,
+Host, ..., Link) into the state; "only_prevetted" keeps the list to those shows;
+"include_manual" adds manual.json; "scan_24six" turns the id scan on or off.
+
 Standard library only, so the GitHub job needs no installs.
 """
-import argparse, datetime, difflib, html, json, os, re, sys, time, unicodedata
+import argparse, csv, datetime, difflib, html, json, os, re, sys, time, unicodedata
 import urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -24,7 +28,7 @@ SCAN_EVERY_DAYS = 14
 MISSES_TO_STOP = 400          # consecutive empty ids that mean "no newer shows"
 SCAN_DELAY = 0.35             # seconds between 24six page requests
 APPLE_DELAY = 3.2             # Apple allows roughly 20 searches a minute
-MATCH_PER_RUN = 1200
+MATCH_PER_RUN = 1500
 
 
 def now():
@@ -137,7 +141,17 @@ def apple_search(term):
 
 
 def match(show):
-    title = show["title"]
+    status, cand = match_title(show, show["title"])
+    he = show.get("hebrew_title", "")
+    if status != "matched" and he and norm(he) != norm(show["title"]):
+        time.sleep(APPLE_DELAY)
+        s2, c2 = match_title(show, he)
+        if s2 == "matched" or (s2 == "review" and status == "not_public"):
+            return s2, c2
+    return status, cand
+
+
+def match_title(show, title):
     results = apple_search(title)
     if show.get("host"):
         time.sleep(APPLE_DELAY)
@@ -224,8 +238,40 @@ def match_pending(state, deadline, limit):
     print(f"Matched {done} shows this run, {left} still waiting", flush=True)
 
 
+def load_config():
+    return load(os.path.join(ROOT, "config.json"), {})
+
+
+def import_prevetted(state, cfg):
+    """Adds every show in the vetted CSV to the state, marked prevetted."""
+    path = cfg.get("prevetted_csv")
+    if not path:
+        return
+    shows = state.setdefault("shows", {})
+    added = 0
+    with open(os.path.join(ROOT, path), encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            m = re.search(r"/collection/(\d+)", row.get("Link", ""))
+            if not m:
+                continue
+            sid = m.group(1)
+            s = shows.get(sid)
+            if s is None:
+                s = shows[sid] = {"title": (row.get("Title") or row.get("Hebrew title") or "").strip(),
+                                  "host": (row.get("Host") or "").strip(), "host_slug": "",
+                                  "status": "new", "first_seen": now().date().isoformat()}
+                added += 1
+            he = (row.get("Hebrew title") or "").strip()
+            if he:
+                s["hebrew_title"] = he
+            s["prevetted"] = True
+    print(f"Prevetted list: {sum(1 for s in shows.values() if s.get('prevetted'))} shows ({added} new)", flush=True)
+
+
 def build(state):
-    manual = load(os.path.join(ROOT, "manual.json"), [])
+    cfg = load_config()
+    only_pre = cfg.get("only_prevetted", False)
+    manual = load(os.path.join(ROOT, "manual.json"), []) if cfg.get("include_manual", True) else []
     blocked = load(os.path.join(ROOT, "blocked.json"), [])
     blocked_keys = {key(b if isinstance(b, str) else b.get("url", "")) for b in blocked}
     approved = load(os.path.join(ROOT, "approved.json"), [])   # 24six ids approved from needs-review.md
@@ -241,6 +287,8 @@ def build(state):
         add({"url": m["url"], "title": m.get("title", ""), "author": m.get("author", ""),
              "image": m.get("image", ""), "source": "manual"})
     for sid, s in sorted(state.get("shows", {}).items(), key=lambda kv: kv[1]["title"].lower()):
+        if only_pre and not s.get("prevetted"):
+            continue
         if s.get("status") == "matched" or (s.get("status") == "review" and sid in map(str, approved)):
             c = s["match"]
             add({"url": c["feed"], "title": c["title"] or s["title"], "author": c["author"] or s["host"],
@@ -292,7 +340,9 @@ def main():
     a = ap.parse_args()
     deadline = time.time() + a.minutes * 60
     state = load(STATE, {"shows": {}})
-    if not a.build_only:
+    cfg = load_config()
+    import_prevetted(state, cfg)
+    if not a.build_only and cfg.get("scan_24six", True):
         last = state.get("last_scan")
         due = (not last) or (now() - datetime.datetime.fromisoformat(last)).days >= SCAN_EVERY_DAYS
         if a.full or a.force_scan or due or state.get("scan_unfinished"):
@@ -301,6 +351,7 @@ def main():
             save(STATE, state)
         else:
             print(f"Next 24six scan is due {SCAN_EVERY_DAYS} days after {last}", flush=True)
+    if not a.build_only:
         match_pending(state, deadline - 120, MATCH_PER_RUN)
         state["last_run"] = now().isoformat()
         save(STATE, state)
