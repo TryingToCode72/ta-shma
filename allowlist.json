@@ -1,5 +1,5 @@
 {
- "count": 1336,
+ "count": 1318,
  "shows": [
   {
    "author": "Project Likkutei Sichos",
@@ -6146,28 +6146,12 @@
    "url": "https://anchor.fm/s/f65cc4b0/podcast/rss"
   },
   {
-   "author": "The Torch Podcast Network",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/cb/79/af/cb79af0b-f7ce-0a1a-f036-12359d130411/mza_11337934412517588071.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:TORCH",
-   "title": "Biola Backstage",
-   "url": "https://feeds.transistor.fm/biola-backstage"
-  },
-  {
    "author": "TORCH",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/47/a2/c6/47a2c63e-6b35-ec69-aa49-58a1a1ac82c3/mza_9993273810979812784.jpg/600x600bb.jpg",
    "prevetted": false,
    "source": "org:TORCH",
    "title": "Hey, Rabbi! Q&A with Rabbi Aryeh Wolbe",
    "url": "https://feeds.transistor.fm/heyrabbi"
-  },
-  {
-   "author": "Torch Technologies",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/7b/26/c0/7b26c041-40c0-d87b-21a2-da0a08fee5bc/mza_15152006424047433844.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:TORCH",
-   "title": "Keeping The Dream Alive",
-   "url": "https://rss.buzzsprout.com/2016378.rss"
   },
   {
    "author": "TORCH",
@@ -6194,14 +6178,6 @@
    "url": "https://feeds.transistor.fm/torch-mussar-study-righteous-rabbi-aryeh-wolbe"
   },
   {
-   "author": "The Torch Podcast Network",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/06/8c/c9/068cc98f-43de-1f2f-677d-7cfff1b1935f/mza_934849962232421902.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:TORCH",
-   "title": "Office Hours",
-   "url": "https://feeds.transistor.fm/office-hours-89dea670-12f2-4379-83aa-bfb3fa83760f"
-  },
-  {
    "author": "TORCH",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e1/c0/6c/e1c06cd2-fbee-94cc-e62a-099b2f314ee0/mza_4361636489277387406.jpg/600x600bb.jpg",
    "prevetted": false,
@@ -6218,54 +6194,6 @@
    "url": "https://feeds.transistor.fm/ywcollection"
   },
   {
-   "author": "Torch Trust",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/95/14/38/951438ff-9278-3b2c-12c2-ebb9ac1592a2/mza_4346182939859712007.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:TORCH",
-   "title": "Reflections from Torch Trust",
-   "url": "https://eshop.torchtrust.org.uk/feed/podcast/reflections/"
-  },
-  {
-   "author": "Torch the Poet™",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts114/v4/06/db/db/06dbdb60-fa15-cadf-5774-caf26303a65b/mza_17637909665443779934.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:TORCH",
-   "title": "THE C.R.O.W. SHOW™",
-   "url": "https://anchor.fm/s/1d80835c/podcast/rss"
-  },
-  {
-   "author": "The Torch Podcast Network",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/7c/72/e9/7c72e94b-7c5c-119a-8672-a7f7f23c3fca/mza_1641246628535063558.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:TORCH",
-   "title": "The Chimes Weekly",
-   "url": "https://feeds.transistor.fm/biola-chimes-weekly"
-  },
-  {
-   "author": "Torch Of Liberty Media Foundation",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/39/b6/b1/39b6b138-6590-84fb-ff76-5f68b6531640/mza_18213851410052525865.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:TORCH",
-   "title": "The Fifth Estate",
-   "url": "https://anchor.fm/s/103c29c24/podcast/rss"
-  },
-  {
-   "author": "The Midnight Torch Podcast",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/95/e9/19/95e919b9-8824-db8e-b4d8-9beca693c1f9/mza_5070225934749038162.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:TORCH",
-   "title": "The Midnight Torch Podcast",
-   "url": "https://anchor.fm/s/11313f754/podcast/rss"
-  },
-  {
-   "author": "Torch Blaze",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Features/v4/5f/88/96/5f8896e9-9be5-529a-af14-cc807367568a/mza_1382744875394257421.png/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:TORCH",
-   "title": "THE REALITY CHECK WITH TORCH AND SHINY BLACK",
-   "url": "https://anchor.fm/s/260187c4/podcast/rss"
-  },
-  {
    "author": "TORCH",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ae/f6/30/aef63027-4bb6-64c3-524c-7f2ca117723d/mza_11498717010782762258.jpg/600x600bb.jpg",
    "prevetted": false,
@@ -6274,68 +6202,12 @@
    "url": "https://feeds.transistor.fm/the-shema-podcast-for-the-perplexed"
   },
   {
-   "author": "Torch Mom Community",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/57/0a/5a/570a5ac7-0146-c7f1-c274-ebee75359f32/mza_5804519099396193116.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:TORCH",
-   "title": "The Torch Mom Podcast",
-   "url": "https://anchor.fm/s/dda13820/podcast/rss"
-  },
-  {
    "author": "TORCH",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/45/91/fb/4591fb13-f9c9-e518-e001-ad10a513418a/mza_14241369712615552750.jpg/600x600bb.jpg",
    "prevetted": false,
    "source": "org:TORCH",
    "title": "TORCH",
    "url": "https://anchor.fm/s/24859a0c/podcast/rss"
-  },
-  {
-   "author": "Torch Community Church",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/93/f9/62/93f962dc-a328-abf2-c86c-85bce3c77791/mza_7464761756104130845.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:TORCH",
-   "title": "Torch Community Church",
-   "url": "https://www.podcastyoursermons.com/podcasts/torch_file_1/rss_feed.xml"
-  },
-  {
-   "author": "Torch - شعلة",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts114/v4/cc/f6/7e/ccf67ec9-2aa4-9351-6754-0082fa6ce9fb/mza_14019538760844933175.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:TORCH",
-   "title": "Torch News - اخبار شعلة",
-   "url": "https://feeds.redcircle.com/a48b9460-7cfe-49cd-9918-2df3daa82f2b"
-  },
-  {
-   "author": "Torch Trust",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/7f/87/d4/7f87d4bd-dde5-e3d1-9ad6-5891dc5bed32/mza_9953430917308317442.png/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:TORCH",
-   "title": "Torch Tales",
-   "url": "https://eshop.torchtrust.org.uk/feed/podcast/torch-tales/"
-  },
-  {
-   "author": "Torch in the Fog",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5b/36/a4/5b36a4dc-6afa-89a5-e182-a03ac2210c82/mza_11387010104699016482.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:TORCH",
-   "title": "Torch Talks Life",
-   "url": "https://anchor.fm/s/118123504/podcast/rss"
-  },
-  {
-   "author": "Torch Time Media",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/1a/75/be/1a75be4b-6ecb-0bdd-cadd-01bb728693a1/mza_4051480254999975785.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:TORCH",
-   "title": "Torch Time Media",
-   "url": "https://feeds.soundcloud.com/users/soundcloud:users:199139222/sounds.rss"
-  },
-  {
-   "author": "Torch & Blade",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/65/2b/a1/652ba14d-55dd-e491-6de3-4ec6b5a5eb71/mza_3453099051185495509.png/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:TORCH",
-   "title": "挑灯看剑",
-   "url": "https://feed.xyzfm.space/7xgkum9hflad"
   },
   {
    "author": "TYH Nation",
@@ -6434,14 +6306,6 @@
    "url": "https://feeds.captivate.fm/purim-vibes/"
   },
   {
-   "author": "Dea tyh",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/00/56/3b/00563b92-122c-2c7b-e3c1-9be1a272dbb8/mza_5843933838557473233.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:TYH Nation",
-   "title": "Semesta Bercanda",
-   "url": "https://anchor.fm/s/1c8dddc8/podcast/rss"
-  },
-  {
    "author": "TYH Nation",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/44/f6/7a/44f67a55-c3c2-be57-7188-a37dbda1d7e2/mza_16859464199830716138.jpg/600x600bb.jpg",
    "prevetted": false,
@@ -6496,14 +6360,6 @@
    "source": "org:TYH Nation",
    "title": "Wake up - Understanding our Morning Prayers",
    "url": "https://feeds.captivate.fm/wake-up/"
-  },
-  {
-   "author": "TYH",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/08/8b/79/088b7925-1cdb-c0de-5d72-79ffcb90aa67/mza_9219266831708650047.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:TYH Nation",
-   "title": "瑪麗恩街四號",
-   "url": "https://anchor.fm/s/367f0d88/podcast/rss"
   },
   {
    "author": "Yeshiva University",
@@ -10690,5 +10546,5 @@
    "url": "https://media.rss.com/philadelphia-community-kollel-mishna-yomi/feed.xml"
   }
  ],
- "updated": "2026-12-21T13:46:39+00:00"
+ "updated": "2026-12-21T13:52:16+00:00"
 }

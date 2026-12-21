@@ -3,61 +3,48 @@
 Every show found for each organization in `config.json`. All are on the list;
 to drop one, add its feed to `blocked.json`.
 
-## Ohr Somayach (3)
+## Ohr Somayach (6)
 
 | Show | Publisher | Feed |
 |---|---|---|
+| Jewish Philosophy with Rabbi Dr. Dovid Gottlieb | Rabbi Dr Dovid Gottlieb | https://rss.libsyn.com/shows/325823/destinations/2650820.xml |
 | OSS Growing | Ohr Somayach Sandton | https://anchor.fm/s/f6a33fa8/podcast/rss |
 | OSS Parsha Powerup | Ohr Somayach Sandton | https://anchor.fm/s/f65cc4b0/podcast/rss |
 | The Ohr Somayach Podcast | Ohr Somayach | https://rss.libsyn.com/shows/234881/destinations/1740311.xml |
+| The Q & A with Rabbi Breitowitz Podcast | Rabbi Dr Yitzchak Breitowitz | https://rss.libsyn.com/shows/200396/destinations/1426997.xml |
+| The Rabbi Sinclair Podcast | Rabbi Sinclair | https://therabbisinclairpodcast.libsyn.com/rss |
 
-## TORCH (41)
+## TORCH (25)
 
 | Show | Publisher | Feed |
 |---|---|---|
-| Biola Backstage | The Torch Podcast Network | https://feeds.transistor.fm/biola-backstage |
 | Breakneck Through the Bible · Rabbi Bentzi Epstein | TORCH | https://feeds.transistor.fm/breakneck |
 | Daf Yomi with Rabbi Yaakov Nagel | TORCH | https://anchor.fm/s/8c9a628/podcast/rss |
 | Everyday Judaism · Rabbi Aryeh Wolbe | TORCH | https://feeds.transistor.fm/living-jewishly-podcast-rabbi-aryeh-wolbe |
 | Hey, Rabbi! Q&A with Rabbi Aryeh Wolbe | TORCH | https://feeds.transistor.fm/heyrabbi |
 | Jewish Inspiration Podcast · Rabbi Aryeh Wolbe | TORCH | https://feeds.transistor.fm/jewish-inspiration-podcast-rabbi-aryeh-wolbe |
-| Keeping The Dream Alive | Torch Technologies | https://rss.buzzsprout.com/2016378.rss |
 | Likutei Moharan Podcast · Rabbi Lazer Brody | TORCH | https://feeds.transistor.fm/likutei-moharan |
 | Mussar Study · Shaar Habitachon · Rabbi Aryeh Wolbe | TORCH | https://feeds.transistor.fm/mussar-study-trust-bitachon-raw |
 | Mussar Study · Way of the Upright · Mesillas Yesharim | TORCH | https://feeds.transistor.fm/mussar-study-way-of-the-upright-rabbi-aryeh-wolbe |
 | Mussar Study · Ways of the Righteous · Orchos Tzaddikim | TORCH | https://feeds.transistor.fm/torch-mussar-study-righteous-rabbi-aryeh-wolbe |
-| Office Hours | The Torch Podcast Network | https://feeds.transistor.fm/office-hours-89dea670-12f2-4379-83aa-bfb3fa83760f |
 | Parsha Review Podcast · Rabbi Aryeh Wolbe | TORCH | https://feeds.transistor.fm/parsha-review-podcast-rabbi-aryeh-wolbe |
 | Parshally Understood | TORCH | https://feeds.transistor.fm/parshally |
 | Prayer Podcast · Rabbi Aryeh Wolbe | TORCH | https://feeds.transistor.fm/prayer-podcast |
 | Rabbi Aryeh Wolbe Podcast Collection | TORCH | https://feeds.transistor.fm/rabbi-aryeh-wolbe-podcast-collection |
 | Rabbi Yaakov Wolbe Podcast Collection | TORCH | https://feeds.transistor.fm/ywcollection |
-| Reflections from Torch Trust | Torch Trust | https://eshop.torchtrust.org.uk/feed/podcast/reflections/ |
-| THE C.R.O.W. SHOW™ | Torch the Poet™ | https://anchor.fm/s/1d80835c/podcast/rss |
-| The Chimes Weekly | The Torch Podcast Network | https://feeds.transistor.fm/biola-chimes-weekly |
 | The Ethics Podcast - With Rabbi Yaakov Wolbe | TORCH | https://feeds.transistor.fm/the-ethics-podcast-with-rabbi-yaakov-wolbe |
-| The Fifth Estate | Torch Of Liberty Media Foundation | https://anchor.fm/s/103c29c24/podcast/rss |
 | The Jewish History Podcast - With Rabbi Yaakov Wolbe | TORCH | http://rabbiwolbe.com/feed/history/ |
-| The Midnight Torch Podcast | The Midnight Torch Podcast | https://anchor.fm/s/11313f754/podcast/rss |
 | The Mitzvah Podcast - With Rabbi Yaakov Wolbe | TORCH | http://rabbiwolbe.com/feed/mitzvah/ |
 | The Parsha Podcast - With Rabbi Yaakov Wolbe | TORCH | http://rabbiwolbe.com/feed/parsha/ |
-| THE REALITY CHECK WITH TORCH AND SHINY BLACK | Torch Blaze | https://anchor.fm/s/260187c4/podcast/rss |
 | The Shema Podcast for the Perplexed | TORCH | https://feeds.transistor.fm/the-shema-podcast-for-the-perplexed |
-| The Torch Mom Podcast | Torch Mom Community | https://anchor.fm/s/dda13820/podcast/rss |
 | Thinking Talmudist Podcast · Rabbi Aryeh Wolbe | TORCH | https://feeds.transistor.fm/thinking-talmudist-podcast-rabbi-aryeh-wolbe |
 | This Jewish Life - With Rabbi Yaakov Wolbe | TORCH | http://rabbiwolbe.com/feed/podcast/ |
 | TORAH 101 - With Rabbi Yaakov Wolbe | TORCH | http://rabbiwolbe.com/feed/torah101/ |
 | TORCH | TORCH | https://anchor.fm/s/24859a0c/podcast/rss |
-| Torch Community Church | Torch Community Church | https://www.podcastyoursermons.com/podcasts/torch_file_1/rss_feed.xml |
-| Torch News - اخبار شعلة | Torch - شعلة | https://feeds.redcircle.com/a48b9460-7cfe-49cd-9918-2df3daa82f2b |
-| Torch Tales | Torch Trust | https://eshop.torchtrust.org.uk/feed/podcast/torch-tales/ |
-| Torch Talks Life | Torch in the Fog | https://anchor.fm/s/118123504/podcast/rss |
-| Torch Time Media | Torch Time Media | https://feeds.soundcloud.com/users/soundcloud:users:199139222/sounds.rss |
 | Unboxing Judaism · Rabbi Yaakov Nagel & Rabbi Aryeh Wolbe | TORCH | https://feeds.transistor.fm/unboxing-judaism |
 | What Is Judaism? | TORCH | https://feeds.transistor.fm/what-is-judaism |
-| 挑灯看剑 | Torch & Blade | https://feed.xyzfm.space/7xgkum9hflad |
 
-## TYH Nation (28)
+## TYH Nation (26)
 
 | Show | Publisher | Feed |
 |---|---|---|
@@ -77,7 +64,6 @@ to drop one, add its feed to `blocked.json`.
 | Nishmas / Charlene Aminoff | TYH Nation | https://feeds.captivate.fm/nishmas/ |
 | Once Upon a Daf | Thank You Hashem | https://anchor.fm/s/f968acf0/podcast/rss |
 | Purim Vibes | TYH Nation | https://feeds.captivate.fm/purim-vibes/ |
-| Semesta Bercanda | Dea tyh | https://anchor.fm/s/1c8dddc8/podcast/rss |
 | Shovavim | TYH Nation | https://feeds.captivate.fm/shovavim/ |
 | Stories of Tzadikim | TYH Nation | https://feeds.captivate.fm/stories-of-tzadikim/ |
 | Tachlis, What's My Avoda? | TYH Nation | https://anchor.fm/s/adabb26c/podcast/rss |
@@ -88,7 +74,6 @@ to drop one, add its feed to `blocked.json`.
 | The Power of a Yid | TYH Nation | https://anchor.fm/s/e61211dc/podcast/rss |
 | Wake up - Understanding our Morning Prayers | TYH Nation | https://feeds.captivate.fm/wake-up/ |
 | What is Jewish Music | TYH Nation | https://anchor.fm/s/e7274c2c/podcast/rss |
-| 瑪麗恩街四號 | TYH | https://anchor.fm/s/367f0d88/podcast/rss |
 
 ## YU (103)
 

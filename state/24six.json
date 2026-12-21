@@ -1,8 +1,14 @@
 {
- "last_run": "2026-12-21T13:46:39.061872+00:00",
+ "last_run": "2026-12-21T13:52:16.718711+00:00",
  "last_scan": "2026-12-12T23:10:00.490697+00:00",
  "orgs": {
   "Ohr Somayach": [
+   {
+    "author": "Rabbi Dr Dovid Gottlieb",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/22/a1/e4/22a1e480-4cf5-57e5-6ad9-18362bb4ded4/mza_18113858669293461222.png/600x600bb.jpg",
+    "title": "Jewish Philosophy with Rabbi Dr. Dovid Gottlieb",
+    "url": "https://rss.libsyn.com/shows/325823/destinations/2650820.xml"
+   },
    {
     "author": "Ohr Somayach Sandton",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/76/28/70/7628707a-f83c-1a6f-1e51-8664343078b6/mza_12429590271020279375.jpg/600x600bb.jpg",
@@ -20,15 +26,21 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/52/84/c6/5284c6b2-ad89-b581-2f42-b146d92ce587/mza_1153833777472237157.jpg/600x600bb.jpg",
     "title": "The Ohr Somayach Podcast",
     "url": "https://rss.libsyn.com/shows/234881/destinations/1740311.xml"
+   },
+   {
+    "author": "Rabbi Dr Yitzchak Breitowitz",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/f9/f5/b5/f9f5b5c9-83ae-7f45-725d-6efd552bad0e/mza_14209714103419236780.jpg/600x600bb.jpg",
+    "title": "The Q & A with Rabbi Breitowitz Podcast",
+    "url": "https://rss.libsyn.com/shows/200396/destinations/1426997.xml"
+   },
+   {
+    "author": "Rabbi Sinclair",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/81/2b/fc/812bfc50-042f-fc87-04d3-bf45afd88f6a/mza_15535095544863459820.jpg/600x600bb.jpg",
+    "title": "The Rabbi Sinclair Podcast",
+    "url": "https://therabbisinclairpodcast.libsyn.com/rss"
    }
   ],
   "TORCH": [
-   {
-    "author": "The Torch Podcast Network",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/cb/79/af/cb79af0b-f7ce-0a1a-f036-12359d130411/mza_11337934412517588071.jpg/600x600bb.jpg",
-    "title": "Biola Backstage",
-    "url": "https://feeds.transistor.fm/biola-backstage"
-   },
    {
     "author": "TORCH",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/bd/70/a7/bd70a72b-ea73-b1d3-1bfe-e130198cef59/mza_9978063144703359066.jpg/600x600bb.jpg",
@@ -60,12 +72,6 @@
     "url": "https://feeds.transistor.fm/jewish-inspiration-podcast-rabbi-aryeh-wolbe"
    },
    {
-    "author": "Torch Technologies",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/7b/26/c0/7b26c041-40c0-d87b-21a2-da0a08fee5bc/mza_15152006424047433844.jpg/600x600bb.jpg",
-    "title": "Keeping The Dream Alive",
-    "url": "https://rss.buzzsprout.com/2016378.rss"
-   },
-   {
     "author": "TORCH",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/3a/03/a2/3a03a20e-6406-6f3e-e3bc-31d16612787e/mza_361007388519336931.jpg/600x600bb.jpg",
     "title": "Likutei Moharan Podcast · Rabbi Lazer Brody",
@@ -88,12 +94,6 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/29/69/1f/29691fb3-41f6-91fa-24a3-3ecbaaf97750/mza_13462396380211462723.jpg/600x600bb.jpg",
     "title": "Mussar Study · Ways of the Righteous · Orchos Tzaddikim",
     "url": "https://feeds.transistor.fm/torch-mussar-study-righteous-rabbi-aryeh-wolbe"
-   },
-   {
-    "author": "The Torch Podcast Network",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/06/8c/c9/068cc98f-43de-1f2f-677d-7cfff1b1935f/mza_934849962232421902.jpg/600x600bb.jpg",
-    "title": "Office Hours",
-    "url": "https://feeds.transistor.fm/office-hours-89dea670-12f2-4379-83aa-bfb3fa83760f"
    },
    {
     "author": "TORCH",
@@ -126,46 +126,16 @@
     "url": "https://feeds.transistor.fm/ywcollection"
    },
    {
-    "author": "Torch Trust",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/95/14/38/951438ff-9278-3b2c-12c2-ebb9ac1592a2/mza_4346182939859712007.jpg/600x600bb.jpg",
-    "title": "Reflections from Torch Trust",
-    "url": "https://eshop.torchtrust.org.uk/feed/podcast/reflections/"
-   },
-   {
-    "author": "Torch the Poet™",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts114/v4/06/db/db/06dbdb60-fa15-cadf-5774-caf26303a65b/mza_17637909665443779934.jpg/600x600bb.jpg",
-    "title": "THE C.R.O.W. SHOW™",
-    "url": "https://anchor.fm/s/1d80835c/podcast/rss"
-   },
-   {
-    "author": "The Torch Podcast Network",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/7c/72/e9/7c72e94b-7c5c-119a-8672-a7f7f23c3fca/mza_1641246628535063558.jpg/600x600bb.jpg",
-    "title": "The Chimes Weekly",
-    "url": "https://feeds.transistor.fm/biola-chimes-weekly"
-   },
-   {
     "author": "TORCH",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ac/51/b4/ac51b41a-7923-80cb-03ea-f9c6b5a0762a/mza_5834978858885345039.jpg/600x600bb.jpg",
     "title": "The Ethics Podcast - With Rabbi Yaakov Wolbe",
     "url": "https://feeds.transistor.fm/the-ethics-podcast-with-rabbi-yaakov-wolbe"
    },
    {
-    "author": "Torch Of Liberty Media Foundation",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/39/b6/b1/39b6b138-6590-84fb-ff76-5f68b6531640/mza_18213851410052525865.jpg/600x600bb.jpg",
-    "title": "The Fifth Estate",
-    "url": "https://anchor.fm/s/103c29c24/podcast/rss"
-   },
-   {
     "author": "TORCH",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/c3/30/cd/c330cd22-bad5-b997-d128-5ad1fd16a74b/mza_8100746057465527752.jpg/600x600bb.jpg",
     "title": "The Jewish History Podcast - With Rabbi Yaakov Wolbe",
     "url": "http://rabbiwolbe.com/feed/history/"
-   },
-   {
-    "author": "The Midnight Torch Podcast",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/95/e9/19/95e919b9-8824-db8e-b4d8-9beca693c1f9/mza_5070225934749038162.jpg/600x600bb.jpg",
-    "title": "The Midnight Torch Podcast",
-    "url": "https://anchor.fm/s/11313f754/podcast/rss"
    },
    {
     "author": "TORCH",
@@ -180,22 +150,10 @@
     "url": "http://rabbiwolbe.com/feed/parsha/"
    },
    {
-    "author": "Torch Blaze",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Features/v4/5f/88/96/5f8896e9-9be5-529a-af14-cc807367568a/mza_1382744875394257421.png/600x600bb.jpg",
-    "title": "THE REALITY CHECK WITH TORCH AND SHINY BLACK",
-    "url": "https://anchor.fm/s/260187c4/podcast/rss"
-   },
-   {
     "author": "TORCH",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ae/f6/30/aef63027-4bb6-64c3-524c-7f2ca117723d/mza_11498717010782762258.jpg/600x600bb.jpg",
     "title": "The Shema Podcast for the Perplexed",
     "url": "https://feeds.transistor.fm/the-shema-podcast-for-the-perplexed"
-   },
-   {
-    "author": "Torch Mom Community",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/57/0a/5a/570a5ac7-0146-c7f1-c274-ebee75359f32/mza_5804519099396193116.jpg/600x600bb.jpg",
-    "title": "The Torch Mom Podcast",
-    "url": "https://anchor.fm/s/dda13820/podcast/rss"
    },
    {
     "author": "TORCH",
@@ -222,36 +180,6 @@
     "url": "https://anchor.fm/s/24859a0c/podcast/rss"
    },
    {
-    "author": "Torch Community Church",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/93/f9/62/93f962dc-a328-abf2-c86c-85bce3c77791/mza_7464761756104130845.jpg/600x600bb.jpg",
-    "title": "Torch Community Church",
-    "url": "https://www.podcastyoursermons.com/podcasts/torch_file_1/rss_feed.xml"
-   },
-   {
-    "author": "Torch - شعلة",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts114/v4/cc/f6/7e/ccf67ec9-2aa4-9351-6754-0082fa6ce9fb/mza_14019538760844933175.jpg/600x600bb.jpg",
-    "title": "Torch News - اخبار شعلة",
-    "url": "https://feeds.redcircle.com/a48b9460-7cfe-49cd-9918-2df3daa82f2b"
-   },
-   {
-    "author": "Torch Trust",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/7f/87/d4/7f87d4bd-dde5-e3d1-9ad6-5891dc5bed32/mza_9953430917308317442.png/600x600bb.jpg",
-    "title": "Torch Tales",
-    "url": "https://eshop.torchtrust.org.uk/feed/podcast/torch-tales/"
-   },
-   {
-    "author": "Torch in the Fog",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5b/36/a4/5b36a4dc-6afa-89a5-e182-a03ac2210c82/mza_11387010104699016482.jpg/600x600bb.jpg",
-    "title": "Torch Talks Life",
-    "url": "https://anchor.fm/s/118123504/podcast/rss"
-   },
-   {
-    "author": "Torch Time Media",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/1a/75/be/1a75be4b-6ecb-0bdd-cadd-01bb728693a1/mza_4051480254999975785.jpg/600x600bb.jpg",
-    "title": "Torch Time Media",
-    "url": "https://feeds.soundcloud.com/users/soundcloud:users:199139222/sounds.rss"
-   },
-   {
     "author": "TORCH",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/e0/51/93/e05193b2-0b5b-c65f-cb75-1a0949b03fc7/mza_983093701626540779.jpg/600x600bb.jpg",
     "title": "Unboxing Judaism · Rabbi Yaakov Nagel & Rabbi Aryeh Wolbe",
@@ -262,12 +190,6 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/17/8b/ef/178befba-fd04-18e8-2a88-86c1aa2eaa5b/mza_1158081662037226141.jpg/600x600bb.jpg",
     "title": "What Is Judaism?",
     "url": "https://feeds.transistor.fm/what-is-judaism"
-   },
-   {
-    "author": "Torch & Blade",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/65/2b/a1/652ba14d-55dd-e491-6de3-4ec6b5a5eb71/mza_3453099051185495509.png/600x600bb.jpg",
-    "title": "挑灯看剑",
-    "url": "https://feed.xyzfm.space/7xgkum9hflad"
    }
   ],
   "TYH Nation": [
@@ -368,12 +290,6 @@
     "url": "https://feeds.captivate.fm/purim-vibes/"
    },
    {
-    "author": "Dea tyh",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/00/56/3b/00563b92-122c-2c7b-e3c1-9be1a272dbb8/mza_5843933838557473233.jpg/600x600bb.jpg",
-    "title": "Semesta Bercanda",
-    "url": "https://anchor.fm/s/1c8dddc8/podcast/rss"
-   },
-   {
     "author": "TYH Nation",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/44/f6/7a/44f67a55-c3c2-be57-7188-a37dbda1d7e2/mza_16859464199830716138.jpg/600x600bb.jpg",
     "title": "Shovavim",
@@ -432,12 +348,6 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/a7/24/43/a724439e-c12f-f479-7c08-89f8869da620/mza_5472149156108027386.jpg/600x600bb.jpg",
     "title": "What is Jewish Music",
     "url": "https://anchor.fm/s/e7274c2c/podcast/rss"
-   },
-   {
-    "author": "TYH",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/08/8b/79/088b7925-1cdb-c0de-5d72-79ffcb90aa67/mza_9219266831708650047.jpg/600x600bb.jpg",
-    "title": "瑪麗恩街四號",
-    "url": "https://anchor.fm/s/367f0d88/podcast/rss"
    }
   ],
   "YU": [
