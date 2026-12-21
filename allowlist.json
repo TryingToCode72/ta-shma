@@ -1,5 +1,5 @@
 {
- "count": 1032,
+ "count": 1198,
  "shows": [
   {
    "author": "Project Likkutei Sichos",
@@ -50,6 +50,14 @@
    "url": "https://rss.jewishpodcasts.fm/rss/872"
   },
   {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/35/b7/0b/35b70ba0-c334-0420-fae6-5e3c019bfa7a/mza_16830432810630532242.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:4123",
+   "title": "Rabbi Uri Yehuda Greenspan - 1st Seder Bais Medrash",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/396"
+  },
+  {
    "author": "2 minutes of torah",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/71/c2/44/71c244e6-173b-afa3-ebb9-2120076a69dc/mza_15760118264891700063.png/600x600bb.jpg",
    "prevetted": true,
@@ -80,6 +88,14 @@
    "source": "24six:13363",
    "title": "4 Minute Hilchos Shabbos 2x A Week",
    "url": "https://feed.podbean.com/hilchoshshabbos4minute/feed.xml"
+  },
+  {
+   "author": "Mulberry Shteibel",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/33/ba/f6/33baf6b0-e47e-263c-5895-7fbd3f0d7ceb/mza_10310092355016395048.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:20005",
+   "title": "Bitachon with R' Odom Silverstein",
+   "url": "https://anchor.fm/s/112959698/podcast/rss"
   },
   {
    "author": "Shmuli Hecht",
@@ -154,6 +170,14 @@
    "url": "https://anchor.fm/s/532c21f0/podcast/rss"
   },
   {
+   "author": "The Path4life - Rav Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/83/a3/39/83a33980-82b9-ced5-7d32-c65d3311ebbd/mza_5446682746242820540.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:20287",
+   "title": "AleiShur4Life",
+   "url": "https://anchor.fm/s/112d139c8/podcast/rss"
+  },
+  {
    "author": "Rabbi Ya'akov Trump",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/12/4d/5a/124d5a1a-3c4d-6777-69f7-10f24bdb792e/mza_6995266354420640260.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -192,6 +216,14 @@
    "source": "24six:9999",
    "title": "Anti-Semitism With Rabbi Mendel Kaplan: Scrolling from Past to Present! Studied properly, Megillat Esther easily reads as com",
    "url": "https://feeds.castos.com/37m8p"
+  },
+  {
+   "author": "Rabbi Ari Klapper",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b5/e1/57/b5e1579d-0334-4d71-9497-8445c675a46d/mza_16224775164383701760.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:8987",
+   "title": "Shabbos Malkesa - Appreciate and Enjoy Shabbos",
+   "url": "https://anchor.fm/s/feb96e74/podcast/rss"
   },
   {
    "author": "Rabbi Yosef Viener",
@@ -290,6 +322,30 @@
    "url": "https://feeds.transistor.fm/australian-daily-tanya-with-r-yossi-paltiel"
   },
   {
+   "author": "Avodas Halev",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/7e/45/39/7e45392e-68eb-9960-35c1-3bd7511728b2/mza_11468742382543751070.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:12471",
+   "title": "Avodas HaLev",
+   "url": "https://feeds.captivate.fm/avodas-halev/"
+  },
+  {
+   "author": "Avos4Life",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/d0/74/9f/d0749f59-99c8-4bf2-8888-bd9fd228346a/mza_14753911380801837408.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3848",
+   "title": "Avos4Life",
+   "url": "https://anchor.fm/s/60152844/podcast/rss"
+  },
+  {
+   "author": "Rabbi Yaakov Rahimi",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/95/0a/f5/950af5ff-a3a6-5909-7392-e3adda29c043/mza_5131945626736529034.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:12770",
+   "title": "Classes from Rabbi Yaakov Rahimi",
+   "url": "https://feeds.acast.com/public/shows/63a98478471563001072ab9f"
+  },
+  {
    "author": "Benny Friedman",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/cc/7b/d8/cc7bd8b0-fa64-00c6-b412-f8b3ca7339de/mza_6411138362867271102.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -304,6 +360,22 @@
    "source": "24six:10009",
    "title": "Bamidbar/Numbers With Rabbi Mendel Kaplan",
    "url": "https://feeds.castos.com/j3k46"
+  },
+  {
+   "author": "הרב אליהו שוויכה",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/52/fe/13/52fe1374-324a-daff-040b-9730252b2649/mza_11163773472035782300.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:14254",
+   "title": "בבא מציעא - לימוד יומי",
+   "url": "https://feeds.captivate.fm/babametzia/"
+  },
+  {
+   "author": "The Path4Life- R' Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/5c/d0/e0/5cd0e0ce-e78e-61f2-95b0-e64143c0f1a1/mza_2829494531225299172.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3835",
+   "title": "Bayis4Life",
+   "url": "https://anchor.fm/s/424f7724/podcast/rss"
   },
   {
    "author": "Charlene and JoEllen",
@@ -354,6 +426,14 @@
    "url": "https://feed.podbean.com/BeshemHashemProductions/feed.xml"
   },
   {
+   "author": "Schechter Boston",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/dc/9b/c3/dc9bc342-51f3-2d93-2760-5d80bd89fb2d/mza_13269666938236226871.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22409",
+   "title": "Parsha Stories",
+   "url": "https://anchor.fm/s/69ea67e4/podcast/rss"
+  },
+  {
    "author": "Compelling Stories And Life's Lessons by Rabbi Nachum Meth",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ed/49/e5/ed49e518-2e66-8209-a11d-81d8cc5c7066/mza_10412264894935619858.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -392,14 +472,6 @@
    "source": "24six:19381",
    "title": "Bitachon Unplugged",
    "url": "https://anchor.fm/s/110822ad8/podcast/rss"
-  },
-  {
-   "author": "Mulberry Shteibel",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/33/ba/f6/33baf6b0-e47e-263c-5895-7fbd3f0d7ceb/mza_10310092355016395048.jpg/600x600bb.jpg",
-   "prevetted": true,
-   "source": "24six:19962",
-   "title": "Bitachon with R' Odom Silverstein",
-   "url": "https://anchor.fm/s/112959698/podcast/rss"
   },
   {
    "author": "The Path4Life - R' Nochum Malinowitz",
@@ -450,12 +522,28 @@
    "url": "https://feeds.captivate.fm/build-the-beis-hamikdash/"
   },
   {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/5d/bf/ca/5dbfcaf3-a1aa-bbfd-ab50-da31aca69afc/mza_5058175154202665956.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:8377",
+   "title": "BusinessHalacha4Life",
+   "url": "https://anchor.fm/s/dc8b2d38/podcast/rss"
+  },
+  {
    "author": "B'nai Yeshurun",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/91/8a/49/918a492c-0fd3-083b-6093-8dd33274a8e9/mza_12201693354835674030.jpg/600x600bb.jpg",
    "prevetted": true,
    "source": "24six:14629",
    "title": "CBYomi Your Shul, On The Go",
    "url": "https://feeds.captivate.fm/jewish-history-cbyomi/"
+  },
+  {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/d1/3b/e9/d13be94d-807d-f601-8e46-e878ff42917e/mza_3766312317320822364.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3830",
+   "title": "ChafetzChaim4Life",
+   "url": "https://anchor.fm/s/5ab8e9bc/podcast/rss"
   },
   {
    "author": "Rabbi Mendel Kaplan",
@@ -522,6 +610,14 @@
    "url": "https://anchor.fm/s/108f6b108/podcast/rss"
   },
   {
+   "author": "Chazaras HaDaf",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/46/c6/f4/46c6f4a6-94be-0030-059e-df8ee0cf92db/mza_2497946564633061573.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:8861",
+   "title": "Daf Yomi By Chazaras HaDaf",
+   "url": "https://anchor.fm/s/e03a7eac/podcast/rss"
+  },
+  {
    "author": "Rabbi Yerachmiel Garfield",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/15/7f/3e/157f3ed8-3e92-291c-bb43-706347ba3988/mza_9222720781179668550.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -562,12 +658,76 @@
    "url": "https://feed.podbean.com/Chovos/feed.xml"
   },
   {
+   "author": "Rabbi Morris Mizrachi",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/83/24/f2/8324f262-c195-27e6-3c55-f81a7cb5197f/mza_13429407673137465397.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22341",
+   "title": "Chovot Halevavot",
+   "url": "https://feeds.acast.com/public/shows/5e5efc845e2c40c81a336852"
+  },
+  {
    "author": "Sruly Bornstein",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/41/1f/58/411f58c1-f245-052f-b995-d0f1ef4bb551/mza_9437794599994394307.jpg/600x600bb.jpg",
    "prevetted": true,
-   "source": "24six:13639",
+   "source": "24six:15374",
    "title": "Chumash Shiur",
    "url": "https://anchor.fm/s/1036d2474/podcast/rss"
+  },
+  {
+   "author": "הרב אורי שרקי",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/dd/53/23/dd5323ce-8eeb-33f1-1a51-32810aac85cf/mza_16294813468076824477.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:13432",
+   "title": "ספר בראשית - הרב אורי שרקי",
+   "url": "https://anchor.fm/s/1052e6a84/podcast/rss"
+  },
+  {
+   "author": "ישיבת הר עציון",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/e1/5c/0c/e15c0cfd-fc7e-4fa9-cebf-7befa8badac5/mza_12873016345176886280.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:13433",
+   "title": "ספר שמות עם פרופסור יונתן גרוסמן",
+   "url": "http://rss.castbox.fm/everest/be6aafc8ca794b40800d05a610888eb6.xml"
+  },
+  {
+   "author": "הרב אורי שרקי",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/18/58/61/185861da-c227-97f6-2644-12326dce3ed8/mza_14763037812596833403.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:13434",
+   "title": "ספר ויקרא - הרב אורי שרקי",
+   "url": "https://anchor.fm/s/104caa904/podcast/rss"
+  },
+  {
+   "author": "הרב אורי שרקי",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/06/2a/d5/062ad505-725d-4b99-6ba9-6687c15544d4/mza_3901462404852087963.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:13435",
+   "title": "ספר במדבר - הרב אורי שרקי",
+   "url": "https://anchor.fm/s/104fb183c/podcast/rss"
+  },
+  {
+   "author": "דביר קבסה בנוסח מרוקאי",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/5f/58/d5/5f58d50d-e384-eadf-5860-cca37b179915/mza_16801679621245903653.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:13436",
+   "title": "ספר דברים",
+   "url": "https://anchor.fm/s/6491def8/podcast/rss"
+  },
+  {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/d9/58/40/d9584060-6618-82ea-72b1-63e7ee34294e/mza_12054902699102381777.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3833",
+   "title": "Chumash4life",
+   "url": "https://anchor.fm/s/3a46da2c/podcast/rss"
+  },
+  {
+   "author": "Rabbi Yosef Viener",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5d/36/8f/5d368f57-2b81-9463-749c-0c42204f0ea0/mza_12491235755643030130.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:15796",
+   "title": "Rabbi Yosef Viener — Contemporary Halacha & Hashkafa (5786)",
+   "url": "https://feeds.transistor.fm/ts-1"
   },
   {
    "author": "Clappy and Frank",
@@ -584,6 +744,14 @@
    "source": "24six:5902",
    "title": "Classes by Mordechai Dinerman",
    "url": "https://anchor.fm/s/8867b3c0/podcast/rss"
+  },
+  {
+   "author": "Rabbi Sholom Zirkind",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/a1/d0/72/a1d0728c-b88a-61fc-b500-1575080856dd/mza_13688839208467449864.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:5200",
+   "title": "Tut Altz - Classic Take",
+   "url": "https://feeds.transistor.fm/tut-altz-classic-take"
   },
   {
    "author": "R' Avi Slansky",
@@ -706,12 +874,92 @@
    "url": "https://rss.jewishpodcasts.fm:443/rss/253"
   },
   {
+   "author": "Daf Hayomi",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts62/v4/86/87/8b/86878b44-ea19-5799-99c9-65de92b93229/mza_5548640310761793467.png/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22446",
+   "title": "Daf Hayomi",
+   "url": "https://feeds.soundcloud.com/users/soundcloud:users:125174273/sounds.rss"
+  },
+  {
+   "author": "Yeshivat Har Etzion",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/05/a5/df/05a5df45-9950-0b12-95cd-5a32e050c199/mza_11457260505424960559.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22447",
+   "title": "דף יומי - בבא מציעא",
+   "url": "https://anchor.fm/s/f2f9df4c/podcast/rss"
+  },
+  {
+   "author": "ישיבת הר עציון",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/d4/97/da/d497da2f-a93e-1ba9-c237-551e8614e055/mza_8389562806193527165.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22438",
+   "title": "דף יומי- חגיגה",
+   "url": "http://rss.castbox.fm/everest/b17e8bd05c4744cfa26608b3f2431adf.xml"
+  },
+  {
+   "author": "ישיבת הר עציון",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/33/65/c4/3365c4e5-636e-6c39-5dd7-b67d345d1b5a/mza_13461106248716942228.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22444",
+   "title": "דף יומי – גיטין",
+   "url": "http://rss.castbox.fm/everest/5fc560f87de0481cb4ad3e92d2f41bf2.xml"
+  },
+  {
+   "author": "ישיבת הר עציון",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/8f/9f/61/8f9f610f-f321-bc49-99b0-730003df8d6a/mza_15182541231496696450.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22440",
+   "title": "דף יומי – כתובות",
+   "url": "http://rss.castbox.fm/everest/37d12bb6c6084f1a97c79ce8149ee396.xml"
+  },
+  {
+   "author": "yeshivat har etzion",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/d8/9d/b1/d89db166-5cb0-dfaf-21dd-dd53189b3faa/mza_10824029767428467058.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22445",
+   "title": "דף יומי – קידושין",
+   "url": "http://rss.castbox.fm/everest/a2e3cfa1418b43d198cd3b680c38dd51.xml"
+  },
+  {
    "author": "Rav Avraham Aharon",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f2/70/8c/f2708c19-a0aa-9118-1712-09b962e2253b/mza_9097911671165481928.jpg/600x600bb.jpg",
    "prevetted": true,
    "source": "24six:22450",
    "title": "דף היומי מסכת מכות",
    "url": "https://anchor.fm/s/1023d26f8/podcast/rss"
+  },
+  {
+   "author": "Yeshivat Har Etzion",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/68/b1/19/68b11955-32bb-45f5-3742-dde493d04ab8/mza_4059421438184229010.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22436",
+   "title": "דף יומי- מגילה",
+   "url": "https://anchor.fm/s/10247e174/podcast/rss"
+  },
+  {
+   "author": "ישיבת תקוע",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/c8/40/a4/c840a451-24fc-7907-a0d3-77257ef3bedb/mza_9863949994742683616.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22465",
+   "title": "משנה בקביעותא",
+   "url": "https://pinecast.com/feed/mishna"
+  },
+  {
+   "author": "ישיבת הר עציון",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/86/e5/79/86e579ab-4cdc-80c3-2620-9b6594c33418/mza_11219427159188191303.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22437",
+   "title": "דף יומי- מועד קטן",
+   "url": "http://rss.castbox.fm/everest/261dca3b4b6140a48eb1fbffc012eeb7.xml"
+  },
+  {
+   "author": "ישיבת הר עציון",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/da/d0/2a/dad02a2f-d2b4-444b-20f8-81e16f919d42/mza_4145584753453302110.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22434",
+   "title": "דף יומי- ראש השנה",
+   "url": "http://rss.castbox.fm/everest/f621ea20917a4ad0ac9755df214adc0d.xml"
   },
   {
    "author": "הרב אברהם אהרון",
@@ -722,12 +970,44 @@
    "url": "https://anchor.fm/s/1023cd360/podcast/rss"
   },
   {
+   "author": "ישיבת הר עציון",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/5d/dd/c3/5dddc33b-0cd1-6a34-5f97-956a28b2aa7a/mza_14546451275465323658.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22435",
+   "title": "דף יומי- תענית",
+   "url": "http://rss.castbox.fm/everest/327e8725dbd64a5fa241fc644c9b6e58.xml"
+  },
+  {
+   "author": "ישיבת הר עציון",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/32/64/b7/3264b7af-7af3-a0e1-df4f-ab75306b4941/mza_15887957910646756683.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22439",
+   "title": "דף יומי- יבמות",
+   "url": "http://rss.castbox.fm/everest/d7a89bd79be34bd2ae57d8ed372ae2da.xml"
+  },
+  {
    "author": "Shaul C. Greenwald",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/4b/18/c2/4b18c204-41c5-569c-ac89-309b26febc0b/mza_4327127659082447676.jpg/600x600bb.jpg",
    "prevetted": true,
    "source": "24six:15129",
    "title": "Daf with Shaul C. Greenwald",
    "url": "https://rss.buzzsprout.com/1353835.rss"
+  },
+  {
+   "author": "podcast@ou.org",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/a3/89/9c/a3899cbe-799e-ba0e-c62b-56b1676965c9/mza_6424028927521485236.png/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:10946",
+   "title": "Daf Yomi with Rabbi Lebowitz",
+   "url": "https://feeds.feedburner.com/outorah/dafyomilebowitz"
+  },
+  {
+   "author": "Let's Daf with Yoel Gold",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ff/7d/f6/ff7df6f1-6b45-680d-54a1-ecc0a4246ebe/mza_12953901384840132759.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:13736",
+   "title": "Let's Daf with Rabbi Yoel Gold",
+   "url": "https://anchor.fm/s/102e2f4ac/podcast/rss"
   },
   {
    "author": "Mercaz Daf Yomi",
@@ -786,12 +1066,44 @@
    "url": "http://feeds.feedburner.com/ElefantDY14"
   },
   {
-   "author": "podcast@ou.org",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/a3/89/9c/a3899cbe-799e-ba0e-c62b-56b1676965c9/mza_6424028927521485236.png/600x600bb.jpg",
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/0b/7a/4a/0b7a4af6-7517-ac91-0b92-8172e1734eea/mza_15157668072821900954.jpg/600x600bb.jpg",
    "prevetted": true,
-   "source": "24six:7566",
-   "title": "Daf Yomi with Rabbi Lebowitz",
-   "url": "https://feeds.feedburner.com/outorah/dafyomilebowitz"
+   "source": "24six:3828",
+   "title": "Daf4Life",
+   "url": "https://anchor.fm/s/12be3694/podcast/rss"
+  },
+  {
+   "author": "The Path4Life - Rav Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/1a/c6/67/1ac667b4-e034-c506-7ccd-13c3659068d7/mza_6898053177157584579.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:16895",
+   "title": "DafYomiBehalacha4Life",
+   "url": "https://anchor.fm/s/102d9ce7c/podcast/rss"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/c9/48/c7/c948c74c-2980-40e4-d49c-72086459e51c/mza_2018094647626267738.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:13923",
+   "title": "Daily Rambam",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/108"
+  },
+  {
+   "author": "Chabad.org: Yehoshua B. Gordon",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/f0/53/17/f053172e-77cf-54f5-bc44-d5c0c1d9cbf6/mza_5777839136266389078.png/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:14025",
+   "title": "Rambam 3 Chapters with Rabbi Gordon",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/21356"
+  },
+  {
+   "author": "Rabbi Zakheim",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/74/c2/8b/74c28b57-a8bf-3550-2fe1-9151753c9d20/mza_2471604597971976927.png/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:19816",
+   "title": "Daily Companion",
+   "url": "https://media.rss.com/daily-companion/feed.xml"
   },
   {
    "author": "Empire Shteibel",
@@ -832,6 +1144,14 @@
    "source": "24six:23129",
    "title": "Daily Sefer HaMitzvos",
    "url": "https://soulwords.org/category/sefer-hamitzvos/feed/"
+  },
+  {
+   "author": "Chabad.org: Manis Friedman",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/a6/db/32/a6db322d-3dad-fd0a-17f3-30666fd82ed2/mza_17085425377149815641.png/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:11549",
+   "title": "Daily Tanya",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya"
   },
   {
    "author": "Inside Chassidus Inc",
@@ -954,6 +1274,22 @@
    "url": "https://anchor.fm/s/fad97fb0/podcast/rss"
   },
   {
+   "author": "Emes of Torah",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/08/71/02/08710254-63d2-1be2-cae4-d7912996a40b/mza_9974841548998735942.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:10233",
+   "title": "Emes of Torah",
+   "url": "https://feeds.acast.com/public/shows/64ea44138a08440012b8f16a"
+  },
+  {
+   "author": "Path4Life - Rav Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/3e/ff/2c/3eff2c34-162a-e4ba-4037-99573bb4b607/mza_2869197885960817294.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22936",
+   "title": "Emes4Life",
+   "url": "https://anchor.fm/s/116f39280/podcast/rss"
+  },
+  {
    "author": "Shlomo Buxbaum",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/33/0f/56/330f5666-10d9-717f-f40d-b41e749a6a6b/mza_3522758838389435035.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -968,6 +1304,30 @@
    "source": "24six:897",
    "title": "Emunah at Work",
    "url": "https://feeds.captivate.fm/emunah-at-work/"
+  },
+  {
+   "author": "Rabbi Yaacov Marmor",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/bd/75/04/bd7504e9-4ce8-497f-e69b-ca97d63ffb19/mza_18278303017966207976.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:17410",
+   "title": "Emunah & Bitachon with Rabbi Marmor",
+   "url": "https://feeds.acast.com/public/shows/680bca3fcd7fb77354a2d399"
+  },
+  {
+   "author": "Reb Yirmi",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/3e/6e/a4/3e6ea464-5807-1dd3-d6fd-9facda915ae4/mza_17763966830733852068.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:6845",
+   "title": "Bilvavi Mishkan Evneh",
+   "url": "https://feeds.captivate.fm/bilvavi-mishkan-evneh/"
+  },
+  {
+   "author": "The Path4Life - R Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/fd/b4/ca/fdb4caa4-e8e3-626e-b39b-986ad082601d/mza_10049842735303372379.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22937",
+   "title": "EretzYisroel4Life",
+   "url": "https://anchor.fm/s/11a74a354/podcast/rss"
   },
   {
    "author": "Shimon Pransky",
@@ -1018,6 +1378,30 @@
    "url": "https://anchor.fm/s/e40046e8/podcast/rss"
   },
   {
+   "author": "Rabbi Mendel Kaplan",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/3e/19/ba/3e19baf1-c0fd-2d84-9ea7-f8c8a5a18ffd/mza_610822617170839539.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:9996",
+   "title": "Farbrengen & Stories With Rabbi Kaplan",
+   "url": "https://feeds.castos.com/zkpxd"
+  },
+  {
+   "author": "Rabbi YY Jacobson",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c8/f2/38/c8f23875-e01b-65f7-7c95-c51ab4817b63/mza_3258157333041569567.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:7038",
+   "title": "Chassidus Morning Class by Rabbi YY Jacobson",
+   "url": "https://portal.theyeshiva.net/api/itunes/podcasts/32"
+  },
+  {
+   "author": "Rabbi Aaron Lopiansky",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/67/71/7f/67717fd0-9088-4cba-8c7c-b6db0a40b410/mza_3701705810030754508.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3501",
+   "title": "Featured Shiurim",
+   "url": "https://shiurim.eshelpublications.com/category/podcasts/featured-shiurim-podcast/feed/podcast/"
+  },
+  {
    "author": "Harold (Chaim) Fruchter",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/5a/3b/58/5a3b5809-3266-abf7-f97a-93874728c462/mza_12780094429935751482.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -1040,6 +1424,14 @@
    "source": "24six:12769",
    "title": "From Our Rov",
    "url": "https://anchor.fm/s/18308eec/podcast/rss"
+  },
+  {
+   "author": "Rabbi Aryeh Lebowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/41/f1/9e/41f19ea9-21a9-29b9-1259-227f3b9170ec/mza_7224379144872237120.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:6501",
+   "title": "From The Rabbi's Desk",
+   "url": "https://feeds.redcircle.com/0d9672ff-49e2-4c7b-bee3-1954cba8a47e"
   },
   {
    "author": "Project Likkutei Sichos",
@@ -1074,12 +1466,28 @@
    "url": "https://feeds.castos.com/8rk38"
   },
   {
+   "author": "Rabbi Aaron Lopiansky",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/68/ab/2a/68ab2a93-123e-1351-eac0-b451aa17e2f4/mza_1995634094755696581.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3502",
+   "title": "Gedolei Torah",
+   "url": "https://shiurim.eshelpublications.com/category/podcasts/gedolei-torah-podcast/feed/podcast/"
+  },
+  {
    "author": "Shloime Balsam",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/12/f4/a2/12f4a248-4ffb-a25e-dcb5-a8908ad48656/mza_13130611860324455871.jpg/600x600bb.jpg",
    "prevetted": true,
    "source": "24six:5981",
    "title": "Gemara Give and Take - Shakla V'Tarya - Daf Yomi",
    "url": "https://feeds.redcircle.com/4a462216-9595-44ba-a05e-215e7a51a727"
+  },
+  {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/cc/54/f1/cc54f177-2e19-e411-20e3-93188d0dc0ce/mza_12698681533351168118.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3846",
+   "title": "Gemara4Life",
+   "url": "https://anchor.fm/s/6d5033dc/podcast/rss"
   },
   {
    "author": "KMH - K'hal Mevakshei Hashem",
@@ -1090,12 +1498,44 @@
    "url": "https://feeds.captivate.fm/geulah-in-real-life/"
   },
   {
+   "author": "The Path4Life - R Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/91/96/70/9196702c-f20b-3bd5-de9a-9baf7906086d/mza_233443327812986536.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:6313",
+   "title": "Geulah4Life",
+   "url": "https://anchor.fm/s/d993b820/podcast/rss"
+  },
+  {
+   "author": "Rabbi Mendel Kaplan",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a6/c2/0b/a6c20b56-0cbd-0d0c-01f2-f2ac679e43be/mza_10349473877030655571.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:10011",
+   "title": "Gimmel Tammuz",
+   "url": "https://feeds.castos.com/d2m19"
+  },
+  {
    "author": "Chaim Ekstein",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5c/27/a1/5c27a190-d131-65cf-9255-a2884ec2f225/mza_15971297214899222152.png/600x600bb.jpg",
    "prevetted": true,
    "source": "24six:20366",
    "title": "Git Gelt Business Podcast",
    "url": "https://feeds.libsyn.com/619630/rss"
+  },
+  {
+   "author": "TYH Nation",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/db/e8/5d/dbe85de2-8130-046a-ddb0-cb52f2e5a8e1/mza_10773130936308961340.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3939",
+   "title": "Grateful Warriors",
+   "url": "https://anchor.fm/s/dac64ce4/podcast/rss"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/26/68/33/26683304-dd9a-cfb6-3a7d-40b869303e86/mza_12496642532181652696.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:13493",
+   "title": "Great Jewish Podcast",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/352"
   },
   {
    "author": "Guevoha Cast",
@@ -1146,6 +1586,14 @@
    "url": "https://feed.podbean.com/podcast.headlinesbook.com/feed.xml"
   },
   {
+   "author": "Rabbi Yaakov Trump",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/b0/6a/61/b06a6164-9171-7a3b-21c9-106275368e14/mza_16084226519078910829.png/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:15368",
+   "title": "Halacha in a Year",
+   "url": "https://media.rss.com/halacha-in-a-year/feed.xml"
+  },
+  {
    "author": "Halacha Moment With R' Netanel Aminov",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/ae/2d/07/ae2d07f9-c0d0-749f-d035-0edfe8202024/mza_9170722141508425328.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -1160,6 +1608,22 @@
    "source": "24six:9341",
    "title": "Halachah Reid",
    "url": "https://anchor.fm/s/f809b480/podcast/rss"
+  },
+  {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/db/e0/79/dbe07949-999d-c155-db0e-995aa2232cf8/mza_12749453122946444101.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3838",
+   "title": "Halacha4life",
+   "url": "https://anchor.fm/s/353dbce4/podcast/rss"
+  },
+  {
+   "author": "Rabbi Menachem Weinberg",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/2b/06/7a/2b067af6-9610-712d-4bf3-7172853d61cc/mza_18264511745925552952.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:13857",
+   "title": "The Hashkafa Shiur Podcast",
+   "url": "https://feeds.fireside.fm/hashkafashiur/rss"
   },
   {
    "author": "Rabbi Yossi Paltiel",
@@ -1218,6 +1682,22 @@
    "url": "https://www.torahstream.org/Rabbi_Viener/Hilchos_Tzedaka_5776/rss.xml"
   },
   {
+   "author": "The Path4Life - R Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/94/2b/cb/942bcba0-de25-ea5e-a63a-82c9a8648094/mza_11109447702734843000.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:6320",
+   "title": "HilchosGeulah4Life",
+   "url": "https://anchor.fm/s/db4a85b8/podcast/rss"
+  },
+  {
+   "author": "Yechiel Goldhaber",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/f7/3c/2f/f73c2fcb-fd89-ee27-fd5a-8110702b21df/mza_12091852107083892284.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:5525",
+   "title": "היסטאריע מיט ר' יחיאל",
+   "url": "https://anchor.fm/s/cb5246b4/podcast/rss"
+  },
+  {
    "author": "JLE",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/a5/2c/d4/a52cd4a2-aaad-1fd0-8189-b89d179c5b4a/mza_1260784831931617950.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -1226,12 +1706,28 @@
    "url": "https://feed.podbean.com/rabbiaubreyhersh/feed.xml"
   },
   {
+   "author": "History4Life",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/12/60/76/126076c9-0fbc-594a-73a7-1d54d2684bb6/mza_9330270467479791684.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:6316",
+   "title": "History4Life",
+   "url": "https://anchor.fm/s/e470f17c/podcast/rss"
+  },
+  {
    "author": "Rabbi Shais Taub",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts123/v4/3f/fe/b2/3ffeb2ba-e64a-33aa-7351-90ce802a387d/mza_17059602905120362151.jpg/600x600bb.jpg",
    "prevetted": true,
    "source": "24six:23132",
    "title": "Holidays- SoulWords",
    "url": "https://soulwords.org/category/holidays/feed/"
+  },
+  {
+   "author": "A Chassidisher Derher",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/4c/5b/e3/4c5be38a-5b94-8cdf-039e-67b6d14c233b/mza_979433951644431248.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:6593",
+   "title": "Home Front",
+   "url": "https://anchor.fm/s/119e84f80/podcast/rss"
   },
   {
    "author": "Homesick for Lubavitch",
@@ -1256,6 +1752,14 @@
    "source": "24six:19701",
    "title": "Igros Moshe: Inside the Teshuvos",
    "url": "https://rss.buzzsprout.com/2621744.rss"
+  },
+  {
+   "author": "Impactful Tefillah (R' Eli Braun)",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/52/78/66/527866a6-4c5b-e727-3db7-9eb74aae6367/mza_18349743283672193379.png/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:21244",
+   "title": "Impactful Tefillah",
+   "url": "https://media.rss.com/impactful-tefillah/feed.xml"
   },
   {
    "author": "Tziri Preis",
@@ -1370,6 +1874,14 @@
    "url": "https://feeds.transistor.fm/jewish-history-with-rabbi-nachum-meth"
   },
   {
+   "author": "Breslov Torah",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/64/e4/af/64e4afc9-b9d6-a80d-7aea-c6e550318f62/mza_810816625245025338.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:6506",
+   "title": "Jewish History",
+   "url": "https://feeds.redcircle.com/d62c7e98-cd6d-4e26-ab0c-fd7903010779"
+  },
+  {
    "author": "Rabbi Eli Simpson",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/61/1a/e2/611ae289-83fe-6bd6-2714-d23f55ab26ab/mza_15862233759330623007.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -1418,12 +1930,28 @@
    "url": "https://feeds.transistor.fm/jewish-living-with-burnham"
   },
   {
+   "author": "Jewish Meditation",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c4/8a/da/c48adaf0-acbe-9984-e209-0b48c8dad732/mza_474984227065360907.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:7829",
+   "title": "The Jewish Meditation Podcast",
+   "url": "https://anchor.fm/s/10ad3079c/podcast/rss"
+  },
+  {
    "author": "Aryeh Fingerer",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/60/97/1e/60971ec1-19a9-2243-f251-0faacd257fc5/mza_3488846571899117124.jpg/600x600bb.jpg",
    "prevetted": true,
    "source": "24six:3612",
    "title": "Jewish and Joyful",
    "url": "https://anchor.fm/s/6afa9668/podcast/rss"
+  },
+  {
+   "author": "Rabbi Dr Dovid Gottlieb",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/22/a1/e4/22a1e480-4cf5-57e5-6ad9-18362bb4ded4/mza_18113858669293461222.png/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3238",
+   "title": "Jewish Philosophy with Rabbi Dr. Dovid Gottlieb",
+   "url": "https://rss.libsyn.com/shows/325823/destinations/2650820.xml"
   },
   {
    "author": "Rabbi Justin Treger",
@@ -1456,6 +1984,14 @@
    "source": "24six:2801",
    "title": "JM in the AM with Nachum Segal",
    "url": "https://podcast.zenomedia.com/api/public/podcasts/4f790ba4-ca24-4219-8d9f-b33e360a96b7/rss"
+  },
+  {
+   "author": "The Menatzchim",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/3d/be/90/3dbe9058-9696-9d59-6a82-7354e082ac50/mza_2949517119579554429.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:12470",
+   "title": "Join The Discussion",
+   "url": "https://anchor.fm/s/f0342510/podcast/rss"
   },
   {
    "author": "Rabbi Aaron Lopiansky",
@@ -1504,6 +2040,14 @@
    "source": "24six:17398",
    "title": "The Kedusha of Shabbat",
    "url": "https://anchor.fm/s/10af93f34/podcast/rss"
+  },
+  {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/a8/7a/ed/a87aed30-d058-ca73-7eb8-0215ee0e94dc/mza_3922400179329105172.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3851",
+   "title": "Kedushah4life",
+   "url": "https://anchor.fm/s/68b7f260/podcast/rss"
   },
   {
    "author": "KMH - Khal Mevakshei Hashem",
@@ -1592,6 +2136,14 @@
    "source": "24six:9995",
    "title": "Lagbomer with Rabbi Mendel Kaplan",
    "url": "https://feeds.castos.com/157md"
+  },
+  {
+   "author": "Yoav Fenigstein יואב פניגשטיין",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/e9/f2/2d/e9f22d9b-5fea-9c2b-0190-a7312c41528b/mza_6633935868263921701.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:12245",
+   "title": "קריאת התורה: פרשת השבוע וטעמי המקרא | Torah Reading - Yoav Fenigstein",
+   "url": "https://anchor.fm/s/a9d20024/podcast/rss"
   },
   {
    "author": "Sruly Bornstein",
@@ -1770,6 +2322,14 @@
    "url": "https://feeds.captivate.fm/likutey-moharan/"
   },
   {
+   "author": "Living Chassidus",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts114/v4/24/ca/3a/24ca3ac5-b9f5-fce8-7a9a-c165df8c4169/mza_10708469479917611070.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:20640",
+   "title": "The Living Chassidus Podcast",
+   "url": "https://anchor.fm/s/4544e25c/podcast/rss"
+  },
+  {
    "author": "Rabbi Efrem Goldberg",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/1f/5b/4f/1f5b4fcf-7d8c-6e60-66a3-0b504df4ffb3/mza_1492138140649091639.jpeg/600x600bb.jpg",
    "prevetted": true,
@@ -1794,6 +2354,14 @@
    "url": "https://anchor.fm/s/11b82fac/podcast/rss"
   },
   {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/8e/7a/15/8e7a15a4-ed59-c52f-ce9c-a46b12b0978f/mza_16316270020069038337.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3847",
+   "title": "Luminaries4life",
+   "url": "https://anchor.fm/s/684c3070/podcast/rss"
+  },
+  {
    "author": "Rabbi Mendel Kaplan",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ab/25/c2/ab25c2aa-e058-c457-7c3c-37998989bd42/mza_597742543165125929.jpeg/600x600bb.jpg",
    "prevetted": true,
@@ -1808,6 +2376,22 @@
    "source": "24six:19821",
    "title": "Maamorim of our Rabbei'im",
    "url": "https://anchor.fm/s/d8cccf08/podcast/rss"
+  },
+  {
+   "author": "Rav Shlomo Katz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/cf/2f/df/cf2fdf35-8818-1f37-3512-dd6c8582dd76/mza_1599456228153449743.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:20135",
+   "title": "Bnei Machshava Tova",
+   "url": "https://feeds.transistor.fm/bnei-machshava-tova"
+  },
+  {
+   "author": "Rabbi Matt Schneeweiss",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/25/9d/d6/259dd67b-1c18-5445-3374-3086d0d6ab58/mza_4040683026957219909.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:11169",
+   "title": "Machshavah Lab",
+   "url": "https://rss.buzzsprout.com/1576750.rss"
   },
   {
    "author": "JewishPodcasts.fm",
@@ -1832,6 +2416,14 @@
    "source": "24six:10127",
    "title": "Masters Of Emergency",
    "url": "https://feeds.captivate.fm/masters-of-emergency/"
+  },
+  {
+   "author": "Yeshivas Ner Yisroel",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/47/39/e3/4739e349-45a5-738d-684d-a4581c4367a8/mza_8491882047873618655.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22564",
+   "title": "The Weekly Parsha Shiur",
+   "url": "https://anchor.fm/s/ce0c84b4/podcast/rss"
   },
   {
    "author": "Yaakov Meltzer",
@@ -1866,12 +2458,36 @@
    "url": "https://anchor.fm/s/7064196c/podcast/rss"
   },
   {
+   "author": "Medrash4Life",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/33/a1/94/33a19482-77a5-bd53-96e1-81afdffc4106/mza_9181361010855274634.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3841",
+   "title": "Medrash4Life",
+   "url": "https://anchor.fm/s/5c20b71c/podcast/rss"
+  },
+  {
    "author": "Shloime Balsam",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/58/5d/9c/585d9c0f-f668-ea36-7c79-83b393c9b162/mza_687141913339370926.jpg/600x600bb.jpg",
    "prevetted": true,
    "source": "24six:5811",
    "title": "Meet Your Gedolim",
    "url": "https://feeds.redcircle.com/fcc68aac-b165-4605-b1c9-b22c59d62765"
+  },
+  {
+   "author": "Rabbi Yossi Michalowicz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/94/a2/f1/94a2f172-3e2f-1093-f7fa-bae5597cb31a/mza_13489161068531230780.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:11816",
+   "title": "Megilas Esther & the Haggadah based on the Mechir Yayin Commentary",
+   "url": "https://feeds.transistor.fm/megilas-esther-based-on-the-mechir-yayin-commentary"
+  },
+  {
+   "author": "ישיבת אורות שאול",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b0/23/71/b02371fe-1f0b-1802-6bfe-aaf975e3e6fb/mza_14943540229433255492.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:10944",
+   "title": "מגילת אסתר מדברת אלינו | הרב תמיר גרנות והרב איתמר אלדר",
+   "url": "https://anchor.fm/s/10ef6ea14/podcast/rss"
   },
   {
    "author": "Rabbi Mendel Kaplan",
@@ -1883,11 +2499,27 @@
   },
   {
    "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e7/5b/a0/e75ba0f8-3c0a-3b94-188d-974ac16851e7/mza_18004563071116641495.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:14490",
+   "title": "Mental Health Decoded in Yiddish",
+   "url": "https://rss.jewishpodcasts.fm/rss/826"
+  },
+  {
+   "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b5/6f/0d/b56f0de4-2366-618b-45c4-f95c293b61b6/mza_14748759980130868956.jpg/600x600bb.jpg",
    "prevetted": true,
    "source": "24six:9673",
    "title": "Mental Health Decoded with Mordechai",
    "url": "https://rss.jewishpodcasts.fm/rss/825"
+  },
+  {
+   "author": "Rabbi Yitzchok Berkowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/57/3e/ed/573eed08-a2d9-c27f-7e0b-63129efc4d16/mza_17553711767976560251.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:7357",
+   "title": "Mental Health Uncensored With Rav Yitzchak Berkovits",
+   "url": "https://feeds.redcircle.com/d14367cf-4b86-43fe-987b-a6606aeb3e26"
   },
   {
    "author": "Rabbi Ari Klapper, Real Judaism, Eli Podcast Productions",
@@ -1914,6 +2546,14 @@
    "url": "https://feeds.captivate.fm/middos-for-real/"
   },
   {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/e6/7d/24/e67d2419-ef78-c866-2353-72aea9275866/mza_6633319553262253210.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:6312",
+   "title": "Midos4Life",
+   "url": "https://anchor.fm/s/e7989f1c/podcast/rss"
+  },
+  {
    "author": "Mikvah.org",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/48/48/3c/48483c50-c35b-e1a3-5c3c-f389f21abd72/mza_4774734235645086464.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -1928,6 +2568,14 @@
    "source": "24six:7192",
    "title": "Mind Your Business With Yitzchok Saftlas",
    "url": "https://audioboom.com/channels/5064416.rss"
+  },
+  {
+   "author": "Mishlai4Life",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/34/0b/51/340b51e1-00a4-2b33-e7cd-813ce1090f4b/mza_6077338350925230060.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:8372",
+   "title": "Mishlai4life",
+   "url": "https://anchor.fm/s/ed281cc8/podcast/rss"
   },
   {
    "author": "JewishPodcasts.fm",
@@ -1954,6 +2602,14 @@
    "url": "https://feed.podbean.com/rabbifishman/feed.xml"
   },
   {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/00/68/e5/0068e534-9122-abee-d4a2-b44c1ad24e8d/mza_16861371365348785682.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3839",
+   "title": "Mishnah4Life",
+   "url": "https://anchor.fm/s/3d7d0784/podcast/rss"
+  },
+  {
    "author": "Mishnasi",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/fe/5c/6e/fe5c6e7a-2c3b-ee28-a84e-2d674370412c/mza_12787075974487661306.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -1976,6 +2632,14 @@
    "source": "24six:22950",
    "title": "Mishnasi: Shabbos",
    "url": "https://feeds.transistor.fm/maseches-shabbos"
+  },
+  {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/e0/ee/f7/e0eef7d8-dbcf-9425-586e-f679357bd0fa/mza_15527367262286925040.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3849",
+   "title": "Mitzvah4life",
+   "url": "https://anchor.fm/s/70ca84f4/podcast/rss"
   },
   {
    "author": "KMH - Khal Mevakshei Hashem",
@@ -2018,6 +2682,14 @@
    "url": "https://media.rss.com/moral-dilemmas-other-jewish-stories/feed.xml"
   },
   {
+   "author": "Rabbi Aaron Lopiansky",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/c9/6c/3e/c96c3eae-5e41-b330-4016-98b70431a479/mza_3316084608002069563.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3505",
+   "title": "Moreh Nevuchim",
+   "url": "https://shiurim.eshelpublications.com/category/podcasts/moreh-nevuchim-podcast/feed/podcast/"
+  },
+  {
    "author": "Aaron Benedict",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/80/65/e3/8065e335-83e3-4eb1-8f87-fdcfe018f1a3/mza_13299839406300129301.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -2056,6 +2728,14 @@
    "source": "24six:5785",
    "title": "Nach Yomi",
    "url": "https://media.rss.com/nachyomi/feed.xml"
+  },
+  {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/58/57/f3/5857f3c6-9827-1ed8-0936-2fe1d119b08d/mza_7980334426586687846.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3836",
+   "title": "Nach4life",
+   "url": "https://anchor.fm/s/359549c8/podcast/rss"
   },
   {
    "author": "Rabbi Yosef Viener",
@@ -2106,6 +2786,14 @@
    "url": "https://www.torahstream.org/Rabbi_Viener/Navi_Monsey_5783/rss.xml"
   },
   {
+   "author": "Rabbi Aaron Lopiansky",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e8/96/19/e89619a5-642c-daf0-1af5-8edc2e2bbce2/mza_10012749456059860686.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:14739",
+   "title": "Nefesh HaChaim",
+   "url": "https://shiurim.eshelpublications.com/category/podcasts/nefesh-hachaim-podcast/feed/podcast/"
+  },
+  {
    "author": "KMH - Khal Mevakshei Hashem",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/10/dc/3e/10dc3e03-ecdb-3bc0-52bb-ba586cd76ef7/mza_13609367046668927639.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -2120,6 +2808,14 @@
    "source": "24six:17376",
    "title": "Nesivos Olam of the Maharal with Rabbi Aryeh Shulman",
    "url": "https://pinecast.com/feed/nesivos-olam-with-rabbi-aryeh-"
+  },
+  {
+   "author": "Ahavat Torah",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/5b/34/7b/5b347b97-6e35-8ace-4192-12309289c663/mza_10430179688341783218.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:11279",
+   "title": "Nesivos Shalom on the Parsha",
+   "url": "https://feeds.captivate.fm/nesivos-shalom-on-the/"
   },
   {
    "author": "Reb Yirmi",
@@ -2154,12 +2850,36 @@
    "url": "https://feeds.captivate.fm/niggun-chabura/"
   },
   {
+   "author": "Nitzotzos",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/2d/1b/09/2d1b09d8-db44-294c-a84e-72228165f64c/mza_12547672875831157220.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:11085",
+   "title": "Nitzotzos: Inspiration to Keep Your Spark Alive with Rav Mordechai Burg",
+   "url": "https://anchor.fm/s/7a95b6c/podcast/rss"
+  },
+  {
    "author": "Michael Greenfield, Abraham (Ushy) Schwartz",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/d7/c5/0e/d7c50ef4-81e3-45b8-15f6-44ede09cdb13/mza_16073655240208624679.jpg/600x600bb.jpg",
    "prevetted": true,
    "source": "24six:20139",
    "title": "None of Your Business Podcast",
    "url": "https://anchor.fm/s/111befa5c/podcast/rss"
+  },
+  {
+   "author": "The Path4Life - R Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/90/9e/d5/909ed5c8-6373-879f-698b-e705a09b9ee7/mza_17720726779943722513.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:4098",
+   "title": "OhrHachaim4Life",
+   "url": "https://anchor.fm/s/d70e1bf4/podcast/rss"
+  },
+  {
+   "author": "The Path4life - R Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/62/6a/3c/626a3c1c-e4a0-5040-4dbe-245c1ab6c0d6/mza_15228921277954354327.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3843",
+   "title": "OlamHaba4Life",
+   "url": "https://anchor.fm/s/aaa7e338/podcast/rss"
   },
   {
    "author": "Gershy Schwarcz",
@@ -2176,6 +2896,14 @@
    "source": "24six:22273",
    "title": "On Edge News (English)",
    "url": "https://onedge.news/feed/podcast-daily-en.xml"
+  },
+  {
+   "author": "The Path4life - R Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/08/70/13/08701324-e828-7b93-04c2-c7005a9ff504/mza_3182822079014977630.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22319",
+   "title": "Oraysa4Life",
+   "url": "https://anchor.fm/s/1197f8360/podcast/rss"
   },
   {
    "author": "Inside Chassidus",
@@ -2242,6 +2970,14 @@
    "url": "https://feeds.transistor.fm/parsha-review-podcast-rabbi-aryeh-wolbe"
   },
   {
+   "author": "Rabbi Aaron Lopiansky",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/bf/69/4d/bf694de5-386b-999c-1365-771c02a9d9db/mza_11092748794050577075.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:14742",
+   "title": "Parsha Shiur",
+   "url": "https://shiurim.eshelpublications.com/category/podcasts/parsha-shiur-podcast/feed/podcast/"
+  },
+  {
    "author": "KMH - Khal Mevakshei Hashem",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/e1/0e/5b/e10e5b6b-9e15-cc2a-3e60-a4659f6d83f2/mza_5733920451587819503.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -2258,12 +2994,28 @@
    "url": "https://rss.jewishpodcasts.fm/rss/937"
   },
   {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/29/6d/cb/296dcb37-a1a4-70e5-159f-09dd6f61d5f4/mza_17840146060757261618.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:20008",
+   "title": "Rabbi Odom Silverstein Podcast",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/435"
+  },
+  {
    "author": "Rabbi Shais Taub",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/14/91/59/14915941-9a57-3d2e-180c-fea418e73173/mza_13196436119308684521.jpg/600x600bb.jpg",
    "prevetted": true,
    "source": "24six:23133",
    "title": "Parsha- SoulWords",
    "url": "https://soulwords.org/category/parsha/feed/"
+  },
+  {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/82/36/31/82363169-a6b3-4263-f5e3-5fc5e26663a1/mza_18232791983805931986.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3831",
+   "title": "Parsha4Life",
+   "url": "https://anchor.fm/s/12c8d61c/podcast/rss"
   },
   {
    "author": "Rabbi Aryeh Shulman",
@@ -2298,6 +3050,14 @@
    "url": "https://anchor.fm/s/1151ae760/podcast/rss"
   },
   {
+   "author": "Rabbi Aaron Lopiansky",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/1d/90/be/1d90bee1-7d1d-78ec-a3a2-b7948fc6876d/mza_18125779650149432894.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3509",
+   "title": "Perek Chelek",
+   "url": "https://shiurim.eshelpublications.com/category/podcasts/perek-chelek-podcast/feed/podcast/"
+  },
+  {
    "author": "Pirkei Avos (BUILT BY AVOS) (Ohr Shlomo Yeshiva High School)",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a0/6b/5f/a06b5f3e-24a2-d533-e1e2-d35994d7b7ed/mza_8500943828466953504.png/600x600bb.jpg",
    "prevetted": true,
@@ -2322,12 +3082,36 @@
    "url": "https://feeds.transistor.fm/prayer-podcast"
   },
   {
+   "author": "Prism of Torah",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a0/77/5e/a0775eaf-ca08-a5f3-cc9f-8ea5f0370a5b/mza_14184397988493434566.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:10232",
+   "title": "Prism of Torah",
+   "url": "https://anchor.fm/s/815ca16c/podcast/rss"
+  },
+  {
    "author": "Rabbi Mendel Kaplan",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/6e/b1/e4/6eb1e453-9826-4d54-23bb-716555a2b166/mza_18384741947077248162.jpeg/600x600bb.jpg",
    "prevetted": true,
    "source": "24six:10004",
    "title": "Psalms(Tehillim) 119 With Rabbi Mendel Kaplan",
    "url": "https://feeds.castos.com/5o3v3"
+  },
+  {
+   "author": "The Rav Moshe Weinberger Library",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/fc/00/a0/fc00a047-d7db-d545-2eb0-ac073ae1bf08/mza_4508875436844699651.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:15813",
+   "title": "Purim Shiurim",
+   "url": "https://feeds.captivate.fm/rmw-purim-shiurim/"
+  },
+  {
+   "author": "Rabbi Mendel Kaplan",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/fd/5d/27/fd5d27d3-658d-7548-02a9-9bb65778da7a/mza_15531474496523530765.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:9987",
+   "title": "Purim With Rabbi Kaplan",
+   "url": "https://feeds.castos.com/244rj"
   },
   {
    "author": "Ari Feferkorn and Shauli Krautwirt",
@@ -2338,12 +3122,28 @@
    "url": "https://anchor.fm/s/fb1e714c/podcast/rss"
   },
   {
+   "author": "Rabbi Dr Yitzchak Breitowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/f9/f5/b5/f9f5b5c9-83ae-7f45-725d-6efd552bad0e/mza_14209714103419236780.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3237",
+   "title": "The Q & A with Rabbi Breitowitz Podcast",
+   "url": "https://rss.libsyn.com/shows/200396/destinations/1426997.xml"
+  },
+  {
    "author": "Inside Chassidus",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/c3/7c/d7/c37cd785-66aa-54aa-9a91-bbd0cf996b87/mza_7212171070862192740.jpg/600x600bb.jpg",
    "prevetted": true,
    "source": "24six:21507",
    "title": "Questions and Answers with Rabbi Paltiel",
    "url": "https://feeds.transistor.fm/questions-and-answers-with-rabbi-paltiel"
+  },
+  {
+   "author": "The Path4Life - R Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/8b/a3/ef/8ba3efbd-7a9b-f875-6de4-eafa59bad9c9/mza_9423957694604828862.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3850",
+   "title": "Questions4Life",
+   "url": "https://anchor.fm/s/d4370080/podcast/rss"
   },
   {
    "author": "Moshe Wolman",
@@ -2376,6 +3176,14 @@
    "source": "24six:14150",
    "title": "Rab Mike Bengio",
    "url": "https://anchor.fm/s/47ab70ec/podcast/rss"
+  },
+  {
+   "author": "Shas\n    Illuminated Rabbi Aharon Sorscher",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts62/v4/8f/d4/c9/8fd4c9cf-6f3e-a759-9ac1-0f07dcc389db/mza_8840938093095787417.png/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:13833",
+   "title": "Rabbi Aharon Sorscher Shas         Illuminated",
+   "url": "http://feeds.feedburner.com/ShasIlluminated-RabbiAharonSorscher?format=xml"
   },
   {
    "author": "TORCH",
@@ -2416,6 +3224,22 @@
    "source": "24six:4005",
    "title": "Rabbi Dr. Eliezer Brodt",
    "url": "https://feeds.feedburner.com/outorah/rabbibrodt"
+  },
+  {
+   "author": "Rabbi Elysha Sandler",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/dc/62/79/dc627907-6201-c832-bc9f-b83228122ad9/mza_12909310143245274964.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:6503",
+   "title": "Rabbi Elysha Sandler",
+   "url": "https://feeds.redcircle.com/db95200c-31e2-4cc0-ae38-fa8e84680a3b"
+  },
+  {
+   "author": "Rabbi Yoni Fischer Shiurim",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ea/f4/7d/eaf47d60-8890-6bde-9f72-ef0f4480f13f/mza_5633414508692744046.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:8416",
+   "title": "Rabbi Yoni Fischer Shiurim - Fischer’s Yeshiva",
+   "url": "https://feeds.castos.com/5rzw"
   },
   {
    "author": "Rabbi Itzjak Sajua Mizraji",
@@ -2466,12 +3290,44 @@
    "url": "https://anchor.fm/s/12542ce0/podcast/rss"
   },
   {
+   "author": "Shor Yoshuv",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/fe/4d/41/fe4d417e-0282-095a-050a-c871329fd61b/mza_6399001212567204640.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:6502",
+   "title": "Rabbi Shlomo Freifeld",
+   "url": "https://feeds.redcircle.com/f64e5c14-fec5-4b13-98c7-35aae6e9d2fb"
+  },
+  {
    "author": "Rabbi Shlomo Hoffman",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/23/68/c1/2368c1fb-4847-e765-a72b-67888d9df7c4/mza_5003085068444546644.jpg/600x600bb.jpg",
    "prevetted": true,
    "source": "24six:21620",
    "title": "Rabbi Shlomo Hoffman",
    "url": "https://anchor.fm/s/10f4e1a64/podcast/rss"
+  },
+  {
+   "author": "Kehillah Kedosha",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/4d/72/65/4d7265eb-c98d-a238-0813-3701a0817f19/mza_7133175922512598219.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:6505",
+   "title": "HaRav Shmuel Zucker",
+   "url": "https://feeds.redcircle.com/fc88d160-930c-428c-b2e8-29b8d5e32a09"
+  },
+  {
+   "author": "Rabbi Jonah Steinmetz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e5/40/89/e5408926-c851-e519-254f-647793f141a9/mza_4169806607359901370.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:16060",
+   "title": "Emes L'Yaakov on the Parsha",
+   "url": "https://anchor.fm/s/109c7270c/podcast/rss"
+  },
+  {
+   "author": "Rabbi Yisroel Reisman",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/10/c6/1c/10c61cac-c3cc-f478-bbf9-9ff1b476b223/mza_15352578239303358127.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:6508",
+   "title": "HaRav Yisroel Reisman",
+   "url": "https://feeds.redcircle.com/647b8862-bec8-4886-a04e-f180221caba8"
   },
   {
    "author": "Yitzchak Sakhai",
@@ -2546,6 +3402,14 @@
    "url": "https://feeds.captivate.fm/ab0a7f74-b4e3-4f35-85e0/"
   },
   {
+   "author": "The Path4life - R' Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/d1/30/fb/d130fbc1-c0ee-8dc4-9dc3-7beea0499efb/mza_5267998189484792507.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3837",
+   "title": "Rambam4Life",
+   "url": "https://anchor.fm/s/35938ffc/podcast/rss"
+  },
+  {
    "author": "Yeshivat Kerem B'Yavneh",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/2e/09/17/2e0917c6-3178-8585-caf0-fdec29016a4d/mza_10027644188376460518.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -2570,6 +3434,14 @@
    "url": "https://rss.libsyn.com/shows/252176/destinations/1904054.xml"
   },
   {
+   "author": "Reb Leibish Hundert",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/56/ec/b2/56ecb2b9-1ac1-d747-74e3-7a935244b0ed/mza_9229119872271614175.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22830",
+   "title": "Reb Leibish Hundert Weekly",
+   "url": "https://anchor.fm/s/50cd86ec/podcast/rss"
+  },
+  {
    "author": "Aish Kodesh",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/2b/05/79/2b057980-c5a0-6932-201b-11054b3a9d01/mza_3741170789030480878.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -2592,6 +3464,14 @@
    "source": "24six:7722",
    "title": "Rav Yisroel Brog",
    "url": "https://rss.jewishpodcasts.fm:443/rss/663"
+  },
+  {
+   "author": "The Path4life - R Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/28/d5/2e/28d52ee6-bc39-2535-a854-ddc378874cb7/mza_11688470885265455871.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:6319",
+   "title": "RavAvigdorMiller4Life",
+   "url": "https://anchor.fm/s/e2d2408c/podcast/rss"
   },
   {
    "author": "Atara Bienenfeld",
@@ -2626,6 +3506,14 @@
    "url": "https://rss.jewishpodcasts.fm:443/rss/410"
   },
   {
+   "author": "The Path4Life",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/87/57/15/875715bb-062e-34e3-619d-fb8d4cc40cd3/mza_1901360643436493723.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:8370",
+   "title": "Romimus4Life",
+   "url": "https://anchor.fm/s/db4d63b4/podcast/rss"
+  },
+  {
    "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/72/68/37/7268372b-d045-0ac9-6521-561bc0648617/mza_1840035169875377917.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -2650,6 +3538,14 @@
    "url": "https://feeds.captivate.fm/sefer-hamitzvos/"
   },
   {
+   "author": "Rabbi Shaul Chamoula",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/bf/03/3b/bf033b90-1236-0a0e-f1e4-b12596a00019/mza_9565917109375528702.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:8755",
+   "title": "Sefer Yehoshua",
+   "url": "https://anchor.fm/s/105d22a0c/podcast/rss"
+  },
+  {
    "author": "Nachi Weinstein",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/cd/76/0c/cd760c9f-10f3-5de4-57c5-e7bbf38c169f/mza_15014872687176861693.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -2669,9 +3565,17 @@
    "author": "Rabbi Aryeh Shulman",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/08/7e/02/087e02b5-68bb-0519-8640-b70fb57b6dfa/mza_10973943103728834110.jpg/600x600bb.jpg",
    "prevetted": true,
-   "source": "24six:17378",
+   "source": "24six:15820",
    "title": "Selected Topics with Rabbi Aryeh Shulman",
    "url": "https://pinecast.com/feed/selected-topics"
+  },
+  {
+   "author": "Rabbi Mendel Yusewitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/b9/31/3c/b9313c89-77b2-78fe-104d-0d0811c36684/mza_1184929402584140059.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:13717",
+   "title": "Monthly Shaar Habitachon",
+   "url": "https://anchor.fm/s/611416c4/podcast/rss"
   },
   {
    "author": "Rabbi Shais Taub",
@@ -2714,12 +3618,36 @@
    "url": "https://anchor.fm/s/dc81b62c/podcast/rss"
   },
   {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/19/33/e3/1933e3aa-10c0-e7a8-e4d0-8d6ddff12f27/mza_11699599684638415160.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3832",
+   "title": "Shabbos4Life",
+   "url": "https://anchor.fm/s/367d4354/podcast/rss"
+  },
+  {
    "author": "Rabbi Ari Klapper, Real Judaism, Eli Podcast Productions",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/da/07/75/da07750d-b321-994a-d24c-9ed8996e12d6/mza_14112519854761041862.jpg/600x600bb.jpg",
    "prevetted": true,
    "source": "24six:8984",
    "title": "Shalom Bayis for Men",
    "url": "https://anchor.fm/s/feb97a90/podcast/rss"
+  },
+  {
+   "author": "Ari Goldwag",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/ee/ab/5f/eeab5fe8-9c3c-4607-0773-63c33e07e083/mza_1129121504748255333.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:4082",
+   "title": "Sharei Bitachon with Ari Goldwag",
+   "url": "http://www.puresoulband.com/podcast/SB2.rss"
+  },
+  {
+   "author": "Rabbi Mendel Kaplan",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/61/dc/43/61dc4350-6606-4976-e48a-2bbf2c643603/mza_13384400715357067208.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:9993",
+   "title": "Shavous with Rabbi Kaplan",
+   "url": "https://feeds.castos.com/qov50"
   },
   {
    "author": "Rabbi Zev Cohen",
@@ -2826,6 +3754,14 @@
    "url": "https://anchor.fm/s/ae9ef184/podcast/rss"
   },
   {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/c8/9b/69/c89b6971-f57d-8c64-3b44-d462bca68fce/mza_17868127870877682339.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3840",
+   "title": "ShulchanAruch4Life",
+   "url": "https://anchor.fm/s/5dca71d4/podcast/rss"
+  },
+  {
    "author": "Project Likkutei Sichos",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/e6/c2/1d/e6c21de3-44ef-e898-ad46-93d152989327/mza_12841613624934110585.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -2856,6 +3792,14 @@
    "source": "24six:11979",
    "title": "Sicha Podcast",
    "url": "https://feeds.captivate.fm/podcast-msy/"
+  },
+  {
+   "author": "Reb Yirmi",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ff/2a/68/ff2a686d-97ac-a84f-9132-28728ffee46b/mza_5715384496311715302.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:6851",
+   "title": "Likutei Moharan & Sichos HaRan  Rebbe Nachman",
+   "url": "https://feeds.captivate.fm/likutei-moharan-rebbe/"
   },
   {
    "author": "Yaakov Klein",
@@ -3002,6 +3946,22 @@
    "url": "https://anchor.fm/s/903ac74/podcast/rss"
   },
   {
+   "author": "The Path4Life - R Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/f5/9a/85/f59a8540-81c7-a950-7a26-68dcd68116d6/mza_14995340938206279872.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3842",
+   "title": "Stories4life",
+   "url": "https://anchor.fm/s/8cde1b9c/podcast/rss"
+  },
+  {
+   "author": "The Path4Life - R Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/ab/ec/eb/abeceb98-e1dc-32aa-d267-13bfa4288fae/mza_12794780503509807544.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3853",
+   "title": "Synopsis Yerushalmi",
+   "url": "https://anchor.fm/s/d15d2844/podcast/rss"
+  },
+  {
    "author": "tachlisdaily",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/35/cd/90/35cd90b7-4953-5424-6fbb-8d74705bfe7b/mza_5905651427746447858.png/600x600bb.jpg",
    "prevetted": true,
@@ -3040,6 +4000,46 @@
    "source": "24six:7767",
    "title": "The Tani Talks Daf Minute",
    "url": "https://rss.jewishpodcasts.fm:443/rss/475"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e8/c6/e1/e8c6e1e1-4c20-2a11-d7c9-fec20f0e40fd/mza_2812593489285756677.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:7770",
+   "title": "Tani Talks Music",
+   "url": "https://rss.jewishpodcasts.fm/rss/677"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/dd/20/e8/dd20e8ce-2ce5-97c5-e99b-d586282377ce/mza_16420396112503058211.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:7766",
+   "title": "Tani's Parsha Minute",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/477"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/bc/16/21/bc162126-5fc7-be2a-7f3a-d168ad98e27a/mza_2273208289670385173.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:7768",
+   "title": "Tani's Pirkei Avos Minute",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/476"
+  },
+  {
+   "author": "Tani G.",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/73/b8/e4/73b8e4f4-6984-8c57-2ee8-fd8eb9e16fec/mza_14832995384247087946.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:7850",
+   "title": "The Tani Talks Minute",
+   "url": "https://anchor.fm/s/f733db30/podcast/rss"
+  },
+  {
+   "author": "Rabbi Aaron Lopiansky",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/6a/2a/1c/6a2a1c18-db7e-614f-ef7c-85ac4e121400/mza_7920052779938791735.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3506",
+   "title": "Tanya",
+   "url": "https://shiurim.eshelpublications.com/category/podcasts/tanya-podcast/feed/podcast/"
   },
   {
    "author": "Rabbi Chaim Bruk",
@@ -3090,6 +4090,14 @@
    "url": "https://anchor.fm/s/11621417c/podcast/rss"
   },
   {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/00/a4/3d/00a43d7d-bec7-68d7-1b3e-2114255251ca/mza_9075363182278927788.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3829",
+   "title": "Tefila4Life",
+   "url": "https://anchor.fm/s/2e7454b8/podcast/rss"
+  },
+  {
    "author": "Rabbi Moshe Rothman",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/9d/9c/60/9d9c60f6-f702-5884-df4e-b048ecafea9e/mza_12160669487326299360.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -3120,6 +4128,22 @@
    "source": "24six:9985",
    "title": "Tehilim/Psalms With Rabbi Mendel Kaplan",
    "url": "https://feeds.castos.com/dz7g8"
+  },
+  {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/77/18/b0/7718b0ba-7708-118b-a0c8-94ea9f47f9f2/mza_4459166810556347923.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3845",
+   "title": "Tehillim4Life",
+   "url": "https://anchor.fm/s/57ccd394/podcast/rss"
+  },
+  {
+   "author": "Hanoch Teller",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/22/69/da/2269da5d-f42b-f35e-ef43-6a4386c3f594/mza_5881032700049871728.png/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:4150",
+   "title": "Teller From Jerusalem",
+   "url": "https://tellerfromjerusalem.libsyn.com/rss"
   },
   {
    "author": "Rabbi Aryeh Lebowitz",
@@ -3202,6 +4226,14 @@
    "url": "https://feeds.captivate.fm/adhd-heroes/"
   },
   {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/48/33/d9/4833d9d6-deac-173e-d0a8-f3bd59308cf3/mza_12793103035683053146.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:14178",
+   "title": "The Adventures of Shlomo",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/271"
+  },
+  {
    "author": "TORCH",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/8f/b8/c5/8fb8c51c-43cf-0272-0344-0a8a56c72b55/mza_6456085559836075719.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -3226,12 +4258,28 @@
    "url": "https://anchor.fm/s/107121cb0/podcast/rss"
   },
   {
+   "author": "Shlomo Carlebach",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/6f/4e/2f/6f4e2f9c-ce4a-79fd-e08b-c16d49a9ed5f/mza_1982207601485003546.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:6504",
+   "title": "The Carlebach Podcast",
+   "url": "https://feeds.redcircle.com/be6c82cc-ddf3-48a4-85e9-6fad11b36488"
+  },
+  {
    "author": "Barak Hullman",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/b6/5a/a7/b65aa781-631b-d4db-4d22-7545289453de/mza_6455366152193445210.jpg/600x600bb.jpg",
    "prevetted": true,
    "source": "24six:11817",
    "title": "The Chassidic Story Project with Barak Hullman - A Chassidic Story Every Week",
    "url": "https://feeds.feedburner.com/thechassidicstoryproject"
+  },
+  {
+   "author": "הרב אהרון בצלאל",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/4a/70/71/ps.hhnoncmx.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:13642",
+   "title": "מסכת מכות",
+   "url": "http://www.harchoma.org.il/RavBetsalel/Makot/Makot_feed.rss"
   },
   {
    "author": "Rabbi Leiby Burnham",
@@ -3338,6 +4386,14 @@
    "url": "https://feeds.transistor.fm/the-hashkafa-shmooze"
   },
   {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/94/f8/df/94f8df8c-6fe8-9140-116e-802c2ceb46f4/mza_9232863627666942470.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:21796",
+   "title": "The Healing Hashkafah podcast",
+   "url": "https://rss.jewishpodcasts.fm/rss/788"
+  },
+  {
    "author": "Heichal HaTorah",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/a1/8d/b7/a18db7d3-6fb6-01ae-002e-cddcf292dafb/mza_7023597896129981338.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -3442,12 +4498,52 @@
    "url": "http://rabbiwolbe.com/feed/mitzvah/"
   },
   {
+   "author": "mordyshteibel",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/80/77/fa/8077fa42-def0-0903-ea0a-ffacae5d8b1a/mza_2591885836046376139.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:7510",
+   "title": "The Mordy Shteibel’s Podcast (Rabbi Binyomin Weinrib)",
+   "url": "https://feed.podbean.com/mordyshteibel/feed.xml"
+  },
+  {
+   "author": "Michoel \"Mike\" Brooke",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c1/27/df/c127df87-a1e3-450b-d3ab-f5fdbba49c3c/mza_8519280090909262094.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3590",
+   "title": "The Motivation Congregation: Torah, Mussar & Jewish Life",
+   "url": "https://rss.buzzsprout.com/2006958.rss"
+  },
+  {
+   "author": "Jewish Currents",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/7b/57/d2/7b57d2d5-3c39-7729-70dc-d5bb782ad08d/mza_4877307379073569500.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:17114",
+   "title": "On the Nose",
+   "url": "https://feeds.captivate.fm/on-the-nose/"
+  },
+  {
+   "author": "Ohr Somayach",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/52/84/c6/5284c6b2-ad89-b581-2f42-b146d92ce587/mza_1153833777472237157.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:4158",
+   "title": "The Ohr Somayach Podcast",
+   "url": "https://rss.libsyn.com/shows/234881/destinations/1740311.xml"
+  },
+  {
    "author": "Rabbi Chaim Poupko, Rabbi Daniel Goldberg, Rabbi Akiva Block",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/76/a9/28/76a9281d-bd31-8968-98e7-795c1150f93e/mza_2618645222188951015.png/600x600bb.jpg",
    "prevetted": true,
    "source": "24six:11883",
    "title": "The One Pasuk Podcast",
    "url": "https://feed.podbean.com/onepasukpodcast/feed.xml"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/2e/bc/5c/2ebc5c49-06ff-9f63-9e54-f2a970c65f8b/mza_2964065069885860879.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:9430",
+   "title": "The Oraysa Podcast",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/504"
   },
   {
    "author": "Eli Fried",
@@ -3562,6 +4658,30 @@
    "url": "https://aribennett1.github.io/rabbi-orlofsky-show-rss/rss-feed.xml"
   },
   {
+   "author": "Rabbi Sinclair",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/81/2b/fc/812bfc50-042f-fc87-04d3-bf45afd88f6a/mza_15535095544863459820.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:4159",
+   "title": "The Rabbi Sinclair Podcast",
+   "url": "https://therabbisinclairpodcast.libsyn.com/rss"
+  },
+  {
+   "author": "Rabbi Stark",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts114/v4/30/0b/3f/300b3f32-89c4-c195-1381-39c1685d5e9b/mza_6359728189483931379.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3235",
+   "title": "The Rabbi Stark Podcast",
+   "url": "https://rss.libsyn.com/shows/178346/destinations/1221947.xml"
+  },
+  {
+   "author": "Rav Shmuel Weiner",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/d6/7b/27/d67b27db-5d68-d42e-a92a-cfcb660cb843/mza_17709928928185939454.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:4134",
+   "title": "The Rabbi Weiner Mussar & Hashkafa Podcast",
+   "url": "https://anchor.fm/s/f655fbf8/podcast/rss"
+  },
+  {
    "author": "Inside Chassidus Inc",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/cb/16/3d/cb163d4d-04df-4179-4d52-00c78ce54fc0/mza_2894623236473133446.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -3592,6 +4712,14 @@
    "source": "24six:5735",
    "title": "The Rishonim",
    "url": "https://anchor.fm/s/db3e895c/podcast/rss"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/ca/bd/06/cabd0646-cc29-bc54-e476-25dc2ac03bb3/mza_5624355042516980246.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:17161",
+   "title": "The Shmuz",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/313"
   },
   {
    "author": "Rabbi Dov Herman",
@@ -3664,6 +4792,14 @@
    "source": "24six:6154",
    "title": "The Sunday Shiur By Rabbi Yoel Plutchok",
    "url": "https://feed.podbean.com/TheSundayShiur/feed.xml"
+  },
+  {
+   "author": "Rabbi Matt Schneeweiss",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/6a/1f/83/6a1f8325-3cd9-e5ac-18fb-0111653eb1fe/mza_16729271191412945125.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:17169",
+   "title": "The Tefilah Podcast",
+   "url": "https://rss.buzzsprout.com/1603909.rss"
   },
   {
    "author": "Shloime Balsam",
@@ -3826,6 +4962,14 @@
    "url": "https://media.rss.com/tmt-zechira-remembering/feed.xml"
   },
   {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/4e/76/8a/4e768ade-1399-eb09-cbed-64c00b5c760c/mza_13019437461231011563.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:9194",
+   "title": "TO TORAH - Rabbi Steinhauers shiurim",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/256"
+  },
+  {
    "author": "Rabbi Shais Taub",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts123/v4/e4/f7/4c/e4f74cd3-7b08-bc98-bfed-0674b979ff50/mza_11431359451846541819.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -3858,6 +5002,14 @@
    "url": "https://anchor.fm/s/b2b9e288/podcast/rss"
   },
   {
+   "author": "HaRav Borowski",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ea/31/c6/ea31c6af-241f-44a3-fc2d-7549d7a83f5d/mza_10777225133046599464.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:20423",
+   "title": "Torah Podcast with HaRav Borowski",
+   "url": "https://feeds.captivate.fm/torah-podcast/"
+  },
+  {
    "author": "Rabbi Michael Slavin",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/02/eb/0e/02eb0e20-3d01-eff2-b97e-62383350053f/mza_11704962876878631190.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -3888,6 +5040,22 @@
    "source": "24six:6089",
    "title": "Torah Visions והאר עינינו",
    "url": "https://anchor.fm/s/4f9b27ac/podcast/rss"
+  },
+  {
+   "author": "Simcha",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/8d/24/36/8d243670-5e30-3873-24de-1d2cdb8bb1ad/mza_10279918391490256517.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:14028",
+   "title": "Torah And Zmanim",
+   "url": "https://www.spreaker.com/show/7710116/episodes/feed"
+  },
+  {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/6d/eb/57/6deb572d-80be-2fa7-6b22-3849c9e89941/mza_12973457277601493292.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3834",
+   "title": "Torah4life",
+   "url": "https://anchor.fm/s/3a46a444/podcast/rss"
   },
   {
    "author": "TorahAnytime.com",
@@ -4002,6 +5170,14 @@
    "url": "https://anchor.fm/s/c68790d0/podcast/rss"
   },
   {
+   "author": "TORCH",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/42/d0/75/42d075ac-2076-2803-0248-aaf20b1dfd6d/mza_16696776411169523348.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:5561",
+   "title": "Unboxing Judaism · Rabbi Yaakov Nagel & Rabbi Aryeh Wolbe",
+   "url": "https://feeds.transistor.fm/unboxing-judaism"
+  },
+  {
    "author": "Rabbi Menashe Bleiweiss",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/4e/e3/12/4ee3127f-53f9-7583-9a68-12bd28348cbb/mza_13039318086367478302.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -4040,6 +5216,14 @@
    "source": "24six:10008",
    "title": "Vayikra/Leviticus With Rabbi Mendel Kaplan",
    "url": "https://feeds.castos.com/qoxrq"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/f4/b5/90/f4b5903a-d13e-e315-f038-e4480576631c/mza_5342788928767166594.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:8068",
+   "title": "Vayimaen",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/619"
   },
   {
    "author": "Virtual Halacha Program",
@@ -4115,6 +5299,14 @@
   },
   {
    "author": "Rabbi Zakheim",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/17/dc/dd/17dcdd64-1da5-2be4-2d3e-d8f89a320a7a/mza_6430552796328829109.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:18897",
+   "title": "Weekly Shmuessim (Season 2)",
+   "url": "https://media.rss.com/weekly-shmuessim-season-2/feed.xml"
+  },
+  {
+   "author": "Rabbi Zakheim",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/25/28/5c/25285cf5-14a8-9100-28db-eafa79478817/mza_18101575161412878970.jpg/600x600bb.jpg",
    "prevetted": true,
    "source": "24six:21302",
@@ -4178,6 +5370,14 @@
    "url": "https://anchor.fm/s/f31f6078/podcast/rss"
   },
   {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/4f/fd/47/4ffd4796-f11e-99e0-f5a7-b47658c8f728/mza_16601002924434560323.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3844",
+   "title": "Wonders4Life",
+   "url": "https://anchor.fm/s/75ef886c/podcast/rss"
+  },
+  {
    "author": "R' Ezi Wartelsky",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/d6/d0/92/d6d0929e-ab66-395c-48a5-a51540c23bbb/mza_7201914896150923031.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -4192,6 +5392,22 @@
    "source": "24six:10659",
    "title": "Yerushalmi Iyun Chaburah",
    "url": "https://anchor.fm/s/f370ae88/podcast/rss"
+  },
+  {
+   "author": "The Path4Life - R' Nochum Malinowitz",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/b0/40/0f/b0400fc9-0dec-fe4c-1dce-167046459fa7/mza_17772612497048464569.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3852",
+   "title": "Yerushalmi4Life",
+   "url": "https://anchor.fm/s/c5075394/podcast/rss"
+  },
+  {
+   "author": "Rabbi Aaron Lopiansky",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/79/1c/85/791c8543-a63a-7852-6ce9-965e1cc07ba9/mza_15624836604509713615.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:3508",
+   "title": "Yesodei HaTorah",
+   "url": "https://shiurim.eshelpublications.com/category/podcasts/yesodei-hatorah-podcast/feed/podcast/"
   },
   {
    "author": "R. Milan Isaac Chammah",
@@ -4243,11 +5459,75 @@
   },
   {
    "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/0d/f1/38/0df138f8-534a-b154-0c82-2db3a9b5fb51/mza_6434993008991792942.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:20379",
+   "title": "אגדה ירושלמית",
+   "url": "https://feed.podbean.com/mishpachaagadayerushtalmit/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/46/5d/a2/465da2ff-ac0d-d521-eeec-c579073afac3/mza_1329556932647202198.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:4853",
+   "title": "אחד בדור",
+   "url": "https://feed.podbean.com/mishpachaechadbedor/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/64/82/2e/64822e2d-3160-e092-a201-ed5235bc9351/mza_5205111603195954644.jpg/600x600bb.jpg",
    "prevetted": true,
    "source": "24six:20376",
    "title": "אליטוב ובלום | ללא צנזורה",
    "url": "https://feed.podbean.com/lelotzenzura/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/6f/d0/9d/6fd09d48-79ba-6906-a89d-6058735ae5c5/mza_12679279728831267138.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:4573",
+   "title": "ארשת שפתינו",
+   "url": "https://feed.podbean.com/mishpachaareshetsfateinu/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/41/a7/94/41a794a1-b034-0518-7d16-1499e41ce6bc/mza_12859204159726909534.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:16532",
+   "title": "בון דובון וחברים",
+   "url": "https://feed.podbean.com/bondubon/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/14/ee/30/14ee30b8-7fd1-7def-de32-bbdc93fed1be/mza_4570796856892683399.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:6975",
+   "title": "בין בני לביני",
+   "url": "https://feed.podbean.com/mishpachabeinbnilebeini/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/c9/27/26/c9272661-6847-40ac-5238-86617fb69954/mza_1431359899764725309.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:4621",
+   "title": "במחשבה שנייה",
+   "url": "https://feed.podbean.com/mishpachabmachshavashniya/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/2b/ae/0e/2bae0e9b-c9e5-8b8a-719c-5bbcc60e98b5/mza_11955332315191872682.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:4622",
+   "title": "בני עלייה",
+   "url": "https://feed.podbean.com/mishpachabneialiya/feed.xml"
+  },
+  {
+   "author": "bereihahistoria",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/1d/5a/86/1d5a863e-16c2-c5c7-cd88-fa9a1df1562f/mza_859905211422861213.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:21984",
+   "title": "בראי ההיסטוריה",
+   "url": "https://feed.podbean.com/bereihahistoria/feed.xml"
   },
   {
    "author": "Rabbi W Podcasts",
@@ -4264,6 +5544,30 @@
    "source": "24six:23030",
    "title": "האיש והחליפה | מדברים סרטים",
    "url": "https://media.rss.com/haish-vehachalifa/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/6c/96/80/6c968013-b739-3f94-dcff-fd330c924524/mza_5564470072050079909.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:20369",
+   "title": "הג’וניורים",
+   "url": "https://feed.podbean.com/hajunyurim/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/38/85/d6/3885d64f-5645-3185-c545-5a803e57ca98/mza_1198550359581024131.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:20374",
+   "title": "הכספת של אושי",
+   "url": "https://feed.podbean.com/hacasefetsheloshi/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/d2/c5/09/d2c509af-126d-81c1-bdbf-0e18ca2745cd/mza_7920933267706832504.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:4566",
+   "title": "הפסקת אש",
+   "url": "https://feed.podbean.com/mishpachahafsakatesh/feed.xml"
   },
   {
    "author": "הרב אייל עמרמי",
@@ -4306,6 +5610,22 @@
    "url": "https://feeds.transistor.fm/e27833a7-2352-4f47-856d-a7ca03cad389"
   },
   {
+   "author": "הרב אפרים שרבני",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/43/bb/e0/43bbe017-8b84-f885-4971-042a37589e41/mza_18431709006335255899.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:12265",
+   "title": "הרב אפרים שרבני - הערוץ הרשמי",
+   "url": "https://feeds.transistor.fm/684f55fd-af93-44d9-ae64-89e75fadd8ed"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/5c/34/6b/5c346bb6-5ff4-9817-2bdc-8de1ffdb18c8/mza_10068663962657281459.png/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:20373",
+   "title": "השורה התחתונה",
+   "url": "https://feed.podbean.com/hashurahatachtona/feed.xml"
+  },
+  {
    "author": "Project Likkutei Sichos",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/0c/42/1c/0c421c7f-2090-e877-37ea-33b03fcff7ee/mza_9864986948493292410.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -4322,12 +5642,92 @@
    "url": "https://feeds.captivate.fm/mainshiurhe/"
   },
   {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/3c/7b/aa/3c7baa81-eaec-e777-cc8f-719bf0280ad3/mza_15882756759999677667.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:10539",
+   "title": "השירים שאהבנו",
+   "url": "https://feed.podbean.com/hashirimshhaavnu/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/43/2a/dc/432adc51-10c3-4eed-e6fa-59cfb8852605/mza_14332839096286523535.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:10537",
+   "title": "והאיש משה",
+   "url": "https://feed.podbean.com/vehaeishmoshe/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/ee/cc/b7/eeccb7d5-38f8-f6d9-fe38-b4d80dbf635e/mza_8999080433386122136.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:20381",
+   "title": "זירת לוחמה",
+   "url": "https://feed.podbean.com/mishpachaziratlochama/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/a1/81/7f/a1817f44-fafa-6de3-9c7e-fccd489e5e82/mza_5901002265988656132.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:16533",
+   "title": "זמן סיפור",
+   "url": "https://feed.podbean.com/mishpachazmanmilchama/feed.xml"
+  },
+  {
+   "author": "כאן | Kan",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/54/98/ae/5498ae2d-27f3-57f5-25a3-0b87a6824317/mza_5499529809969693179.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:21184",
+   "title": "חדר אמנים עם דבורה גוטמן קיציס",
+   "url": "https://www.omnycontent.com/d/playlist/23f697a0-7e6a-4e96-a223-a82c00962b12/279f6dd0-305b-4b5a-be4a-b2a900e059f1/08294615-a7f1-4274-a9be-b2a900e05f37/podcast.rss"
+  },
+  {
+   "author": "אוצר התורה",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/a4/b3/e5/a4b3e568-7138-5a80-e21d-398fb71220e8/mza_17555788486405535081.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22803",
+   "title": "חפץ חיים - שמירת הלשון - אהבת חסד",
+   "url": "https://rabmeireliyahu.github.io/ahavatjesed/feed"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/55/d5/b2/55d5b2b8-e72a-2ecd-1b15-91b2a1dc1855/mza_5178461390916381719.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:20368",
+   "title": "טסים בזמן",
+   "url": "https://feed.podbean.com/tasimbazman/feed.xml"
+  },
+  {
    "author": "כולל חזון עובדיה",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/5a/f0/70/5af07060-f1b3-86be-5bfa-8132abaf5968/mza_13664084831380314954.jpg/600x600bb.jpg",
    "prevetted": true,
    "source": "24six:12262",
    "title": "כולל חזון עובדיה מושב בן זכאי",
    "url": "https://feeds.transistor.fm/e3c3acf3-0b5b-4a2c-b567-af2ac16415d3"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/33/61/79/33617980-d36c-674c-e0a0-02351764a4a5/mza_5479726166846715354.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:20377",
+   "title": "כוס של אושר",
+   "url": "https://feed.podbean.com/cosshelosher/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts123/v4/18/48/4b/18484b8d-32fc-d988-8bca-4d09b88abc7c/mza_12343233890048666258.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:4938",
+   "title": "לֹא תִּשְׁכּח",
+   "url": "https://feed.podbean.com/mishpachalotishcach/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/86/55/2e/86552e89-56e6-2d35-6de6-e7d0807be096/mza_9731133970381253579.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:10536",
+   "title": "לאורם",
+   "url": "https://feed.podbean.com/leoram/feed.xml"
   },
   {
    "author": "משפחה פודקאסט",
@@ -4338,6 +5738,38 @@
    "url": "https://feed.podbean.com/mishpachalevelhaneshama/feed.xml"
   },
   {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/3e/73/68/3e7368ea-142b-5f5a-9ce6-8da4c707519d/mza_9578295010751721588.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:17631",
+   "title": "להתהלך",
+   "url": "https://feed.podbean.com/leitalech/feed.xml"
+  },
+  {
+   "author": "יואלי דיקמן",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/00/98/8a/00988a70-186b-61d7-d10e-15a4fa8dc335/mza_12990527859679004554.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22495",
+   "title": "לילה מנצח",
+   "url": "https://anchor.fm/s/119e7d730/podcast/rss"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/fd/d2/52/fdd252f5-77fd-8c00-e58a-714eaa8685ea/mza_11172642163323205140.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:16536",
+   "title": "מַדָּע בְּכֵּיף",
+   "url": "https://feed.podbean.com/madabekeif/feed.xml"
+  },
+  {
+   "author": "שמחה בירנהאק ומוישי ויטמן",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/3f/c4/e5/3fc4e532-4df6-c818-dfe0-2249c86d61a2/mza_10755871030541657195.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:14735",
+   "title": "מאחורי הקול",
+   "url": "https://anchor.fm/s/1075cfe38/podcast/rss"
+  },
+  {
    "author": "חזקי איזנשטרק",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/1a/68/cb/1a68cb24-0532-1520-913c-5d7b5afc43dc/mza_9636562678755362502.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -4346,12 +5778,100 @@
    "url": "https://anchor.fm/s/ed244e2c/podcast/rss"
   },
   {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/53/b9/82/53b982de-f271-4468-3114-f10fdad44f79/mza_9423760876011410329.png/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:20382",
+   "title": "מורי ורבי",
+   "url": "https://feed.podbean.com/mishpachamoriverabi/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/89/63/ee/8963eea9-750c-250f-dbca-242252dcc5a2/mza_6485857896885809747.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:20372",
+   "title": "מותר בפיך",
+   "url": "https://feed.podbean.com/mutarbeficha/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/7d/48/8f/7d488fb7-a9b5-a21e-9dfe-ded73c07a332/mza_6457837628010294837.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:10540",
+   "title": "מזרח תיכון",
+   "url": "https://feed.podbean.com/mishpachamizrachtichon/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/9f/13/cc/9f13cc43-8dad-fbf9-d284-f49dae97a298/mza_18430028850397854626.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:21983",
+   "title": "מחוץ לפרוטוקול",
+   "url": "https://feed.podbean.com/protokol/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/92/f1/6c/92f16c88-9ac4-37fd-adbe-27aa0b01b1fa/mza_14487306925882127919.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:18685",
+   "title": "מי האיש",
+   "url": "https://feed.podbean.com/mihaish/feed.xml"
+  },
+  {
+   "author": "מסע מוזיקלי",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/a9/c5/60/a9c5606b-bbef-a2aa-2da3-12b2db3bc2b6/mza_5435966983730968791.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:5363",
+   "title": "מסע מוזיקלי",
+   "url": "https://feed.podbean.com/mishpachamasamuzikali/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ce/cf/3f/cecf3f74-1e56-f0b6-5d5d-25869f4a1e21/mza_13634030199739826377.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:17630",
+   "title": "מעשה לשבת",
+   "url": "https://feed.podbean.com/maaseleshabbat/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/81/69/f4/8169f428-9b5e-8a5c-a515-ca41babef861/mza_8254328861822934477.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:21185",
+   "title": "מפגש",
+   "url": "https://feed.podbean.com/mifgash/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/cc/7e/10/cc7e10a6-d089-2bcd-4395-3db2e08c1741/mza_18105347307067089490.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:10654",
+   "title": "משיב הרוח",
+   "url": "https://feed.podbean.com/mashivharuach/feed.xml"
+  },
+  {
    "author": "Moshe Wolman",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/0d/7c/80/0d7c80d1-1304-016b-ed83-135b4f5b1fa8/mza_4379052970430760568.jpg/600x600bb.jpg",
    "prevetted": true,
-   "source": "24six:22351",
+   "source": "24six:22774",
    "title": "משנה ברורה - שיעורי הלכה עם הרב משה וולמן",
    "url": "https://anchor.fm/s/111c55294/podcast/rss"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/2c/17/c3/2c17c3b7-1d43-5127-0ace-ed05a21e4eca/mza_18337452450743049145.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:4860",
+   "title": "ניגון וגעגוע",
+   "url": "https://feed.podbean.com/mishpachanigun/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/60/11/33/60113378-51aa-b0d7-a532-5af52066e176/mza_6539130845451393089.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:16535",
+   "title": "סְנָאִי וְאַרְנָב",
+   "url": "https://feed.podbean.com/snaeivearnav/feed.xml"
   },
   {
    "author": "סדר דא\"ח",
@@ -4410,12 +5930,92 @@
    "url": "https://anchor.fm/s/ea02651c/podcast/rss"
   },
   {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/56/50/d2/5650d209-cc03-e75e-f744-62e37c35b2c0/mza_4308781197168741230.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:4851",
+   "title": "סיפור חוזר",
+   "url": "https://feed.podbean.com/mishpachasipurchozer/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/17/ef/4b/17ef4b5c-e29e-d66f-aab8-b244f1f2e91a/mza_10361585709777487412.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:16534",
+   "title": "סיפורי סבתא",
+   "url": "https://feed.podbean.com/sipureysavta/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/f8/5e/7b/f85e7ba7-ad9b-a4e9-1241-8f3d4fd040e2/mza_5378663044054528331.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:10542",
+   "title": "עומקה של מחשבה",
+   "url": "https://feed.podbean.com/omkashelmachshava/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/bf/f4/a3/bff4a393-4f1a-c01d-6d55-adbca2341f63/mza_7253061542100760429.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:20375",
+   "title": "על אנשים וקהילות",
+   "url": "https://feed.podbean.com/alanashim/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/c7/fd/1e/c7fd1e4c-9201-76b7-7ca8-10a3304abeae/mza_16445026354791039089.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:21985",
+   "title": "על הפרק",
+   "url": "https://feed.podbean.com/alhaperek/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/33/0c/55/330c558f-9b10-8753-6b66-bdfd7df86725/mza_3052494149413094188.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:17629",
+   "title": "עניין של כסף",
+   "url": "https://feed.podbean.com/inyanshelkesef/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/ed/72/1a/ed721a4f-8433-c817-ccd8-6a687ece407e/mza_11519056937487335354.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:4283",
+   "title": "פארענצ’עס",
+   "url": "https://feed.podbean.com/mishpachaparenches/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/53/0c/86/530c868b-5f22-1f1d-d501-917c576483a8/mza_5404546737152897061.jpeg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:20383",
+   "title": "צו השעה",
+   "url": "https://feed.podbean.com/tzavhashaa/feed.xml"
+  },
+  {
    "author": "סדר דא\"ח",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/6d/d9/8b/6dd98ba3-3cd8-fd70-9973-1223336463c1/mza_4812082451375822382.jpg/600x600bb.jpg",
    "prevetted": true,
    "source": "24six:8772",
    "title": "קונטרס ענינה של תורת החסידות - הרב מאיר שלמה קפלן",
    "url": "https://anchor.fm/s/f64a8c3c/podcast/rss"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/89/44/fb/8944fbc0-4598-3c93-0e98-e0b3ae59032e/mza_6090668190337143995.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:4282",
+   "title": "קורת רוח",
+   "url": "https://feed.podbean.com/mishpachakorasruach/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/49/5c/2c/495c2c1d-cb9f-324d-24b9-a0d0fdca6bfa/mza_5283798269932242907.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:20378",
+   "title": "שו”ת בחינוך",
+   "url": "https://feed.podbean.com/mishpachaqachinuch/feed.xml"
   },
   {
    "author": "Project Likkutei Sichos",
@@ -4432,6 +6032,14 @@
    "source": "24six:12058",
    "title": "שיעור בעיון עברית",
    "url": "https://feeds.captivate.fm/iyunhebrew/"
+  },
+  {
+   "author": "ישיבת ההסדר ירוחם",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/56/18/8e/56188e81-a6f0-94e3-4949-8d915c9a316a/mza_18073468701193182922.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22804",
+   "title": "שיעור כללי",
+   "url": "https://anchor.fm/s/fb89a5d4/podcast/rss"
   },
   {
    "author": "Rav Asher Weiss",
@@ -4458,6 +6066,14 @@
    "url": "https://feed.podbean.com/shirinverachshin/feed.xml"
   },
   {
+   "author": "הרב משה רחי",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/8b/51/54/8b515407-50a5-a0c7-bb34-b249819df44d/mza_9026022824378324454.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22815",
+   "title": "שלום בית",
+   "url": "https://anchor.fm/s/dc7cab8c/podcast/rss"
+  },
+  {
    "author": "הרב ארי קלפר, Rabbi Ari Klapper",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/2f/d1/7e/2fd17ee0-6a55-2665-5338-06369d7e095b/mza_3824944602818406172.jpg/600x600bb.jpg",
    "prevetted": true,
@@ -4466,12 +6082,52 @@
    "url": "https://anchor.fm/s/feb890f8/podcast/rss"
   },
   {
+   "author": "הרב יהודה עובדיה",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts6/v4/8d/f9/29/8df92908-d088-4d93-ed23-af9e6a5f08bc/mza_6391773080302555280.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22800",
+   "title": "שמירת הלשון",
+   "url": "http://www.harchoma.org.il/RavOvadia/ShmiratHaLashon/ShmiratHaLashon_feed.rss"
+  },
+  {
+   "author": "הרב ארי קלפר",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/05/42/3b/05423b69-210e-e768-785b-3868662609f4/mza_542900238535606178.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:16047",
+   "title": "שמירת עיניים - Shemiras Einayim (Hebrew)",
+   "url": "https://anchor.fm/s/10902f990/podcast/rss"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/a0/a3/0e/a0a30e32-4850-f808-e304-2b001a24a0a7/mza_10201198703218135283.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:10538",
+   "title": "שניים הפוך",
+   "url": "https://feed.podbean.com/shnaimafhooch/feed.xml"
+  },
+  {
+   "author": "ישיבת ברכת משה",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/d6/75/8d/d6758d09-06f5-2a95-3dc8-23cabb9dc88a/mza_7834322152064970374.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:22793",
+   "title": "שערי תשובה | רה\"י הרב חיים סבתו",
+   "url": "https://feeds.redcircle.com/26e8f8e5-5f83-4943-aad4-7294ae736e5d"
+  },
+  {
    "author": "MishnaDaily",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/8f/b8/76/8fb876ad-5d5b-9bc6-839c-5d3955202206/mza_9218425795080318552.jpg/600x600bb.jpg",
    "prevetted": true,
    "source": "24six:22420",
    "title": "תנן התם — משנה ליום",
    "url": "https://feed.podbean.com/MishnaDaily/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/cb/52/ab/cb52ab64-98c5-0a3a-e2a0-d2892f845760/mza_10497763559175123998.jpg/600x600bb.jpg",
+   "prevetted": true,
+   "source": "24six:10510",
+   "title": "תשובת המשקל",
+   "url": "https://feed.podbean.com/tshuvathamishkal/feed.xml"
   },
   {
    "author": "David Bashevkin",
@@ -4490,14 +6146,6 @@
    "url": "https://feeds.soundcloud.com/users/soundcloud:users:58624303/sounds.rss"
   },
   {
-   "author": "Rabbi Dr. Yitzchak Breitowitz",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "The Q & A with Rabbi Breitowitz",
-   "url": "https://rss.libsyn.com/shows/200396/destinations/1426997.xml"
-  },
-  {
    "author": "Rabbi YY Jacobson",
    "image": "",
    "prevetted": false,
@@ -4512,14 +6160,6 @@
    "source": "list",
    "title": "Living Emunah",
    "url": "https://api.itorah.com/api/v2/Podcast/emunah"
-  },
-  {
-   "author": "Rabbi Ben Tzion Shafier",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "The Shmuz",
-   "url": "https://rss.jewishpodcasts.fm:443/rss/313"
   },
   {
    "author": "Rabbi Zecharia Wallerstein",
@@ -4778,68 +6418,12 @@
    "url": "https://anchor.fm/s/12210978/podcast/rss"
   },
   {
-   "author": "Rabbi Stark",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "The Rabbi Stark Podcast",
-   "url": "https://rss.libsyn.com/shows/178346/destinations/1221947.xml"
-  },
-  {
-   "author": "Rabbi Aaron Lopiansky",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Gedolei Torah",
-   "url": "https://shiurim.eshelpublications.com/category/podcasts/gedolei-torah-podcast/feed/podcast/"
-  },
-  {
-   "author": "Rabbi Aaron Lopiansky",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Rabbi Aaron Lopiansky - Featured Shiurim",
-   "url": "https://shiurim.eshelpublications.com/category/podcasts/featured-shiurim-podcast/feed/podcast/"
-  },
-  {
-   "author": "Rabbi Aaron Lopiansky",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Yesodei HaTorah",
-   "url": "https://shiurim.eshelpublications.com/category/podcasts/yesodei-hatorah-podcast/feed/podcast/"
-  },
-  {
-   "author": "Rabbi Yoni Fischer",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Rabbi Yoni Fischer Shiurim",
-   "url": "https://feeds.castos.com/5rzw"
-  },
-  {
    "author": "Anne Gordon & Shoshanna Keats Jaskoll",
    "image": "",
    "prevetted": false,
    "source": "list",
    "title": "The Chochmat Nashim Podcast",
    "url": "https://rss.libsyn.com/shows/452622/destinations/3804387.xml"
-  },
-  {
-   "author": "Rabbi Binyomin Weinrib",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "The Mordy Shteibel's Podcast",
-   "url": "https://feed.podbean.com/mordyshteibel/feed.xml"
-  },
-  {
-   "author": "Rabbi Dr. Dovid Gottlieb",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Jewish Philosophy with Rabbi Dr. Dovid Gottlieb",
-   "url": "https://rss.libsyn.com/shows/325823/destinations/2650820.xml"
   },
   {
    "author": "Rabbi Simi Lerner",
@@ -5010,14 +6594,6 @@
    "url": "https://feeds.transistor.fm/the-shema-podcast-for-the-perplexed"
   },
   {
-   "author": "Michoel Brooke",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "The Motivation Congregation",
-   "url": "https://rss.buzzsprout.com/2006958.rss"
-  },
-  {
    "author": "Rabbi Yitzchak Gettinger",
    "image": "",
    "prevetted": false,
@@ -5102,14 +6678,6 @@
    "image": "",
    "prevetted": false,
    "source": "list",
-   "title": "Rambam 3 Chapters",
-   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/21356"
-  },
-  {
-   "author": "Rabbi Yehoshua B. Gordon",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
    "title": "Rambam with Rabbi Gordon (1 chapter)",
    "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam1/variant/21314"
   },
@@ -5170,30 +6738,6 @@
    "url": "https://feed.podbean.com/parshaperspective/feed.xml"
   },
   {
-   "author": "Rabbi Nochum Malinowitz",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Chumash4life",
-   "url": "https://anchor.fm/s/3a46da2c/podcast/rss"
-  },
-  {
-   "author": "Rabbi Nochum Malinowitz",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Torah4life",
-   "url": "https://anchor.fm/s/3a46a444/podcast/rss"
-  },
-  {
-   "author": "Rabbi Nochum Malinowitz",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Parsha4Life",
-   "url": "https://anchor.fm/s/12c8d61c/podcast/rss"
-  },
-  {
    "author": "Rabbi Elie Feder",
    "image": "",
    "prevetted": false,
@@ -5224,14 +6768,6 @@
    "source": "list",
    "title": "Real Women, Real Torah",
    "url": "https://anchor.fm/s/4a711b88/podcast/rss"
-  },
-  {
-   "author": "Rabbi Dovid Steinhauer",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "TO TORAH - Rabbi Steinhauer's shiurim",
-   "url": "https://rss.jewishpodcasts.fm:443/rss/256"
   },
   {
    "author": "Rabbi Michael Whitman",
@@ -5386,14 +6922,6 @@
    "url": "https://anchor.fm/s/2f7ad008/podcast/rss"
   },
   {
-   "author": "JewishPodcasts.fm",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Tani's Parsha Minute",
-   "url": "https://rss.jewishpodcasts.fm:443/rss/477"
-  },
-  {
    "author": "Yeshivat Orayta",
    "image": "",
    "prevetted": false,
@@ -5514,14 +7042,6 @@
    "url": "https://feeds.megaphone.fm/sivansays"
   },
   {
-   "author": "Rabbi Matt Schneeweiss",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Machshavah Lab",
-   "url": "https://rss.buzzsprout.com/1576750.rss"
-  },
-  {
    "author": "Mikvah.org",
    "image": "",
    "prevetted": false,
@@ -5560,14 +7080,6 @@
    "source": "list",
    "title": "Shapell's/MRC Virtual Beit Midrash",
    "url": "https://feeds.soundcloud.com/users/soundcloud:users:794607430/sounds.rss"
-  },
-  {
-   "author": "Rabbi Shmuel Zucker",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "HaRav Shmuel Zucker",
-   "url": "https://feeds.redcircle.com/fc88d160-930c-428c-b2e8-29b8d5e32a09"
   },
   {
    "author": "Rabbi Ari Sollish",
@@ -5634,14 +7146,6 @@
    "url": "https://feeds.transistor.fm/walking-rebbe-nachmans-path-with-rav-shlomo-katz"
   },
   {
-   "author": "Rabbi YY Jacobson",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Chassidus Morning Class by Rabbi YY Jacobson",
-   "url": "https://portal.theyeshiva.net/api/itunes/podcasts/32"
-  },
-  {
    "author": "Rav Shlomo Katz",
    "image": "",
    "prevetted": false,
@@ -5706,28 +7210,12 @@
    "url": "https://anchor.fm/s/12bdd99c/podcast/rss"
   },
   {
-   "author": "The Path4Life - R' Nochum Malinowitz",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Halacha4life",
-   "url": "https://anchor.fm/s/353dbce4/podcast/rss"
-  },
-  {
    "author": "The Rav Moshe Weinberger Library",
    "image": "",
    "prevetted": false,
    "source": "list",
    "title": "Recent Shiurim - Aish Kodesh",
    "url": "https://feeds.captivate.fm/all-shiurim/"
-  },
-  {
-   "author": "The Path4Life - R' Nochum Malinowitz",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Gemara4Life",
-   "url": "https://anchor.fm/s/6d5033dc/podcast/rss"
   },
   {
    "author": "Rav Shlomo Katz",
@@ -5770,38 +7258,6 @@
    "url": "https://anchor.fm/s/e6d45fa8/podcast/rss"
   },
   {
-   "author": "The Path4Life - R' Nochum Malinowitz",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Mishnah4Life",
-   "url": "https://anchor.fm/s/3d7d0784/podcast/rss"
-  },
-  {
-   "author": "The Path4Life - R' Nochum Malinowitz",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "ShulchanAruch4Life",
-   "url": "https://anchor.fm/s/5dca71d4/podcast/rss"
-  },
-  {
-   "author": "The Path4Life - R' Nochum Malinowitz",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Tehillim4Life",
-   "url": "https://anchor.fm/s/57ccd394/podcast/rss"
-  },
-  {
-   "author": "JewishPodcasts.fm",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Rabbi Uri Yehuda Greenspan - 1st Seder Bais Medrash",
-   "url": "https://rss.jewishpodcasts.fm:443/rss/396"
-  },
-  {
    "author": "Chabad.org: Manis Friedman",
    "image": "",
    "prevetted": false,
@@ -5832,14 +7288,6 @@
    "source": "list",
    "title": "Navi Shiur by R' Chaim Ozer Geldzahler",
    "url": "https://rss.jewishpodcasts.fm/rss/922"
-  },
-  {
-   "author": "The Path4Life - Rav Nochum Malinowitz",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "DafYomiBehalacha4Life",
-   "url": "https://anchor.fm/s/102d9ce7c/podcast/rss"
   },
   {
    "author": "JewishPodcasts.fm",
@@ -6240,14 +7688,6 @@
    "source": "list",
    "title": "Daf Yomi - Yiddish - Rabbi Yonason Marton",
    "url": "https://feed.podbean.com/keremchochma/feed.xml"
-  },
-  {
-   "author": "Reb Yirmi",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Likutei Moharan & Sichos HaRan  Rebbe Nachman",
-   "url": "https://feeds.captivate.fm/likutei-moharan-rebbe/"
   },
   {
    "author": "Rabbi Chaim Wolosow",
@@ -6986,14 +8426,6 @@
    "url": "https://rss.jewishpodcasts.fm:443/rss/560"
   },
   {
-   "author": "Rabbi Yaakov Trump",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Halacha in a Year",
-   "url": "https://media.rss.com/halacha-in-a-year/feed.xml"
-  },
-  {
    "author": "Rabbi Mordechai Rhine",
    "image": "",
    "prevetted": false,
@@ -7024,14 +8456,6 @@
    "source": "list",
    "title": "A Daily Dose of Rebbe Nachman - By Breslov Research Institute",
    "url": "https://rss.jewishpodcasts.fm:443/rss/548"
-  },
-  {
-   "author": "Rabbi Yisroel Reisman",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "HaRav Yisroel Reisman",
-   "url": "https://feeds.redcircle.com/647b8862-bec8-4886-a04e-f180221caba8"
   },
   {
    "author": "Rabbi Moshe Becker",
@@ -7080,14 +8504,6 @@
    "source": "list",
    "title": "Rabbi Moshe Haber - Daily Mussar/Weekly Perasha /Nabi Class",
    "url": "https://anchor.fm/s/ff9b4de4/podcast/rss"
-  },
-  {
-   "author": "Nitzotzos",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Nitzotzos: Inspiration to Keep Your Spark Alive with Rav Mordechai Burg",
-   "url": "https://anchor.fm/s/7a95b6c/podcast/rss"
   },
   {
    "author": "Rav Moti Novick",
@@ -7144,14 +8560,6 @@
    "source": "list",
    "title": "Insights from the Parsha (Weekly Torah Portion) with Rabbi Rabbani",
    "url": "https://anchor.fm/s/107a1ea5c/podcast/rss"
-  },
-  {
-   "author": "Rabbi Aryeh Lebowitz",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "From The Rabbi's Desk",
-   "url": "https://feeds.redcircle.com/0d9672ff-49e2-4c7b-bee3-1954cba8a47e"
   },
   {
    "author": "Rabbi Eli Reingold",
@@ -7232,14 +8640,6 @@
    "source": "list",
    "title": "Rabbi Baum's Weekly Tefilla Shiur",
    "url": "https://anchor.fm/s/3fed6e64/podcast/rss"
-  },
-  {
-   "author": "Rabbi Yosef Viener",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Rabbi Yosef Viener — Contemporary Halacha & Hashkafa (5786)",
-   "url": "https://feeds.transistor.fm/ts-1"
   },
   {
    "author": "Rabbi Gad Bouskila",
@@ -7570,14 +8970,6 @@
    "url": "https://feeds.transistor.fm/nach-yomi-c459b488-b248-4210-8f28-a6c210863fab"
   },
   {
-   "author": "Rabbi Matt Schneeweiss",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "The Tefilah Podcast",
-   "url": "https://rss.buzzsprout.com/1603909.rss"
-  },
-  {
    "author": "Rabbi Hillel Shaps",
    "image": "",
    "prevetted": false,
@@ -7626,28 +9018,12 @@
    "url": "https://feeds.captivate.fm/r-kivak-likutei-moharan/"
   },
   {
-   "author": "Rabbi Aaron Lopiansky",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Tanya",
-   "url": "https://shiurim.eshelpublications.com/category/podcasts/tanya-podcast/feed/podcast/"
-  },
-  {
    "author": "Rabbi Shaya Sussman, LCSW",
    "image": "",
    "prevetted": false,
    "source": "list",
    "title": "Nach Daily",
    "url": "https://feeds.soundcloud.com/users/soundcloud:users:194082181/sounds.rss"
-  },
-  {
-   "author": "Let's Daf with Yoel Gold",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Let's Daf with Rabbi Yoel Gold",
-   "url": "https://anchor.fm/s/102e2f4ac/podcast/rss"
   },
   {
    "author": "Rav Akiva Zweig",
@@ -7754,14 +9130,6 @@
    "url": "https://anchor.fm/s/3f77ebf8/podcast/rss"
   },
   {
-   "author": "JewishPodcasts.fm",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Great Jewish Podcast",
-   "url": "https://rss.jewishpodcasts.fm:443/rss/352"
-  },
-  {
    "author": "Rav Shlomo Katz",
    "image": "",
    "prevetted": false,
@@ -7842,28 +9210,12 @@
    "url": "https://anchor.fm/s/db4c0b90/podcast/rss"
   },
   {
-   "author": "The Path4Life - R Nochum Malinowitz",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "HilchosGeulah4Life",
-   "url": "https://anchor.fm/s/db4a85b8/podcast/rss"
-  },
-  {
    "author": "JewishPodcasts.fm",
    "image": "",
    "prevetted": false,
    "source": "list",
    "title": "As Heard from Rabbi Avigdor Miller ZTL - by Rabbi Sam Gindi",
    "url": "https://rss.jewishpodcasts.fm:443/rss/438"
-  },
-  {
-   "author": "Chabad.org: Manis Friedman",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Daily Tanya",
-   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya"
   },
   {
    "author": "Chabad.org: Raleigh Resnick",
@@ -7928,14 +9280,6 @@
    "source": "list",
    "title": "Rabbi Goldwasser Shuirim",
    "url": "https://rss.jewishpodcasts.fm:443/rss/182"
-  },
-  {
-   "author": "JewishPodcasts.fm",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Tani's Pirkei Avos Minute",
-   "url": "https://rss.jewishpodcasts.fm:443/rss/476"
   },
   {
    "author": "Chabad.org: Mendy Cohen",
@@ -8106,14 +9450,6 @@
    "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah"
   },
   {
-   "author": "The Path4Life - R Nochum Malinowitz",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Synopsis Yerushalmi",
-   "url": "https://anchor.fm/s/d15d2844/podcast/rss"
-  },
-  {
    "author": "8MinDaf by MDY",
    "image": "",
    "prevetted": false,
@@ -8218,14 +9554,6 @@
    "url": "https://anchor.fm/s/10d195d58/podcast/rss"
   },
   {
-   "author": "Rabbi Aaron Lopiansky",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Parsha Shiur",
-   "url": "https://shiurim.eshelpublications.com/category/podcasts/parsha-shiur-podcast/feed/podcast/"
-  },
-  {
    "author": "Gedaliah Jaffe",
    "image": "",
    "prevetted": false,
@@ -8258,5 +9586,5 @@
    "url": "https://media.rss.com/philadelphia-community-kollel-mishna-yomi/feed.xml"
   }
  ],
- "updated": "2026-12-20T13:15:23+00:00"
+ "updated": "2026-12-21T13:37:11+00:00"
 }
