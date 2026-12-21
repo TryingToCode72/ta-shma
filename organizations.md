@@ -3,6 +3,375 @@
 Every show found for each organization in `config.json`. All are on the list;
 to drop one, add its feed to `blocked.json`.
 
+## Agudath Israel (1)
+
+| Show | Publisher | Feed |
+|---|---|---|
+| Sweet as Honey: Words of Torah and Wisdom from Rabbi Ari Lucas | Congregation Agudath Israel | https://rss.buzzsprout.com/2506027.rss |
+
+## Aish (3)
+
+| Show | Publisher | Feed |
+|---|---|---|
+| Aish Rana | Aish | https://anchor.fm/s/61260a78/podcast/rss |
+| Aish World | Aish | https://anchor.fm/s/382a3388/podcast/rss |
+| The Secret Chord | Aish | https://rss.buzzsprout.com/680114.rss |
+
+## Chabad.org / JLI (72)
+
+| Show | Publisher | Feed |
+|---|---|---|
+| Chabad Lubavitch HQ | Chabad Lubavitch HQ | https://rss.buzzsprout.com/2618737.rss |
+| Chabad Research Unit - Rabbi Dr. Tali Loewenthal | Chabad Research Unit | https://anchor.fm/s/10d7fb878/podcast/rss |
+| Chabad.org - Daily Torah Study | Chabad.org | https://www.chabad.org/tools/rss/itunes/dailystudy_rss.xml |
+| ChabadTalk Podcast | Chabad.org: Tzvi Freeman | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4100607/variant/22874 |
+| Commentaries on the Torah | Chabad.org: Moishe New | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/1422797/variant/21784 |
+| Daily Chumash in English | Chabad.org: Levi Avtzon | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/chumash/variant/32130 |
+| Daily Halachah | Chabad.org: Avraham Meyer Zajac | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/3097752/variant/21115/ |
+| Daily Halachah | Chabad.org: Avraham Meyer Zajac | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/3097752/variant/21116 |
+| Daily Mitzvah (Rambam) | Chabad.org: Berel Bell | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah |
+| Daily Tanya | Chabad.org: Manis Friedman | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya |
+| Daily Tanya with Rabbi Paltiel | Chabad | https://anchor.fm/s/5525f94/podcast/rss |
+| Hayom Yom with Rabbi Manis Friedman | Chabad.org: Manis Friedman | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/23072/ |
+| Hayom Yom with Rabbi Yosef Katzman | Chabad.org: Yosef Katzman | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/32300 |
+| In-Depth Rambam Insights | Chabad.org: Eliyahu Kaminetzky | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31404 |
+| Inside The Jewish Mind | JLI | https://feeds.castos.com/24936 |
+| Insights from Chabad House Bowery | Chabad House Bowery | https://anchor.fm/s/e3493ac/podcast/rss |
+| Jewish Stories Podcast | Chabad.org: Rabbi Shlomo Yosef Zevin | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4231258/variant/23041 |
+| Lamplighters | Lubavitch International - Machne Israel | https://rss.buzzsprout.com/1736449.rss |
+| Learn Rambam in English | Chabad.org: Raleigh Resnick | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/23820/ |
+| Learn Rambam in English | Chabad.org: Raleigh Resnick | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/23821/ |
+| Learn Rambam in English: One Chapter a Day | Chabad.org: Raleigh Resnick | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam1/variant/31113 |
+| Learn Rambam in English: One Chapter a Day | Chabad.org: Raleigh Resnick | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam1/variant/31114 |
+| Learning Likkutei Sichos | Chabad.org: Ari Shishler | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4840655/variant/24148 |
+| Learning Tanach | Chabad.org: Mendel Dubov | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/2862047/variant/21269 |
+| Let’s Talk Tanya | Chabad.org: Naftali Silberberg | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/32570 |
+| Magazine Articles Reader | Chabad.org: Narrated By Yisroel Beenstock and Chaya Evers | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4752992/variant/23939 |
+| Mitzvas HaAmanas Elokus | Chabad.org: Yitzchok Kaufmann | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/6550931/variant/32451 |
+| Ordinary People, Extraordinary Stories | Chabad.org: Chana Weisberg | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/5107014/variant/24145 |
+| Ordinary People, Extraordinary Stories | Chabad.org: Chana Weisberg | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4993001/variant/32114 |
+| Our 613 | Chabad.org: Chana Vigler | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/29119 |
+| Parsha & the Weekly Story | Chabad.org: Zalman Tiechtel | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/5543837/variant/31369 |
+| Parshah With Rabbi Gordon | Chabad.org: Yehoshua B. Gordon | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/chumash/variant/21297 |
+| Parshah With Rabbi Gordon | Chabad.org: Yehoshua B. Gordon | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/chumash/variant/21298 |
+| Practical Halachah on the Laws of Shabbat | Chabad.org: Rabbi Yosef Shusterman | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/2937666/variant/20763 |
+| Rabbi Moishy's Podcast | Chabad Waterloo | https://anchor.fm/s/3538392c/podcast/rss |
+| Rabbi YYY Hecht on Rogatchover Gaon | Chabad of Forest Hills North | https://anchor.fm/s/1df38eec/podcast/rss |
+| Rambam - 1 Chapter a Day | Chabad.org: SIE Rambam | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam1 |
+| Rambam - 3 Chapters a Day | Chabad.org: SIE Rambam | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3 |
+| Rambam 3 Chapters with Rabbi Gordon | Chabad.org: Yehoshua B. Gordon | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/21356 |
+| Rambam Digest | Chabad.org: Avraham Meyer Zajac | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam1/variant/31941 |
+| Rambam Digest for 3 Chapters | Chabad.org: Avraham Meyer Zajac | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31302 |
+| Rambam One Chapter with Rabbi Zajac | Chabad.org: Avraham Meyer Zajac | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam1/variant/31815 |
+| Rambam With Rabbi Gordon | Chabad.org: Yehoshua B. Gordon | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam1/variant/21311 |
+| Rambam With Rabbi Gordon | Chabad.org: Yehoshua B. Gordon | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam1/variant/21314 |
+| Rambam with Rabbi Zajac | Chabad.org: Avraham Meyer Zajac | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31301 |
+| Reflections on the Daily "Hayom Yom" | Chabad.org: With Moshe Steiner | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/22004 |
+| Reflections on the Daily "Hayom Yom" | Chabad.org: With Moshe Steiner | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/21917/ |
+| Sefer Hamitzvos with Rabbi Bell | Chabad.org: Berel Bell | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/21337 |
+| Sefer Hamitzvos with Rabbi Shais Taub | Chabad.org: Shais Taub | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/32632 |
+| Sefer HaMitzvot with Rabbi Kaplan | Chabad.org: Mendel Kaplan | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/21230/advancedays/ |
+| Sefer HaMitzvot with Rabbi Kaplan | Chabad.org: Mendel Kaplan | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/21233/ |
+| Study Talmud with Rabbi Zajac | Chabad.org: Avraham Meyer Zajac | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/2712155/variant/21248/ |
+| Study Talmud with Rabbi Zajac | Chabad.org: Avraham Meyer Zajac | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/2712155/variant/21260 |
+| Talmud Yerushalmi with Rabbi Zajac | Chabad.org: Avraham Meyer Zajac | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/6079998/variant/31925 |
+| Talmud: Tractate Sotah | Chabad.org: Avraham Meyer Zajac | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/3109390/variant/24121 |
+| Talmud: Tractate Sotah | Chabad.org: Avraham Meyer Zajac | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/3109390/variant/24122 |
+| Tanya in Five | Chabad.org: with Ronnie Fine | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21283 |
+| Tanya Recap with Rabbi Zajac | Chabad.org: Avraham Meyer Zajac | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/31626 |
+| Tanya to Transform | Chabad.org: Levi Avtzon | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/32131 |
+| Tanya With Rabbi Gordon | Chabad.org: Yehoshua B. Gordon | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21055 |
+| Tanya With Rabbi Gordon | Chabad.org: Yehoshua B. Gordon | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/21054/ |
+| The Basics of Chassidus, Vol. 1 (Audio Book) | Chabad.org: Nissan Dovid Dubov | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/5918689/variant/31835 |
+| Torah - Verse-A-Day | Chabad of Tidewater - Rabbi Levi Brashevitzky | https://anchor.fm/s/10f6e1648/podcast/rss |
+| TorahCast con Rav Shalom | Chabad Monteverde - Kolel Torà Roma | https://anchor.fm/s/5582f6b8/podcast/rss |
+| Trei Asar: The Twelve Minor Prophets | Chabad.org: Gila Lowell | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/6584494/variant/32478 |
+| Understanding Chassidus | Chabad.org: Yaakov Brawer | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/2840203/av/audio |
+| Women’s Tanya Digest | Chabad.org: Nechama Caplan | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/tanya/variant/24026 |
+| Your Jewish Week | Chabad.org: Dovi Paltiel | https://anchor.fm/s/1056dc670/podcast/rss |
+| לומדים תניא - עם הרב שניאור אשכנזי | Chabad.org: הרב שניאור אשכנזי | https://he.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/5287961/variant/30977 |
+| ציפורי לילה מ770 | chabad show | https://anchor.fm/s/10d7a4398/podcast/rss |
+| קער א וועלט | chabad show | https://anchor.fm/s/11a2d4e64/podcast/rss |
+| 吉利樹 Journey Tree | JLI | https://feed.firstory.me/rss/user/cmi7scaue0140010k5e5m0fld |
+
+## Chazaq (2)
+
+| Show | Publisher | Feed |
+|---|---|---|
+| CHAZAQ | CHAZAQ Organization | https://rabmeireliyahu.github.io/chazaq/feed.xml |
+| The Pokémon Adventures Podcast | Sergio and Chazaq and Uriel | https://rss.buzzsprout.com/1948271.rss |
+
+## Hidabroot (1)
+
+| Show | Publisher | Feed |
+|---|---|---|
+| הידברות | Hidabroot | HidabrootTV | https://anchor.fm/s/66848c4c/podcast/rss |
+
+## JewishPodcasts.fm (96)
+
+| Show | Publisher | Feed |
+|---|---|---|
+| 5 minutes a Day on the Parsha with Yiddy Klein | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/248 |
+| A Daily Dose of Rebbe Nachman - By Breslov Research Institute | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/548 |
+| A Shot of Shabbos with Rabbi Shmuel Bernath | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/622 |
+| Accessing Your Best Self with Devorah Vale | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/180 |
+| As Heard from Rabbi Avigdor Miller ZTL - by Rabbi Sam Gindi | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/438 |
+| Book of Psalms - A Deep Look Inside Each Tehillim | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/880 |
+| Breslov Torah - R' Nasan Maimon | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/645 |
+| Chazaq's Torah Talks | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/353 |
+| Daf HaYomi With Rabbi Avi Wiesenfeld | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/253 |
+| Daf Yomi with Aaron Herzog | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/408 |
+| Daf Yomi with Dovid Charnowitz | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/5 |
+| Daf Yomi with Maier Borenstein | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/715 |
+| Daily Bitachon with Michael Safdie | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/635 |
+| Daily Boost with Charlie Harary | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/202 |
+| Great Jewish Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/352 |
+| Hebrew Bible to the World | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/157 |
+| INSPIRATIONAL SPIRITUAL TIDBITS  BY RABBI YAAKOV SINGER | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/647 |
+| Instant Insight with Rabbi Y. Feigenbaum | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/132 |
+| Jewish Stories and More! | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/544 |
+| Jewish Thoughtflow | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/139 |
+| Kashrus Anytime | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/355 |
+| KOLOT with Rabbi Hillel Kapenstein | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/437 |
+| Living Torah with Rabbi Yehoshua Zitron | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/371 |
+| Magen Avot Halacha  & Parasha by Rabbi Lebhar | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/146 |
+| Marriage Pro with Rabbi Reuven Epstein | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/24 |
+| MASK Family Matters Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/759 |
+| Mental Health Decoded with Mordechai | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/825 |
+| Mishna Brura Yomi following the Dirshu program - R' Ami Maierovits | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/604 |
+| Navi Shiur by R' Chaim Ozer Geldzahler | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/922 |
+| Parsha Shiur by R' Chaim Ozer Geldzahler | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/937 |
+| Parsha with Rabbi David Bibi | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/405 |
+| Pirkei Avot  (Ethics of Our Fathers) | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/883 |
+| Practical Parenting with Yael Bertram | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/843 |
+| Questions and Answers with Rabbi Yossi Paltiel | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/537 |
+| Rabbi Aaron L Raskin | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/142 |
+| Rabbi Avi Wiesenfeld | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/250 |
+| Rabbi Daniel Glatstein Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/222 |
+| Rabbi Ephraim Wachsman | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/431 |
+| Rabbi Gershon Schaffel's Shiurim | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/268 |
+| Rabbi Goldwasser Shuirim | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/182 |
+| Rabbi Nachman's Stories - By Breslov Research Institute | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/563 |
+| Rabbi Roizman Thursday Night Shiur | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/650 |
+| Rabbi Shay Tahan | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/426 |
+| Rabbi Uri Yehuda Greenspan - 1st Seder Bais Medrash | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/396 |
+| Rabbi Zvi Zimmerman's Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/247 |
+| Rav Chaim Soloveitchik - Chidushei HaRambam | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/483 |
+| Rav Dov Kahan Weekly Chovos Halevavos Shiur | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/920 |
+| Rav Moshe-The Art of Psak with Rabbi Aryeh Klapper | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/367 |
+| Rav Weinfeld on Parshah | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/454 |
+| Reb Shaya Guttman | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/412 |
+| Rebbe Nachman's Wisdom - By Breslov Research Institute | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/560 |
+| Right For America With Cindy Grosz | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/316 |
+| Sailing Relationships - A  Jewish Marriage /Parenting Guide | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/632 |
+| Sammy Adventures by Rabbi Yudkowsky | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/526 |
+| Sephardic Daily Halachah | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/229 |
+| Shabbos with the Belzer Rebbes | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/930 |
+| Shiurim To Inspire | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/535 |
+| Sparks of History | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/471 |
+| Standing in Two Worlds with Doctor Sam Juni | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/290 |
+| Stories You Should Know by Rabbi Andrew Brenner | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/462 |
+| TachlisTalks: Growth-oriented Torah messages | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/115 |
+| Talkline With Zev Brenner Podcast on The Talkline Network | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/280 |
+| Tefilah Today | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/765 |
+| The Adventures of Shlomo | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/271 |
+| The Aleph-Bet Book - By Breslov Research Institute | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/561 |
+| The Bais Yisroel Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/486 |
+| The Believe in Yourself Show with Rabbi Yisroel Roll | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/148 |
+| The DataBeis with Rabbi Yehoshua Eisenberg | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/194 |
+| THE DEFINITIVE RAP | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/179 |
+| The Frum View on Israeli Politics and Culture | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/149 |
+| The Gavriel Sanders Show | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/640 |
+| The Jewish Spotlight with Rabbi Tuvia Teldon | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/317 |
+| The Light by Rav Dovid Hekmatjah Braum | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/428 |
+| The Neveh Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/342 |
+| The Oraysa Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/504 |
+| The Pardes Moshe Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/558 |
+| The Rabbi Berel Wein Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/277 |
+| The Rabbi Gavriel Horan Show | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/176 |
+| The Rabbi Yaakov Harari Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/407 |
+| The Rabbi Yonah Sklare Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/434 |
+| The Rabbi Zecharia Wallerstein Show | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/164 |
+| The Shmuz | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/313 |
+| The Six Constant Mitzvos with Miriam Goldberg | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/135 |
+| The Torah thru Traffic Minute | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/629 |
+| The Zichru Podcast with Rabbi Avraham Goldhar | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/312 |
+| This Week in Torah by Charlie Harary | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/376 |
+| TO TORAH - Rabbi Steinhauers shiurim | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/256 |
+| Tobi's Parsha Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/213 |
+| Torah Today | JewishPodcasts.fm | https://torahtoday.jewishpodcasts.org/feed/podcast |
+| Toras Avigdor | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/228 |
+| Torá en español con Yosef Romano | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/218 |
+| Understanding YOUR Tefillah "What are YOU really saying?" WOMEN'S GROUP | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/664 |
+| Vayimaen | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/619 |
+| Walking with the Prophets Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/643 |
+| Yeshiva of Newark Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/286 |
+| 🪟 Ai- Quantum Physics, Science, Torah, Spirituality | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/521 |
+
+## Kol Halashon (2)
+
+| Show | Publisher | Feed |
+|---|---|---|
+| מלחמת העולם השנייה - חורבן יהדות אירופה | הרב מרדכי נויגרשל 🕯️ | קול הלשון | https://kolhalashon-rss.kolhalashon.workers.dev/317953 |
+| קול הלשון - תורה ויהדות | קול הלשון | https://anchor.fm/s/d182f0ec/podcast/rss |
+
+## Living Lchaim (9)
+
+| Show | Publisher | Feed |
+|---|---|---|
+| Inspiration for the Nation with Yaakov Langer | Living Lchaim | https://anchor.fm/s/ff33dd08/podcast/rss |
+| Kosher Money | Living Lchaim | https://anchor.fm/s/1002d5af4/podcast/rss |
+| Not Your Typical Podcast with Charlene Aminoff | Living Lchaim x Charlene Aminoff | https://anchor.fm/s/fe8370f8/podcast/rss |
+| Podcast Therapy with Dr. Z | Living Lchaim | https://anchor.fm/s/1002d6ee0/podcast/rss |
+| Real Israel News | Living Lchaim | https://anchor.fm/s/101f44334/podcast/rss |
+| That's An Issue | Living Lchaim | https://anchor.fm/s/ff2e2048/podcast/rss |
+| The Adventures of Zevy & Zaidy | Living Lchaim | https://anchor.fm/s/ff2e2c64/podcast/rss |
+| The Jewish Grandma Podcast | Living Lchaim | https://anchor.fm/s/fe6d3d60/podcast/rss |
+| The Spirit of the Song | Living Lchaim | https://anchor.fm/s/ff2e56f8/podcast/rss |
+
+## Meaningful Minute (9)
+
+| Show | Publisher | Feed |
+|---|---|---|
+| Fire Away with Rabbi Shoff | Meaningful Minute | https://feeds.transistor.fm/fire-away-with-rabbi-shoff |
+| Meaningful People | Meaningful Minute | https://rss.libsyn.com/shows/251822/destinations/1900811.xml |
+| Notes From a Jewish Newbie With Adina Shoshana | Meaningful Minute | https://feeds.transistor.fm/notes-from-a-jewish-newbie-with-adriana-fernandez |
+| Pause | Meaningful Minute | https://feeds.transistor.fm/pause |
+| Stories Of Hope With Gitty Hecht | Meaningful Minute | https://feeds.transistor.fm/stories-of-hope-with-tziporah-grodko |
+| Tehilim by Meaningful Minute | Meaningful Minute | https://feeds.transistor.fm/tehilim-by-meaningful-minute |
+| The Daily Thread | Meaningful Minute | https://feeds.transistor.fm/the-daily-thread |
+| The Thread | Meaningful Minute | https://feeds.transistor.fm/the-thread |
+| Two Cents | Meaningful Minute | https://feeds.transistor.fm/two-cents |
+
+## Mercaz Daf Yomi (2)
+
+| Show | Publisher | Feed |
+|---|---|---|
+| 8MinDaf by R’ Eli Stefansky | 8MinDaf by MDY | https://anchor.fm/s/127f25a8/podcast/rss |
+| Daf Yomi with R’ Eli Stefansky (MDY) | Mercaz Daf Yomi | https://anchor.fm/s/12958564/podcast/rss |
+
+## Mishpacha (95)
+
+| Show | Publisher | Feed |
+|---|---|---|
+| Behind The Times - Mishpacha | mishpachabehindthetimes | https://feed.podbean.com/mishpachabehindthetimes/feed.xml |
+| Fourcast - Mishpacha | mishpachafourcast | https://feed.podbean.com/mishpachafourcast/feed.xml |
+| Home Front - Mishpacha | mishpachahomefront | https://feed.podbean.com/mishpachahomefront/feed.xml |
+| Lie of the Land - Mishpacha | mishpachalieoftheland | https://feed.podbean.com/lieoftheland/feed.xml |
+| MakeShift - Mishpacha | mishpachamakeshift | https://feed.podbean.com/mishpachamakeshift/feed.xml |
+| Power Politics - Mishpacha | Mishpacha Media | https://feed.podbean.com/powerpoliticsmishpacha/feed.xml |
+| Take 2 - Mishpacha | Mishpacha Media | https://feed.podbean.com/take2mishpacha/feed.xml |
+| The Builders - Mishpacha | Mishpacha | https://feed.podbean.com/thebuilders-mishpacha/feed.xml |
+| The Learning Curve - Mishpacha | The Learning Curve - Mishpacha | https://feed.podbean.com/mishpachathelearningcurve/feed.xml |
+| Veiled Reference - Mishpacha | mishpachaveiledreference | https://feed.podbean.com/mishpachaveiledreference/feed.xml |
+| VoteNotes - Mishpacha | mishpachavotenotes | https://feed.podbean.com/mishpachavotenotes/feed.xml |
+| Yiddish | וואס הערצאך | משפחה פודקאסט | https://feed.podbean.com/voshertsach/feed.xml |
+| אגדה ירושלמית | משפחה פודקאסט | https://feed.podbean.com/mishpachaagadayerushtalmit/feed.xml |
+| אוחילה | משפחה פודקאסט | https://feed.podbean.com/mishpachaochila/feed.xml |
+| אזמר בשבחין | משפחה פודקאסט | https://feed.podbean.com/azamerbishvachin/feed.xml |
+| אחד בדור | משפחה פודקאסט | https://feed.podbean.com/mishpachaechadbedor/feed.xml |
+| אימהות על אמת | משפחה פודקאסט | https://feed.podbean.com/imahotalemet/feed.xml |
+| אישה עובדת | משפחה פודקאסט | https://feed.podbean.com/mishpachaishaovedet/feed.xml |
+| אליטוב ובלום | ללא צנזורה | משפחה פודקאסט | https://feed.podbean.com/lelotzenzura/feed.xml |
+| אליטוב פינת בלום | משפחה פודקאסט | https://feed.podbean.com/mishpachahebrew/feed.xml |
+| אם ודרך | משפחה פודקאסט | https://feed.podbean.com/mishpachaemvaderech/feed.xml |
+| ארשת שפתינו | משפחה פודקאסט | https://feed.podbean.com/mishpachaareshetsfateinu/feed.xml |
+| בואי נדבר | משפחה פודקאסט | https://feed.podbean.com/mishpachaboeinedaber/feed.xml |
+| בון דובון וחברים | משפחה פודקאסט | https://feed.podbean.com/bondubon/feed.xml |
+| בין בני לביני | משפחה פודקאסט | https://feed.podbean.com/mishpachabeinbnilebeini/feed.xml |
+| במחשבה שנייה | משפחה פודקאסט | https://feed.podbean.com/mishpachabmachshavashniya/feed.xml |
+| בני עלייה | משפחה פודקאסט | https://feed.podbean.com/mishpachabneialiya/feed.xml |
+| בסוד נביאיך | משפחה פודקאסט | https://feed.podbean.com/besodnevieicha/feed.xml |
+| דַּבְּרִי שיר | משפחה פודקאסט | https://feed.podbean.com/mishpachadabrishir/feed.xml |
+| הג’וניורים | משפחה פודקאסט | https://feed.podbean.com/hajunyurim/feed.xml |
+| הכוח הפנימי | משפחה פודקאסט | https://feed.podbean.com/mishpachakoachpnimi/feed.xml |
+| הכספת של אושי | משפחה פודקאסט | https://feed.podbean.com/hacasefetsheloshi/feed.xml |
+| הפסקת אש | משפחה פודקאסט | https://feed.podbean.com/mishpachahafsakatesh/feed.xml |
+| השורה התחתונה | משפחה פודקאסט | https://feed.podbean.com/hashurahatachtona/feed.xml |
+| השירים שאהבנו | משפחה פודקאסט | https://feed.podbean.com/hashirimshhaavnu/feed.xml |
+| והאיש משה | משפחה פודקאסט | https://feed.podbean.com/vehaeishmoshe/feed.xml |
+| ונשמרתם | משפחה פודקאסט | https://feed.podbean.com/venishmartem/feed.xml |
+| זירת לוחמה | משפחה פודקאסט | https://feed.podbean.com/mishpachaziratlochama/feed.xml |
+| זמן סיפור | משפחה פודקאסט | https://feed.podbean.com/mishpachazmanmilchama/feed.xml |
+| חדר אומנים | משפחה פודקאסט | https://feed.podbean.com/chadaromanim/feed.xml |
+| חוזרות הביתה | משפחה פודקאסט | https://feed.podbean.com/hozrothabayta/feed.xml |
+| טיפוס גבוה | משפחה פודקאסט | https://feed.podbean.com/mishpachatipusgavoha/feed.xml |
+| טסים בזמן | משפחה פודקאסט | https://feed.podbean.com/tasimbazman/feed.xml |
+| יומן מלחמה | משפחה פודקאסט | https://feed.podbean.com/mishpachayomanmilchama/feed.xml |
+| ישיבישקאסט | משפחה פודקאסט | https://feed.podbean.com/yeshivishcast/feed.xml |
+| כאחד האדם | משפחה פודקאסט | https://feed.podbean.com/mishpachakachadhaadam/feed.xml |
+| כוס של אושר | משפחה פודקאסט | https://feed.podbean.com/cosshelosher/feed.xml |
+| כשחר אורך | משפחה פודקאסט | https://feed.podbean.com/cashacharorecha/feed.xml |
+| לֹא תִּשְׁכּח | משפחה פודקאסט | https://feed.podbean.com/mishpachalotishcach/feed.xml |
+| לאורם | משפחה פודקאסט | https://feed.podbean.com/leoram/feed.xml |
+| לב אל הנשמה | משפחה פודקאסט | https://feed.podbean.com/mishpachalevelhaneshama/feed.xml |
+| לדבר נדל”ן | משפחה פודקאסט | https://feed.podbean.com/ledabernadlan/feed.xml |
+| להתהלך | משפחה פודקאסט | https://feed.podbean.com/leitalech/feed.xml |
+| לשמוע שידוכים | משפחה פודקאסט | https://feed.podbean.com/lishmoashiduchim/feed.xml |
+| מַדָּע בְּכֵּיף | משפחה פודקאסט | https://feed.podbean.com/madabekeif/feed.xml |
+| מבט פנימי | משפחה פודקאסט | https://feed.podbean.com/mishpachamabatpnimi/feed.xml |
+| מגלות מגילות | משפחה פודקאסט | https://feed.podbean.com/mishpachamegalotmegilot/feed.xml |
+| מדברות מהשטח | משפחה פודקאסט | https://feed.podbean.com/medabrotmehashetach/feed.xml |
+| מדברים כלכלה | משפחה פודקאסט | https://feed.podbean.com/medabrimcalcala/feed.xml |
+| מורי ורבי | משפחה פודקאסט | https://feed.podbean.com/mishpachamoriverabi/feed.xml |
+| מותר בפיך | משפחה פודקאסט | https://feed.podbean.com/mutarbeficha/feed.xml |
+| מזרח תיכון | משפחה פודקאסט | https://feed.podbean.com/mishpachamizrachtichon/feed.xml |
+| מחוץ לפרוטוקול | משפחה פודקאסט | https://feed.podbean.com/protokol/feed.xml |
+| מי האיש | משפחה פודקאסט | https://feed.podbean.com/mihaish/feed.xml |
+| מעשה לשבת | משפחה פודקאסט | https://feed.podbean.com/maaseleshabbat/feed.xml |
+| מפגש | משפחה פודקאסט | https://feed.podbean.com/mifgash/feed.xml |
+| מפרנסות בכבוד | משפחה פודקאסט | https://feed.podbean.com/mefarnesot/feed.xml |
+| משאת נפש | משפחה פודקאסט | https://feed.podbean.com/mishpachamasatnefesh/feed.xml |
+| משיב הרוח | משפחה פודקאסט | https://feed.podbean.com/mashivharuach/feed.xml |
+| ניגון וגעגוע | משפחה פודקאסט | https://feed.podbean.com/mishpachanigun/feed.xml |
+| סְנָאִי וְאַרְנָב | משפחה פודקאסט | https://feed.podbean.com/snaeivearnav/feed.xml |
+| סודה של אגודה | משפחה פודקאסט | https://feed.podbean.com/mishpachasodashelaguda/feed.xml |
+| סוף זמן | משפחה פודקאסט | https://feed.podbean.com/mishpachasofzman/feed.xml |
+| סיפור חוזר | משפחה פודקאסט | https://feed.podbean.com/mishpachasipurchozer/feed.xml |
+| סיפורי סבתא | משפחה פודקאסט | https://feed.podbean.com/sipureysavta/feed.xml |
+| עוד ישמע | משפחה פודקאסט | https://feed.podbean.com/macabismachot/feed.xml |
+| עומקה של מחשבה | משפחה פודקאסט | https://feed.podbean.com/omkashelmachshava/feed.xml |
+| עוצרות לקפה | משפחה פודקאסט | https://feed.podbean.com/mishpachaozrotlekafe/feed.xml |
+| על אנשים וקהילות | משפחה פודקאסט | https://feed.podbean.com/alanashim/feed.xml |
+| על הפרק | משפחה פודקאסט | https://feed.podbean.com/alhaperek/feed.xml |
+| עניין של כסף | משפחה פודקאסט | https://feed.podbean.com/inyanshelkesef/feed.xml |
+| עסק או ביש | משפחה פודקאסט | https://feed.podbean.com/esekorbish/feed.xml |
+| פארענצ’עס | משפחה פודקאסט | https://feed.podbean.com/mishpachaparenches/feed.xml |
+| פודפרופסור | משפחה פודקאסט | https://feed.podbean.com/podprofesor/feed.xml |
+| פתחי לי אחותי | משפחה פודקאסט | https://feed.podbean.com/mishpachapitchili/feed.xml |
+| צו השעה | משפחה פודקאסט | https://feed.podbean.com/tzavhashaa/feed.xml |
+| קורת רוח | משפחה פודקאסט | https://feed.podbean.com/mishpachakorasruach/feed.xml |
+| קורת רוח לשבת | משפחה פודקאסט | https://feed.podbean.com/Mishapachakoratruachleshabat/feed.xml |
+| קצר על העניין | משפחה פודקאסט | https://feed.podbean.com/katsaralaynian/feed.xml |
+| שו”ת בחינוך | משפחה פודקאסט | https://feed.podbean.com/mishpachaqachinuch/feed.xml |
+| שיעור חופשי | משפחה פודקאסט | https://feed.podbean.com/mishpachashiurchofshi/feed.xml |
+| שירין ורחשין | mishpacha podcast | https://feed.podbean.com/shirinverachshin/feed.xml |
+| שניים בוחרים | משפחה פודקאסט | https://feed.podbean.com/mishpachashnaimbocharim/feed.xml |
+| שניים הפוך | משפחה פודקאסט | https://feed.podbean.com/shnaimafhooch/feed.xml |
+| תשובת המשקל | משפחה פודקאסט | https://feed.podbean.com/tshuvathamishkal/feed.xml |
+
+## Naaleh (1)
+
+| Show | Publisher | Feed |
+|---|---|---|
+| The Rest We Share: Jewish-informed Yoga Nidra Meditations | Ruthie Ayzenberg | Ruthie Ayzenberg | https://feed.podbean.com/naalehyoga/feed.xml |
+
+## OU / OU Torah (11)
+
+| Show | Publisher | Feed |
+|---|---|---|
+| Daf Yomi Masechta Review | Orthodox Union | http://feeds.ou.org/MasechtaReview |
+| Esther Wein on Parsha | podcast@ou.org | http://feeds.feedburner.com/EstherWeinParshaPodcastClass |
+| Keeping it Kosher | OU Kosher | https://rss.libsyn.com/shows/612060/destinations/5334755.xml |
+| Nach Yomi | Orthodox Union | http://feeds.feedburner.com/TheOusNachYomi |
+| Nach Yomi with Rabbi Shalom Rosner | podcast@ou.org | https://feeds.feedburner.com/nachyomirabbirosner |
+| Rabbi Shalom Rosner on The Parsha | podcast@ou.org | http://feeds.ou.org/Rabbi_Shalom_RosnersParsha |
+| Something Different | podcast@ou.org | https://feeds.feedburner.com/outorah/fmqe |
+| Take Five For Torah | Orthodox Union | https://feeds.feedburner.com/TakeFiveForTorah |
+| The OU's Daily Tehillim and Chizuk Call | Orthodox Union | http://feeds.feedburner.com/theousdailytehillimandchizukcall |
+| Torat Imecha Haftorah | podcast@ou.org | https://feeds.feedburner.com/outorah/toratimechahaftorah |
+| Torat Imecha Nach Yomi | podcast@ou.org | https://feeds.feedburner.com/toratimechanachyomi |
+
 ## Ohr Somayach (6)
 
 | Show | Publisher | Feed |
@@ -13,6 +382,84 @@ to drop one, add its feed to `blocked.json`.
 | The Ohr Somayach Podcast | Ohr Somayach | https://rss.libsyn.com/shows/234881/destinations/1740311.xml |
 | The Q & A with Rabbi Breitowitz Podcast | Rabbi Dr Yitzchak Breitowitz | https://rss.libsyn.com/shows/200396/destinations/1426997.xml |
 | The Rabbi Sinclair Podcast | Rabbi Sinclair | https://therabbisinclairpodcast.libsyn.com/rss |
+
+## Partners in Torah (1)
+
+| Show | Publisher | Feed |
+|---|---|---|
+| Rabbis... | Partners In Torah of Cleveland & Yeshivas Ahavas Torah of Cleveland | https://torahcleveland.com/feed/podcast/rabbis-off-the-wall/ |
+
+## Path4Life (61)
+
+| Show | Publisher | Feed |
+|---|---|---|
+| AhavasYisroel4Life | The Path4Life - R Nochum Malinowitz | https://anchor.fm/s/f4febed4/podcast/rss |
+| AleiShur4Life | The Path4life - Rav Nochum Malinowitz | https://anchor.fm/s/112d139c8/podcast/rss |
+| Bayis4Life | The Path4Life- R' Nochum Malinowitz | https://anchor.fm/s/424f7724/podcast/rss |
+| Binah4Life For Women | The Path4life - R Nochum Malinowitz | https://anchor.fm/s/1048f8cfc/podcast/rss |
+| Bitachon4life | The Path4Life - R' Nochum Malinowitz | https://anchor.fm/s/2ba49b80/podcast/rss |
+| Bracha4Life | The Path4life - R Nochum Malinowitz | https://anchor.fm/s/fbed280c/podcast/rss |
+| BusinessHalacha4Life | The Path4Life - R' Nochum Malinowitz | https://anchor.fm/s/dc8b2d38/podcast/rss |
+| ChafetzChaim4Life | The Path4Life - R' Nochum Malinowitz | https://anchor.fm/s/5ab8e9bc/podcast/rss |
+| Chassidus4Life | ThePath4Life - R Nochum Malinowitz | https://anchor.fm/s/db4c0b90/podcast/rss |
+| Cheshbon4Life | The Path4life - R Nochum Malinowitz | https://anchor.fm/s/ffd0cd98/podcast/rss |
+| Chizuk4Life | The Path4Life - R' Nochum Malinowitz | https://anchor.fm/s/f18f71a8/podcast/rss |
+| Chumash4life | The Path4Life - R' Nochum Malinowitz | https://anchor.fm/s/3a46da2c/podcast/rss |
+| Daf4Life | The Path4Life - R' Nochum Malinowitz | https://anchor.fm/s/12be3694/podcast/rss |
+| DafYomiBehalacha4Life | The Path4Life - Rav Nochum Malinowitz | https://anchor.fm/s/102d9ce7c/podcast/rss |
+| Dignity4Life - For Women | Path4Life - Rav Nochum Malinowitz | https://anchor.fm/s/1079de574/podcast/rss |
+| Dikduk4Life | The Path4life - R Nochum Malinowitz | https://anchor.fm/s/ff6e3688/podcast/rss |
+| Emes4Life | Path4Life - Rav Nochum Malinowitz | https://anchor.fm/s/116f39280/podcast/rss |
+| Emunah4Life | The Path4life - R Nochum Malinowitz | https://anchor.fm/s/10474c584/podcast/rss |
+| EretzYisroel4Life | The Path4Life - R Nochum Malinowitz | https://anchor.fm/s/11a74a354/podcast/rss |
+| Gemara4Life | The Path4Life - R' Nochum Malinowitz | https://anchor.fm/s/6d5033dc/podcast/rss |
+| Geulah4Life | The Path4Life - R Nochum Malinowitz | https://anchor.fm/s/d993b820/podcast/rss |
+| Halacha4life | The Path4Life - R' Nochum Malinowitz | https://anchor.fm/s/353dbce4/podcast/rss |
+| Hashkafa4Life | The Path4life - R Nochum Malinowitz | https://anchor.fm/s/104d10a9c/podcast/rss |
+| HilchosGeulah4Life | The Path4Life - R Nochum Malinowitz | https://anchor.fm/s/db4a85b8/podcast/rss |
+| Hisorerus4Life | The Path4life - R Nochum Malinowitz | https://anchor.fm/s/11ac47f14/podcast/rss |
+| Kedushah4life | The Path4Life - R' Nochum Malinowitz | https://anchor.fm/s/68b7f260/podcast/rss |
+| KibudAvVeim4Life | The Path4life - R Nochum Malinowitz | https://anchor.fm/s/107e3dcc8/podcast/rss |
+| KinyaneiTorah4Life | The Path4life - Nochum Malinowitz | https://anchor.fm/s/114691bc0/podcast/rss |
+| Luminaries4life | The Path4Life - R' Nochum Malinowitz | https://anchor.fm/s/684c3070/podcast/rss |
+| Maharal4Life | The Path4life - Rav Nochum Malinowitz | https://anchor.fm/s/10e9fac18/podcast/rss |
+| MenuchasHanefesh4Life | The Path4life - R Nochum Malinowitz | https://anchor.fm/s/faf67688/podcast/rss |
+| Midos4Life | The Path4Life - R' Nochum Malinowitz | https://anchor.fm/s/e7989f1c/podcast/rss |
+| Mishnah4Life | The Path4Life - R' Nochum Malinowitz | https://anchor.fm/s/3d7d0784/podcast/rss |
+| Mitzvah4life | The Path4Life - R' Nochum Malinowitz | https://anchor.fm/s/70ca84f4/podcast/rss |
+| Nach4life | The Path4Life - R' Nochum Malinowitz | https://anchor.fm/s/359549c8/podcast/rss |
+| Nigun4Life | Path4Life - R Nochum Malinowitz | https://anchor.fm/s/ef01e3e4/podcast/rss |
+| Ohr4Life | The Path4Life - R Nochum Malinowitz | https://anchor.fm/s/11b74fc54/podcast/rss |
+| OhrHachaim4Life | The Path4Life - R Nochum Malinowitz | https://anchor.fm/s/d70e1bf4/podcast/rss |
+| OlamHaba4Life | The Path4life - R Nochum Malinowitz | https://anchor.fm/s/aaa7e338/podcast/rss |
+| Oraysa4Life | The Path4life - R Nochum Malinowitz | https://anchor.fm/s/1197f8360/podcast/rss |
+| Parsha4Life | The Path4Life - R' Nochum Malinowitz | https://anchor.fm/s/12c8d61c/podcast/rss |
+| PazCast - 87 Seconds to Eternity | The Path4Life - R' Nochum Malinowitz | https://anchor.fm/s/12c968fc/podcast/rss |
+| Questions4Life | The Path4Life - R Nochum Malinowitz | https://anchor.fm/s/d4370080/podcast/rss |
+| Rambam4Life | The Path4life - R' Nochum Malinowitz | https://anchor.fm/s/35938ffc/podcast/rss |
+| RavAvigdorMiller4Life | The Path4life - R Nochum Malinowitz | https://anchor.fm/s/e2d2408c/podcast/rss |
+| RavTzadok4Life | The Path4Life - Nochum Malinowitz | https://anchor.fm/s/108f06550/podcast/rss |
+| Romimus4Life | The Path4Life | https://anchor.fm/s/db4d63b4/podcast/rss |
+| Seforim4Life | The Path4Life - R Nochum Malinowitz | https://anchor.fm/s/115f9efdc/podcast/rss |
+| Shabbos4Life | The Path4Life - R' Nochum Malinowitz | https://anchor.fm/s/367d4354/podcast/rss |
+| ShulchanAruch4Life | The Path4Life - R' Nochum Malinowitz | https://anchor.fm/s/5dca71d4/podcast/rss |
+| Stories4life | The Path4Life - R Nochum Malinowitz | https://anchor.fm/s/8cde1b9c/podcast/rss |
+| Synopsis Yerushalmi | The Path4Life - R Nochum Malinowitz | https://anchor.fm/s/d15d2844/podcast/rss |
+| Tanya4Life | The Path4Life - R Nochum Malinowitz | https://anchor.fm/s/112caf450/podcast/rss |
+| Tefila4Life | The Path4Life - R' Nochum Malinowitz | https://anchor.fm/s/2e7454b8/podcast/rss |
+| Tehillim4Life | The Path4Life - R' Nochum Malinowitz | https://anchor.fm/s/57ccd394/podcast/rss |
+| Teshuva4Life | The Path4Life - R Nochum Malinowitz | https://anchor.fm/s/1164a0378/podcast/rss |
+| ThePath4Life Daf Yomi | The Path4Life - R' Nochum Malinowitz | https://anchor.fm/s/12bdd99c/podcast/rss |
+| Torah4life | The Path4Life - R' Nochum Malinowitz | https://anchor.fm/s/3a46a444/podcast/rss |
+| Wonders4Life | The Path4Life - R' Nochum Malinowitz | https://anchor.fm/s/75ef886c/podcast/rss |
+| Yerushalmi4Life | The Path4Life - R' Nochum Malinowitz | https://anchor.fm/s/c5075394/podcast/rss |
+| Zman4Life | The Path4life - R Nochum Malinowitz | https://anchor.fm/s/f7699068/podcast/rss |
+
+## Shor Yoshuv (1)
+
+| Show | Publisher | Feed |
+|---|---|---|
+| Rabbi Shlomo Freifeld | Shor Yoshuv | https://feeds.redcircle.com/f64e5c14-fec5-4b13-98c7-35aae6e9d2fb |
 
 ## TORCH (25)
 
@@ -74,6 +521,26 @@ to drop one, add its feed to `blocked.json`.
 | The Power of a Yid | TYH Nation | https://anchor.fm/s/e61211dc/podcast/rss |
 | Wake up - Understanding our Morning Prayers | TYH Nation | https://feeds.captivate.fm/wake-up/ |
 | What is Jewish Music | TYH Nation | https://anchor.fm/s/e7274c2c/podcast/rss |
+
+## The Shmuz (1)
+
+| Show | Publisher | Feed |
+|---|---|---|
+| The Yeshiva Shmuz | Rabbi Tzvi Mordechai Feldheim | https://feeds.transistor.fm/the-yeshiva-shmuz |
+
+## TorahAnytime (3)
+
+| Show | Publisher | Feed |
+|---|---|---|
+| TorahAnytime | TorahAnytime | https://rabmeireliyahu.github.io/torahanytime/feed.xml |
+| TorahAnytime Daily Dose | TorahAnytime.com | https://rss.buzzsprout.com/1566434.rss |
+| TorahAnytime Lessons | TorahAnytime | https://feeds.transistor.fm/torah-anytime-lessons |
+
+## TorahWeb (1)
+
+| Show | Publisher | Feed |
+|---|---|---|
+| TorahWeb Live Events | TorahWeb.org | https://media.rss.com/torahweb-live-events/feed.xml |
 
 ## YU (103)
 
