@@ -88,7 +88,7 @@
     "JLI",
     "Chabad Lubavitch"
    ],
-   "artist": "chabad\\.org|^\\s*chabad\\b|jewish learning institute|^\\s*jli\\b|lubavitch",
+   "artist": "chabad\\.org|^\\s*chabad\\b|jewish learning institute|lubavitch",
    "feed": "chabad\\.org|myjli"
   },
   {
@@ -131,8 +131,8 @@
    "searches": [
     "Naaleh"
    ],
-   "artist": "naaleh",
-   "feed": "naaleh"
+   "artist": "^\\s*naaleh",
+   "feed": "naaleh\\.com"
   },
   {
    "name": "Torah Umesorah",
@@ -148,7 +148,7 @@
     "Agudath Israel",
     "Agudah"
    ],
-   "artist": "agudath israel|^\\s*agudah\\b",
+   "artist": "agudath israel of america|^\\s*agudah\\b",
    "feed": "$^"
   },
   {
@@ -253,7 +253,7 @@
    "searches": [
     "Chazaq"
    ],
-   "artist": "chazaq",
+   "artist": "^\\s*chazaq( organization)?\\s*$",
    "feed": "$^"
   },
   {
