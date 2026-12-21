@@ -1,5 +1,5 @@
 {
- "count": 1492,
+ "count": 1489,
  "shows": [
   {
    "author": "Project Likkutei Sichos",
@@ -6258,14 +6258,6 @@
    "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31404"
   },
   {
-   "author": "JLI",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/38/42/28/384228c7-e4e4-9bf8-e2d4-37316c72725e/mza_17768084380419243777.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:Chabad.org / JLI",
-   "title": "Inside The Jewish Mind",
-   "url": "https://feeds.castos.com/24936"
-  },
-  {
    "author": "Chabad House Bowery",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/a0/ac/61/a0ac6144-bc49-34c8-38fd-fe107c140312/mza_12067655270959739747.jpg/600x600bb.jpg",
    "prevetted": false,
@@ -6666,28 +6658,12 @@
    "url": "https://anchor.fm/s/11a2d4e64/podcast/rss"
   },
   {
-   "author": "JLI",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/1a/59/d9/1a59d9f0-6a64-c95d-5e8c-ea07937a462a/mza_16695674034867979623.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:Chabad.org / JLI",
-   "title": "吉利樹 Journey Tree",
-   "url": "https://feed.firstory.me/rss/user/cmi7scaue0140010k5e5m0fld"
-  },
-  {
    "author": "CHAZAQ Organization",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/48/3f/ba/483fbaa2-3cd1-148c-704f-ffe362b8183f/mza_5040014543706398366.jpg/600x600bb.jpg",
    "prevetted": false,
    "source": "org:Chazaq",
    "title": "CHAZAQ",
    "url": "https://rabmeireliyahu.github.io/chazaq/feed.xml"
-  },
-  {
-   "author": "Sergio and Chazaq and Uriel",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f3/68/b1/f368b1e7-01a1-4fd8-61d5-57b48a56fbd7/mza_5299614382871596422.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:Chazaq",
-   "title": "The Pokémon Adventures Podcast",
-   "url": "https://rss.buzzsprout.com/1948271.rss"
   },
   {
    "author": "HidabrootTV",
@@ -11938,5 +11914,5 @@
    "url": "https://media.rss.com/philadelphia-community-kollel-mishna-yomi/feed.xml"
   }
  ],
- "updated": "2026-12-21T14:06:16+00:00"
+ "updated": "2026-12-21T14:16:05+00:00"
 }

@@ -17,7 +17,7 @@ to drop one, add its feed to `blocked.json`.
 | Aish World | Aish | https://anchor.fm/s/382a3388/podcast/rss |
 | The Secret Chord | Aish | https://rss.buzzsprout.com/680114.rss |
 
-## Chabad.org / JLI (72)
+## Chabad.org / JLI (70)
 
 | Show | Publisher | Feed |
 |---|---|---|
@@ -35,7 +35,6 @@ to drop one, add its feed to `blocked.json`.
 | Hayom Yom with Rabbi Manis Friedman | Chabad.org: Manis Friedman | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/23072/ |
 | Hayom Yom with Rabbi Yosef Katzman | Chabad.org: Yosef Katzman | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/32300 |
 | In-Depth Rambam Insights | Chabad.org: Eliyahu Kaminetzky | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31404 |
-| Inside The Jewish Mind | JLI | https://feeds.castos.com/24936 |
 | Insights from Chabad House Bowery | Chabad House Bowery | https://anchor.fm/s/e3493ac/podcast/rss |
 | Jewish Stories Podcast | Chabad.org: Rabbi Shlomo Yosef Zevin | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4231258/variant/23041 |
 | Lamplighters | Lubavitch International - Machne Israel | https://rss.buzzsprout.com/1736449.rss |
@@ -92,14 +91,12 @@ to drop one, add its feed to `blocked.json`.
 | לומדים תניא - עם הרב שניאור אשכנזי | Chabad.org: הרב שניאור אשכנזי | https://he.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/5287961/variant/30977 |
 | ציפורי לילה מ770 | chabad show | https://anchor.fm/s/10d7a4398/podcast/rss |
 | קער א וועלט | chabad show | https://anchor.fm/s/11a2d4e64/podcast/rss |
-| 吉利樹 Journey Tree | JLI | https://feed.firstory.me/rss/user/cmi7scaue0140010k5e5m0fld |
 
-## Chazaq (2)
+## Chazaq (1)
 
 | Show | Publisher | Feed |
 |---|---|---|
 | CHAZAQ | CHAZAQ Organization | https://rabmeireliyahu.github.io/chazaq/feed.xml |
-| The Pokémon Adventures Podcast | Sergio and Chazaq and Uriel | https://rss.buzzsprout.com/1948271.rss |
 
 ## Hidabroot (1)
 

@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-21T14:06:16.341697+00:00",
+ "last_run": "2026-12-21T14:16:05.542968+00:00",
  "last_scan": "2026-12-12T23:10:00.490697+00:00",
  "orgs": {
   "Agudath Israel": [
@@ -114,12 +114,6 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/3c/c1/8f/3cc18fe6-5369-3101-6b0e-a970d5d25461/mza_736934474475276792.png/600x600bb.jpg",
     "title": "In-Depth Rambam Insights",
     "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31404"
-   },
-   {
-    "author": "JLI",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/38/42/28/384228c7-e4e4-9bf8-e2d4-37316c72725e/mza_17768084380419243777.jpg/600x600bb.jpg",
-    "title": "Inside The Jewish Mind",
-    "url": "https://feeds.castos.com/24936"
    },
    {
     "author": "Chabad House Bowery",
@@ -456,12 +450,6 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/a6/12/f6/a612f6ef-2289-0e68-1399-d3a55d9e43c2/mza_9303853456530611633.jpg/600x600bb.jpg",
     "title": "קער א וועלט",
     "url": "https://anchor.fm/s/11a2d4e64/podcast/rss"
-   },
-   {
-    "author": "JLI",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/1a/59/d9/1a59d9f0-6a64-c95d-5e8c-ea07937a462a/mza_16695674034867979623.jpg/600x600bb.jpg",
-    "title": "吉利樹 Journey Tree",
-    "url": "https://feed.firstory.me/rss/user/cmi7scaue0140010k5e5m0fld"
    }
   ],
   "Chazaq": [
@@ -470,12 +458,6 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/48/3f/ba/483fbaa2-3cd1-148c-704f-ffe362b8183f/mza_5040014543706398366.jpg/600x600bb.jpg",
     "title": "CHAZAQ",
     "url": "https://rabmeireliyahu.github.io/chazaq/feed.xml"
-   },
-   {
-    "author": "Sergio and Chazaq and Uriel",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/f3/68/b1/f368b1e7-01a1-4fd8-61d5-57b48a56fbd7/mza_5299614382871596422.jpg/600x600bb.jpg",
-    "title": "The Pokémon Adventures Podcast",
-    "url": "https://rss.buzzsprout.com/1948271.rss"
    }
   ],
   "Hidabroot": [
