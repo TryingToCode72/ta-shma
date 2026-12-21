@@ -1,6 +1,1066 @@
 {
- "last_run": "2026-12-20T13:15:23.447638+00:00",
+ "last_run": "2026-12-21T13:46:39.061872+00:00",
  "last_scan": "2026-12-12T23:10:00.490697+00:00",
+ "orgs": {
+  "Ohr Somayach": [
+   {
+    "author": "Ohr Somayach Sandton",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/76/28/70/7628707a-f83c-1a6f-1e51-8664343078b6/mza_12429590271020279375.jpg/600x600bb.jpg",
+    "title": "OSS Growing",
+    "url": "https://anchor.fm/s/f6a33fa8/podcast/rss"
+   },
+   {
+    "author": "Ohr Somayach Sandton",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5f/d7/55/5fd7550c-f6c0-50a3-8626-150a9f218f4e/mza_11960997674409647465.jpg/600x600bb.jpg",
+    "title": "OSS Parsha Powerup",
+    "url": "https://anchor.fm/s/f65cc4b0/podcast/rss"
+   },
+   {
+    "author": "Ohr Somayach",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/52/84/c6/5284c6b2-ad89-b581-2f42-b146d92ce587/mza_1153833777472237157.jpg/600x600bb.jpg",
+    "title": "The Ohr Somayach Podcast",
+    "url": "https://rss.libsyn.com/shows/234881/destinations/1740311.xml"
+   }
+  ],
+  "TORCH": [
+   {
+    "author": "The Torch Podcast Network",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/cb/79/af/cb79af0b-f7ce-0a1a-f036-12359d130411/mza_11337934412517588071.jpg/600x600bb.jpg",
+    "title": "Biola Backstage",
+    "url": "https://feeds.transistor.fm/biola-backstage"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/bd/70/a7/bd70a72b-ea73-b1d3-1bfe-e130198cef59/mza_9978063144703359066.jpg/600x600bb.jpg",
+    "title": "Breakneck Through the Bible · Rabbi Bentzi Epstein",
+    "url": "https://feeds.transistor.fm/breakneck"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/8b/19/48/8b1948aa-987a-c4c3-e934-87cf012c73af/mza_5432844902788184035.jpg/600x600bb.jpg",
+    "title": "Daf Yomi with Rabbi Yaakov Nagel",
+    "url": "https://anchor.fm/s/8c9a628/podcast/rss"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/03/9b/03/039b0377-88ac-3696-3351-57f4ef89fa53/mza_6950303184056469018.jpg/600x600bb.jpg",
+    "title": "Everyday Judaism · Rabbi Aryeh Wolbe",
+    "url": "https://feeds.transistor.fm/living-jewishly-podcast-rabbi-aryeh-wolbe"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/47/a2/c6/47a2c63e-6b35-ec69-aa49-58a1a1ac82c3/mza_9993273810979812784.jpg/600x600bb.jpg",
+    "title": "Hey, Rabbi! Q&A with Rabbi Aryeh Wolbe",
+    "url": "https://feeds.transistor.fm/heyrabbi"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/2b/3a/e4/2b3ae4fc-908a-b4ac-9350-be7dbcf5da6e/mza_5869455805779861628.jpg/600x600bb.jpg",
+    "title": "Jewish Inspiration Podcast · Rabbi Aryeh Wolbe",
+    "url": "https://feeds.transistor.fm/jewish-inspiration-podcast-rabbi-aryeh-wolbe"
+   },
+   {
+    "author": "Torch Technologies",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/7b/26/c0/7b26c041-40c0-d87b-21a2-da0a08fee5bc/mza_15152006424047433844.jpg/600x600bb.jpg",
+    "title": "Keeping The Dream Alive",
+    "url": "https://rss.buzzsprout.com/2016378.rss"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/3a/03/a2/3a03a20e-6406-6f3e-e3bc-31d16612787e/mza_361007388519336931.jpg/600x600bb.jpg",
+    "title": "Likutei Moharan Podcast · Rabbi Lazer Brody",
+    "url": "https://feeds.transistor.fm/likutei-moharan"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/c7/81/f9/c781f9a1-64bb-1261-1b1a-55e8dff77804/mza_12761354489460537155.jpg/600x600bb.jpg",
+    "title": "Mussar Study · Shaar Habitachon · Rabbi Aryeh Wolbe",
+    "url": "https://feeds.transistor.fm/mussar-study-trust-bitachon-raw"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/1b/f3/b6/1bf3b66e-c91a-9e79-53c6-45542f7dbee4/mza_12725877240095598730.jpg/600x600bb.jpg",
+    "title": "Mussar Study · Way of the Upright · Mesillas Yesharim",
+    "url": "https://feeds.transistor.fm/mussar-study-way-of-the-upright-rabbi-aryeh-wolbe"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/29/69/1f/29691fb3-41f6-91fa-24a3-3ecbaaf97750/mza_13462396380211462723.jpg/600x600bb.jpg",
+    "title": "Mussar Study · Ways of the Righteous · Orchos Tzaddikim",
+    "url": "https://feeds.transistor.fm/torch-mussar-study-righteous-rabbi-aryeh-wolbe"
+   },
+   {
+    "author": "The Torch Podcast Network",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/06/8c/c9/068cc98f-43de-1f2f-677d-7cfff1b1935f/mza_934849962232421902.jpg/600x600bb.jpg",
+    "title": "Office Hours",
+    "url": "https://feeds.transistor.fm/office-hours-89dea670-12f2-4379-83aa-bfb3fa83760f"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/37/a5/4a/37a54a04-ff0e-ea0f-324e-a1f632717aff/mza_10883488358854608607.jpg/600x600bb.jpg",
+    "title": "Parsha Review Podcast · Rabbi Aryeh Wolbe",
+    "url": "https://feeds.transistor.fm/parsha-review-podcast-rabbi-aryeh-wolbe"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e1/c0/6c/e1c06cd2-fbee-94cc-e62a-099b2f314ee0/mza_4361636489277387406.jpg/600x600bb.jpg",
+    "title": "Parshally Understood",
+    "url": "https://feeds.transistor.fm/parshally"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/4e/f7/06/4ef70667-3379-c9c6-6008-e653bd8a6c10/mza_15493794819165181730.jpg/600x600bb.jpg",
+    "title": "Prayer Podcast · Rabbi Aryeh Wolbe",
+    "url": "https://feeds.transistor.fm/prayer-podcast"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b1/45/64/b14564b6-7449-c254-afad-6cdb4345d7bc/mza_14008653257280940187.jpg/600x600bb.jpg",
+    "title": "Rabbi Aryeh Wolbe Podcast Collection",
+    "url": "https://feeds.transistor.fm/rabbi-aryeh-wolbe-podcast-collection"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/97/d5/db/97d5db95-8445-654a-a53d-2ca2c587f0f7/mza_10316759421458520310.jpg/600x600bb.jpg",
+    "title": "Rabbi Yaakov Wolbe Podcast Collection",
+    "url": "https://feeds.transistor.fm/ywcollection"
+   },
+   {
+    "author": "Torch Trust",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/95/14/38/951438ff-9278-3b2c-12c2-ebb9ac1592a2/mza_4346182939859712007.jpg/600x600bb.jpg",
+    "title": "Reflections from Torch Trust",
+    "url": "https://eshop.torchtrust.org.uk/feed/podcast/reflections/"
+   },
+   {
+    "author": "Torch the Poet™",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts114/v4/06/db/db/06dbdb60-fa15-cadf-5774-caf26303a65b/mza_17637909665443779934.jpg/600x600bb.jpg",
+    "title": "THE C.R.O.W. SHOW™",
+    "url": "https://anchor.fm/s/1d80835c/podcast/rss"
+   },
+   {
+    "author": "The Torch Podcast Network",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/7c/72/e9/7c72e94b-7c5c-119a-8672-a7f7f23c3fca/mza_1641246628535063558.jpg/600x600bb.jpg",
+    "title": "The Chimes Weekly",
+    "url": "https://feeds.transistor.fm/biola-chimes-weekly"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ac/51/b4/ac51b41a-7923-80cb-03ea-f9c6b5a0762a/mza_5834978858885345039.jpg/600x600bb.jpg",
+    "title": "The Ethics Podcast - With Rabbi Yaakov Wolbe",
+    "url": "https://feeds.transistor.fm/the-ethics-podcast-with-rabbi-yaakov-wolbe"
+   },
+   {
+    "author": "Torch Of Liberty Media Foundation",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/39/b6/b1/39b6b138-6590-84fb-ff76-5f68b6531640/mza_18213851410052525865.jpg/600x600bb.jpg",
+    "title": "The Fifth Estate",
+    "url": "https://anchor.fm/s/103c29c24/podcast/rss"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/c3/30/cd/c330cd22-bad5-b997-d128-5ad1fd16a74b/mza_8100746057465527752.jpg/600x600bb.jpg",
+    "title": "The Jewish History Podcast - With Rabbi Yaakov Wolbe",
+    "url": "http://rabbiwolbe.com/feed/history/"
+   },
+   {
+    "author": "The Midnight Torch Podcast",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/95/e9/19/95e919b9-8824-db8e-b4d8-9beca693c1f9/mza_5070225934749038162.jpg/600x600bb.jpg",
+    "title": "The Midnight Torch Podcast",
+    "url": "https://anchor.fm/s/11313f754/podcast/rss"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/8c/df/2a/8cdf2a3f-0c9d-0f83-30ac-68f6b842a6cd/mza_11269183801560669065.jpg/600x600bb.jpg",
+    "title": "The Mitzvah Podcast - With Rabbi Yaakov Wolbe",
+    "url": "http://rabbiwolbe.com/feed/mitzvah/"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/8e/b1/20/8eb12013-739c-011a-1dfa-f7de0c9e5065/mza_9681840084343630492.jpg/600x600bb.jpg",
+    "title": "The Parsha Podcast - With Rabbi Yaakov Wolbe",
+    "url": "http://rabbiwolbe.com/feed/parsha/"
+   },
+   {
+    "author": "Torch Blaze",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Features/v4/5f/88/96/5f8896e9-9be5-529a-af14-cc807367568a/mza_1382744875394257421.png/600x600bb.jpg",
+    "title": "THE REALITY CHECK WITH TORCH AND SHINY BLACK",
+    "url": "https://anchor.fm/s/260187c4/podcast/rss"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/ae/f6/30/aef63027-4bb6-64c3-524c-7f2ca117723d/mza_11498717010782762258.jpg/600x600bb.jpg",
+    "title": "The Shema Podcast for the Perplexed",
+    "url": "https://feeds.transistor.fm/the-shema-podcast-for-the-perplexed"
+   },
+   {
+    "author": "Torch Mom Community",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/57/0a/5a/570a5ac7-0146-c7f1-c274-ebee75359f32/mza_5804519099396193116.jpg/600x600bb.jpg",
+    "title": "The Torch Mom Podcast",
+    "url": "https://anchor.fm/s/dda13820/podcast/rss"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/28/76/df/2876df86-d8f9-4a5c-f574-4dbbea752253/mza_133713388207835829.jpg/600x600bb.jpg",
+    "title": "Thinking Talmudist Podcast · Rabbi Aryeh Wolbe",
+    "url": "https://feeds.transistor.fm/thinking-talmudist-podcast-rabbi-aryeh-wolbe"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/7e/98/72/7e98722e-941c-6f16-4538-093c9c1f6dce/mza_3597526554444633469.png/600x600bb.jpg",
+    "title": "This Jewish Life - With Rabbi Yaakov Wolbe",
+    "url": "http://rabbiwolbe.com/feed/podcast/"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/3a/36/11/3a361154-5a50-096b-fd02-c6f4875f700e/mza_17639724345040469749.jpg/600x600bb.jpg",
+    "title": "TORAH 101 - With Rabbi Yaakov Wolbe",
+    "url": "http://rabbiwolbe.com/feed/torah101/"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/45/91/fb/4591fb13-f9c9-e518-e001-ad10a513418a/mza_14241369712615552750.jpg/600x600bb.jpg",
+    "title": "TORCH",
+    "url": "https://anchor.fm/s/24859a0c/podcast/rss"
+   },
+   {
+    "author": "Torch Community Church",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/93/f9/62/93f962dc-a328-abf2-c86c-85bce3c77791/mza_7464761756104130845.jpg/600x600bb.jpg",
+    "title": "Torch Community Church",
+    "url": "https://www.podcastyoursermons.com/podcasts/torch_file_1/rss_feed.xml"
+   },
+   {
+    "author": "Torch - شعلة",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts114/v4/cc/f6/7e/ccf67ec9-2aa4-9351-6754-0082fa6ce9fb/mza_14019538760844933175.jpg/600x600bb.jpg",
+    "title": "Torch News - اخبار شعلة",
+    "url": "https://feeds.redcircle.com/a48b9460-7cfe-49cd-9918-2df3daa82f2b"
+   },
+   {
+    "author": "Torch Trust",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/7f/87/d4/7f87d4bd-dde5-e3d1-9ad6-5891dc5bed32/mza_9953430917308317442.png/600x600bb.jpg",
+    "title": "Torch Tales",
+    "url": "https://eshop.torchtrust.org.uk/feed/podcast/torch-tales/"
+   },
+   {
+    "author": "Torch in the Fog",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5b/36/a4/5b36a4dc-6afa-89a5-e182-a03ac2210c82/mza_11387010104699016482.jpg/600x600bb.jpg",
+    "title": "Torch Talks Life",
+    "url": "https://anchor.fm/s/118123504/podcast/rss"
+   },
+   {
+    "author": "Torch Time Media",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/1a/75/be/1a75be4b-6ecb-0bdd-cadd-01bb728693a1/mza_4051480254999975785.jpg/600x600bb.jpg",
+    "title": "Torch Time Media",
+    "url": "https://feeds.soundcloud.com/users/soundcloud:users:199139222/sounds.rss"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/e0/51/93/e05193b2-0b5b-c65f-cb75-1a0949b03fc7/mza_983093701626540779.jpg/600x600bb.jpg",
+    "title": "Unboxing Judaism · Rabbi Yaakov Nagel & Rabbi Aryeh Wolbe",
+    "url": "https://feeds.transistor.fm/unboxing-judaism"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/17/8b/ef/178befba-fd04-18e8-2a88-86c1aa2eaa5b/mza_1158081662037226141.jpg/600x600bb.jpg",
+    "title": "What Is Judaism?",
+    "url": "https://feeds.transistor.fm/what-is-judaism"
+   },
+   {
+    "author": "Torch & Blade",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/65/2b/a1/652ba14d-55dd-e491-6de3-4ec6b5a5eb71/mza_3453099051185495509.png/600x600bb.jpg",
+    "title": "挑灯看剑",
+    "url": "https://feed.xyzfm.space/7xgkum9hflad"
+   }
+  ],
+  "TYH Nation": [
+   {
+    "author": "TYH Nation",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/0e/b6/a6/0eb6a677-3ca2-c466-0f25-ec01644b0d44/mza_15086675131514555310.jpg/600x600bb.jpg",
+    "title": "A Glass & A Class",
+    "url": "https://feeds.captivate.fm/a-glass-a-class/"
+   },
+   {
+    "author": "Thank You Hashem",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/26/c5/d3/26c5d340-9709-b996-4ccb-b6ba0c26e92c/mza_1157919000667546713.jpg/600x600bb.jpg",
+    "title": "Bird’s Eye View",
+    "url": "https://anchor.fm/s/10f8ee7d8/podcast/rss"
+   },
+   {
+    "author": "TYH Nation",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/4b/9e/f8/4b9ef8f8-7252-8f8f-a100-c2bb89638c4d/mza_15155205072397430236.jpg/600x600bb.jpg",
+    "title": "Breslov Book Club",
+    "url": "https://feeds.captivate.fm/breslov-book-club/"
+   },
+   {
+    "author": "Thank You Hashem",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/8e/13/01/8e1301c7-dedd-f7ad-ff22-43be2af9b068/mza_2865504627097143349.jpg/600x600bb.jpg",
+    "title": "ELULvate with Alex",
+    "url": "https://anchor.fm/s/fad97fb0/podcast/rss"
+   },
+   {
+    "author": "TYH Nation",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/d7/e9/33/d7e9333b-74c7-de66-e554-f470479313b2/mza_11823598932291033033.jpg/600x600bb.jpg",
+    "title": "Emunah at Work",
+    "url": "https://feeds.captivate.fm/emunah-at-work/"
+   },
+   {
+    "author": "TYH Nation",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/db/e8/5d/dbe85de2-8130-046a-ddb0-cb52f2e5a8e1/mza_10773130936308961340.jpg/600x600bb.jpg",
+    "title": "Grateful Warriors",
+    "url": "https://anchor.fm/s/dac64ce4/podcast/rss"
+   },
+   {
+    "author": "TYH Nation",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/1f/2e/90/1f2e90f9-8809-fd5e-4d9e-835e6565f2a9/mza_14230163639256283975.jpg/600x600bb.jpg",
+    "title": "Heiliger Shabbos Stories",
+    "url": "https://anchor.fm/s/e4922964/podcast/rss"
+   },
+   {
+    "author": "Thank You Hashem",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/61/31/28/6131282d-0b5c-b530-1582-e07e0881e6fe/mza_6281170161415082670.jpg/600x600bb.jpg",
+    "title": "Hisbodidus 101 with Faigy",
+    "url": "https://anchor.fm/s/113430378/podcast/rss"
+   },
+   {
+    "author": "TYH Nation",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/00/06/8b/00068b9f-d2cc-6276-3352-fd61fa36f9ca/mza_13167799332154354554.jpg/600x600bb.jpg",
+    "title": "Holy Introspection",
+    "url": "https://feeds.captivate.fm/holy-introspection/"
+   },
+   {
+    "author": "TYH Nation",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/46/a9/61/46a961d4-5ddc-b3ee-6124-bcf70eb65ef8/mza_17376315264091594179.jpg/600x600bb.jpg",
+    "title": "Holy Women",
+    "url": "https://feeds.captivate.fm/holy-women/"
+   },
+   {
+    "author": "Thank You Hashem",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/07/b5/9f/07b59f91-a53c-f01f-04a9-b5a8c0038297/mza_4578564417482141434.jpg/600x600bb.jpg",
+    "title": "Hustle and Grow",
+    "url": "https://anchor.fm/s/fad953f0/podcast/rss"
+   },
+   {
+    "author": "Thank You Hashem",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/c0/6c/b3/c06cb3c5-d4ea-1737-d361-be831cf1e7c1/mza_14072211123649992422.jpg/600x600bb.jpg",
+    "title": "Meditate with Faigy",
+    "url": "https://anchor.fm/s/1074fd6a4/podcast/rss"
+   },
+   {
+    "author": "TYH Nation",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/42/c4/1a/42c41a68-4b1e-452f-cefc-d50e0b3d26a7/mza_911844613257672386.jpg/600x600bb.jpg",
+    "title": "Neo-Chassidus",
+    "url": "https://feeds.captivate.fm/tyh-neo-chassidus/"
+   },
+   {
+    "author": "TYH Nation",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/57/8c/30/578c3029-6fff-721f-a3af-d326f4de8821/mza_8191149322172609526.jpg/600x600bb.jpg",
+    "title": "Nishmas / Charlene Aminoff",
+    "url": "https://feeds.captivate.fm/nishmas/"
+   },
+   {
+    "author": "Thank You Hashem",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/9a/d5/c8/9ad5c810-c1fc-5351-0a7a-ba70ff5c19d3/mza_14108339409455418851.jpg/600x600bb.jpg",
+    "title": "Once Upon a Daf",
+    "url": "https://anchor.fm/s/f968acf0/podcast/rss"
+   },
+   {
+    "author": "TYH Nation",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/cc/8f/90/cc8f90ac-1df4-8fd5-fd4c-233c89f742f4/mza_1613646036336199371.jpg/600x600bb.jpg",
+    "title": "Purim Vibes",
+    "url": "https://feeds.captivate.fm/purim-vibes/"
+   },
+   {
+    "author": "Dea tyh",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/00/56/3b/00563b92-122c-2c7b-e3c1-9be1a272dbb8/mza_5843933838557473233.jpg/600x600bb.jpg",
+    "title": "Semesta Bercanda",
+    "url": "https://anchor.fm/s/1c8dddc8/podcast/rss"
+   },
+   {
+    "author": "TYH Nation",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/44/f6/7a/44f67a55-c3c2-be57-7188-a37dbda1d7e2/mza_16859464199830716138.jpg/600x600bb.jpg",
+    "title": "Shovavim",
+    "url": "https://feeds.captivate.fm/shovavim/"
+   },
+   {
+    "author": "TYH Nation",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/ae/2c/40/ae2c407b-63a5-c956-1480-fce100c4424d/mza_6297899052233870443.jpg/600x600bb.jpg",
+    "title": "Stories of Tzadikim",
+    "url": "https://feeds.captivate.fm/stories-of-tzadikim/"
+   },
+   {
+    "author": "TYH Nation",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/8a/87/d0/8a87d091-9b73-4647-35e1-78632ba9605e/mza_14465934787443718563.jpg/600x600bb.jpg",
+    "title": "Tachlis, What's My Avoda?",
+    "url": "https://anchor.fm/s/adabb26c/podcast/rss"
+   },
+   {
+    "author": "TYH Nation",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/d9/b0/b8/d9b0b86b-4752-1724-78ef-64064880f567/mza_4264521359209514887.jpg/600x600bb.jpg",
+    "title": "The Attitude of Gratitude",
+    "url": "https://anchor.fm/s/e0051b7c/podcast/rss"
+   },
+   {
+    "author": "Thank You Hashem",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/77/09/e8/7709e893-c9a7-9093-be47-7f82409f053d/mza_17013745724587238281.jpg/600x600bb.jpg",
+    "title": "The Beis Shiur at KMH",
+    "url": "https://anchor.fm/s/1028b3500/podcast/rss"
+   },
+   {
+    "author": "Thank You Hashem",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/74/cf/93/74cf93db-b45f-c6c7-7616-7f52b733e107/mza_8963133311372111803.jpg/600x600bb.jpg",
+    "title": "The Inner Light of Shabbos",
+    "url": "https://anchor.fm/s/f9ad5f44/podcast/rss"
+   },
+   {
+    "author": "TYH Nation",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/32/a6/e7/32a6e71d-3988-6313-1603-7b379777cdec/mza_4035615678398407747.jpg/600x600bb.jpg",
+    "title": "The Nissim Black Show",
+    "url": "https://anchor.fm/s/e7275f50/podcast/rss"
+   },
+   {
+    "author": "TYH Nation",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/c1/75/b3/c175b30c-d800-54b0-4672-9cd78fffbd64/mza_13248036872429782642.jpg/600x600bb.jpg",
+    "title": "The Power of a Yid",
+    "url": "https://anchor.fm/s/e61211dc/podcast/rss"
+   },
+   {
+    "author": "TYH Nation",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/dc/a4/8a/dca48abc-263f-96b7-d4dd-24722451bc82/mza_5673455303770294541.jpg/600x600bb.jpg",
+    "title": "Wake up - Understanding our Morning Prayers",
+    "url": "https://feeds.captivate.fm/wake-up/"
+   },
+   {
+    "author": "TYH Nation",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/a7/24/43/a724439e-c12f-f479-7c08-89f8869da620/mza_5472149156108027386.jpg/600x600bb.jpg",
+    "title": "What is Jewish Music",
+    "url": "https://anchor.fm/s/e7274c2c/podcast/rss"
+   },
+   {
+    "author": "TYH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/08/8b/79/088b7925-1cdb-c0de-5d72-79ffcb90aa67/mza_9219266831708650047.jpg/600x600bb.jpg",
+    "title": "瑪麗恩街四號",
+    "url": "https://anchor.fm/s/367f0d88/podcast/rss"
+   }
+  ],
+  "YU": [
+   {
+    "author": "Yeshiva University",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/05/12/ae/0512ae99-9f3f-c75a-0aa4-fdc4ca34e284/mza_16191520773969719043.jpg/600x600bb.jpg",
+    "title": "Aseh Lecha Rav",
+    "url": "https://feeds.captivate.fm/aseh-lecha-rav/"
+   },
+   {
+    "author": "Yeshiva University",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/5e/63/cf/5e63cf04-8799-184a-67d5-36237506f06d/mza_1214259460026444237.jpeg/600x600bb.jpg",
+    "title": "Bein Hasdarim",
+    "url": "https://feeds.captivate.fm/bein-hasdarim/"
+   },
+   {
+    "author": "YUTORAH.org",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/d1/40/00/d1400065-f01b-98e8-6180-ecc04f22ce19/mza_12647758310538322986.jpg/600x600bb.jpg",
+    "title": "Latest shiurim from Boca Raton Synagogue",
+    "url": "https://classic.yutorah.org/search/podcast.cfm?q=&f=&s=shiurdate%20desc&organizationID=348"
+   },
+   {
+    "author": "Yeshiva University",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/7b/17/16/7b1716ad-8a0d-2d88-0320-26bac7252735/mza_5513292192874229211.jpg/600x600bb.jpg",
+    "title": "Scholars in Resonance",
+    "url": "https://anchor.fm/s/688b098/podcast/rss"
+   },
+   {
+    "author": "Yeshiva University",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/d3/6e/0b/d36e0b84-4122-63af-4640-1191494e7001/mza_2449854371763315689.jpg/600x600bb.jpg",
+    "title": "Scroll Up",
+    "url": "https://anchor.fm/s/54326b4/podcast/rss"
+   },
+   {
+    "author": "YU torah mitzion kollel",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/e7/82/1f/e7821f2a-45d9-f4e9-e27a-d2c7f454ef88/mza_1151629740147227650.jpg/600x600bb.jpg",
+    "title": "The Weekly Torah Controversy",
+    "url": "https://rss.libsyn.com/shows/370211/destinations/3040688.xml"
+   },
+   {
+    "author": "Yeshiva University Straus Center for Torah and Western Thought",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/92/29/c8/9229c836-dc2b-3f2b-c800-c3cc1092a846/mza_3819274081477104397.jpg/600x600bb.jpg",
+    "title": "Twice Blest: Exploring Shakespeare and the Hebrew Bible",
+    "url": "https://anchor.fm/s/6245d3e8/podcast/rss"
+   },
+   {
+    "author": "Yeshiva University",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/e7/35/1c/e7351c0e-4cb2-81fe-eaef-46d41852be99/mza_5808487663429849277.jpg/600x600bb.jpg",
+    "title": "YU Ideas Podcast",
+    "url": "https://rss.buzzsprout.com/2162882.rss"
+   },
+   {
+    "author": "Yeshiva University",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/37/9f/c0/379fc0f1-4cac-213b-8a58-3f0fb394d6d5/mza_17763408512152009805.jpg/600x600bb.jpg",
+    "title": "YUTORAH:  -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80273&organizationId=301"
+   },
+   {
+    "author": "Shanblatt, Cantor Brian",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/42/d8/3a/42d83a74-4500-84a5-a60c-dc7b951ba077/mza_15512746058200830213.jpg/600x600bb.jpg",
+    "title": "YUTORAH: Cantor Brian Shanblatt -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80754&organizationId=301"
+   },
+   {
+    "author": "Bacon, Dean Karen",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/7b/ed/75/7bed7516-853e-9b67-b072-21eca7e79fb7/mza_2013879767410133473.jpg/600x600bb.jpg",
+    "title": "YUTORAH: Dean Karen Bacon -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80011&organizationId=301"
+   },
+   {
+    "author": "Atzmon, Dr. Gil",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/1a/1c/9b/1a1c9b21-0cf6-9390-e38c-9e04f399716f/mza_2484686159179427747.jpg/600x600bb.jpg",
+    "title": "YUTORAH: Dr. Gil Atzmon -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=81097&organizationId=301"
+   },
+   {
+    "author": "Bacon, Dr. Joshua",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/40/81/75/4081750e-7886-ba37-a001-75d374bbfe2d/mza_17743410991389585864.jpg/600x600bb.jpg",
+    "title": "YUTORAH: Dr. Joshua Bacon -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80647&organizationId=301"
+   },
+   {
+    "author": "Applebaum, Dr. Maryln",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/52/55/c3/5255c3f8-4815-54ff-4a8f-89a8cce522d3/mza_14279604879125401712.jpg/600x600bb.jpg",
+    "title": "YUTORAH: Dr. Maryln Applebaum -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80380&organizationId=301"
+   },
+   {
+    "author": "Secunda, Dr. Shai",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/31/4f/b0/314fb095-4fb1-1d24-4501-2dc96e25424c/mza_5963350728506618865.jpg/600x600bb.jpg",
+    "title": "YUTORAH: Dr. Shai Secunda -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80530&organizationId=301"
+   },
+   {
+    "author": "Aster, Dr. Shawn Zelig",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/bd/4c/f0/bd4cf090-d846-eb1f-5426-4c09c16404df/mza_5209190547926278471.jpg/600x600bb.jpg",
+    "title": "YUTORAH: Dr. Shawn Zelig Aster -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80510&organizationId=301"
+   },
+   {
+    "author": "Leiman, Dr. Shnayer",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/d3/e2/32/d3e232fd-75f8-f6e5-3c35-3b5b31e3f96e/mza_5995135137997891333.jpg/600x600bb.jpg",
+    "title": "YUTORAH: Dr. Shnayer Leiman -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80375&organizationId=301"
+   },
+   {
+    "author": "YUTORAH.org",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/0b/3d/f7/0b3df748-b266-f601-3769-ff92c7e410db/mza_7053886014554166410.jpg/600x600bb.jpg",
+    "title": "YUTORAH: Kollel Yom Rishon -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?seriesID=4025&organizationID=301&numberOfRssResults=15&x=26&y=10"
+   },
+   {
+    "author": "Schiowitz, Mrs. Shira",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/03/6d/c6/036dc6ed-9424-2338-7419-0b72c79fe6c1/mza_9805081383799851344.jpg/600x600bb.jpg",
+    "title": "YUTORAH: Mrs. Shira Schiowitz -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80353&organizationId=301"
+   },
+   {
+    "author": "Adatto, Ms. Malka",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/b1/5a/30/b15a3020-4433-50b0-d108-ef655fb04e71/mza_3301510199020000454.jpg/600x600bb.jpg",
+    "title": "YUTORAH: Ms. Malka Adatto -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80368&organizationId=301"
+   },
+   {
+    "author": "Abraham, Professor Abraham S.",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/a6/5e/fd/a65efdbb-1751-fa22-16a7-1c8b47e825d2/mza_10222386569583290296.jpg/600x600bb.jpg",
+    "title": "YUTORAH: Professor Abraham S. Abraham -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80476&organizationId=301"
+   },
+   {
+    "author": "Adler, Rabbi Aharon",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/a4/58/92/a458922a-0c4e-b4ab-b1b3-779bee769eb8/mza_2149072206618347474.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Aharon Adler -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80279&organizationID=301&numberOfRssResults=10"
+   },
+   {
+    "author": "Kahn, Rabbi Ari",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/e7/7b/b8/e77bb86a-bfd1-5a82-21ef-8ce5b9d6839d/mza_4788417744744659458.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Ari Kahn -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=81027&organizationID=301&numberOfRssResults=10"
+   },
+   {
+    "author": "Segal, Rabbi Ari",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/88/18/ad/8818ad2e-90ee-3857-d76b-503117507dcb/mza_17359074193251091011.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Ari Segal -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80381&organizationId=301"
+   },
+   {
+    "author": "Lebowitz, Rabbi Aryeh",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts123/v4/08/33/d6/0833d657-61a3-9093-8c8b-6010a7d0f0a3/mza_6251216743743944327.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Aryeh Lebowitz -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80714&organizationID=301&numberOfRssResults=10"
+   },
+   {
+    "author": "Bednarsh, Rabbi Assaf",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/61/70/e5/6170e553-3fdb-7f3e-f216-7805b58c374f/mza_8340323523441137645.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Assaf Bednarsh -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80256&organizationId=301"
+   },
+   {
+    "author": "Simon, Rabbi Baruch",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Features/v4/5f/88/96/5f8896e9-9be5-529a-af14-cc807367568a/mza_1382744875394257421.png/600x600bb.jpg",
+    "title": "YUTORAH: R' Baruch Simon -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80179&organizationId=301"
+   },
+   {
+    "author": "Eisner, Rabbi Benny",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/f0/d5/69/f0d569ea-5272-952f-224a-31aa3822c8ff/mza_12214515158273137854.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Benny Eisner -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80518&organizationId=301"
+   },
+   {
+    "author": "Shafier, Rabbi Bentzion",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/ef/bc/71/efbc716b-3410-4205-0e6b-7d1889a68e01/mza_8572892769720840138.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Bentzion Shafier -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80475&organizationId=301"
+   },
+   {
+    "author": "Halberstam, Rabbi Benzion",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/cb/f0/ea/cbf0eab0-da0d-5f1c-8602-5ccf41d09860/mza_13516078795216339607.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Benzion Halberstam -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=81229&organizationId=301"
+   },
+   {
+    "author": "Wein, Rabbi Berel",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/70/f6/34/70f634b7-81db-12ea-95c5-3f21524490ea/mza_9685435907415241400.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Berel Wein -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80496&organizationId=301"
+   },
+   {
+    "author": "Hartstein, Rabbi Daniel",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/c1/83/65/c1836524-aea0-7592-5ac5-76f4f94d1242/mza_15803696616731163227.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Daniel Hartstein -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80376&organizationId=301"
+   },
+   {
+    "author": "Aaron, Rabbi David",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/07/67/f7/0767f7b6-5e3c-c2c4-d89d-4e2a35614ad6/mza_1676067140824800027.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' David Aaron -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80485&organizationId=301"
+   },
+   {
+    "author": "Horwitz, Rabbi David",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/e1/b6/26/e1b62647-c304-d33c-2bfd-d52fd5680261/mza_18379091047835817809.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' David Horwitz -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80087&organizationId=301"
+   },
+   {
+    "author": "Schreier, Rabbi Dov",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/95/9c/c0/959cc0b3-19f6-a49e-b9f5-a9444d72b943/mza_7012699029145792731.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Dov Schreier -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80465&organizationId=301"
+   },
+   {
+    "author": "Hirsch, Rabbi Dovid",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts4/v4/4c/9e/55/4c9e5521-1c5e-182f-3304-6e27baac6c71/mza_7541428742209433743.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Dovid Hirsch -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80084&organizationId=301"
+   },
+   {
+    "author": "Miller, Rabbi Dovid",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Features/v4/5f/88/96/5f8896e9-9be5-529a-af14-cc807367568a/mza_1382744875394257421.png/600x600bb.jpg",
+    "title": "YUTORAH: R' Dovid Miller -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80121&organizationId=301"
+   },
+   {
+    "author": "Rakeffet-Rothkoff, Rabbi Dr. Aaron",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/32/10/99/3210990d-076f-7938-53e4-96191a80ae8f/mza_336788722547487656.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Dr. Aaron Rakeffet-Rothkoff -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80135&organizationId=301"
+   },
+   {
+    "author": "Lichtenstein, Rabbi Dr. Aharon",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/13/af/4c/13af4cba-7b15-e515-073e-d5c81fb16ea6/mza_9018629024432429884.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Dr. Aharon Lichtenstein -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80114&organizationId=301"
+   },
+   {
+    "author": "Shabtai, Rabbi Dr. David",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/d6/d6/56/d6d65660-ce50-c339-7cb1-cdd3628f211f/mza_9628273607544493380.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Dr. David Shabtai -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80902&organizationId=301"
+   },
+   {
+    "author": "Bleich, Rabbi Dr. J. David",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/d4/3b/fd/d43bfd17-3bc7-1d5f-a4b0-b7d66f9c2dff/mza_7944571363622875909.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Dr. J. David Bleich -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80025&organizationId=301"
+   },
+   {
+    "author": "Shmidman, Rabbi Dr. Michael",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/07/6d/21/076d21ff-cce4-8d99-1dcb-5b5e14be90c4/mza_9045874825326416764.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Dr. Michael Shmidman -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80386&organizationId=301"
+   },
+   {
+    "author": "Goldberg, Rabbi Efrem",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/7b/08/50/7b08505c-bcb8-d659-075e-957b98f37576/mza_12174720782228644583.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Efrem Goldberg -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=81012&organizationID=301&numberOfRssResults=10"
+   },
+   {
+    "author": "Adler, Rabbi Elchanan",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Features/v4/5f/88/96/5f8896e9-9be5-529a-af14-cc807367568a/mza_1382744875394257421.png/600x600bb.jpg",
+    "title": "YUTORAH: R' Elchanan Adler -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80002&organizationID=301&numberOfRssResults=10&x=59&y=12"
+   },
+   {
+    "author": "Adler, Rabbi Elchanan",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/d6/e9/7e/d6e97ed7-1fdd-1121-b7d8-4f20106452f7/mza_8767195853584737804.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Elchanan Adler -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80002&organizationId=301"
+   },
+   {
+    "author": "Shulman, Rabbi Eli Baruch",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts4/v4/f8/53/b5/f853b5f2-f04f-b24b-a821-e6f260f0ab4d/mza_6603118523595740993.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Eli Baruch Shulman -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80177&organizationId=301"
+   },
+   {
+    "author": "Belizon, Rabbi Eli",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/aa/3e/92/aa3e9248-66ee-cc79-1e08-86e7aeed3273/mza_3565498348792616873.jpeg/600x600bb.jpg",
+    "title": "YUTORAH: R' Eli Belizon -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80706&organizationId=301"
+   },
+   {
+    "author": "Koenigsberg, Rabbi Eliakim",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/f1/ff/e6/f1ffe656-3be1-f80b-6ba7-0e248c9bda1a/mza_6394898910637168245.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Eliakim Koenigsberg -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80098&organizationId=301"
+   },
+   {
+    "author": "Ben-Chaim, Rabbi Eliyahu",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts4/v4/4d/5c/13/4d5c138e-7fde-4634-2532-a179104fb583/mza_9122517903988409413.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Eliyahu Ben-Chaim -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80015&organizationId=301"
+   },
+   {
+    "author": "Schnall, Rabbi Etan",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/bb/be/73/bbbe7368-f6bb-3d8c-cd92-56d691536ee4/mza_257049406506791761.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Etan Schnall -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80330&organizationId=301"
+   },
+   {
+    "author": "Frazer, Rabbi Ezra",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/69/88/ee/6988ee87-e871-9940-7d7e-dc8ac0ddf632/mza_11669393320173624934.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Ezra Frazer -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80446&organizationId=301"
+   },
+   {
+    "author": "Schwartz, Rabbi Ezra",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/b8/24/86/b8248651-b9d3-9955-c73f-92d63eb567d0/mza_4812952284265889013.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Ezra Schwartz -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80250&organizationId=301"
+   },
+   {
+    "author": "Yankelewitz, Rabbi Gershon",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/0e/66/b6/0e66b600-7a0e-5aad-2a7f-ace62bdca519/mza_5621049289208804587.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Gershon Yankelewitz -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80217&organizationId=301"
+   },
+   {
+    "author": "Reichman, Rabbi Hershel",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/27/93/1e/27931ef3-37c1-897b-8499-d9eb49f4fb52/mza_3058822773710620178.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Hershel Reichman -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80137&organizationId=301"
+   },
+   {
+    "author": "Schachter, Rabbi Hershel",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/90/3d/08/903d082d-af35-4ef3-8821-2af38e48dc15/mza_5423642620928847574.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Hershel Schachter -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80153&organizationId=301"
+   },
+   {
+    "author": "Apfel, Rabbi Howard",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/17/01/72/17017225-e155-625e-f601-c14ae52b9665/mza_6266645528354174706.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Howard Apfel -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80324&organizationId=301"
+   },
+   {
+    "author": "Shaffer, Rabbi Ian",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/bb/40/dc/bb40dcb2-a734-3420-0688-76bab1263f91/mza_7186653839520666502.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Ian Shaffer -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80737&organizationId=301"
+   },
+   {
+    "author": "Segal, Rabbi Ilan",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/12/70/5d/12705d7f-dfed-ea20-2dc9-3c76490df12d/mza_1982358635773872218.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Ilan Segal -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=81042&organizationId=301"
+   },
+   {
+    "author": "Wieder, Rabbi Jeremy",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/da/1b/2b/da1b2b48-a59a-4b7a-4501-6f5fb8a48eed/mza_5176498939338096073.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Jeremy Wieder -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80214&organizationID=301&numberOfRssResults=20&x=35&y=10"
+   },
+   {
+    "author": "Rietti, Rabbi Jonathan",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/24/17/de/2417debd-ffc2-3b8d-8f28-4fee7cfffd55/mza_1572159731910135544.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Jonathan Rietti -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80255&organizationId=301"
+   },
+   {
+    "author": "Schachter, Rabbi Jonathan",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/6d/af/e7/6dafe7c6-32f4-0213-06c0-09595f89b0a2/mza_15942598849299109782.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Jonathan Schachter -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80257&organizationId=301"
+   },
+   {
+    "author": "Shulman, Rabbi Matis",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/10/91/cc/1091cce3-5264-b553-97a0-dbf3ffe6b1d9/mza_8743643147380880953.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Matis Shulman -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80577&organizationId=301"
+   },
+   {
+    "author": "Twersky, Rabbi Mayer E.",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts4/v4/4d/1a/2d/4d1a2dc8-5393-e84b-57f5-fc6aa3c71e21/mza_6097145421280256439.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Mayer E. Twersky -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80198&organizationId=301"
+   },
+   {
+    "author": "Goldwicht, Rabbi Meir",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts4/v4/42/ae/4f/42ae4fb3-b492-98f1-64af-3e16c89286aa/mza_2340848437585742806.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Meir Goldwicht -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80073&organizationId=301"
+   },
+   {
+    "author": "Genack, Rabbi Menachem",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/88/fa/0c/88fa0cb2-d37e-88f7-5f56-bd778abca72d/mza_886762922903141792.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Menachem Genack -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80065&organizationId=301"
+   },
+   {
+    "author": "Rosensweig, Rabbi Michael",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/cf/49/06/tns.xmohrwxw.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Michael Rosensweig -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80146&organizationId=301"
+   },
+   {
+    "author": "Taubes, Rabbi Michael",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/52/83/1f/52831fe7-910a-ca84-a1ba-d15d61564a1b/mza_17841532793430856688.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Michael Taubes -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80195&organizationId=301"
+   },
+   {
+    "author": "Willig, Rabbi Mordechai I.",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/24/4f/48/244f482b-1be2-44b5-5bda-4d2cc88f65a8/mza_8551351310518480912.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Mordechai I. Willig -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80215&organizationID=301&numberOfRssResults=30&x=30&y=13"
+   },
+   {
+    "author": "Marcus, Rabbi Mordechai",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/d1/24/df/d124df96-f494-fb13-5409-d8db657dc45a/mza_14796572160341669829.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Mordechai Marcus -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80232&organizationId=301"
+   },
+   {
+    "author": "Torczyner, Rabbi Mordechai",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/9d/02/12/9d0212df-58ea-838f-afc0-5a7cdde99102/mza_15228586349847972178.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Mordechai Torczyner -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=81072&organizationID=301&numberOfRssResults=10"
+   },
+   {
+    "author": "Tendler, Rabbi Moshe D.",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts6/v4/dc/bb/1b/dcbb1b27-4f63-cc96-2133-5140d4201df2/mza_115309263158567924.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Moshe D. Tendler -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80197&organizationId=301"
+   },
+   {
+    "author": "Hilman, Rabbi Moshe",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/93/34/ac/9334acd8-ec6f-8de1-3547-37e5b19117fc/mza_10060236348120852496.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Moshe Hilman -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=81232&organizationId=301"
+   },
+   {
+    "author": "Shamah, Rabbi Moshe",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/8e/21/46/8e214609-e41a-422d-b9eb-b8c04c215ca7/mza_18331676556722144286.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Moshe Shamah -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80674&organizationId=301"
+   },
+   {
+    "author": "Shapiro, Rabbi Moshe",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/6b/f5/dd/6bf5dde0-4ccf-ebdd-0a4c-b05a9955daca/mza_18178643713220139108.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Moshe Shapiro -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80442&organizationId=301"
+   },
+   {
+    "author": "Taragin, Rabbi Moshe",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/cb/68/58/cb68581e-1bc3-feb8-f36e-1381baf4af3b/mza_1691337306284276955.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Moshe Taragin -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80307&organizationID=301&numberOfRssResults=10"
+   },
+   {
+    "author": "Weinberg, Rabbi Moshe Tzvi",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/08/dd/34/08dd3482-0ebc-3c0f-27ad-4904b04d9e1d/mza_17875860616133833448.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Moshe Tzvi Weinberg -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80898&organizationID=301&numberOfRssResults=10&x=27&y=16"
+   },
+   {
+    "author": "Alpert, Rabbi Nisson Lippa",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/c8/d9/92/c8d992a0-16db-7287-7081-6fb0b79bc40b/mza_15208796757731257537.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Nisson Lippa Alpert -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80006&organizationId=301"
+   },
+   {
+    "author": "Lamm, Rabbi Norman",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/92/0a/b9/920ab9f7-7b77-5bc1-7dc3-ed4b1c7a54d5/mza_8320734709060349295.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Norman Lamm -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80106&organizationId=301"
+   },
+   {
+    "author": "Bloom, Rabbi Oshi",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/3e/d7/5f/3ed75f6f-ef65-0bcc-9e57-8787a1815d53/mza_3495267253694165487.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Oshi Bloom -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=83712&organizationId=301"
+   },
+   {
+    "author": "Glickman, Rabbi Ozer",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/39/e1/ee/39e1ee4b-1768-005e-df25-ce16fc62b199/mza_10722879059256666636.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Ozer Glickman -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80227&organizationId=301"
+   },
+   {
+    "author": "Fried, Rabbi Pesachya",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/01/0f/d5/010fd5e9-b760-9fe6-991e-60ba7dd89bc7/mza_5911948011184923823.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Pesachya Fried -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=81228&organizationId=301"
+   },
+   {
+    "author": "Brand, Rabbi Reuven",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/59/67/7f/59677f87-5ecd-a547-8d89-993ef3e2746a/mza_3333929014945381214.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Reuven Brand -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80393&organizationID=301&numberOfRssResults=10&x=27&y=16"
+   },
+   {
+    "author": "Schachter, Rabbi Shay",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/ea/fd/d9/eafdd960-13fe-2a81-117f-5075312ddad5/mza_1476384162097446061.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Shay Schachter -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=81522&organizationID=301&numberOfRssResults=10"
+   },
+   {
+    "author": "Katz, Rabbi Shaya",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/ca/1b/bb/ca1bbb0c-9dc4-d462-3ec8-17fdb09e37dc/mza_16045600565801242309.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Shaya Katz -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=83164&organizationID=301&numberOfRssResults=10"
+   },
+   {
+    "author": "Paretzky, Rabbi Shraga Feivel",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/40/9f/55/409f555c-6ca6-4be1-5cb9-ad4680660e07/mza_3218551484520515527.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Shraga Feivel Paretzky -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80126&organizationId=301"
+   },
+   {
+    "author": "Drillman, Rabbi Solomon",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/7f/66/d2/7f66d216-e270-b217-e240-b2fcd0b5b07d/mza_6340159596865108025.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Solomon Drillman -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80050&organizationId=301"
+   },
+   {
+    "author": "Altshul, Rabbi William",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/40/5f/27/405f270b-5725-9423-b3cf-a873a1dd4c07/mza_15813000620594901160.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' William Altshul -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80007&organizationId=301"
+   },
+   {
+    "author": "Horowitz, Rabbi Yaacov",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/c2/79/7d/c2797d64-a835-6ffc-7991-2bd06b7b855b/mza_18381932647028523755.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Yaacov Horowitz -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80981&organizationId=301"
+   },
+   {
+    "author": "Neuburger, Rabbi Yaakov B.",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/be/d6/49/bed649b1-65d4-34cf-8ff3-24753fcdb8f6/mza_6462855643699742440.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Yaakov B. Neuburger -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80124&organizationId=301"
+   },
+   {
+    "author": "Gilad, Rabbi Yehuda",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/a9/31/ce/a931cedc-bbfd-3ba0-74a3-caf16cf014f0/mza_3147352917992184225.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Yehuda Gilad -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80704&organizationId=301"
+   },
+   {
+    "author": "Druck, Rabbi Yisroel Meir",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/72/16/b4/7216b457-0064-5e1a-0b3f-46d19428124e/mza_14386241386692560249.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Yisroel Meir Druck -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80820&organizationId=301"
+   },
+   {
+    "author": "Cohen, Rabbi Yitzchok",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/39/de/36/39de3698-2126-f756-3498-8ad719bafb4a/mza_8132966701689711849.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Yitzchok Cohen -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80044&organizationId=301"
+   },
+   {
+    "author": "Reiss, Rabbi Yona",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/5a/e3/82/5ae38238-3f22-c6a7-6199-c4bc01fa238c/mza_7958830246417515627.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Yona Reiss -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80140&organizationId=301"
+   },
+   {
+    "author": "Sacks, Rabbi Yonason",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/ea/0a/75/ea0a75a6-7b65-fc99-201b-9ad41a87fda2/mza_2533822072568784734.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Yonason Sacks -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80151&organizationId=301"
+   },
+   {
+    "author": "Kolatch, Rabbi Yonatan",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/96/20/0f/96200fb0-d948-5cf4-2050-4dda8b5ba0b4/mza_7325759098575124759.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Yonatan Kolatch -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80578&organizationId=301"
+   },
+   {
+    "author": "Adler, Rabbi Yosef",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/ef/20/50/ef2050b7-51e1-96bc-0ce7-adca27e74937/mza_8084864806254123194.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Yosef Adler -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80284&organizationId=301"
+   },
+   {
+    "author": "Carmel, Rabbi Yosef",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/eb/da/77/ebda7769-520c-0796-5e76-8d72b6da0770/mza_15628162060077868728.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Yosef Carmel -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80560&organizationId=301"
+   },
+   {
+    "author": "Friedenson, Rabbi Yosef",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/54/63/e1/5463e101-f8c3-8ec8-c501-a2daa8f1e75e/mza_7196170934624540415.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Yosef Friedenson -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80454&organizationId=301"
+   },
+   {
+    "author": "Schostak, Rabbi Zev",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/61/ee/46/61ee46e1-51f8-9bbd-b647-9c56ea988d42/mza_12827560984430075034.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Zev Schostak -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80815&organizationId=301"
+   },
+   {
+    "author": "Charlop, Rabbi Zevulun",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts/v4/e9/d5/f7/e9d5f758-fee1-8171-0e3d-6cc9752ab14c/mza_3999629260240064478.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Zevulun Charlop -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80037&organizationId=301"
+   },
+   {
+    "author": "Sobolofsky, Rabbi Zvi",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts6/v4/19/9e/ed/199eed6f-1a89-c1b8-cfb2-7c7ecad3dd9b/mza_1552589807742357953.jpg/600x600bb.jpg",
+    "title": "YUTORAH: R' Zvi Sobolofsky -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80182&organizationId=301"
+   },
+   {
+    "author": "Shoretz, Rochelle",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/c3/44/7b/c3447b5a-8111-d81a-022a-6068d17b96fc/mza_10519709784419922499.jpg/600x600bb.jpg",
+    "title": "YUTORAH: Rochelle Shoretz -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=81107&organizationId=301"
+   },
+   {
+    "author": "YUTORAH.org",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/23/a0/79/23a079f2-7f7d-9503-09ae-6162df6473b1/mza_15053435519614150824.jpg/600x600bb.jpg",
+    "title": "YUTORAH: YU Student Medical Ethics Society -- Recent Shiurim",
+    "url": "https://www.yutorah.org/rss/RecentAudioShiurim?organizationid=301&seriesid=4060&numberofrssresults=100"
+   }
+  ]
+ },
  "scan_unfinished": false,
  "shows": {
   "10000": {
