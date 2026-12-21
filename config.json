@@ -2,5 +2,54 @@
  "prevetted_csv": "lists/24six-prevetted.csv",
  "only_prevetted": true,
  "include_manual": true,
- "scan_24six": false
+ "scan_24six": false,
+ "organizations": [
+  {
+   "name": "TORCH",
+   "searches": [
+    "TORCH",
+    "Torch Houston",
+    "torchweb",
+    "Rabbi Aryeh Wolbe",
+    "Rabbi Yaakov Nagel"
+   ],
+   "artist": "^\\s*torch\\b|torchweb|\\btorch (houston|podcasts?)\\b",
+   "feed": "torchweb\\.org"
+  },
+  {
+   "name": "TYH Nation",
+   "searches": [
+    "TYH Nation",
+    "Thank You Hashem",
+    "TYH"
+   ],
+   "artist": "\\btyh\\b|thank you hashem",
+   "feed": "thankyouhashem|tyhnation"
+  },
+  {
+   "name": "YU",
+   "searches": [
+    "YUTorah",
+    "YU Torah",
+    "Yeshiva University",
+    "YU Center for the Jewish Future",
+    "Lamm Heritage Archive",
+    "Stern College",
+    "RIETS"
+   ],
+   "artist": "yeshiva university|yutorah|\\byu torah\\b|^\\s*yu\\b|\\briets\\b|stern college|center for the jewish future",
+   "feed": "yutorah\\.org|\\.yu\\.edu"
+  },
+  {
+   "name": "Ohr Somayach",
+   "searches": [
+    "Ohr Somayach",
+    "Ohr Sameach",
+    "Ohr Somayach Jerusalem",
+    "ohr.edu"
+   ],
+   "artist": "ohr s[oa]m[ae]y?ach|ohr\\.edu",
+   "feed": "ohr\\.edu"
+  }
+ ]
 }

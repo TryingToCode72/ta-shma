@@ -132,8 +132,11 @@ def host_overlap(show, cand):
     return bool(mine & theirs)
 
 
-def apple_search(term):
-    q = urllib.parse.urlencode({"media": "podcast", "entity": "podcast", "limit": 15, "term": term})
+def apple_search(term, limit=15, attribute=None):
+    params = {"media": "podcast", "entity": "podcast", "limit": limit, "term": term}
+    if attribute:
+        params["attribute"] = attribute
+    q = urllib.parse.urlencode(params)
     status, body = fetch("https://itunes.apple.com/search?" + q)
     if status != 200:
         raise RuntimeError("Apple search failed (%s)" % status)
@@ -268,6 +271,40 @@ def import_prevetted(state, cfg):
     print(f"Prevetted list: {sum(1 for s in shows.values() if s.get('prevetted'))} shows ({added} new)", flush=True)
 
 
+def find_org_shows(state, cfg):
+    """Every podcast whose publisher or feed belongs to an organization in config.json."""
+    orgs = cfg.get("organizations", [])
+    found = state.setdefault("orgs", {})
+    for org in orgs:
+        art = re.compile(org.get("artist") or "$^", re.I)
+        feed = re.compile(org.get("feed") or "$^", re.I)
+        shows = {}
+        for term in org.get("searches", []):
+            for attr in (None, "artistTerm"):
+                try:
+                    results = apple_search(term, limit=200, attribute=attr)
+                except Exception as e:
+                    print(f"  {org['name']}: search '{term}' failed: {e}", flush=True)
+                    results = []
+                for r in results:
+                    if art.search(r.get("artistName", "")) or feed.search(r.get("feedUrl", "")):
+                        shows[r["feedUrl"]] = {"url": r["feedUrl"], "title": r.get("collectionName", ""),
+                                               "author": r.get("artistName", ""),
+                                               "image": r.get("artworkUrl600") or r.get("artworkUrl100", "")}
+                time.sleep(APPLE_DELAY)
+        if shows:   # keep the last good result if Apple fails this run
+            found[org["name"]] = sorted(shows.values(), key=lambda x: x["title"].lower())
+        print(f"{org['name']}: {len(found.get(org['name'], []))} shows", flush=True)
+    lines = ["# Organization shows", "", "Every show found for each organization in `config.json`. All are on the list;",
+             "to drop one, add its feed to `blocked.json`.", ""]
+    for name, shows in sorted(found.items()):
+        lines += [f"## {name} ({len(shows)})", "", "| Show | Publisher | Feed |", "|---|---|---|"]
+        lines += [f"| {o['title']} | {o['author']} | {o['url']} |" for o in shows]
+        lines.append("")
+    with open(os.path.join(ROOT, "organizations.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+
 def build(state):
     cfg = load_config()
     only_pre = cfg.get("only_prevetted", False)
@@ -290,6 +327,11 @@ def build(state):
             c = s["match"]
             add({"url": c["feed"], "title": c["title"] or s["title"], "author": c["author"] or s["host"],
                  "image": c["image"], "source": f"24six:{sid}", "prevetted": bool(s.get("prevetted"))})
+    for name, shows in sorted(state.get("orgs", {}).items()):
+        if name not in {o["name"] for o in cfg.get("organizations", [])}:
+            continue
+        for o in shows:
+            add(dict(o, source=f"org:{name}", prevetted=False))
     # 24six shows first, so a show on both lists keeps its pre-vetted mark
     for m in manual:
         add({"url": m["url"], "title": m.get("title", ""), "author": m.get("author", ""),
@@ -353,6 +395,7 @@ def main():
         else:
             print(f"Next 24six scan is due {SCAN_EVERY_DAYS} days after {last}", flush=True)
     if not a.build_only:
+        find_org_shows(state, cfg)
         match_pending(state, deadline - 120, MATCH_PER_RUN)
         state["last_run"] = now().isoformat()
         save(STATE, state)
