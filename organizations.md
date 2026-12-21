@@ -3,11 +3,10 @@
 Every show found for each organization in `config.json`. All are on the list;
 to drop one, add its feed to `blocked.json`.
 
-## Agudath Israel (1)
+## Agudath Israel (0)
 
 | Show | Publisher | Feed |
 |---|---|---|
-| Sweet as Honey: Words of Torah and Wisdom from Rabbi Ari Lucas | Congregation Agudath Israel | https://rss.buzzsprout.com/2506027.rss |
 
 ## Aish (3)
 
@@ -16,6 +15,11 @@ to drop one, add its feed to `blocked.json`.
 | Aish Rana | Aish | https://anchor.fm/s/61260a78/podcast/rss |
 | Aish World | Aish | https://anchor.fm/s/382a3388/podcast/rss |
 | The Secret Chord | Aish | https://rss.buzzsprout.com/680114.rss |
+
+## Breslev Israel (0)
+
+| Show | Publisher | Feed |
+|---|---|---|
 
 ## Chabad.org / JLI (70)
 
@@ -97,6 +101,16 @@ to drop one, add its feed to `blocked.json`.
 | Show | Publisher | Feed |
 |---|---|---|
 | CHAZAQ | CHAZAQ Organization | https://rabmeireliyahu.github.io/chazaq/feed.xml |
+
+## Dirshu (0)
+
+| Show | Publisher | Feed |
+|---|---|---|
+
+## Hamodia / Ami (0)
+
+| Show | Publisher | Feed |
+|---|---|---|
 
 ## Hidabroot (1)
 
@@ -211,6 +225,11 @@ to drop one, add its feed to `blocked.json`.
 |---|---|---|
 | מלחמת העולם השנייה - חורבן יהדות אירופה | הרב מרדכי נויגרשל 🕯️ | קול הלשון | https://kolhalashon-rss.kolhalashon.workers.dev/317953 |
 | קול הלשון - תורה ויהדות | קול הלשון | https://anchor.fm/s/d182f0ec/podcast/rss |
+
+## Kollel Iyun Hadaf / Dafyomi.co.il (0)
+
+| Show | Publisher | Feed |
+|---|---|---|
 
 ## Living Lchaim (9)
 
@@ -347,11 +366,15 @@ to drop one, add its feed to `blocked.json`.
 | שניים הפוך | משפחה פודקאסט | https://feed.podbean.com/shnaimafhooch/feed.xml |
 | תשובת המשקל | משפחה פודקאסט | https://feed.podbean.com/tshuvathamishkal/feed.xml |
 
-## Naaleh (1)
+## Naaleh (0)
 
 | Show | Publisher | Feed |
 |---|---|---|
-| The Rest We Share: Jewish-informed Yoga Nidra Meditations | Ruthie Ayzenberg | Ruthie Ayzenberg | https://feed.podbean.com/naalehyoga/feed.xml |
+
+## Ner Israel (0)
+
+| Show | Publisher | Feed |
+|---|---|---|
 
 ## OU / OU Torah (11)
 
@@ -524,6 +547,11 @@ to drop one, add its feed to `blocked.json`.
 | Show | Publisher | Feed |
 |---|---|---|
 | The Yeshiva Shmuz | Rabbi Tzvi Mordechai Feldheim | https://feeds.transistor.fm/the-yeshiva-shmuz |
+
+## Torah Umesorah (0)
+
+| Show | Publisher | Feed |
+|---|---|---|
 
 ## TorahAnytime (3)
 
