@@ -55,6 +55,231 @@
    ],
    "artist": "ohr s[oa]m[ae]y?ach|ohr\\.edu|breitowitz|dovid gottlieb|^rabbi sinclair$|yaakov asher sinclair|nota schiller",
    "feed": "ohr\\.edu"
+  },
+  {
+   "name": "OU / OU Torah",
+   "searches": [
+    "OU Torah",
+    "Orthodox Union",
+    "outorah",
+    "NCSY",
+    "OU Kosher",
+    "Nach Yomi"
+   ],
+   "artist": "orthodox union|outorah|\\bou torah\\b|ou\\.org|^\\s*ncsy\\b|^\\s*ou\\b",
+   "feed": "outorah|ou\\.org|feedburner\\.com/outorah"
+  },
+  {
+   "name": "Aish",
+   "searches": [
+    "Aish",
+    "Aish.com",
+    "Aish HaTorah"
+   ],
+   "artist": "^\\s*aish(\\.com| hatorah)?\\s*$|aish\\.com|aish hatorah",
+   "feed": "aish\\.com"
+  },
+  {
+   "name": "Chabad.org / JLI",
+   "searches": [
+    "Chabad.org",
+    "Chabad",
+    "Jewish Learning Institute",
+    "JLI",
+    "Chabad Lubavitch"
+   ],
+   "artist": "chabad\\.org|^\\s*chabad\\b|jewish learning institute|^\\s*jli\\b|lubavitch",
+   "feed": "chabad\\.org|myjli"
+  },
+  {
+   "name": "TorahAnytime",
+   "searches": [
+    "TorahAnytime",
+    "Torah Anytime"
+   ],
+   "artist": "torah ?anytime",
+   "feed": "torahanytime"
+  },
+  {
+   "name": "JewishPodcasts.fm",
+   "searches": [
+    "JewishPodcasts.fm",
+    "jewishpodcasts"
+   ],
+   "artist": "jewishpodcasts\\.fm",
+   "feed": "jewishpodcasts\\.fm"
+  },
+  {
+   "name": "Mercaz Daf Yomi",
+   "searches": [
+    "Mercaz Daf Yomi",
+    "MDY Eli Stefansky"
+   ],
+   "artist": "mercaz daf yomi|\\bmdy\\b|eli stefansky",
+   "feed": "$^"
+  },
+  {
+   "name": "Dirshu",
+   "searches": [
+    "Dirshu"
+   ],
+   "artist": "dirshu",
+   "feed": "$^"
+  },
+  {
+   "name": "Naaleh",
+   "searches": [
+    "Naaleh"
+   ],
+   "artist": "naaleh",
+   "feed": "naaleh"
+  },
+  {
+   "name": "Torah Umesorah",
+   "searches": [
+    "Torah Umesorah"
+   ],
+   "artist": "torah u?mesorah",
+   "feed": "$^"
+  },
+  {
+   "name": "Agudath Israel",
+   "searches": [
+    "Agudath Israel",
+    "Agudah"
+   ],
+   "artist": "agudath israel|^\\s*agudah\\b",
+   "feed": "$^"
+  },
+  {
+   "name": "Partners in Torah",
+   "searches": [
+    "Partners in Torah"
+   ],
+   "artist": "partners in torah",
+   "feed": "$^"
+  },
+  {
+   "name": "Shor Yoshuv",
+   "searches": [
+    "Shor Yoshuv"
+   ],
+   "artist": "shor yoshuv",
+   "feed": "$^"
+  },
+  {
+   "name": "Hidabroot",
+   "searches": [
+    "Hidabroot",
+    "הידברות"
+   ],
+   "artist": "hidabroot|הידברות",
+   "feed": "$^"
+  },
+  {
+   "name": "Kol Halashon",
+   "searches": [
+    "Kol Halashon",
+    "קול הלשון"
+   ],
+   "artist": "kol halashon|קול הלשון",
+   "feed": "kolhalashon"
+  },
+  {
+   "name": "Breslev Israel",
+   "searches": [
+    "Breslev Israel",
+    "Rabbi Lazer Brody"
+   ],
+   "artist": "breslev israel|breslov\\.co\\.il|lazer brody",
+   "feed": "$^"
+  },
+  {
+   "name": "Ner Israel",
+   "searches": [
+    "Ner Israel"
+   ],
+   "artist": "ner (israel|yisroel)",
+   "feed": "$^"
+  },
+  {
+   "name": "Mishpacha",
+   "searches": [
+    "Mishpacha",
+    "Mishpacha Magazine",
+    "משפחה פודקאסט"
+   ],
+   "artist": "mishpacha|משפחה פודקאסט",
+   "feed": "$^"
+  },
+  {
+   "name": "Hamodia / Ami",
+   "searches": [
+    "Hamodia",
+    "Ami Magazine"
+   ],
+   "artist": "hamodia|ami magazine",
+   "feed": "$^"
+  },
+  {
+   "name": "TorahWeb",
+   "searches": [
+    "TorahWeb"
+   ],
+   "artist": "torahweb",
+   "feed": "torahweb"
+  },
+  {
+   "name": "The Shmuz",
+   "searches": [
+    "The Shmuz",
+    "Shmuz"
+   ],
+   "artist": "shmuz",
+   "feed": "shmuz"
+  },
+  {
+   "name": "Path4Life",
+   "searches": [
+    "Path4Life",
+    "Bitachon4Life",
+    "Rav Nochum Malinowitz"
+   ],
+   "artist": "path4life|bitachon4life|malinowitz",
+   "feed": "$^"
+  },
+  {
+   "name": "Chazaq",
+   "searches": [
+    "Chazaq"
+   ],
+   "artist": "chazaq",
+   "feed": "$^"
+  },
+  {
+   "name": "Living Lchaim",
+   "searches": [
+    "Living Lchaim"
+   ],
+   "artist": "living l'?chaim",
+   "feed": "$^"
+  },
+  {
+   "name": "Meaningful Minute",
+   "searches": [
+    "Meaningful Minute"
+   ],
+   "artist": "meaningful minute",
+   "feed": "$^"
+  },
+  {
+   "name": "Kollel Iyun Hadaf / Dafyomi.co.il",
+   "searches": [
+    "Kollel Iyun Hadaf",
+    "dafyomi.co.il"
+   ],
+   "artist": "iyun hadaf|dafyomi\\.co\\.il",
+   "feed": "dafyomi\\.co\\.il"
   }
  ]
 }
