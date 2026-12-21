@@ -278,21 +278,21 @@ def find_org_shows(state, cfg):
     for org in orgs:
         art = re.compile(org.get("artist") or "$^", re.I)
         feed = re.compile(org.get("feed") or "$^", re.I)
-        shows = {}
+        shows, failed = {}, False
         for term in org.get("searches", []):
             for attr in (None, "artistTerm"):
                 try:
                     results = apple_search(term, limit=200, attribute=attr)
                 except Exception as e:
                     print(f"  {org['name']}: search '{term}' failed: {e}", flush=True)
-                    results = []
+                    results, failed = [], True
                 for r in results:
                     if art.search(r.get("artistName", "")) or feed.search(r.get("feedUrl", "")):
                         shows[r["feedUrl"]] = {"url": r["feedUrl"], "title": r.get("collectionName", ""),
                                                "author": r.get("artistName", ""),
                                                "image": r.get("artworkUrl600") or r.get("artworkUrl100", "")}
                 time.sleep(APPLE_DELAY)
-        if shows:   # keep the last good result if Apple fails this run
+        if shows or not failed:   # keep the last good result if Apple fails this run
             found[org["name"]] = sorted(shows.values(), key=lambda x: x["title"].lower())
         print(f"{org['name']}: {len(found.get(org['name'], []))} shows", flush=True)
     lines = ["# Organization shows", "", "Every show found for each organization in `config.json`. All are on the list;",
@@ -327,10 +327,15 @@ def build(state):
             c = s["match"]
             add({"url": c["feed"], "title": c["title"] or s["title"], "author": c["author"] or s["host"],
                  "image": c["image"], "source": f"24six:{sid}", "prevetted": bool(s.get("prevetted"))})
+    org_cfg = {o["name"]: o for o in cfg.get("organizations", [])}
     for name, shows in sorted(state.get("orgs", {}).items()):
-        if name not in {o["name"] for o in cfg.get("organizations", [])}:
+        if name not in org_cfg:
             continue
+        art = re.compile(org_cfg[name].get("artist") or "$^", re.I)
+        feed = re.compile(org_cfg[name].get("feed") or "$^", re.I)
         for o in shows:
+            if not (art.search(o["author"]) or feed.search(o["url"])):
+                continue   # filter tightened since this show was found
             add(dict(o, source=f"org:{name}", prevetted=False))
     # 24six shows first, so a show on both lists keeps its pre-vetted mark
     for m in manual:

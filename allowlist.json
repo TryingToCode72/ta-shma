@@ -1,5 +1,5 @@
 {
- "count": 1489,
+ "count": 1487,
  "shows": [
   {
    "author": "Project Likkutei Sichos",
@@ -6130,14 +6130,6 @@
    "url": "https://feed.podbean.com/tshuvathamishkal/feed.xml"
   },
   {
-   "author": "Congregation Agudath Israel",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/aa/48/dd/aa48dd81-d7ed-580f-26a4-db12560f2e9a/mza_13010903177920081974.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:Agudath Israel",
-   "title": "Sweet as Honey: Words of Torah and Wisdom from Rabbi Ari Lucas",
-   "url": "https://rss.buzzsprout.com/2506027.rss"
-  },
-  {
    "author": "Aish",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/02/26/ef/0226ef24-6fff-10f6-c8ab-0318189f9f7e/mza_12686657017797784698.jpg/600x600bb.jpg",
    "prevetted": false,
@@ -7760,14 +7752,6 @@
    "source": "org:Mishpacha",
    "title": "שניים בוחרים",
    "url": "https://feed.podbean.com/mishpachashnaimbocharim/feed.xml"
-  },
-  {
-   "author": "Ruthie Ayzenberg",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/c2/b3/b1/c2b3b175-a4b8-253e-360f-74bd799092fb/mza_17575630661927746883.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:Naaleh",
-   "title": "The Rest We Share: Jewish-informed Yoga Nidra Meditations | Ruthie Ayzenberg",
-   "url": "https://feed.podbean.com/naalehyoga/feed.xml"
   },
   {
    "author": "Orthodox Union",
@@ -11914,5 +11898,5 @@
    "url": "https://media.rss.com/philadelphia-community-kollel-mishna-yomi/feed.xml"
   }
  ],
- "updated": "2026-12-21T14:16:05+00:00"
+ "updated": "2026-12-21T14:17:00+00:00"
 }
