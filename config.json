@@ -13,8 +13,8 @@
     "Rabbi Aryeh Wolbe",
     "Rabbi Yaakov Nagel"
    ],
-   "artist": "^\\s*torch\\b|torchweb|\\btorch (houston|podcasts?)\\b",
-   "feed": "torchweb\\.org"
+   "artist": "^\\s*torch\\s*$|torchweb",
+   "feed": "torchweb\\.org|rabbiwolbe\\.com"
   },
   {
    "name": "TYH Nation",
@@ -23,7 +23,7 @@
     "Thank You Hashem",
     "TYH"
    ],
-   "artist": "\\btyh\\b|thank you hashem",
+   "artist": "^\\s*tyh nation\\s*$|thank you hashem",
    "feed": "thankyouhashem|tyhnation"
   },
   {
@@ -46,9 +46,14 @@
     "Ohr Somayach",
     "Ohr Sameach",
     "Ohr Somayach Jerusalem",
-    "ohr.edu"
+    "ohr.edu",
+    "Rabbi Breitowitz",
+    "Rabbi Dovid Gottlieb",
+    "Rabbi Sinclair",
+    "Rabbi Nota Schiller",
+    "Ohr Somayach podcast"
    ],
-   "artist": "ohr s[oa]m[ae]y?ach|ohr\\.edu",
+   "artist": "ohr s[oa]m[ae]y?ach|ohr\\.edu|breitowitz|dovid gottlieb|^rabbi sinclair$|yaakov asher sinclair|nota schiller",
    "feed": "ohr\\.edu"
   }
  ]
