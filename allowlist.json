@@ -1,5 +1,5 @@
 {
- "count": 1487,
+ "count": 1486,
  "shows": [
   {
    "author": "Project Likkutei Sichos",
@@ -6346,7 +6346,7 @@
    "url": "https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4993001/variant/32114"
   },
   {
-   "author": "Chabad.org: Chana Vigler",
+   "author": "Chabad.org: Esther Hecht",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/67/af/4b/67af4bac-f3fa-162e-cdb5-8a4e13768cc6/mza_292799938449222330.png/600x600bb.jpg",
    "prevetted": false,
    "source": "org:Chabad.org / JLI",
@@ -6715,14 +6715,6 @@
   },
   {
    "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/6c/6d/f2/6c6df21c-65f6-6a1a-1487-e8ed191dfd9b/mza_9576318997895235974.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:JewishPodcasts.fm",
-   "title": "Daf Yomi with Aaron Herzog",
-   "url": "https://rss.jewishpodcasts.fm:443/rss/408"
-  },
-  {
-   "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts123/v4/ab/97/f4/ab97f4da-8897-dccb-a3a2-6109a1a0fafa/mza_380067459076432258.jpeg/600x600bb.jpg",
    "prevetted": false,
    "source": "org:JewishPodcasts.fm",
@@ -6832,6 +6824,14 @@
    "source": "org:JewishPodcasts.fm",
    "title": "MASK Family Matters Podcast",
    "url": "https://rss.jewishpodcasts.fm/rss/759"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts114/v4/81/1b/86/811b86c3-06fd-4328-e12e-d077a1a295f8/mza_12829894000087782597.jpg/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:JewishPodcasts.fm",
+   "title": "Monday Morning Motivation with Mordy Lyss, LMFT CHT",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/197"
   },
   {
    "author": "JewishPodcasts.fm",
@@ -7123,14 +7123,6 @@
   },
   {
    "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/a0/d0/2b/a0d02bfc-a58c-e075-7fcb-5b20253b9c59/mza_1895740307729263627.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:JewishPodcasts.fm",
-   "title": "The Gavriel Sanders Show",
-   "url": "https://rss.jewishpodcasts.fm:443/rss/640"
-  },
-  {
-   "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/1f/28/9d/1f289df1-4c8c-40dd-fbc1-7e093fc79669/mza_2181525747844243200.jpg/600x600bb.jpg",
    "prevetted": false,
    "source": "org:JewishPodcasts.fm",
@@ -7163,11 +7155,11 @@
   },
   {
    "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/a0/44/2c/a0442cd5-708c-126c-cd56-acfb89a5c2ac/mza_1446024819249696833.jpeg/600x600bb.jpg",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e2/61/38/e261382f-4c3e-87fa-0556-a49bad6ade3c/mza_7664305394919748953.jpg/600x600bb.jpg",
    "prevetted": false,
    "source": "org:JewishPodcasts.fm",
-   "title": "The Rabbi Gavriel Horan Show",
-   "url": "https://rss.jewishpodcasts.fm:443/rss/176"
+   "title": "The Path of the Just: RaMCHal - Mesillat Yesharim",
+   "url": "https://rss.jewishpodcasts.fm/rss/876"
   },
   {
    "author": "JewishPodcasts.fm",
@@ -11698,6 +11690,14 @@
    "url": "https://feeds.transistor.fm/amud-yomi-7be62022-867c-4ff5-bb30-3c6354e541d2"
   },
   {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "prevetted": false,
+   "source": "list",
+   "title": "Daf Yomi with Aaron Herzog",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/408"
+  },
+  {
    "author": "Moshe Zeidman",
    "image": "",
    "prevetted": false,
@@ -11806,14 +11806,6 @@
    "image": "",
    "prevetted": false,
    "source": "list",
-   "title": "The Path of the Just: RaMCHal - Mesillat Yesharim",
-   "url": "https://rss.jewishpodcasts.fm/rss/876"
-  },
-  {
-   "author": "JewishPodcasts.fm",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
    "title": "Pirkei Avos With Rabbi Yaakov Singer",
    "url": "https://rss.jewishpodcasts.fm:443/rss/507"
   },
@@ -11898,5 +11890,5 @@
    "url": "https://media.rss.com/philadelphia-community-kollel-mishna-yomi/feed.xml"
   }
  ],
- "updated": "2026-12-21T16:58:17+00:00"
+ "updated": "2026-12-22T15:05:58+00:00"
 }

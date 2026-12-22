@@ -53,7 +53,7 @@ to drop one, add its feed to `blocked.json`.
 | Mitzvas HaAmanas Elokus | Chabad.org: Yitzchok Kaufmann | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/6550931/variant/32451 |
 | Ordinary People, Extraordinary Stories | Chabad.org: Chana Weisberg | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/5107014/variant/24145 |
 | Ordinary People, Extraordinary Stories | Chabad.org: Chana Weisberg | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4993001/variant/32114 |
-| Our 613 | Chabad.org: Chana Vigler | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/29119 |
+| Our 613 | Chabad.org: Esther Hecht | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/29119 |
 | Parsha & the Weekly Story | Chabad.org: Zalman Tiechtel | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/5543837/variant/31369 |
 | Parshah With Rabbi Gordon | Chabad.org: Yehoshua B. Gordon | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/chumash/variant/21297 |
 | Parshah With Rabbi Gordon | Chabad.org: Yehoshua B. Gordon | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/chumash/variant/21298 |
@@ -131,7 +131,6 @@ to drop one, add its feed to `blocked.json`.
 | Breslov Torah - R' Nasan Maimon | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/645 |
 | Chazaq's Torah Talks | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/353 |
 | Daf HaYomi With Rabbi Avi Wiesenfeld | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/253 |
-| Daf Yomi with Aaron Herzog | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/408 |
 | Daf Yomi with Dovid Charnowitz | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/5 |
 | Daf Yomi with Maier Borenstein | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/715 |
 | Daily Bitachon with Michael Safdie | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/635 |
@@ -150,6 +149,7 @@ to drop one, add its feed to `blocked.json`.
 | MASK Family Matters Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/759 |
 | Mental Health Decoded with Mordechai | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/825 |
 | Mishna Brura Yomi following the Dirshu program - R' Ami Maierovits | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/604 |
+| Monday Morning Motivation with Mordy Lyss, LMFT CHT | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/197 |
 | Navi Shiur by R' Chaim Ozer Geldzahler | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/922 |
 | Parsha Shiur by R' Chaim Ozer Geldzahler | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/937 |
 | Parsha with Rabbi David Bibi | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/405 |
@@ -173,6 +173,7 @@ to drop one, add its feed to `blocked.json`.
 | Rav Weinfeld on Parshah | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/454 |
 | Reb Shaya Guttman | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/412 |
 | Rebbe Nachman's Wisdom - By Breslov Research Institute | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/560 |
+| Rebbe's Mussar Stories | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/410 |
 | Right For America With Cindy Grosz | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/316 |
 | Sailing Relationships - A  Jewish Marriage /Parenting Guide | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/632 |
 | Sammy Adventures by Rabbi Yudkowsky | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/526 |
@@ -192,14 +193,13 @@ to drop one, add its feed to `blocked.json`.
 | The DataBeis with Rabbi Yehoshua Eisenberg | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/194 |
 | THE DEFINITIVE RAP | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/179 |
 | The Frum View on Israeli Politics and Culture | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/149 |
-| The Gavriel Sanders Show | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/640 |
 | The Jewish Spotlight with Rabbi Tuvia Teldon | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/317 |
 | The Light by Rav Dovid Hekmatjah Braum | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/428 |
 | The Neveh Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/342 |
 | The Oraysa Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/504 |
 | The Pardes Moshe Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/558 |
+| The Path of the Just: RaMCHal - Mesillat Yesharim | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/876 |
 | The Rabbi Berel Wein Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/277 |
-| The Rabbi Gavriel Horan Show | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/176 |
 | The Rabbi Yaakov Harari Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/407 |
 | The Rabbi Yonah Sklare Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/434 |
 | The Rabbi Zecharia Wallerstein Show | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/164 |
