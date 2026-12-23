@@ -1,5 +1,5 @@
 {
- "count": 1486,
+ "count": 1488,
  "shows": [
   {
    "author": "Project Likkutei Sichos",
@@ -6242,7 +6242,7 @@
    "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/23072/"
   },
   {
-   "author": "Chabad.org: Eliyahu Kaminetzky",
+   "author": "Chabad.org: Eli Nosson Silberberg",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/3c/c1/8f/3cc18fe6-5369-3101-6b0e-a970d5d25461/mza_736934474475276792.png/600x600bb.jpg",
    "prevetted": false,
    "source": "org:Chabad.org / JLI",
@@ -6346,7 +6346,7 @@
    "url": "https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4993001/variant/32114"
   },
   {
-   "author": "Chabad.org: Esther Hecht",
+   "author": "Chabad.org: Chana Margulies",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/67/af/4b/67af4bac-f3fa-162e-cdb5-8a4e13768cc6/mza_292799938449222330.png/600x600bb.jpg",
    "prevetted": false,
    "source": "org:Chabad.org / JLI",
@@ -6448,6 +6448,14 @@
    "source": "org:Chabad.org / JLI",
    "title": "Rambam With Rabbi Gordon",
    "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam1/variant/21314"
+  },
+  {
+   "author": "Chabad.org: Yossi Lipskier",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/56/2c/38/562c3813-a7c6-9093-9de2-5b9f25c5cb67/mza_12353653783326479150.jpeg/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:Chabad.org / JLI",
+   "title": "Rambam with Rabbi Yossi Lipskier",
+   "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam1/variant/37092"
   },
   {
    "author": "Chabad.org: Avraham Meyer Zajac",
@@ -6715,6 +6723,22 @@
   },
   {
    "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/6c/04/d7/6c04d7cd-af0e-be32-7a00-d6e0ebc45517/mza_6883233144212871277.jpg/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:JewishPodcasts.fm",
+   "title": "Compassion coaching with Rabbi Elimelech Friedman",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/473"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/6c/6d/f2/6c6df21c-65f6-6a1a-1487-e8ed191dfd9b/mza_9576318997895235974.jpg/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:JewishPodcasts.fm",
+   "title": "Daf Yomi with Aaron Herzog",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/408"
+  },
+  {
+   "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts123/v4/ab/97/f4/ab97f4da-8897-dccb-a3a2-6109a1a0fafa/mza_380067459076432258.jpeg/600x600bb.jpg",
    "prevetted": false,
    "source": "org:JewishPodcasts.fm",
@@ -6744,6 +6768,14 @@
    "source": "org:JewishPodcasts.fm",
    "title": "Daily Boost with Charlie Harary",
    "url": "https://rss.jewishpodcasts.fm:443/rss/202"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts114/v4/c0/7b/ca/c07bcafc-f867-bfdd-88a2-e8140a9109b2/mza_5741481384459692492.jpg/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:JewishPodcasts.fm",
+   "title": "Deepening Our Relationship with Hashem with Naomi Shulman",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/270"
   },
   {
    "author": "JewishPodcasts.fm",
@@ -6784,14 +6816,6 @@
    "source": "org:JewishPodcasts.fm",
    "title": "Jewish Thoughtflow",
    "url": "https://rss.jewishpodcasts.fm:443/rss/139"
-  },
-  {
-   "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/95/a4/5f/95a45fa3-2086-4277-2a62-a5a616ab2642/mza_9201135691614893362.jpeg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:JewishPodcasts.fm",
-   "title": "Kashrus Anytime",
-   "url": "https://rss.jewishpodcasts.fm:443/rss/355"
   },
   {
    "author": "JewishPodcasts.fm",
@@ -6915,6 +6939,14 @@
   },
   {
    "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/87/9c/3f/879c3fc9-35f7-e4ba-fe18-498d4c7820d2/mza_2103882398639891110.jpg/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:JewishPodcasts.fm",
+   "title": "Rabbi Ozer Yonah Kushner ZTL Shiurim",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/512"
+  },
+  {
+   "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/c1/7c/33/c17c3370-6508-d8e9-3976-ea904bb9bb07/mza_7784831602515142511.jpg/600x600bb.jpg",
    "prevetted": false,
    "source": "org:JewishPodcasts.fm",
@@ -6963,27 +6995,11 @@
   },
   {
    "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/63/1e/d8/631ed8de-7212-b7eb-9c8e-f87774ef3f24/mza_8918205584545232257.jpg/600x600bb.jpg",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/24/fc/d3/24fcd3f5-32d6-77ca-c5fa-af43d2d4193f/mza_12029298617907589403.jpg/600x600bb.jpg",
    "prevetted": false,
    "source": "org:JewishPodcasts.fm",
-   "title": "Reb Shaya Guttman",
-   "url": "https://rss.jewishpodcasts.fm:443/rss/412"
-  },
-  {
-   "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/23/74/4f/23744f0c-a057-dedb-0fe2-95b1d30727d7/mza_4409789065816504746.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:JewishPodcasts.fm",
-   "title": "Rebbe Nachman's Wisdom - By Breslov Research Institute",
-   "url": "https://rss.jewishpodcasts.fm:443/rss/560"
-  },
-  {
-   "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/72/e8/ed/72e8ed8a-0050-e4e8-5ae1-259201cb10a4/mza_6206378910133749052.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:JewishPodcasts.fm",
-   "title": "Right For America With Cindy Grosz",
-   "url": "https://rss.jewishpodcasts.fm:443/rss/316"
+   "title": "Rise. Shine. Grow",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/631"
   },
   {
    "author": "JewishPodcasts.fm",
@@ -7067,6 +7083,14 @@
   },
   {
    "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts123/v4/e2/25/7a/e2257a3f-f8ba-f9a7-2121-d8a0f9c94ef5/mza_17051578637041430790.jpg/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:JewishPodcasts.fm",
+   "title": "Tea&Tehillim",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/12"
+  },
+  {
+   "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/91/99/fe/9199fe3e-e5fa-ffcd-5bab-d17b42028171/mza_6293659784894756912.jpg/600x600bb.jpg",
    "prevetted": false,
    "source": "org:JewishPodcasts.fm",
@@ -7120,6 +7144,14 @@
    "source": "org:JewishPodcasts.fm",
    "title": "The Frum View on Israeli Politics and Culture",
    "url": "https://rss.jewishpodcasts.fm:443/rss/149"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a9/ab/90/a9ab9065-e91a-53aa-4c63-76a6731cf34e/mza_16183952457383010099.jpg/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:JewishPodcasts.fm",
+   "title": "The Inner Edge Podcast",
+   "url": "https://rss.jewishpodcasts.fm/rss/824"
   },
   {
    "author": "JewishPodcasts.fm",
@@ -7232,14 +7264,6 @@
    "source": "org:JewishPodcasts.fm",
    "title": "Torá en español con Yosef Romano",
    "url": "https://rss.jewishpodcasts.fm/rss/218"
-  },
-  {
-   "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/4c/7b/ed/4c7bedf7-cfe2-acd8-e741-2796d51c21bf/mza_7080198574830385461.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:JewishPodcasts.fm",
-   "title": "Understanding YOUR Tefillah \"What are YOU really saying?\" WOMEN'S GROUP",
-   "url": "https://rss.jewishpodcasts.fm:443/rss/664"
   },
   {
    "author": "JewishPodcasts.fm",
@@ -11018,6 +11042,14 @@
    "url": "https://feeds.transistor.fm/kitzur-shulchan-aruch-halacha"
   },
   {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "prevetted": false,
+   "source": "list",
+   "title": "Rebbe Nachman's Wisdom - By Breslov Research Institute",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/560"
+  },
+  {
    "author": "Rabbi Mordechai Rhine",
    "image": "",
    "prevetted": false,
@@ -11690,14 +11722,6 @@
    "url": "https://feeds.transistor.fm/amud-yomi-7be62022-867c-4ff5-bb30-3c6354e541d2"
   },
   {
-   "author": "JewishPodcasts.fm",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Daf Yomi with Aaron Herzog",
-   "url": "https://rss.jewishpodcasts.fm:443/rss/408"
-  },
-  {
    "author": "Moshe Zeidman",
    "image": "",
    "prevetted": false,
@@ -11798,14 +11822,6 @@
    "image": "",
    "prevetted": false,
    "source": "list",
-   "title": "Tea&Tehillim",
-   "url": "https://rss.jewishpodcasts.fm:443/rss/12"
-  },
-  {
-   "author": "JewishPodcasts.fm",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
    "title": "Pirkei Avos With Rabbi Yaakov Singer",
    "url": "https://rss.jewishpodcasts.fm:443/rss/507"
   },
@@ -11890,5 +11906,5 @@
    "url": "https://media.rss.com/philadelphia-community-kollel-mishna-yomi/feed.xml"
   }
  ],
- "updated": "2026-12-22T15:05:58+00:00"
+ "updated": "2026-12-23T14:59:41+00:00"
 }
