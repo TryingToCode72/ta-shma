@@ -58,6 +58,8 @@ public class PinActivity extends Base {
     }
 
     private boolean ok() {
+        int wait = store.pinWait();
+        if (wait > 0) { Ui.toast(this, "Too many wrong tries. Wait " + (wait < 90 ? wait + " seconds" : (wait + 59) / 60 + " minutes")); return false; }
         if (!store.hasPin() || store.checkPin(current.getText().toString())) return true;
         Ui.toast(this, "Current PIN is wrong");
         return false;

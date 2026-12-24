@@ -24,12 +24,12 @@ key() { for k in "$@"; do sh_ input keyevent "$k"; sleep 0.4; done; }
 typ() { sh_ input text "$1"; sleep 1.5; }
 swipe_up() { local w=${SIZE%x*} h=${SIZE#*x}; sh_ input swipe $((w/2)) $((h*7/10)) $((w/2)) $((h*2/10)) 350; sleep 1.5; }
 tap_text() { # tap the first view whose text or description contains $1
-  sh_ uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull -q /sdcard/u.xml /tmp/u.xml >/dev/null
+  sh_ uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull -q /sdcard/u.xml /tmp/u.xml >/dev/null 2>&1
   local xy; xy=$(python3 "$(dirname "$0")/find.py" /tmp/u.xml "$1") || { echo "::warning::no view '$1' on $DEV"; return 1; }
   sh_ input tap $xy; sleep "${2:-2}"; }
 shot() {
   adb exec-out screencap -p > "$OUT/$DEV-$1.png"
-  sh_ uiautomator dump /sdcard/u.xml >/dev/null 2>&1 && adb pull -q /sdcard/u.xml "$OUT/$DEV-$1.xml" >/dev/null
+  sh_ rm -f /sdcard/u.xml; sh_ uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull -q /sdcard/u.xml "$OUT/$DEV-$1.xml" >/dev/null 2>&1
   echo "shot $DEV-$1"; }
 
 sh_ cmd overlay enable com.android.internal.systemui.navbar.gestural >/dev/null 2>&1   # the F21 has no on-screen buttons
@@ -41,7 +41,7 @@ clean_bar() { # tidy status bar, as in store screenshots
 sh_ settings put secure show_ime_with_hard_keyboard 0
 adb logcat -G 4M
 
-for D in f21:480x640:240 phone:1080x2340:420; do
+for D in ${DEVICE:-f21:480x640:240 phone:1080x2340:420}; do
   IFS=: read -r DEV SIZE DENS <<< "$D"
   sh_ wm size "$SIZE"; sh_ wm density "$DENS"; sleep 3
   clean_bar

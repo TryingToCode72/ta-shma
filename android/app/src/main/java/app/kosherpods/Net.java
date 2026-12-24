@@ -77,11 +77,19 @@ final class Net {
         return new File(d, sha(key));
     }
 
-    static void writeFile(File f, byte[] data) {
-        try (FileOutputStream o = new FileOutputStream(f)) {
+    /** Writes a copy first and swaps it in, so a full disk or a kill can't leave half a file. */
+    static boolean writeFile(File f, byte[] data) {
+        File tmp = new File(f.getPath() + "." + Thread.currentThread().getId() + ".tmp");
+        try (FileOutputStream o = new FileOutputStream(tmp)) {
             o.write(data);
-        } catch (IOException ignored) {
+            o.getFD().sync();
+        } catch (IOException e) {
+            tmp.delete();
+            return false;
         }
+        if (tmp.renameTo(f)) return true;
+        tmp.delete();
+        return false;
     }
 
     static byte[] readFile(File f) {

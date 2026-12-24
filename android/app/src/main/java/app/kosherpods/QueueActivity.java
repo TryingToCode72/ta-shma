@@ -128,7 +128,7 @@ public class QueueActivity extends Base {
         final int pos = adapter.items.indexOf(e);
         Sheet s = new Sheet(this).header(e.art(), e.title, e.showTitle)
                 .row(R.drawable.ic_play_arrow_fill, "Play now", () -> play(e));
-        if (pos > 0) s.row(R.drawable.ic_keyboard_arrow_up, "Move to top", () -> { lib.move(pos, 0); refresh(); });
+        if (pos > 0) s.row(R.drawable.ic_keyboard_arrow_up, "Move to top", () -> { lib.enqueue(e, true); refresh(); });
         s.row(R.drawable.ic_remove, "Remove from Up Next", () -> remove(e))
                 .row(R.drawable.ic_more_horiz, "More", () -> Menus.episode(this, e, this::refresh)).show();
     }

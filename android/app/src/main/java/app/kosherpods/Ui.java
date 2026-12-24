@@ -463,7 +463,9 @@ final class Ui {
         in.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
         new Sheet(a).title("Enter PIN").message("Changing the allowed list needs the PIN.").view(in)
                 .action("OK", () -> {
-                    if (store.checkPin(in.getText().toString())) action.run();
+                    int wait = store.pinWait();
+                    if (wait > 0) toast(a, "Too many wrong tries. Wait " + (wait < 90 ? wait + " seconds" : (wait + 59) / 60 + " minutes"));
+                    else if (store.checkPin(in.getText().toString())) action.run();
                     else toast(a, "Wrong PIN");
                 }).show();
         in.requestFocus();

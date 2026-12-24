@@ -73,6 +73,7 @@ public class PlayerService extends Service {
     /** Chapter marks read from the episode's ID3 tags: start ms and title. */
     private android.graphics.Bitmap artwork;      // for the notification and lock screen
     private int heardSeconds;
+    private boolean finished;
     private boolean readId3;                       // chapters come from the audio file, not the notes
     static final class Chapter { final long startMs; final String title; Chapter(long s, String t) { startMs = s; title = t; } }
     private final List<Chapter> chapters = new ArrayList<>();
@@ -160,6 +161,7 @@ public class PlayerService extends Service {
         episode = e;
         prepared = false;
         preparing = true;
+        finished = false;
         error = null;
         speed = lib.speedFor(s.feedUrl);
         lib.addHistory(e);
@@ -186,7 +188,8 @@ public class PlayerService extends Service {
                     long d = mp.getDuration();
                     int pos = store.position(episode.audioUrl);
                     int intro = lib.introSec(show.feedUrl) * 1000;
-                    if (pos > 0 && (d <= 0 || pos < d - 5000)) mp.seekTo(pos);
+                    int outro = lib.outroSec(show.feedUrl) * 1000;
+                    if (pos > 0 && (d <= 0 || pos < d - 5000 - outro)) mp.seekTo(pos);
                     else if (intro > 0 && (d <= 0 || intro < d)) mp.seekTo(intro);
                     setupBoost();
                     resume();
@@ -259,6 +262,8 @@ public class PlayerService extends Service {
     void resume() {
         if (mp == null || !prepared) return;
         applySpeed();
+        if (mp.getPlaybackState() == Player.STATE_ENDED) mp.seekTo(0);     // replay from the start
+        finished = false;
         mp.play();
         store.setPlayed(episode.audioUrl, false);
         handler.removeCallbacks(saver);
@@ -268,8 +273,8 @@ public class PlayerService extends Service {
     }
 
     void pause() {
-        if (mp != null && prepared && mp.isPlaying()) {
-            mp.pause();
+        if (mp != null && prepared) {
+            mp.pause();                  // also while buffering, so the sleep timer always works
             savePosition();
         }
         handler.removeCallbacks(saver);
@@ -278,7 +283,7 @@ public class PlayerService extends Service {
     }
 
     void toggle() {
-        if (isPlaying()) pause();
+        if (mp != null && prepared && mp.getPlayWhenReady() && mp.getPlaybackState() != Player.STATE_ENDED) pause();
         else if (prepared) resume();
         else if (show != null && episode != null && !preparing) start(show, episode);
     }
@@ -301,9 +306,11 @@ public class PlayerService extends Service {
         if (episode == null) return;
         Episode done = episode;
         store.setPlayed(done.audioUrl, true);
+        finished = true;                 // don't write a position back over "played"
         handler.removeCallbacks(saver);
         if (lib.deleteWhenPlayed() && Downloads.state(this, done.audioUrl) == Downloads.DONE) Downloads.delete(this, done.audioUrl);
         Episode next = lib.popNext(done.audioUrl);
+        while (next != null && !store.isAllowed(next.feedUrl)) next = lib.popNext(next.audioUrl);
         if (sleepAtEnd) {
             sleepAtEnd = false;
             if (next != null) lib.enqueue(next, true);
@@ -443,7 +450,10 @@ public class PlayerService extends Service {
 
     boolean isPlaying() { return mp != null && prepared && mp.isPlaying(); }
 
-    boolean isPreparing() { return preparing; }
+    /** Loading at the start, or waiting for more audio. */
+    boolean isPreparing() {
+        return preparing || mp != null && prepared && mp.getPlayWhenReady() && mp.getPlaybackState() == Player.STATE_BUFFERING;
+    }
 
     String error() { return error; }
 
@@ -460,7 +470,7 @@ public class PlayerService extends Service {
     Episode episode() { return episode; }
 
     private void savePosition() {
-        if (mp != null && prepared && episode != null) {
+        if (mp != null && prepared && episode != null && !finished) {
             store.setPosition(episode.audioUrl, (int) mp.getCurrentPosition());
         }
     }

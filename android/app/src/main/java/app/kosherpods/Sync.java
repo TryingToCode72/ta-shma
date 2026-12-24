@@ -22,7 +22,7 @@ final class Sync {
         } catch (Exception ignored) {
         }
         // refuse an obviously broken download rather than wiping the list
-        if (shows.isEmpty() && new String(data, "UTF-8").length() > 200) throw new Exception("List could not be read");
+        if (shows.isEmpty()) throw new Exception("List could not be read");
         new Store(c).setRemote(data, updated);
         return shows.size();
     }

@@ -7,7 +7,7 @@ home 7; shot 01-first-run
 sh_ am force-stop $M; sh_ "run-as $M sh -c 'cp keep.xml shared_prefs/kosherpods.xml'"
 play 0 10; shot 10-player
 swipe_up; shot 11-player-below
-play 0 3; tap_text "Speed 1" 2; shot 12-player-speed; key KEYCODE_BACK
+play 0 3; key KEYCODE_2; sleep 2; shot 12-player-speed; key KEYCODE_BACK
 key KEYCODE_7; sleep 2; shot 13-player-sleep; key KEYCODE_BACK
 key KEYCODE_MENU; sleep 2; shot 14-player-menu; key KEYCODE_BACK
 home 8; shot 02-home
@@ -43,5 +43,5 @@ play 0 6; shot 82-bigtext-player
 sh_ settings put system font_scale 1.0
 sh_ cmd connectivity airplane-mode enable; sleep 2
 open_ EpisodesActivity "Halacha Headlines" "" 5; shot 90-offline-saved
-open_ EpisodesActivity "Hidden Sparks" "" 6; shot 91-offline-unsaved
+open_ EpisodesActivity "10 Minute Sicha" "" 6; shot 91-offline-unsaved
 sh_ cmd connectivity airplane-mode disable; sleep 4

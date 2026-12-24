@@ -103,7 +103,7 @@ public class Store {
 
     /** Called after a successful download. */
     synchronized void setRemote(byte[] json, String updated) {
-        Net.writeFile(new File(app.getFilesDir(), REMOTE_FILE), json);
+        if (!Net.writeFile(new File(app.getFilesDir(), REMOTE_FILE), json)) return;   // keep the old list and try again later
         remoteCache = null;
         changed();
         prefs.edit().putLong(KEY_LAST_SYNC, System.currentTimeMillis()).putString(KEY_LIST_UPDATED, updated).apply();
@@ -256,7 +256,19 @@ public class Store {
     public boolean hasPin() { return prefs.contains(KEY_PIN); }
 
     public boolean checkPin(String pin) {
-        return hasPin() && hash(pin).equals(prefs.getString(KEY_PIN, ""));
+        if (pinWait() > 0) return false;
+        boolean ok = hasPin() && hash(pin).equals(prefs.getString(KEY_PIN, ""));
+        int wrong = ok ? 0 : prefs.getInt("pin_wrong", 0) + 1;
+        prefs.edit().putInt("pin_wrong", wrong).putLong("pin_wrong_at", System.currentTimeMillis()).apply();
+        return ok;
+    }
+
+    /** Seconds until another try is allowed: after 5 wrong PINs, 30 s, then longer each time. */
+    int pinWait() {
+        int wrong = prefs.getInt("pin_wrong", 0);
+        if (wrong < 5) return 0;
+        long gone = Math.abs(System.currentTimeMillis() - prefs.getLong("pin_wrong_at", 0)) / 1000;
+        return (int) Math.max(0, Math.min(3600, 30L << Math.min(7, wrong - 5)) - gone);
     }
 
     public void setPin(String pin) {
