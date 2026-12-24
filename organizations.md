@@ -119,7 +119,7 @@ to drop one, add its feed to `blocked.json`.
 |---|---|---|
 | הידברות | Hidabroot | HidabrootTV | https://anchor.fm/s/66848c4c/podcast/rss |
 
-## JewishPodcasts.fm (97)
+## JewishPodcasts.fm (99)
 
 | Show | Publisher | Feed |
 |---|---|---|
@@ -135,9 +135,11 @@ to drop one, add its feed to `blocked.json`.
 | Daf Yomi with Aaron Herzog | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/408 |
 | Daf Yomi with Dovid Charnowitz | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/5 |
 | Daf Yomi with Maier Borenstein | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/715 |
+| Daily Bitachon | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/33 |
 | Daily Bitachon with Michael Safdie | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/635 |
 | Daily Boost with Charlie Harary | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/202 |
 | Deepening Our Relationship with Hashem with Naomi Shulman | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/270 |
+| Dr. Jack Cohen | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/43 |
 | Great Jewish Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/352 |
 | Hebrew Bible to the World | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/157 |
 | INSPIRATIONAL SPIRITUAL TIDBITS  BY RABBI YAAKOV SINGER | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/647 |
@@ -174,6 +176,7 @@ to drop one, add its feed to `blocked.json`.
 | Rav Dov Kahan Weekly Chovos Halevavos Shiur | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/920 |
 | Rav Moshe-The Art of Psak with Rabbi Aryeh Klapper | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/367 |
 | Rav Weinfeld on Parshah | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/454 |
+| REAL Bitachon Series - Shaar HaBitachon | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/861 |
 | Rebbe's Mussar Stories | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/410 |
 | Rise. Shine. Grow | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/631 |
 | Sailing Relationships - A  Jewish Marriage /Parenting Guide | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/632 |
@@ -194,7 +197,6 @@ to drop one, add its feed to `blocked.json`.
 | The Believe in Yourself Show with Rabbi Yisroel Roll | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/148 |
 | The DataBeis with Rabbi Yehoshua Eisenberg | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/194 |
 | THE DEFINITIVE RAP | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/179 |
-| The Frum View on Israeli Politics and Culture | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/149 |
 | The Inner Edge Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/824 |
 | The Jewish Spotlight with Rabbi Tuvia Teldon | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/317 |
 | The Light by Rav Dovid Hekmatjah Braum | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/428 |
@@ -483,7 +485,7 @@ to drop one, add its feed to `blocked.json`.
 |---|---|---|
 | Rabbi Shlomo Freifeld | Shor Yoshuv | https://feeds.redcircle.com/f64e5c14-fec5-4b13-98c7-35aae6e9d2fb |
 
-## TORCH (25)
+## TORCH (26)
 
 | Show | Publisher | Feed |
 |---|---|---|
@@ -501,6 +503,7 @@ to drop one, add its feed to `blocked.json`.
 | Prayer Podcast · Rabbi Aryeh Wolbe | TORCH | https://feeds.transistor.fm/prayer-podcast |
 | Rabbi Aryeh Wolbe Podcast Collection | TORCH | https://feeds.transistor.fm/rabbi-aryeh-wolbe-podcast-collection |
 | Rabbi Yaakov Wolbe Podcast Collection | TORCH | https://feeds.transistor.fm/ywcollection |
+| The Average Rabbi | TORCH | https://feeds.transistor.fm/the-average-rabbi |
 | The Ethics Podcast - With Rabbi Yaakov Wolbe | TORCH | https://feeds.transistor.fm/the-ethics-podcast-with-rabbi-yaakov-wolbe |
 | The Jewish History Podcast - With Rabbi Yaakov Wolbe | TORCH | http://rabbiwolbe.com/feed/history/ |
 | The Mitzvah Podcast - With Rabbi Yaakov Wolbe | TORCH | http://rabbiwolbe.com/feed/mitzvah/ |
