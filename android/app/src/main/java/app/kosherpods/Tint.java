@@ -45,6 +45,9 @@ final class Tint {
 
     /** Same hue, brought to a brightness where white text has at least 5.5:1 contrast. */
     private static int safe(float hue, float sat) {
+        // dark yellow turns olive: lean towards a warm brown, and mute it
+        if (hue > 38 && hue < 75) { hue = 34 + (hue - 38) * 0.15f; sat = Math.min(sat, 0.62f); }
+        else if (hue >= 75 && hue < 100) { hue = 105; sat = Math.min(sat, 0.5f); }
         float v = 0.62f;
         int c = Color.HSVToColor(new float[]{hue, Math.min(0.78f, Math.max(0.35f, sat)), v});
         while (luminance(c) > 0.14f && v > 0.2f) {

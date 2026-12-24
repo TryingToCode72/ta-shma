@@ -11,7 +11,7 @@ sh_() { adb shell "$@"; }
 waitlog() { # wait for the DemoActivity to say it finished
   for _ in $(seq 1 "${2:-60}"); do adb logcat -d -s TaShmaDemo:* | grep -q "done $1" && return 0; sleep 1; done
   echo "::warning::timeout waiting for $1"; }
-demo() { adb logcat -c; sh_ am start -W -n $PKG/.DemoActivity "$@" >/dev/null; }
+demo() { adb logcat -b main -c; sh_ am start -W -n $PKG/.DemoActivity "$@" >/dev/null; }
 seed() { demo --es cmd seed; waitlog seed 150; adb logcat -d -s TaShmaDemo:*; }
 play() { demo --es cmd play --ei n "${1:-0}"; waitlog play 60; sleep "${2:-8}"; }
 open_() { # open_ Screen [show title] [k=v;k=v]
@@ -22,7 +22,7 @@ open_() { # open_ Screen [show title] [k=v;k=v]
 home() { sh_ am start -W -n $PKG/.MainActivity --activity-clear-task >/dev/null; sleep "${1:-4}"; }
 key() { for k in "$@"; do sh_ input keyevent "$k"; sleep 0.4; done; }
 typ() { sh_ input text "$1"; sleep 1.5; }
-swipe_up() { local w=${SIZE%x*} h=${SIZE#*x}; sh_ input swipe $((w/2)) $((h*7/10)) $((w/2)) $((h*2/10)) 350; sleep 1.5; }
+swipe_up() { local w=${SIZE%x*} h=${SIZE#*x}; sh_ input swipe $((w/2)) $((h*7/10)) $((w/2)) $((h*2/10)) 500; sleep 2.5; }
 tap_text() { # tap the first view whose text or description contains $1
   sh_ uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull -q /sdcard/u.xml /tmp/u.xml >/dev/null 2>&1
   local xy; xy=$(python3 "$(dirname "$0")/find.py" /tmp/u.xml "$1") || { echo "::warning::no view '$1' on $DEV"; return 1; }
@@ -41,7 +41,7 @@ clean_bar() { # tidy status bar, as in store screenshots
 sh_ settings put secure show_ime_with_hard_keyboard 0
 adb logcat -G 4M
 
-for D in ${DEVICE:-f21:480x640:240 phone:1080x2340:420}; do
+for D in ${DEVICE:-f21:480x640:240 phone:720x1560:280}; do
   IFS=: read -r DEV SIZE DENS <<< "$D"
   sh_ wm size "$SIZE"; sh_ wm density "$DENS"; sleep 3
   clean_bar

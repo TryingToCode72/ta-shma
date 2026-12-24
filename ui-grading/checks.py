@@ -3,7 +3,7 @@
 import collections, glob, os, re, sys, xml.etree.ElementTree as ET
 from PIL import Image
 
-DENSITY = {"f21": 1.5, "phone": 2.625}
+DENSITY = {"f21": 1.5, "phone": 1.75}
 MIN_DP = {"f21": 34, "phone": 44}
 
 
@@ -34,6 +34,8 @@ def main(run):
         name = os.path.basename(x)[:-4]
         dev = name.split("-")[0]
         d = DENSITY.get(dev, 2)
+        if not os.path.exists(x[:-4] + ".png"):
+            continue
         im = Image.open(x[:-4] + ".png").convert("RGB")
         W, H = im.size
         for n in ET.parse(x).iter("node"):

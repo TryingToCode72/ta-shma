@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        device: ['f21:480x640:240', 'phone:1080x2340:420']
+        device: ['f21:480x640:240', 'phone:720x1560:280']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4

@@ -48,7 +48,7 @@ final class HomeTab extends MainActivity.Tab {
     static List<Episode> unfinished(Store store, Library lib, int max) {
         List<Episode> out = new ArrayList<>();
         for (Episode e : lib.history()) {
-            if (store.isAllowed(e.feedUrl) && !store.played(e.audioUrl) && store.position(e.audioUrl) > 0) out.add(e);
+            if (store.isAllowed(e.feedUrl) && !store.played(e.audioUrl) && store.position(e.audioUrl) > 0 && !Rows.isCurrent(e)) out.add(e);
             if (out.size() >= max) break;
         }
         return out;
@@ -62,19 +62,22 @@ final class HomeTab extends MainActivity.Tab {
         shown = now;
         // remember where the keypad focus and scroll were
         View f = box.findFocus();
-        CharSequence focused = f == null ? null : f.getContentDescription();
-        int y = scroll.getScrollY();
+        final CharSequence focused = f == null ? null : f.getContentDescription();
+        final boolean take = f != null || a.getCurrentFocus() == null || !settled;
+        final int y = scroll.getScrollY();
         box.removeAllViews();
         fill();
+        settled = !a.store.shows().isEmpty();
         scroll.post(() -> {
+            if (take) refocus(box, focused);
             scroll.scrollTo(0, y);
-            if (focused != null) {
-                ArrayList<View> hits = new ArrayList<>();
-                box.findViewsWithText(hits, focused, View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION);
-                if (!hits.isEmpty()) hits.get(0).requestFocus();
-            }
         });
     }
+
+    private boolean settled;       // the first real screenful has been drawn
+    private View first;
+
+    @Override View firstFocus() { return first != null && first.getParent() != null ? first : box; }
 
     @Override void tick() { if (scroll != null) refresh(); }
 
@@ -119,7 +122,7 @@ final class HomeTab extends MainActivity.Tab {
         }
         for (Show s : mine) if (!quick.contains(s)) quick.add(s);
         int cols = 2, max = Ui.compact(a) ? 4 : 6;
-        Shelf.grid(a, box, Math.min(max, quick.size()), cols, 8, i -> Shelf.shortcut(a, quick.get(i), fresh.contains(quick.get(i).key()), changed));
+        first = Shelf.grid(a, box, Math.min(max, quick.size()), cols, 8, i -> Shelf.shortcut(a, quick.get(i), fresh.contains(quick.get(i).key()), changed));
 
         List<Episode> resume = unfinished(store, lib, 10);
         if (!resume.isEmpty()) {

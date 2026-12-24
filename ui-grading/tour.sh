@@ -19,7 +19,7 @@ key KEYCODE_STAR; typ chanuka; sleep 2; shot 22-search
 key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; shot 23-search-focus
 open_ ShowListActivity "" "topic=halacha" 6; shot 24-topic
 open_ ShowListActivity "" "topic=hebrew" 6; shot 25-topic-hebrew
-home 2; key KEYCODE_3; sleep 4; shot 30-library
+home 2; swipe_up; key KEYCODE_3; sleep 4; shot 30-library
 swipe_up; shot 31-library-scrolled
 home 2; key KEYCODE_3; sleep 2; tap_text "Show as grid" 3; shot 32-library-grid; tap_text "Show as list" 1
 open_ EpisodesActivity "Behind the Bima" "" 9; shot 40-show

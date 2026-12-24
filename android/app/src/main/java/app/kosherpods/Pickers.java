@@ -27,7 +27,7 @@ final class Pickers {
         LinearLayout step = Ui.horizontal(a);
         step.setGravity(Gravity.CENTER);
         final TextView big = Ui.text(a, speed(current), 34, Ui.TEXT, Ui.BOLD);
-        big.setGravity(Gravity.CENTER);
+        Ui.centered(big);
         big.setMinWidth(Ui.dp(a, 130));
         final float[] common = {0.8f, 1f, 1.2f, 1.5f, 1.7f, 2f};
         final TextView[] chips = new TextView[common.length];

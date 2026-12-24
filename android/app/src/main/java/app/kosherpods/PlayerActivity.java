@@ -113,7 +113,7 @@ public class PlayerActivity extends Base {
         float box = small ? 42 : 48;
         bar.addView(Ui.iconButton(this, R.drawable.ic_keyboard_arrow_down, "Close player", box, 28, Ui.TEXT, v -> finish()));
         from = Ui.lines(Ui.text(this, "", 13, Ui.TEXT, Ui.MEDIUM), 1);
-        from.setGravity(Gravity.CENTER);
+        Ui.centered(from);
         bar.addView(from, Ui.weight(1));
         bar.addView(Ui.iconButton(this, R.drawable.ic_more_vert, "More options", box, 24, Ui.TEXT, v -> menu()));
         first.addView(bar, Ui.matchWrap());
@@ -164,7 +164,7 @@ public class PlayerActivity extends Base {
         LinearLayout controls = Ui.horizontal(this);
         controls.setGravity(Gravity.CENTER);
         speed = Ui.text(this, "1\u00d7", 16, Ui.TEXT, Ui.BOLD);
-        speed.setGravity(Gravity.CENTER);
+        Ui.centered(speed);
         Ui.asButton(Ui.tap(speed, 24, v -> speed()));
         controls.addView(speed, new LinearLayout.LayoutParams(0, Ui.dp(this, 48), 1));
         addWeighted(controls, skipButton(false));
@@ -211,8 +211,8 @@ public class PlayerActivity extends Base {
                 if (s != null) s.seekTo(sb.getProgress());
             }
         });
-        play.requestFocus();
         onStateChanged();
+        play.post(() -> play.requestFocus());
     }
 
     private MiniPlayer hidden;
@@ -335,11 +335,9 @@ public class PlayerActivity extends Base {
         if (e == null) {
             title.setText("Nothing playing");
             showName.setText("Pick an episode to start");
-            play.setEnabled(false);
             play.setAlpha(0.4f);
             return;
         }
-        play.setEnabled(true);
         play.setAlpha(1f);
         if (!e.audioUrl.equals(shownEpisode)) {
             shownEpisode = e.audioUrl;
@@ -384,6 +382,7 @@ public class PlayerActivity extends Base {
             below.addView(t);
         } else for (final Episode x : next) {
             View r = Rows.episode(this, null, x, true, null, this::onStateChanged);
+            ((Rows.Holder) r.getTag()).icon2.setVisibility(View.GONE);
             r.setOnClickListener(v -> { lib.dequeue(x.audioUrl); Rows.play(this, x); });
             below.addView(r);
         }

@@ -21,6 +21,9 @@ final class LibraryTab extends MainActivity.Tab {
     private LinearLayout box;
     private ScrollView scroll;
     private String shown = "";
+    private View first;
+
+    @Override View firstFocus() { return first != null ? first : box; }
 
     LibraryTab(MainActivity a) { super(a); }
 
@@ -44,10 +47,11 @@ final class LibraryTab extends MainActivity.Tab {
         if (now.equals(shown)) return;
         shown = now;
         int y = scroll.getScrollY();
-        boolean had = box.hasFocus();
+        View f = box.findFocus();
+        final CharSequence was = f == null ? null : f.getContentDescription();
         box.removeAllViews();
         fill();
-        scroll.post(() -> { scroll.scrollTo(0, y); if (had) box.requestFocus(); });
+        scroll.post(() -> { if (f != null) refocus(box, was); scroll.scrollTo(0, y); });
     }
 
     private void sort() {
@@ -74,7 +78,7 @@ final class LibraryTab extends MainActivity.Tab {
         final int[] colors = {0xFF8E3B5E, 0xFF2B7A5B, 0xFF8A5A00, 0xFF3F4FA3};
         final String[] names = {"Saved", "Downloads", "Up Next", "History"};
         final int[] counts = {lib.saved().size(), lib.downloads().size(), lib.queue().size(), lib.history().size()};
-        Shelf.grid(a, box, 4, 2, 8, i -> {
+        first = Shelf.grid(a, box, 4, 2, 8, i -> {
             LinearLayout c = Ui.horizontal(a);
             c.setBackground(Ui.round(a, Ui.CARD, 10));
             c.setPadding(Ui.dp(a, 10), Ui.dp(a, 9), Ui.dp(a, 10), Ui.dp(a, 9));
@@ -145,7 +149,11 @@ final class LibraryTab extends MainActivity.Tab {
             Long t = newest.get(s.key());
             String by = s.author.contains("@") ? "" : s.author;
             String d = t == null || t <= 0 ? "" : Ui.day(a, t);
-            box.addView(Rows.show(a, null, s, d.isEmpty() ? by : by.isEmpty() ? "New " + d : d + " \u00b7 " + by, v -> Rows.open(a, s), a::refresh));
+            View r = Rows.show(a, null, s, d.isEmpty() ? by : by.isEmpty() ? "New " + d : d + " \u00b7 " + by, v -> Rows.open(a, s), a::refresh);
+            ImageView more = ((Rows.Holder) r.getTag()).more;      // everything here is followed: a tick would say nothing
+            Ui.setIcon(more, R.drawable.ic_more_vert, Ui.SUBTLE, "More options for " + s.name());
+            more.setOnClickListener(v -> Menus.show(a, s, a::refresh));
+            box.addView(r);
         }
         week();
     }

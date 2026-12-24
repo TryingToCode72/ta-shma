@@ -56,9 +56,9 @@ def topics_for(category, title):
     cat = [t for t, c, _ in TOPICS if re.search(c, category or "", re.I)]
     ttl = [t for t, _, p in TOPICS if re.search(p, title or "", re.I)]
     out = ttl + [t for t in cat if t not in ttl]
-    # Hebrew is its own tile: mostly Hebrew letters in the title, or tagged so
+    # Hebrew is its own tile: a good part of the title in Hebrew letters
     letters = re.findall(r"[^\W\d_]", title or "")
-    if re.search(r"hebrew", category or "", re.I) or (letters and sum("א" <= c <= "ת" for c in letters) > len(letters) / 2):
+    if letters and sum("א" <= c <= "ת" for c in letters) > len(letters) * 0.6:
         out.append("hebrew")
     return out
 

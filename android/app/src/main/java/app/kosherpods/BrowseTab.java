@@ -86,6 +86,7 @@ final class BrowseTab extends MainActivity.Tab {
         field.setOnEditorActionListener((v, id, e) -> { remember(); keyboard(false); results.requestFocus(); return true; });
         // down from the box goes to the first result
         field.setOnKeyListener((v, code, e) -> {
+            if (code == android.view.KeyEvent.KEYCODE_STAR && field.getText().length() == 0) return true;   // the "search" key, not a letter
             if (code == android.view.KeyEvent.KEYCODE_DPAD_DOWN && e.getAction() == android.view.KeyEvent.ACTION_DOWN && results.getVisibility() == View.VISIBLE) {
                 keyboard(false);
                 results.requestFocus();
@@ -97,6 +98,8 @@ final class BrowseTab extends MainActivity.Tab {
     }
 
     private final Runnable search = this::search;
+
+    @Override View firstFocus() { return tiles.getVisibility() == View.VISIBLE ? tileBox : results; }
 
     void focusSearch() {
         field.requestFocus();

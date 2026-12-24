@@ -103,6 +103,7 @@ public class QueueActivity extends Base {
                 ImageView grip = ((Rows.Holder) v.getTag()).more;
                 Ui.setIcon(grip, R.drawable.ic_drag_handle, Ui.SUBTLE, "Drag to move");
                 grip.setClickable(false);
+                ((Rows.Holder) v.getTag()).icon2.setVisibility(View.GONE);
                 v.setOnClickListener(x -> play(e));
                 v.setOnLongClickListener(x -> { more(e); return true; });
                 return v;

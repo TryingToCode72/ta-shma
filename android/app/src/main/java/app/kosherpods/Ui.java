@@ -154,6 +154,7 @@ final class Ui {
         t.setTypeface(font(c, weight));
         t.setIncludeFontPadding(false);
         t.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
+        t.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);    // Hebrew titles line up with English ones
         return t;
     }
 
@@ -167,6 +168,12 @@ final class Ui {
         if (max == 1) t.setSingleLine(true); else t.setMaxLines(max);
         t.setEllipsize(TextUtils.TruncateAt.END);
         if (max > 1) t.setLineSpacing(0, 1.12f);
+        return t;
+    }
+
+    static TextView centered(TextView t) {
+        t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+        t.setGravity(Gravity.CENTER);
         return t;
     }
 
@@ -239,7 +246,7 @@ final class Ui {
 
     private static TextView pillButton(Context c, String label, int bg, int fg, View.OnClickListener l) {
         TextView b = text(c, label, 15, fg, BOLD);
-        b.setGravity(Gravity.CENTER);
+        centered(b);
         b.setSingleLine(true);
         b.setBackground(round(c, bg, 24));
         b.setMinHeight(dp(c, 44));
@@ -264,7 +271,7 @@ final class Ui {
     /** Filter chip: filled when chosen. */
     static TextView chip(Context c, String label, boolean on, View.OnClickListener l) {
         TextView t = text(c, label, 14, TEXT, MEDIUM);
-        t.setGravity(Gravity.CENTER);
+        centered(t);
         t.setSingleLine(true);
         t.setMinHeight(dp(c, 36));
         t.setPadding(dp(c, 14), 0, dp(c, 14), 0);
@@ -360,10 +367,10 @@ final class Ui {
         box.setPadding(dp(c, 32), dp(c, compact(c) ? 20 : 48), dp(c, 32), dp(c, 24));
         box.addView(icon(c, icon, compact(c) ? 36 : 48, SUBTLE));
         TextView t = text(c, title, 18, TEXT, BOLD);
-        t.setGravity(Gravity.CENTER);
+        centered(t);
         box.addView(t, margins(c, matchWrap(), 0, 12, 0, 0));
         TextView b = text(c, body, 14, SUBTLE, REGULAR);
-        b.setGravity(Gravity.CENTER);
+        centered(b);
         b.setLineSpacing(0, 1.2f);
         box.addView(b, margins(c, matchWrap(), 0, 6, 0, 0));
         if (action != null) box.addView(primary(c, action, l), margins(c, wrap(), 0, 16, 0, 0));
@@ -393,7 +400,7 @@ final class Ui {
         final Runnable hide = () -> content.removeView(bar);
         if (action != null) {
             TextView b = text(a, action, 14, 0xFF7A4B00, BOLD);
-            b.setGravity(Gravity.CENTER);
+            centered(b);
             b.setMinHeight(dp(a, 40));
             b.setPadding(dp(a, 12), 0, dp(a, 12), 0);
             tap(b, 8, v -> { hide.run(); onAction.run(); });

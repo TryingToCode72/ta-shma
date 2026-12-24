@@ -108,7 +108,7 @@ final class Shelf {
     interface Cell { View make(int i); }
 
     /** Equal-width grid. */
-    static void grid(Activity a, LinearLayout into, int count, int cols, float gap, Cell cell) {
+    static View grid(Activity a, LinearLayout into, int count, int cols, float gap, Cell cell) {
         LinearLayout g = Ui.vertical(a);
         g.setPadding(Ui.edge(a) - Ui.dp(a, gap / 2), 0, Ui.edge(a) - Ui.dp(a, gap / 2), 0);
         for (int i = 0; i < count; i += cols) {
@@ -120,6 +120,7 @@ final class Shelf {
             g.addView(r, Ui.matchWrap());
         }
         into.addView(g, Ui.matchWrap());
+        return g;
     }
 
     /** Spotify-style shortcut: small artwork and a name in a filled box. */

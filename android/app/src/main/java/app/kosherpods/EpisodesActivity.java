@@ -26,7 +26,8 @@ public class EpisodesActivity extends Base {
     private ListView list;
     private Rows.Adapter<Episode> adapter;
     private LinearLayout page, header, bar, state;
-    private View barTint;
+    private final android.graphics.drawable.ColorDrawable barTint = new android.graphics.drawable.ColorDrawable(Ui.BG);
+    private float barShown;
     private ImageView follow2;
     private ImageView art;
     private TextView title, author, facts, blurb, barTitle, follow, play;
@@ -60,9 +61,8 @@ public class EpisodesActivity extends Base {
 
         // collapsing bar: the show's name fades in once the header scrolls away
         FrameLayout barBox = new FrameLayout(this);
-        barTint = new View(this);
-        barTint.setAlpha(0f);
-        barBox.addView(barTint, new FrameLayout.LayoutParams(-1, -1));
+        barBox.setBackground(barTint);
+        barTint.setAlpha(0);
         follow2 = Ui.iconButton(this, R.drawable.ic_search, "Search this show", v -> openFind());
         bar = topBar(show.name(), follow2, Ui.iconButton(this, R.drawable.ic_more_vert, "More options", v -> menu()));
         barTitle = (TextView) bar.getChildAt(1);
@@ -73,7 +73,8 @@ public class EpisodesActivity extends Base {
             @Override public void onScrollStateChanged(AbsListView v, int s) { }
             @Override public void onScroll(AbsListView v, int first, int visible, int total) {
                 float gone = first > 0 ? 1f : header.getHeight() == 0 ? 0f : Math.min(1f, Math.max(0f, (-header.getTop() - title.getTop()) / (float) Ui.dp(EpisodesActivity.this, 50)));
-                barTint.setAlpha(gone);
+                barShown = gone;
+                barTint.setAlpha((int) (255 * gone));
                 barTitle.setAlpha(gone);
             }
         });
@@ -95,7 +96,8 @@ public class EpisodesActivity extends Base {
     private void tint(int c) {
         color = c;
         header.setBackground(Tint.wash(c, 0.85f));
-        barTint.setBackgroundColor(Ui.mix(Ui.BG, c, 0.7f));
+        barTint.setColor(Ui.mix(Ui.BG, c, 0.7f));
+        barTint.setAlpha((int) (255 * barShown));
     }
 
     private View header() {

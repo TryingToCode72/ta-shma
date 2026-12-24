@@ -32,6 +32,20 @@ public class MainActivity extends Base {
         void menu() { }
 
         boolean back() { return false; }
+
+        /** Where keypad focus starts. */
+        View firstFocus() { return view; }
+
+        /** After a rebuild: give focus back to the same item, else to the first one. Never leaves it on the bars below. */
+        void refocus(android.view.ViewGroup box, CharSequence was) {
+            if (box.isInTouchMode()) return;
+            if (was != null) {
+                java.util.ArrayList<View> hits = new java.util.ArrayList<>();
+                box.findViewsWithText(hits, was, View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION);
+                for (View v : hits) if (was.equals(v.getContentDescription()) && v.requestFocus()) return;
+            }
+            firstFocus().requestFocus(View.FOCUS_DOWN);
+        }
     }
 
     @Override protected void onCreate(Bundle b) {
@@ -80,7 +94,7 @@ public class MainActivity extends Base {
         t.view.setVisibility(View.VISIBLE);
         t.refresh();
         nav.select(tab);
-        if (!fromNav && !t.view.isInTouchMode()) t.view.post(() -> { if (!t.view.hasFocus()) t.view.requestFocus(View.FOCUS_DOWN); });
+        if (!fromNav && !t.view.isInTouchMode()) t.view.post(() -> { if (!t.view.hasFocus()) t.firstFocus().requestFocus(View.FOCUS_DOWN); });
     }
 
     void refresh() { if (current >= 0) tabs[current].refresh(); if (mini != null) mini.onStateChanged(); }
