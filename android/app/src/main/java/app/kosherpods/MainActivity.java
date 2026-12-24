@@ -79,9 +79,12 @@ public class MainActivity extends Base {
 
     @Override protected void goTab(int tab, boolean search) {
         if (tab == current && !search) tabs[tab].scrollToTop();
+        searching = search;
         select(tab);
         if (search) ((BrowseTab) tabs[NavBar.BROWSE]).focusSearch();
     }
+
+    private boolean searching;
 
     private void select(int tab) {
         if (tab == current) return;
@@ -94,7 +97,11 @@ public class MainActivity extends Base {
         t.view.setVisibility(View.VISIBLE);
         t.refresh();
         nav.select(tab);
-        if (!fromNav && !t.view.isInTouchMode()) t.view.post(() -> { if (!t.view.hasFocus()) t.firstFocus().requestFocus(View.FOCUS_DOWN); });
+        if (!fromNav && !t.view.isInTouchMode()) t.view.post(() -> {
+            // hiding the old tab makes Android focus whatever comes first (the search box), so choose again
+            if (!searching && current == tab) t.firstFocus().requestFocus(View.FOCUS_DOWN);
+            searching = false;
+        });
     }
 
     void refresh() { if (current >= 0) tabs[current].refresh(); if (mini != null) mini.onStateChanged(); }

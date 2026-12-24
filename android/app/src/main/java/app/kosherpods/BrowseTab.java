@@ -60,7 +60,7 @@ final class BrowseTab extends MainActivity.Tab {
         bar.addView(Ui.icon(a, R.drawable.ic_search, 22, Ui.SUBTLE), il);
         clear = Ui.iconButton(a, R.drawable.ic_close, "Clear search", 42, 20, Ui.SUBTLE, v -> { field.setText(""); field.requestFocus(); });
         clear.setVisibility(View.GONE);
-        bar.addView(clear, new FrameLayout.LayoutParams(Ui.dp(a, 42), Ui.dp(a, 42), android.view.Gravity.CENTER_VERTICAL | android.view.Gravity.END));
+        bar.addView(clear, new FrameLayout.LayoutParams(Ui.dp(a, Ui.compact(a) ? 42 : 48), Ui.dp(a, Ui.compact(a) ? 42 : 48), android.view.Gravity.CENTER_VERTICAL | android.view.Gravity.END));
         root.addView(bar, Ui.margins(a, Ui.matchWrap(), Ui.compact(a) ? 14 : 16, 4, Ui.compact(a) ? 14 : 16, 8));
 
         below = new FrameLayout(a);

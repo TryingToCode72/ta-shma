@@ -111,17 +111,21 @@ final class Ui {
         return g;
     }
 
+    /** White on touch only: a ripple also washes over focused views, which already have the ring. */
+    private static final ColorStateList RIPPLE = new ColorStateList(
+            new int[][]{{android.R.attr.state_pressed}, {android.R.attr.state_focused}, {}}, new int[]{0x33FFFFFF, 0, 0x33FFFFFF});
+
     /** Amber ring for the D-pad focus, plus a touch ripple. Goes in the foreground of anything clickable. */
     static Drawable focus(Context c, float radiusDp) {
         GradientDrawable ring = new GradientDrawable();
-        ring.setColor(0x24FFB020);
+        ring.setColor(0x14FFB020);
         ring.setStroke(Math.max(3, dp(c, 2.5f)), ACCENT);
         ring.setCornerRadius(dp(c, radiusDp));
         StateListDrawable sl = new StateListDrawable();
         sl.addState(new int[]{android.R.attr.state_focused}, ring);
         sl.addState(new int[]{}, new ColorDrawable(0));
         return new LayerDrawable(new Drawable[]{sl,
-                new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), null, round(c, 0xFFFFFFFF, radiusDp))});
+                new RippleDrawable(RIPPLE, null, round(c, 0xFFFFFFFF, radiusDp))});
     }
 
     /** Makes any view behave as a button for touch, keypad and TalkBack. */
@@ -219,6 +223,7 @@ final class Ui {
 
     /** Round icon button. boxDp is the touch size; the glyph sits in the middle. */
     static ImageView iconButton(Context c, int res, String desc, float boxDp, float glyphDp, int color, View.OnClickListener l) {
+        if (!compact(c)) boxDp = Math.max(boxDp, 48);
         ImageView v = icon(c, res, boxDp, color);
         int p = dp(c, (boxDp - glyphDp) / 2);
         v.setPadding(p, p, p, p);
@@ -401,7 +406,7 @@ final class Ui {
         if (action != null) {
             TextView b = text(a, action, 14, 0xFF7A4B00, BOLD);
             centered(b);
-            b.setMinHeight(dp(a, 40));
+            b.setMinHeight(dp(a, compact(a) ? 40 : 48));
             b.setPadding(dp(a, 12), 0, dp(a, 12), 0);
             tap(b, 8, v -> { hide.run(); onAction.run(); });
             bar.addView(asButton(b));

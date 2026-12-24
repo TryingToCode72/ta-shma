@@ -116,7 +116,7 @@ final class LibraryTab extends MainActivity.Tab {
         LinearLayout tools = Ui.horizontal(a);
         tools.setPadding(Ui.edge(a) - Ui.dp(a, 8), Ui.dp(a, 10), Ui.dp(a, 6), 0);
         LinearLayout sb = Ui.horizontal(a);
-        sb.setMinimumHeight(Ui.dp(a, 40));
+        sb.setMinimumHeight(Ui.dp(a, Ui.compact(a) ? 40 : 48));
         sb.setPadding(Ui.dp(a, 8), 0, Ui.dp(a, 12), 0);
         sb.addView(Ui.icon(a, R.drawable.ic_sort, 20, Ui.TEXT));
         sb.addView(Ui.text(a, SORTS[sort], 14, Ui.TEXT, Ui.MEDIUM), Ui.margins(a, Ui.wrap(), 8, 0, 0, 0));
@@ -149,7 +149,7 @@ final class LibraryTab extends MainActivity.Tab {
             Long t = newest.get(s.key());
             String by = s.author.contains("@") ? "" : s.author;
             String d = t == null || t <= 0 ? "" : Ui.day(a, t);
-            View r = Rows.show(a, null, s, d.isEmpty() ? by : by.isEmpty() ? "New " + d : d + " \u00b7 " + by, v -> Rows.open(a, s), a::refresh);
+            View r = Rows.show(a, null, s, d.isEmpty() ? by : by.isEmpty() ? "Latest: " + d : d + " \u00b7 " + by, v -> Rows.open(a, s), a::refresh);
             ImageView more = ((Rows.Holder) r.getTag()).more;      // everything here is followed: a tick would say nothing
             Ui.setIcon(more, R.drawable.ic_more_vert, Ui.SUBTLE, "More options for " + s.name());
             more.setOnClickListener(v -> Menus.show(a, s, a::refresh));
@@ -173,7 +173,7 @@ final class LibraryTab extends MainActivity.Tab {
         bars.setGravity(Gravity.BOTTOM);
         Calendar c = Calendar.getInstance();
         c.add(Calendar.DAY_OF_YEAR, -6);
-        String[] names = {"S", "M", "T", "W", "T", "F", "\u05e9"};
+        String[] names = {"S", "M", "T", "W", "T", "F", "Sh"};
         for (int i = 0; i < 7; i++) {
             LinearLayout col = Ui.vertical(a);
             col.setGravity(Gravity.CENTER_HORIZONTAL);

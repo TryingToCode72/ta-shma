@@ -11,7 +11,7 @@ sh_() { adb shell "$@"; }
 waitlog() { # wait for the DemoActivity to say it finished
   for _ in $(seq 1 "${2:-60}"); do adb logcat -d -s TaShmaDemo:* | grep -q "done $1" && return 0; sleep 1; done
   echo "::warning::timeout waiting for $1"; }
-demo() { adb logcat -b main -c; sh_ am start -W -n $PKG/.DemoActivity "$@" >/dev/null; }
+demo() { adb logcat -b main -c; sh_ am start -W --activity-clear-task -n $PKG/.DemoActivity "$@" >/dev/null; }
 seed() { demo --es cmd seed; waitlog seed 150; adb logcat -d -s TaShmaDemo:*; }
 play() { demo --es cmd play --ei n "${1:-0}"; waitlog play 60; sleep "${2:-8}"; }
 open_() { # open_ Screen [show title] [k=v;k=v]
