@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Debug builds only: lets the screenshot tour fill the app with real shows and open any screen. -->
+        <activity android:name="app.kosherpods.DemoActivity" android:exported="true" />
+    </application>
+</manifest>
