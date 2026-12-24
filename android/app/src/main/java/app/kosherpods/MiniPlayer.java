@@ -2,56 +2,114 @@ package app.kosherpods;
 
 import android.app.Activity;
 import android.content.Intent;
-import android.text.TextUtils;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
-import android.widget.Button;
+import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/** "Now playing" bar shown at the bottom of list screens. */
+import java.util.List;
+
+/**
+ * Bar above the tabs: artwork, title, play/pause and progress, coloured from the artwork.
+ * After a restart it offers the last episode, paused where it stopped.
+ */
 final class MiniPlayer implements PlayerService.Listener {
     final LinearLayout view;
-    private final TextView title;
-    private final Button toggle;
+    private final Activity a;
+    private final LinearLayout card;
+    private final TextView title, sub;
+    private final ImageView art, toggle, back;
+    private final Ui.Bar bar;
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private final Runnable tick = new Runnable() {
+        @Override public void run() { progress(); handler.postDelayed(this, 1000); }
+    };
 
     MiniPlayer(final Activity a) {
-        view = Ui.horizontal(a);
-        LinearLayout card = Ui.card(a, false);
-        card.setBackground(Ui.round(a, Ui.CARD_HI, 18));
-        if (!Ui.compact(a)) card.setElevation(Ui.dp(a, 6));
-        int m = Ui.dp(a, 10);
-        view.setPadding(m, m / 2, m, m);
-        view.addView(card, Ui.weight(1));
-        LinearLayout texts = Ui.vertical(a, 0);
-        texts.addView(Ui.label(a, "Now playing"));
-        title = Ui.text(a, "", 15, Ui.TEXT, true);
-        title.setSingleLine(true);
-        title.setEllipsize(TextUtils.TruncateAt.END);
-        texts.addView(title);
-        card.addView(texts, Ui.weight(1));
-        toggle = Ui.primary(a, "Pause");
-        card.addView(toggle);
-        toggle.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                PlayerService s = PlayerService.get();
-                if (s != null) s.toggle();
-            }
-        });
-        view.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { a.startActivity(new Intent(a, PlayerActivity.class)); }
-        });
+        this.a = a;
+        boolean small = Ui.compact(a);
+        view = Ui.vertical(a);
+        view.setPadding(Ui.dp(a, 8), Ui.dp(a, 2), Ui.dp(a, 8), Ui.dp(a, small ? 2 : 4));
+        card = Ui.vertical(a);
+        Ui.tap(card, 10, v -> open());
+        LinearLayout row = Ui.horizontal(a);
+        row.setPadding(Ui.dp(a, 8), Ui.dp(a, small ? 5 : 8), Ui.dp(a, 4), Ui.dp(a, small ? 5 : 8));
+        art = Ui.art(a, small ? 34 : 42, 6);
+        row.addView(art);
+        LinearLayout t = Ui.vertical(a);
+        title = Ui.lines(Ui.text(a, "", 14, Ui.TEXT, Ui.BOLD), 1);
+        sub = Ui.lines(Ui.text(a, "", 12, 0xFFD5D9E2, Ui.REGULAR), 1);
+        t.addView(title);
+        t.addView(sub, Ui.margins(a, Ui.matchWrap(), 0, 2, 0, 0));
+        row.addView(t, Ui.margins(a, Ui.weight(1), 10, 0, 4, 0));
+        float box = small ? 38 : 48;
+        back = Ui.iconButton(a, R.drawable.ic_replay, "Skip back", box, 24, Ui.TEXT, v -> { PlayerService s = PlayerService.get(); if (s != null) s.skipBack(); });
+        if (!small) row.addView(back);
+        toggle = Ui.iconButton(a, R.drawable.ic_play_arrow_fill, "Play", box, 28, Ui.TEXT, v -> toggle());
+        row.addView(toggle);
+        card.addView(row, Ui.matchWrap());
+        bar = new Ui.Bar(a);
+        bar.fill = Ui.TEXT;
+        LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(2, Ui.dp(a, 2)));
+        bl.leftMargin = bl.rightMargin = Ui.dp(a, 8);
+        card.addView(bar, bl);
+        view.addView(card, Ui.matchWrap());
         onStateChanged();
     }
 
-    void attach() { PlayerService.addListener(this); onStateChanged(); }
+    /** What's loaded, or else the last episode listened to, unless it's finished or no longer allowed. */
+    private Episode episode() {
+        PlayerService s = PlayerService.get();
+        if (s != null && s.episode() != null) return s.episode();
+        if (PlayerService.pendingEpisode != null) return PlayerService.pendingEpisode;
+        return last(a);
+    }
 
-    void detach() { PlayerService.removeListener(this); }
+    static Episode last(Activity a) {
+        Store store = new Store(a);
+        List<Episode> h = new Library(a).history();
+        if (h.isEmpty()) return null;
+        Episode e = h.get(0);
+        return store.played(e.audioUrl) || store.position(e.audioUrl) <= 0 || !store.isAllowed(e.feedUrl) ? null : e;
+    }
+
+    void toggle() {
+        PlayerService s = PlayerService.get();
+        if (s != null && s.episode() != null) { s.toggle(); return; }
+        Episode e = last(a);
+        if (e != null) PlayerService.play(a, new Store(a).find(e.feedUrl), e);
+    }
+
+    void open() { if (episode() != null) PlayerActivity.open(a); }
+
+    void attach() { PlayerService.addListener(this); onStateChanged(); handler.removeCallbacks(tick); handler.post(tick); }
+
+    void detach() { PlayerService.removeListener(this); handler.removeCallbacks(tick); }
+
+    private void progress() {
+        Episode e = episode();
+        if (e == null) return;
+        PlayerService s = PlayerService.get();
+        long d = s != null && s.duration() > 0 ? s.duration() : e.durationMs();
+        long p = s != null && s.duration() > 0 ? s.position() : new Store(a).position(e.audioUrl);
+        bar.set(d > 0 ? p / (float) d : 0);
+    }
 
     @Override public void onStateChanged() {
-        PlayerService s = PlayerService.get();
-        if (s == null || s.episode() == null) { view.setVisibility(View.GONE); return; }
+        Episode e = episode();
+        if (e == null) { view.setVisibility(View.GONE); return; }
         view.setVisibility(View.VISIBLE);
-        title.setText(s.episode().title);
-        toggle.setText(s.isPreparing() ? "…" : s.isPlaying() ? "Pause" : "Play");
+        PlayerService s = PlayerService.get();
+        title.setText(e.title);
+        boolean playing = s != null && s.isPlaying(), loading = s != null && s.isPreparing();
+        String err = s == null ? null : s.error();
+        sub.setText(err != null ? "Couldn't play. Tap to retry" : loading ? "Loading\u2026" : e.showTitle);
+        Ui.setIcon(toggle, playing || loading ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, Ui.TEXT, playing ? "Pause" : "Play");
+        card.setContentDescription("Now playing: " + e.title + ", " + e.showTitle);
+        ImageLoader.load(a, e.art(), e.showTitle, art, Ui.dp(a, 42), (c, b) -> card.setBackground(Ui.round(a, Ui.mix(c, Ui.BG, 0.25f), 10)));
+        progress();
     }
 }

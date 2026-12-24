@@ -49,6 +49,27 @@ public class Episode {
         return e;
     }
 
+    /** The episode's own artwork, or the show's. */
+    String art() { return !imageUrl.isEmpty() ? imageUrl : showImage; }
+
+    /** Copy without the long show notes, for lists that can grow. */
+    Episode brief() {
+        Episode e = fromJson(toJson());
+        if (e.description.length() > 400) e.description = e.description.substring(0, 400);
+        return e;
+    }
+
+    /** Short plain-text summary for list rows (cached: HTML parsing is slow). */
+    private String blurb;
+    String blurb() {
+        if (blurb == null) {
+            String d = description.length() > 700 ? description.substring(0, 700) : description;
+            blurb = d.replaceAll("(?s)<(style|script).*?</\\1>", " ").replaceAll("<[^>]*>?", " ").replace("&nbsp;", " ").replace("&amp;", "&")
+                    .replace("&#39;", "'").replace("&rsquo;", "\u2019").replace("&quot;", "\"").replaceAll("&[a-z#0-9]+;", " ").replaceAll("\\s+", " ").trim();
+        }
+        return blurb;
+    }
+
     Show show() { return new Show(feedUrl, showTitle, "", showImage); }
 
     /** "1:02:03" or "12:34" to milliseconds, 0 if unknown. */

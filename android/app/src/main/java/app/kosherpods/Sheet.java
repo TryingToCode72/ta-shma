@@ -1,0 +1,170 @@
+package app.kosherpods;
+
+import android.app.Activity;
+import android.app.Dialog;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.GradientDrawable;
+import android.view.Gravity;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** Bottom sheet used for every menu, picker and question. On a keypad, 1-9 choose a row directly. */
+final class Sheet {
+    private final Activity a;
+    private final Dialog d;
+    private final LinearLayout box, body;
+    private final MaxScroll scroll;
+    private final List<View> rows = new ArrayList<>();
+    private View first;
+    private LinearLayout buttons;
+
+    Sheet(Activity a) {
+        this.a = a;
+        d = new Dialog(a, R.style.TaShma_Sheet);
+        d.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        box = Ui.vertical(a);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(0xFF1A1F2A);
+        float r = Ui.dp(a, 20);
+        bg.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
+        box.setBackground(bg);
+        box.setClipToOutline(true);
+        View grip = new View(a);
+        grip.setBackground(Ui.round(a, 0x40FFFFFF, 2));
+        LinearLayout.LayoutParams g = new LinearLayout.LayoutParams(Ui.dp(a, 36), Ui.dp(a, 4));
+        g.gravity = Gravity.CENTER_HORIZONTAL;
+        g.topMargin = Ui.dp(a, 8);
+        g.bottomMargin = Ui.dp(a, 6);
+        box.addView(grip, g);
+        body = Ui.vertical(a);
+        body.setPadding(0, 0, 0, Ui.dp(a, 10));
+        scroll = new MaxScroll(a);
+        scroll.addView(body);
+    }
+
+    private static final class MaxScroll extends ScrollView {
+        MaxScroll(Activity a) { super(a); setVerticalScrollBarEnabled(false); setFocusable(false); }
+
+        @Override protected void onMeasure(int w, int h) {
+            int max = getResources().getDisplayMetrics().heightPixels * 66 / 100;
+            super.onMeasure(w, View.MeasureSpec.makeMeasureSpec(max, View.MeasureSpec.AT_MOST));
+        }
+    }
+
+    Sheet title(String s) {
+        TextView t = Ui.lines(Ui.text(a, s, 18, Ui.TEXT, Ui.BOLD), 2);
+        t.setPadding(Ui.dp(a, 20), Ui.dp(a, 8), Ui.dp(a, 20), Ui.dp(a, 8));
+        box.addView(t, Ui.matchWrap());
+        return this;
+    }
+
+    /** Artwork, title and subtitle, as on Spotify's episode menu. */
+    Sheet header(String image, String title, String sub) {
+        LinearLayout h = Ui.horizontal(a);
+        h.setPadding(Ui.dp(a, 20), Ui.dp(a, 6), Ui.dp(a, 20), Ui.dp(a, 10));
+        ImageView art = Ui.art(a, 48, 6);
+        ImageLoader.load(a, image, sub.isEmpty() ? title : sub, art, Ui.dp(a, 48));
+        h.addView(art);
+        LinearLayout t = Ui.vertical(a);
+        t.addView(Ui.lines(Ui.text(a, title, 15, Ui.TEXT, Ui.BOLD), 2));
+        if (!sub.isEmpty()) t.addView(Ui.lines(Ui.text(a, sub, 13, Ui.SUBTLE, Ui.REGULAR), 1), Ui.margins(a, Ui.matchWrap(), 0, 3, 0, 0));
+        h.addView(t, Ui.margins(a, Ui.weight(1), 12, 0, 0, 0));
+        box.addView(h, Ui.matchWrap());
+        View line = new View(a);
+        line.setBackgroundColor(0x1AFFFFFF);
+        box.addView(line, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1));
+        return this;
+    }
+
+    Sheet message(String s) {
+        TextView t = Ui.text(a, s, 15, Ui.SUBTLE, Ui.REGULAR);
+        t.setLineSpacing(0, 1.25f);
+        t.setPadding(Ui.dp(a, 20), 0, Ui.dp(a, 20), Ui.dp(a, 8));
+        body.addView(t, Ui.matchWrap());
+        return this;
+    }
+
+    Sheet view(View v) {
+        body.addView(v, Ui.margins(a, Ui.matchWrap(), 20, 6, 20, 6));
+        if (first == null && v.isFocusable()) first = v;
+        return this;
+    }
+
+    Sheet row(int icon, String label, Runnable r) { return row(icon, label, null, false, r); }
+
+    /** value is small text on the right; on draws the row in amber with a tick. */
+    Sheet row(int icon, String label, String value, boolean on, final Runnable r) {
+        LinearLayout l = Ui.horizontal(a);
+        l.setMinimumHeight(Ui.dp(a, 50));
+        l.setPadding(Ui.dp(a, 20), Ui.dp(a, 6), Ui.dp(a, 20), Ui.dp(a, 6));
+        if (icon != 0) {
+            ImageView i = Ui.icon(a, icon, 22, on ? Ui.ACCENT : Ui.TEXT);
+            l.addView(i);
+        }
+        TextView t = Ui.lines(Ui.text(a, label, 15, on ? Ui.ACCENT : Ui.TEXT, on ? Ui.BOLD : Ui.MEDIUM), 2);
+        l.addView(t, Ui.margins(a, Ui.weight(1), icon != 0 ? 16 : 0, 0, 8, 0));
+        if (value != null) l.addView(Ui.text(a, value, 13, Ui.SUBTLE, Ui.REGULAR));
+        if (on) l.addView(Ui.icon(a, R.drawable.ic_check, 20, Ui.ACCENT));
+        Ui.tap(l, 10, v -> { d.dismiss(); r.run(); });
+        l.setSelected(on);
+        body.addView(l, Ui.matchWrap());
+        rows.add(l);
+        if (on || first == null) first = l;
+        return this;
+    }
+
+    /** Main button at the bottom, next to Cancel. */
+    Sheet action(String yes, final Runnable r) {
+        buttons = Ui.horizontal(a);
+        buttons.setPadding(Ui.dp(a, 20), Ui.dp(a, 8), Ui.dp(a, 20), Ui.dp(a, 16));
+        TextView no = Ui.button(a, "Cancel", v -> d.dismiss());
+        TextView ok = Ui.primary(a, yes, v -> { d.dismiss(); r.run(); });
+        buttons.addView(no, Ui.margins(a, Ui.weight(1), 0, 0, 6, 0));
+        buttons.addView(ok, Ui.margins(a, Ui.weight(1), 6, 0, 0, 0));
+        if (first == null) first = ok;
+        return this;
+    }
+
+    void dismiss() { d.dismiss(); }
+
+    Sheet onClose(Runnable r) { d.setOnDismissListener(x -> r.run()); return this; }
+
+    Sheet show() {
+        if (a.isFinishing()) return this;
+        box.addView(scroll, Ui.matchWrap());
+        if (buttons != null) box.addView(buttons, Ui.matchWrap());
+        d.setContentView(box);
+        d.setCanceledOnTouchOutside(true);
+        d.setOnKeyListener((dd, code, e) -> {
+            if (e.getAction() != KeyEvent.ACTION_DOWN || d.getCurrentFocus() instanceof android.widget.EditText) return false;
+            int n = code - KeyEvent.KEYCODE_1;
+            if (n >= 0 && n < 9 && n < rows.size()) { rows.get(n).performClick(); return true; }
+            return false;
+        });
+        Window w = d.getWindow();
+        w.setBackgroundDrawable(new ColorDrawable(0));
+        w.setGravity(Gravity.BOTTOM);
+        w.setLayout(Math.min(a.getResources().getDisplayMetrics().widthPixels, Ui.dp(a, 520)), WindowManager.LayoutParams.WRAP_CONTENT);
+        w.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+        w.setDimAmount(0.6f);
+        w.setNavigationBarColor(0xFF1A1F2A);
+        d.show();
+        if (first != null) {
+            first.requestFocus();
+            first.post(() -> {
+                if (first.getParent() == body) scroll.scrollTo(0, Math.max(0, first.getTop() - scroll.getHeight() / 3));
+            });
+        }
+        return this;
+    }
+}

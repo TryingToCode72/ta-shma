@@ -1,0 +1,128 @@
+package app.kosherpods;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.graphics.Color;
+import android.os.Bundle;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowInsets;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+/** Shared frame: content, mini player and (on normal phones) the bottom tabs, drawn edge to edge. */
+abstract class Base extends Activity implements PlayerService.Listener {
+    protected Store store;
+    protected Library lib;
+    protected LinearLayout root;
+    protected MiniPlayer mini;
+    protected NavBar nav;
+    private View content;
+
+    @Override protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        store = new Store(this);
+        lib = new Library(this);
+        getWindow().setStatusBarColor(Color.TRANSPARENT);
+        getWindow().setNavigationBarColor(Color.TRANSPARENT);
+        if (android.os.Build.VERSION.SDK_INT >= 29) getWindow().setNavigationBarContrastEnforced(false);
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+    }
+
+    protected void frame(View content, boolean withMini, boolean withNav) {
+        this.content = content;
+        root = Ui.vertical(this);
+        root.setBackgroundColor(Ui.BG);
+        root.addView(content, Ui.fill());
+        if (withMini) {
+            mini = new MiniPlayer(this);
+            root.addView(mini.view, Ui.matchWrap());
+        }
+        if (withNav) {
+            nav = new NavBar(this, tab());
+            root.addView(nav, Ui.matchWrap());
+        }
+        root.setOnApplyWindowInsetsListener((v, in) -> {
+            topInset(in.getSystemWindowInsetTop());
+            v.setPadding(in.getSystemWindowInsetLeft(), 0, in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
+            return in.consumeSystemWindowInsets();
+        });
+        setContentView(root);
+    }
+
+    /** Which bottom tab is lit on this screen, or -1. */
+    protected int tab() { return -1; }
+
+    /** Height of the status bar. Screens whose colour runs underneath it override this. */
+    protected void topInset(int px) { content.setPadding(0, px, 0, 0); }
+
+    int bottomBarHeight() {
+        int h = root == null ? 0 : root.getPaddingBottom();
+        if (mini != null && mini.view.getVisibility() == View.VISIBLE) h += mini.view.getHeight();
+        if (nav != null) h += nav.getHeight();
+        return h;
+    }
+
+    /** Back arrow, title and room for buttons on the right. */
+    protected LinearLayout topBar(String title, View... buttons) {
+        LinearLayout bar = Ui.horizontal(this);
+        bar.setPadding(Ui.dp(this, 4), Ui.dp(this, 2), Ui.dp(this, 4), Ui.dp(this, 2));
+        bar.addView(Ui.iconButton(this, R.drawable.ic_arrow_back, "Back", v -> finish()));
+        TextView t = Ui.lines(Ui.text(this, title, 20, Ui.TEXT, Ui.BOLD), 1);
+        if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
+        bar.addView(t, Ui.margins(this, Ui.weight(1), 6, 0, 6, 0));
+        for (View v : buttons) bar.addView(v);
+        return bar;
+    }
+
+    @Override public void onStateChanged() { }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (mini != null) mini.attach();
+        PlayerService.addListener(this);
+    }
+
+    @Override protected void onPause() {
+        if (mini != null) mini.detach();
+        PlayerService.removeListener(this);
+        super.onPause();
+    }
+
+    /** MENU key: the screen's "more" menu. */
+    protected void menu() { }
+
+    @Override public boolean dispatchKeyEvent(KeyEvent e) {
+        int c = e.getKeyCode();
+        if (c >= KeyEvent.KEYCODE_DPAD_UP && c <= KeyEvent.KEYCODE_DPAD_CENTER || c >= KeyEvent.KEYCODE_0 && c <= KeyEvent.KEYCODE_POUND)
+            if ((e.getSource() & android.view.InputDevice.SOURCE_KEYBOARD) != 0) Ui.sawKeypad(this);
+        return super.dispatchKeyEvent(e);
+    }
+
+    /** Works on every list screen: * search, 5 play/pause, 0 player, MENU more. */
+    @Override public boolean onKeyDown(int code, KeyEvent e) {
+        if (getCurrentFocus() instanceof EditText) return super.onKeyDown(code, e);
+        switch (code) {
+            case KeyEvent.KEYCODE_STAR: case KeyEvent.KEYCODE_SEARCH: goTab(NavBar.BROWSE, true); return true;
+            case KeyEvent.KEYCODE_5: if (mini != null) mini.toggle(); return true;
+            case KeyEvent.KEYCODE_0: if (mini != null) mini.open(); return true;
+            case KeyEvent.KEYCODE_1: goTab(NavBar.HOME, false); return true;
+            case KeyEvent.KEYCODE_2: goTab(NavBar.BROWSE, false); return true;
+            case KeyEvent.KEYCODE_3: goTab(NavBar.LIBRARY, false); return true;
+            case KeyEvent.KEYCODE_MENU: menu(); return true;
+            default: return super.onKeyDown(code, e);
+        }
+    }
+
+    protected void goTab(int tab, boolean search) {
+        startActivity(new Intent(this, MainActivity.class).putExtra("tab", tab).putExtra("search", search)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
+    }
+
+    static ViewGroup.LayoutParams full() {
+        return new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+    }
+}

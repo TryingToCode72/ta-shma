@@ -1,14 +1,47 @@
 # Screens photographed for each device. Sourced by capture.sh.
-home 6; shot 00-first-run
+M=app.kosherpods
 seed
-play 0 10; shot 05-player
-key KEYCODE_BACK; sleep 1
-home 8; shot 01-home
-key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; shot 02-home-focus
-home 3; key KEYCODE_DPAD_RIGHT; sleep 5; shot 03-browse
-open_ EpisodesActivity "Meaningful People" "" 9; shot 04-show
-swipe_up; shot 04b-show-scrolled
-open_ QueueActivity; shot 06-queue
-open_ DownloadsActivity; shot 07-downloads
-open_ PlaybackSettingsActivity; shot 08-settings
-home 3; key KEYCODE_STAR; typ daf; shot 09-search
+sh_ "run-as $M sh -c 'cp shared_prefs/kosherpods.xml /data/data/$M/keep.xml'"      # followed shows, put back after the first-run shot
+sh_ am force-stop $M; sh_ "run-as $M sh -c 'sed -i /mine/,/set.$/d shared_prefs/kosherpods.xml; rm -f shared_prefs/kosherpods_library.xml.bak'"
+home 7; shot 01-first-run
+sh_ am force-stop $M; sh_ "run-as $M sh -c 'cp keep.xml shared_prefs/kosherpods.xml'"
+play 0 10; shot 10-player
+swipe_up; shot 11-player-below
+play 0 3; tap_text "Speed 1" 2; shot 12-player-speed; key KEYCODE_BACK
+key KEYCODE_7; sleep 2; shot 13-player-sleep; key KEYCODE_BACK
+key KEYCODE_MENU; sleep 2; shot 14-player-menu; key KEYCODE_BACK
+home 8; shot 02-home
+swipe_up; shot 03-home-scrolled; swipe_up; swipe_up; shot 04-home-end
+home 3; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; sleep 1; shot 05-home-keypad-focus
+key KEYCODE_2; sleep 5; shot 20-browse
+swipe_up; shot 21-browse-scrolled
+key KEYCODE_STAR; typ chanuka; sleep 2; shot 22-search
+key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; shot 23-search-focus
+open_ ShowListActivity "" "topic=halacha" 6; shot 24-topic
+open_ ShowListActivity "" "topic=hebrew" 6; shot 25-topic-hebrew
+home 2; key KEYCODE_3; sleep 4; shot 30-library
+swipe_up; shot 31-library-scrolled
+home 2; key KEYCODE_3; sleep 2; tap_text "Show as grid" 3; shot 32-library-grid; tap_text "Show as list" 1
+open_ EpisodesActivity "Behind the Bima" "" 9; shot 40-show
+swipe_up; shot 41-show-scrolled
+open_ EpisodesActivity "18Forty" "" 8; shot 42-show-noart
+key KEYCODE_MENU; sleep 2; shot 43-show-menu; key KEYCODE_BACK
+key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; sleep 1; shot 44-show-keypad-focus
+sh_ input keyevent --longpress KEYCODE_DPAD_CENTER; sleep 2; shot 45-episode-menu; key KEYCODE_BACK
+open_ QueueActivity "" "" 5; shot 50-queue
+open_ EpisodeListActivity "" "mode=downloads" 5; shot 51-downloads
+open_ EpisodeListActivity "" "mode=new" 5; shot 52-new-episodes
+open_ EpisodeListActivity "" "mode=history" 5; shot 53-history
+open_ SettingsActivity "" "" 4; shot 60-settings
+swipe_up; shot 61-settings-scrolled
+open_ PinActivity "" "" 3; shot 62-pin
+open_ AddShowActivity "" "" 3; typ shiur; key KEYCODE_ENTER; sleep 5; shot 63-add-show
+sh_ cmd statusbar expand-notifications; sleep 2; shot 70-notification; sh_ cmd statusbar collapse
+sh_ settings put system font_scale 1.3; home 6; shot 80-bigtext-home
+open_ EpisodesActivity "Behind the Bima" "" 7; shot 81-bigtext-show
+play 0 6; shot 82-bigtext-player
+sh_ settings put system font_scale 1.0
+sh_ cmd connectivity airplane-mode enable; sleep 2
+open_ EpisodesActivity "Halacha Headlines" "" 5; shot 90-offline-saved
+open_ EpisodesActivity "Hidden Sparks" "" 6; shot 91-offline-unsaved
+sh_ cmd connectivity airplane-mode disable; sleep 4

@@ -32,17 +32,24 @@ shot() {
   sh_ uiautomator dump /sdcard/u.xml >/dev/null 2>&1 && adb pull -q /sdcard/u.xml "$OUT/$DEV-$1.xml" >/dev/null
   echo "shot $DEV-$1"; }
 
-sh_ settings put global policy_control "immersive.navigation=*" || true
+sh_ cmd overlay enable com.android.internal.systemui.navbar.gestural >/dev/null 2>&1   # the F21 has no on-screen buttons
+sh_ settings put global sysui_demo_allowed 1
+clean_bar() { # tidy status bar, as in store screenshots
+  sh_ am broadcast -a com.android.systemui.demo -e command clock -e hhmm 0930 >/dev/null
+  sh_ am broadcast -a com.android.systemui.demo -e command notifications -e visible false >/dev/null
+  sh_ am broadcast -a com.android.systemui.demo -e command battery -e level 100 -e plugged false >/dev/null; }
 sh_ settings put secure show_ime_with_hard_keyboard 0
 adb logcat -G 4M
 
 for D in f21:480x640:240 phone:1080x2340:420; do
   IFS=: read -r DEV SIZE DENS <<< "$D"
   sh_ wm size "$SIZE"; sh_ wm density "$DENS"; sleep 3
+  clean_bar
   adb uninstall $PKG >/dev/null 2>&1
   adb install -r -g "$APK" >/dev/null || exit 1
   source "$TOUR"
   adb logcat -d -b crash > "$OUT/$DEV-crash.txt"
+  adb logcat -d | grep -E "ANR in|FATAL|StrictMode|Choreographer.*Skipped" | tail -40 > "$OUT/$DEV-warnings.txt"
   sh_ dumpsys gfxinfo $PKG | sed -n '1,30p' > "$OUT/$DEV-gfx.txt"
   adb logcat -b crash -c
 done

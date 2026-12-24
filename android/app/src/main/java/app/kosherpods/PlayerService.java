@@ -37,6 +37,7 @@ public class PlayerService extends Service {
     static final String ACTION_TOGGLE = "app.kosherpods.TOGGLE";
     static final String ACTION_STOP = "app.kosherpods.STOP";
     static final String ACTION_SKIP = "app.kosherpods.SKIP";
+    static final String ACTION_BACK = "app.kosherpods.BACK";
 
     private static final int NOTIF_ID = 42;
     private static final String CHANNEL = "playback";
@@ -70,6 +71,9 @@ public class PlayerService extends Service {
 
     private ExoPlayer mp;
     /** Chapter marks read from the episode's ID3 tags: start ms and title. */
+    private android.graphics.Bitmap artwork;      // for the notification and lock screen
+    private int heardSeconds;
+    private boolean readId3;                       // chapters come from the audio file, not the notes
     static final class Chapter { final long startMs; final String title; Chapter(long s, String t) { startMs = s; title = t; } }
     private final List<Chapter> chapters = new ArrayList<>();
     private Show show;
@@ -96,6 +100,7 @@ public class PlayerService extends Service {
     private final Runnable saver = new Runnable() {
         @Override public void run() {
             savePosition();
+            if (heardSeconds > 0) { lib.addListening(heardSeconds); heardSeconds = 0; }
             handler.postDelayed(this, 5000);
         }
     };
@@ -115,6 +120,7 @@ public class PlayerService extends Service {
             @Override public void onStop() { stopPlayback(); }
             @Override public void onFastForward() { skipForward(); }
             @Override public void onRewind() { skipBack(); }
+            @Override public void onSeekTo(long pos) { seekTo((int) pos); }
             @Override public void onSkipToNext() { skipForward(); }
             @Override public void onSkipToPrevious() { skipBack(); }
         });
@@ -137,6 +143,8 @@ public class PlayerService extends Service {
             toggle();
         } else if (ACTION_SKIP.equals(action)) {
             skipForward();
+        } else if (ACTION_BACK.equals(action)) {
+            skipBack();
         } else if (ACTION_STOP.equals(action)) {
             stopPlayback();
         }
@@ -154,8 +162,13 @@ public class PlayerService extends Service {
         preparing = true;
         error = null;
         speed = lib.speedFor(s.feedUrl);
+        lib.addHistory(e);
+        lib.dequeue(e.audioUrl);
+        loadArtwork(e);
         startForeground(NOTIF_ID, buildNotification());
         chapters.clear();
+        readId3 = false;
+        chapters.addAll(notesChapters(e.description));
         mp = new ExoPlayer.Builder(this)
                 .setAudioAttributes(new androidx.media3.common.AudioAttributes.Builder()
                         .setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_SPEECH).build(), true)
@@ -208,6 +221,39 @@ public class PlayerService extends Service {
             preparing = false;
         }
         notifyListeners();
+    }
+
+    private void loadArtwork(final Episode e) {
+        artwork = null;
+        if (e.art().isEmpty()) return;
+        final Context app = getApplicationContext();
+        new Thread(() -> {
+            try {
+                final android.graphics.Bitmap b = ImageLoader.fetch(app, e.art(), 420);
+                handler.post(() -> { if (episode == e) { artwork = b; updateSession(); updateNotification(); } });
+            } catch (Throwable ignored) {
+            }
+        }, "artwork").start();
+    }
+
+    private static final java.util.regex.Pattern STAMP =
+            java.util.regex.Pattern.compile("^\\W{0,3}((?:\\d{1,2}:)?\\d{1,2}:\\d{2})\\W{1,4}(.{2,90})$");
+
+    /** Chapters written in the show notes as "12:34 Topic", when the audio file has none. */
+    static List<Chapter> notesChapters(String html) {
+        List<Chapter> out = new ArrayList<>();
+        if (html == null || !html.contains(":")) return out;
+        long last = -1;
+        for (String line : FeedParser.plain(html).split("\n")) {
+            java.util.regex.Matcher m = STAMP.matcher(line.trim());
+            if (!m.matches()) continue;
+            long t = 0;
+            for (String p : m.group(1).split(":")) t = t * 60 + Long.parseLong(p);
+            if (t * 1000 <= last) return new ArrayList<>();       // not in order: these aren't chapters
+            last = t * 1000;
+            out.add(new Chapter(last, m.group(2).trim()));
+        }
+        return out.size() < 3 ? new ArrayList<Chapter>() : out;
     }
 
     void resume() {
@@ -284,6 +330,7 @@ public class PlayerService extends Service {
             pause();
         }
         if (isPlaying() && show != null) {
+            heardSeconds++;
             int outro = lib.outroSec(show.feedUrl) * 1000;
             int d = duration();
             if (outro > 0 && d > outro + 10000 && position() >= d - outro) finishEpisode();
@@ -359,6 +406,7 @@ public class PlayerService extends Service {
 
     private void readChapters(Metadata m) {
         boolean added = false;
+        List<Chapter> fromNotes = readId3 ? new ArrayList<Chapter>() : new ArrayList<>(chapters);
         for (int i = 0; i < m.length(); i++) {
             Metadata.Entry en = m.get(i);
             if (!(en instanceof ChapterFrame)) continue;
@@ -375,7 +423,9 @@ public class PlayerService extends Service {
             added = true;
         }
         if (added) {
+            chapters.removeAll(fromNotes);
             java.util.Collections.sort(chapters, (x, y) -> Long.compare(x.startMs, y.startMs));
+            readId3 = true;
             notifyListeners();
         }
     }
@@ -440,7 +490,7 @@ public class PlayerService extends Service {
         if (session == null) return;
         long actions = android.media.session.PlaybackState.ACTION_PLAY | android.media.session.PlaybackState.ACTION_PAUSE
                 | android.media.session.PlaybackState.ACTION_PLAY_PAUSE | android.media.session.PlaybackState.ACTION_STOP
-                | android.media.session.PlaybackState.ACTION_FAST_FORWARD | android.media.session.PlaybackState.ACTION_REWIND
+                | android.media.session.PlaybackState.ACTION_SEEK_TO | android.media.session.PlaybackState.ACTION_FAST_FORWARD | android.media.session.PlaybackState.ACTION_REWIND
                 | android.media.session.PlaybackState.ACTION_SKIP_TO_NEXT | android.media.session.PlaybackState.ACTION_SKIP_TO_PREVIOUS;
         int st = isPlaying() ? android.media.session.PlaybackState.STATE_PLAYING
                 : preparing ? android.media.session.PlaybackState.STATE_BUFFERING
@@ -452,6 +502,7 @@ public class PlayerService extends Service {
             session.setMetadata(new android.media.MediaMetadata.Builder()
                     .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, episode.title)
                     .putString(android.media.MediaMetadata.METADATA_KEY_ARTIST, show != null ? show.title : "")
+                    .putBitmap(android.media.MediaMetadata.METADATA_KEY_ALBUM_ART, artwork)
                     .putLong(android.media.MediaMetadata.METADATA_KEY_DURATION, duration()).build());
         }
     }
@@ -493,22 +544,26 @@ public class PlayerService extends Service {
                 new Intent(this, PlayerService.class).setAction(ACTION_TOGGLE), flags);
         PendingIntent skip = PendingIntent.getService(this, 2,
                 new Intent(this, PlayerService.class).setAction(ACTION_SKIP), flags);
+        PendingIntent rewind = PendingIntent.getService(this, 4,
+                new Intent(this, PlayerService.class).setAction(ACTION_BACK), flags);
         PendingIntent stop = PendingIntent.getService(this, 3,
                 new Intent(this, PlayerService.class).setAction(ACTION_STOP), flags);
         boolean playing = isPlaying();
-        b.setSmallIcon(playing ? android.R.drawable.ic_media_play : android.R.drawable.ic_media_pause)
+        b.setSmallIcon(R.drawable.ic_podcasts)
+                .setLargeIcon(artwork)
+                .setColor(Ui.ACCENT)
                 .setContentTitle(episode != null ? episode.title : "Ta Shma")
-                .setContentText(error != null ? error : show != null ? show.title : "")
+                .setContentText(error != null ? "Couldn't play this episode" : show != null ? show.title : "")
                 .setContentIntent(open)
                 .setDeleteIntent(stop)
                 .setOngoing(playing)
                 .setShowWhen(false)
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
-                .addAction(playing ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play,
-                        playing ? "Pause" : "Play", toggle)
-                .addAction(android.R.drawable.ic_media_ff, "+" + lib.skipFwdSec() + "s", skip)
-                .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Stop", stop)
-                .setStyle(new Notification.MediaStyle().setShowActionsInCompactView(0, 1)
+                .addAction(R.drawable.ic_replay, "Back " + lib.skipBackSec() + " seconds", rewind)
+                .addAction(playing ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, playing ? "Pause" : "Play", toggle)
+                .addAction(R.drawable.ic_forward_media, "Ahead " + lib.skipFwdSec() + " seconds", skip)
+                .addAction(R.drawable.ic_close, "Stop", stop)
+                .setStyle(new Notification.MediaStyle().setShowActionsInCompactView(0, 1, 2)
                         .setMediaSession(session != null ? session.getSessionToken() : null));
         return b.build();
     }

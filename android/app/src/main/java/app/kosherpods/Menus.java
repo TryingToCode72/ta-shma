@@ -1,0 +1,83 @@
+package app.kosherpods;
+
+import android.app.Activity;
+import android.content.Intent;
+
+/** The "more" menus for episodes and shows. */
+final class Menus {
+    private static final Runnable NOTHING = () -> { };
+
+    static void toggleQueue(Activity a, Episode e) {
+        Library lib = new Library(a);
+        if (lib.inQueue(e.audioUrl)) { lib.dequeue(e.audioUrl); Ui.toast(a, "Removed from Up Next"); }
+        else { lib.enqueue(e, false); Ui.toast(a, "Added to Up Next"); }
+    }
+
+    static void toggleDownload(final Activity a, final Episode e) {
+        int dl = Downloads.state(a, e.audioUrl);
+        if (dl == Downloads.NONE || dl == Downloads.FAILED) {
+            Library lib = new Library(a);
+            if (Downloads.start(a, e)) Ui.toast(a, lib.wifiOnly() && !Downloads.onWifi(a) ? "Will download on Wi-Fi" : "Downloading");
+            else Ui.toast(a, "Couldn't start the download");
+        } else {
+            Downloads.delete(a, e.audioUrl);
+            Ui.snack(a, dl == Downloads.DONE ? "Download deleted" : "Download cancelled", "Undo", () -> Downloads.start(a, e));
+        }
+    }
+
+    static void episode(final Activity a, final Episode e, Runnable changedOrNull) {
+        final Runnable changed = changedOrNull == null ? NOTHING : changedOrNull;
+        final Store store = new Store(a);
+        final Library lib = new Library(a);
+        final boolean done = store.played(e.audioUrl), queued = lib.inQueue(e.audioUrl), saved = lib.isSaved(e.audioUrl);
+        final int dl = Downloads.state(a, e.audioUrl);
+        Sheet s = new Sheet(a).header(e.art(), e.title, e.showTitle);
+        if (!Rows.isCurrent(e)) s.row(R.drawable.ic_playlist_play, "Play next", () -> { lib.enqueue(e, true); Ui.toast(a, "Playing next"); changed.run(); });
+        s.row(queued ? R.drawable.ic_remove : R.drawable.ic_playlist_add, queued ? "Remove from Up Next" : "Add to Up Next", () -> { toggleQueue(a, e); changed.run(); });
+        s.row(saved ? R.drawable.ic_favorite_fill : R.drawable.ic_favorite, saved ? "Remove from Saved" : "Save episode", () -> {
+            lib.setSaved(e, !saved);
+            Ui.toast(a, saved ? "Removed from Saved" : "Saved to your library");
+            changed.run();
+        });
+        s.row(dl == Downloads.DONE ? R.drawable.ic_delete : R.drawable.ic_download,
+                dl == Downloads.DONE ? "Delete download" : dl == Downloads.RUNNING || dl == Downloads.QUEUED ? "Cancel download" : "Download",
+                () -> { toggleDownload(a, e); changed.run(); });
+        s.row(R.drawable.ic_check_circle, done ? "Mark as unplayed" : "Mark as played", () -> { store.setPlayed(e.audioUrl, !done); changed.run(); });
+        if (!e.description.isEmpty()) s.row(R.drawable.ic_description, "Episode notes", () -> notes(a, e));
+        if (!(a instanceof EpisodesActivity)) s.row(R.drawable.ic_podcasts, "Go to show", () -> { Show sh = store.find(e.feedUrl); if (sh != null) Rows.open(a, sh); });
+        s.row(R.drawable.ic_share, "Share", () -> share(a, e.title + " \u2013 " + e.showTitle, e.audioUrl));
+        s.show();
+    }
+
+    static void notes(Activity a, Episode e) {
+        String t = FeedParser.plain(e.description);
+        new Sheet(a).header(e.art(), e.title, e.showTitle).message(t.isEmpty() ? "This episode has no notes." : t).show();
+    }
+
+    static void share(Activity a, String title, String url) {
+        a.startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain")
+                .putExtra(Intent.EXTRA_SUBJECT, title).putExtra(Intent.EXTRA_TEXT, title + "\n" + url), "Share"));
+    }
+
+    static void show(final Activity a, final Show s, Runnable changedOrNull) {
+        final Runnable changed = changedOrNull == null ? NOTHING : changedOrNull;
+        final Store store = new Store(a);
+        boolean mine = store.isMine(s);
+        new Sheet(a).header(s.imageUrl, s.name(), s.author.contains("@") ? "" : s.author)
+                .row(mine ? R.drawable.ic_check_circle_fill : R.drawable.ic_add_circle, mine ? "Unfollow" : "Follow", () -> Rows.toggleFollow(a, s, changed))
+                .row(R.drawable.ic_podcasts, "Go to show", () -> Rows.open(a, s))
+                .row(R.drawable.ic_share, "Share show", () -> share(a, s.name(), s.feedUrl))
+                .row(R.drawable.ic_block, "Block on this phone", () -> block(a, s, changed))
+                .show();
+    }
+
+    static void block(final Activity a, final Show s, final Runnable changed) {
+        Ui.withPin(a, () -> Ui.confirm(a, "Block this show?", "\u201c" + s.name() + "\u201d will no longer be allowed on this phone.", "Block", () -> {
+            Store store = new Store(a);
+            store.remove(s.feedUrl);
+            PlayerService ps = PlayerService.get();
+            if (ps != null && ps.show() != null && !store.isAllowed(ps.show().feedUrl)) ps.stopPlayback();
+            changed.run();
+        }));
+    }
+}

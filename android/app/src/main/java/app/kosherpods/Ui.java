@@ -1,113 +1,61 @@
 package app.kosherpods;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Context;
-import android.content.DialogInterface;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.LayerDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.text.InputType;
+import android.text.TextUtils;
+import android.text.format.DateUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
-import android.widget.Button;
+import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import java.util.Locale;
 
-/** Programmatic UI helpers (no XML layouts). */
+/** Design tokens and view helpers (the app has no XML layouts). */
 final class Ui {
     static final int BG = 0xFF0B0D12;
-    static final int CARD = 0xFF161A22;
-    static final int CARD_HI = 0xFF202633;
+    static final int CARD = 0xFF171B24;
+    static final int CARD_HI = 0xFF242A37;
     static final int ACCENT = 0xFFFFB020;
-    static final int GREEN = 0xFF34D399;
+    static final int ON_ACCENT = 0xFF17120A;
+    static final int GREEN = 0xFF4ADE9C;
+    static final int RED = 0xFFFF7B72;
     static final int TEXT = 0xFFF5F6F8;
-    static final int SUBTLE = 0xFF8A91A3;
+    static final int SUBTLE = 0xFFA3AABB;
 
-    /** Rounded solid background. */
-    static GradientDrawable round(Context c, int color, float radiusDp) {
-        GradientDrawable g = new GradientDrawable();
-        g.setColor(color);
-        g.setCornerRadius(dp(c, radiusDp));
-        return g;
-    }
+    static final int REGULAR = 400, MEDIUM = 500, BOLD = 700;
+    private static final Typeface[] FONTS = new Typeface[3];
 
-    /** A rounded card container with inner padding. */
-    static LinearLayout card(Context c, boolean vertical) {
-        LinearLayout l = vertical ? vertical(c, 0) : horizontal(c);
-        l.setBackground(round(c, CARD, 18));
-        int p = dp(c, 14);
-        l.setPadding(p, p, p, p);
-        return l;
-    }
-
-    /** Margins used around cards in lists. */
-    static void cardMargins(Context c, View card) {
-        android.widget.AbsListView.LayoutParams lp = new android.widget.AbsListView.LayoutParams(
-                android.widget.AbsListView.LayoutParams.MATCH_PARENT, android.widget.AbsListView.LayoutParams.WRAP_CONTENT);
-        card.setLayoutParams(lp);
-    }
-
-    /** Wraps a card so list rows get side and bottom spacing. */
-    static LinearLayout rowFrame(Context c, View inner) {
-        LinearLayout f = vertical(c, 0);
-        f.setPadding(dp(c, 14), dp(c, 5), dp(c, 14), dp(c, 5));
-        f.addView(inner, matchWrap());
-        return f;
-    }
-
-    /** Small rounded label, e.g. "FOLLOWING". */
-    static TextView pill(Context c, String s, int fg, int bg) {
-        TextView t = text(c, s, 11, fg, true);
-        t.setLetterSpacing(0.08f);
-        t.setBackground(round(c, bg, 20));
-        t.setPadding(dp(c, 8), dp(c, 3), dp(c, 8), dp(c, 3));
-        return t;
-    }
-
-    /** Big bold screen heading. */
-    static TextView heading(Context c, String s) {
-        TextView t = text(c, s, 32, TEXT, true);
-        t.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
-        t.setLetterSpacing(-0.02f);
-        return t;
-    }
-
-    /** Small all-caps section label. */
-    static TextView label(Context c, String s) {
-        TextView t = text(c, s.toUpperCase(java.util.Locale.ROOT), 12, SUBTLE, true);
-        t.setLetterSpacing(0.1f);
-        return t;
-    }
-
-    /** Dark rounded input. */
-    static EditText field(Context c, String hint) {
-        EditText e = new EditText(c);
-        e.setHint(hint);
-        e.setHintTextColor(SUBTLE);
-        e.setTextColor(TEXT);
-        e.setSingleLine(true);
-        e.setBackground(focusable(c, CARD, 14));
-        e.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15 * Math.max(0.8f, k(c)));
-        e.setPadding(dp(c, 14), dp(c, 12), dp(c, 14), dp(c, 12));
-        return e;
-    }
-
-    /** Clips a view (e.g. artwork) to rounded corners. */
-    static void roundCorners(Context c, View v, float radiusDp) {
-        final float r = dp(c, radiusDp);
-        v.setOutlineProvider(new android.view.ViewOutlineProvider() {
-            @Override public void getOutline(View view, android.graphics.Outline o) {
-                o.setRoundRect(0, 0, view.getWidth(), view.getHeight(), r);
+    /** Rubik: one design for both English and Hebrew titles. */
+    static Typeface font(Context c, int weight) {
+        int i = weight >= BOLD ? 2 : weight >= MEDIUM ? 1 : 0;
+        if (FONTS[i] == null) {
+            try {
+                FONTS[i] = Typeface.createFromAsset(c.getApplicationContext().getAssets(),
+                        i == 2 ? "rubik-700.ttf" : i == 1 ? "rubik-500.ttf" : "rubik-400.ttf");
+            } catch (RuntimeException e) {
+                FONTS[i] = i == 0 ? Typeface.DEFAULT : Typeface.DEFAULT_BOLD;
             }
-        });
-        v.setClipToOutline(true);
+        }
+        return FONTS[i];
     }
+
+    // ---- screen size ----
 
     /** True on small keypad phones such as the Qin F21 (about 240-320dp wide). */
     static boolean compact(Context c) {
@@ -123,7 +71,7 @@ final class Ui {
         return (float) Math.sqrt(w * w + h * h);
     }
 
-    /** Layout scale: everything shrinks on small screens so cards and art still fit. */
+    /** Layout scale: spacing and artwork shrink a little on small screens. */
     static float k(Context c) {
         int w = c.getResources().getConfiguration().smallestScreenWidthDp;
         if (w <= 0 || w >= 360) return 1f;
@@ -131,89 +79,241 @@ final class Ui {
     }
 
     static int dp(Context c, float v) {
-        return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v * k(c), c.getResources().getDisplayMetrics());
+        return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v * k(c), c.getResources().getDisplayMetrics()));
     }
 
-    /** True if the phone has a physical keypad / D-pad. */
+    /** Side margin for every screen. */
+    static int edge(Context c) { return dp(c, compact(c) ? 14 : 16); }
+
+    private static Boolean keypadSeen;
+
+    /** True if the phone has a physical keypad or D-pad, or one has been used in this app. */
     static boolean keypad(Context c) {
+        if (keypadSeen == null) keypadSeen = c.getSharedPreferences("kosherpods_ui", 0).getBoolean("keypad", false);
+        if (keypadSeen) return true;
         android.content.res.Configuration cf = c.getResources().getConfiguration();
         return cf.navigation == android.content.res.Configuration.NAVIGATION_DPAD
                 || cf.keyboard == android.content.res.Configuration.KEYBOARD_12KEY;
     }
 
-    /** Highlight drawn over the focused list row (D-pad), inset to sit on the card. */
-    static android.graphics.drawable.Drawable rowSelector(Context c) {
+    static void sawKeypad(Context c) {
+        if (Boolean.TRUE.equals(keypadSeen)) return;
+        keypadSeen = true;
+        c.getSharedPreferences("kosherpods_ui", 0).edit().putBoolean("keypad", true).apply();
+    }
+
+    // ---- shapes ----
+
+    static GradientDrawable round(Context c, int color, float radiusDp) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(color);
+        g.setCornerRadius(dp(c, radiusDp));
+        return g;
+    }
+
+    /** Amber ring for the D-pad focus, plus a touch ripple. Goes in the foreground of anything clickable. */
+    static Drawable focus(Context c, float radiusDp) {
         GradientDrawable ring = new GradientDrawable();
-        ring.setColor(0x1FFFB020);
-        ring.setStroke(dp(c, 2), ACCENT);
-        ring.setCornerRadius(dp(c, 18));
-        android.graphics.drawable.InsetDrawable inset = new android.graphics.drawable.InsetDrawable(ring, dp(c, 14), dp(c, 5), dp(c, 14), dp(c, 5));
-        android.graphics.drawable.StateListDrawable sl = new android.graphics.drawable.StateListDrawable();
-        sl.addState(new int[]{android.R.attr.state_focused}, inset);
-        sl.addState(new int[]{android.R.attr.state_pressed}, inset);
-        sl.addState(new int[]{android.R.attr.state_selected}, inset);
-        sl.addState(new int[]{}, new android.graphics.drawable.ColorDrawable(0));
-        return sl;
+        ring.setColor(0x24FFB020);
+        ring.setStroke(Math.max(3, dp(c, 2.5f)), ACCENT);
+        ring.setCornerRadius(dp(c, radiusDp));
+        StateListDrawable sl = new StateListDrawable();
+        sl.addState(new int[]{android.R.attr.state_focused}, ring);
+        sl.addState(new int[]{}, new ColorDrawable(0));
+        return new LayerDrawable(new Drawable[]{sl,
+                new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), null, round(c, 0xFFFFFFFF, radiusDp))});
     }
 
-    /** Background that shows an amber ring when the view has D-pad focus. */
-    static android.graphics.drawable.Drawable focusable(Context c, int color, float radiusDp) {
-        GradientDrawable on = round(c, color, radiusDp);
-        on.setStroke(dp(c, 2), color == ACCENT ? TEXT : ACCENT);
-        android.graphics.drawable.StateListDrawable sl = new android.graphics.drawable.StateListDrawable();
-        sl.addState(new int[]{android.R.attr.state_focused}, on);
-        sl.addState(new int[]{android.R.attr.state_pressed}, on);
-        sl.addState(new int[]{}, round(c, color, radiusDp));
-        return sl;
+    /** Makes any view behave as a button for touch, keypad and TalkBack. */
+    static <T extends View> T tap(T v, float radiusDp, View.OnClickListener l) {
+        v.setClickable(true);
+        v.setFocusable(true);
+        v.setForeground(focus(v.getContext(), radiusDp));
+        v.setOnClickListener(l);
+        return v;
     }
 
-    /** Standard list setup: no dividers, focus ring for keypad use. */
-    static void styleList(Context c, android.widget.ListView l) {
-        l.setDivider(null);
-        l.setSelector(rowSelector(c));
-        l.setDrawSelectorOnTop(true);
-        l.setItemsCanFocus(false);
-        l.setClipToPadding(false);
-        l.setScrollingCacheEnabled(false);
+    /** Clips a view (e.g. artwork) to rounded corners. */
+    static void roundCorners(Context c, View v, float radiusDp) {
+        final float r = dp(c, radiusDp);
+        v.setOutlineProvider(new android.view.ViewOutlineProvider() {
+            @Override public void getOutline(View view, android.graphics.Outline o) {
+                o.setRoundRect(0, 0, view.getWidth(), view.getHeight(), r);
+            }
+        });
+        v.setClipToOutline(true);
     }
 
-    static TextView text(Context c, String s, float sp, int color, boolean bold) {
+    // ---- text ----
+
+    static TextView text(Context c, String s, float sp, int color, int weight) {
         TextView t = new TextView(c);
         t.setText(s);
-        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp * Math.max(0.8f, k(c)));
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, size(c, sp));
         t.setTextColor(color);
-        if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
+        t.setTypeface(font(c, weight));
+        t.setIncludeFontPadding(false);
+        t.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
         return t;
     }
 
-    static Button button(Context c, String label) {
-        Button b = new Button(c);
-        b.setText(label);
-        b.setAllCaps(false);
-        b.setTextColor(TEXT);
-        b.setTypeface(Typeface.DEFAULT_BOLD);
-        b.setStateListAnimator(null);
-        b.setBackground(focusable(c, CARD_HI, 22));
-        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14 * Math.max(0.8f, k(c)));
-        b.setMinHeight(0);
-        b.setMinimumHeight(0);
-        b.setPadding(dp(c, 16), dp(c, 8), dp(c, 16), dp(c, 8));
-        return b;
+    /** Headlines shrink with the screen; small print never does. */
+    static float size(Context c, float sp) {
+        float s = sp * Math.max(0.85f, k(c));
+        return Math.max(Math.min(sp, 12f), s);
     }
 
-    static Button primary(Context c, String label) {
-        Button b = button(c, label);
-        b.setBackground(focusable(c, ACCENT, 22));
-        b.setTextColor(0xFF111111);
-        b.setPadding(dp(c, 16), dp(c, 10), dp(c, 16), dp(c, 10));
-        return b;
+    static TextView lines(TextView t, int max) {
+        if (max == 1) t.setSingleLine(true); else t.setMaxLines(max);
+        t.setEllipsize(TextUtils.TruncateAt.END);
+        if (max > 1) t.setLineSpacing(0, 1.12f);
+        return t;
     }
 
-    static LinearLayout vertical(Context c, int padDp) {
+    static TextView heading(Context c, String s) {
+        TextView t = text(c, s, compact(c) ? 24 : 28, TEXT, BOLD);
+        t.setLetterSpacing(-0.015f);
+        if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
+        return t;
+    }
+
+    static TextView section(Context c, String s) {
+        TextView t = text(c, s, 20, TEXT, BOLD);
+        t.setLetterSpacing(-0.01f);
+        if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
+        return lines(t, 1);
+    }
+
+    static EditText field(Context c, String hint) {
+        EditText e = new EditText(c);
+        e.setHint(hint);
+        e.setHintTextColor(SUBTLE);
+        e.setTextColor(TEXT);
+        e.setTypeface(font(c, REGULAR));
+        e.setSingleLine(true);
+        e.setBackground(round(c, CARD_HI, 12));
+        e.setForeground(focus(c, 12));
+        e.setTextSize(TypedValue.COMPLEX_UNIT_SP, size(c, 16));
+        e.setPadding(dp(c, 14), dp(c, 12), dp(c, 14), dp(c, 12));
+        return e;
+    }
+
+    // ---- controls ----
+
+    static ImageView icon(Context c, int res, float sizeDp, int color) {
+        ImageView v = new ImageView(c);
+        v.setImageResource(res);
+        v.setImageTintList(ColorStateList.valueOf(color));
+        v.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        int s = dp(c, sizeDp);
+        v.setLayoutParams(new LinearLayout.LayoutParams(s, s));
+        return v;
+    }
+
+    /** Round icon button. boxDp is the touch size; the glyph sits in the middle. */
+    static ImageView iconButton(Context c, int res, String desc, float boxDp, float glyphDp, int color, View.OnClickListener l) {
+        ImageView v = icon(c, res, boxDp, color);
+        int p = dp(c, (boxDp - glyphDp) / 2);
+        v.setPadding(p, p, p, p);
+        v.setContentDescription(desc);
+        tap(v, boxDp / 2, l);
+        tooltip(v, desc);
+        return v;
+    }
+
+    static ImageView iconButton(Context c, int res, String desc, View.OnClickListener l) {
+        return iconButton(c, res, desc, 48, 24, TEXT, l);
+    }
+
+    private static void tooltip(View v, String s) { if (android.os.Build.VERSION.SDK_INT >= 26) v.setTooltipText(s); }
+
+    static void setIcon(ImageView v, int res, int color, String desc) {
+        v.setImageResource(res);
+        v.setImageTintList(ColorStateList.valueOf(color));
+        if (desc != null) v.setContentDescription(desc);
+    }
+
+    static TextView button(Context c, String label, View.OnClickListener l) { return pillButton(c, label, CARD_HI, TEXT, l); }
+
+    static TextView primary(Context c, String label, View.OnClickListener l) { return pillButton(c, label, ACCENT, ON_ACCENT, l); }
+
+    private static TextView pillButton(Context c, String label, int bg, int fg, View.OnClickListener l) {
+        TextView b = text(c, label, 15, fg, BOLD);
+        b.setGravity(Gravity.CENTER);
+        b.setSingleLine(true);
+        b.setBackground(round(c, bg, 24));
+        b.setMinHeight(dp(c, 44));
+        b.setPadding(dp(c, 20), 0, dp(c, 20), 0);
+        tap(b, 24, l);
+        if (bg == ACCENT) b.setForeground(focusOn(c, 24));
+        return asButton(b);
+    }
+
+    /** Focus ring that shows up on amber buttons. */
+    static Drawable focusOn(Context c, float radiusDp) {
+        GradientDrawable ring = new GradientDrawable();
+        ring.setColor(0);
+        ring.setStroke(Math.max(3, dp(c, 3)), 0xFFFFFFFF);
+        ring.setCornerRadius(dp(c, radiusDp));
+        StateListDrawable sl = new StateListDrawable();
+        sl.addState(new int[]{android.R.attr.state_focused}, ring);
+        sl.addState(new int[]{}, new ColorDrawable(0));
+        return new LayerDrawable(new Drawable[]{sl, new RippleDrawable(ColorStateList.valueOf(0x33000000), null, round(c, 0xFFFFFFFF, radiusDp))});
+    }
+
+    /** Filter chip: filled when chosen. */
+    static TextView chip(Context c, String label, boolean on, View.OnClickListener l) {
+        TextView t = text(c, label, 14, TEXT, MEDIUM);
+        t.setGravity(Gravity.CENTER);
+        t.setSingleLine(true);
+        t.setMinHeight(dp(c, 36));
+        t.setPadding(dp(c, 14), 0, dp(c, 14), 0);
+        tap(t, 18, l);
+        setChip(t, on);
+        return asButton(t);
+    }
+
+    static void setChip(TextView t, boolean on) {
+        t.setBackground(round(t.getContext(), on ? ACCENT : CARD_HI, 18));
+        t.setForeground(on ? focusOn(t.getContext(), 18) : focus(t.getContext(), 18));
+        t.setTextColor(on ? ON_ACCENT : TEXT);
+        t.setSelected(on);
+    }
+
+    static <T extends View> T asButton(T v) {
+        v.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override public void onInitializeAccessibilityNodeInfo(View host, android.view.accessibility.AccessibilityNodeInfo i) {
+                super.onInitializeAccessibilityNodeInfo(host, i);
+                i.setClassName("android.widget.Button");
+            }
+        });
+        return v;
+    }
+
+    /** Thin rounded progress line. */
+    static final class Bar extends View {
+        private final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private float frac;
+        int track = 0x33FFFFFF, fill = ACCENT;
+
+        Bar(Context c) { super(c); }
+
+        void set(float f) { f = Math.max(0, Math.min(1, f)); if (f != frac) { frac = f; invalidate(); } }
+
+        @Override protected void onDraw(android.graphics.Canvas c) {
+            float h = getHeight(), r = h / 2;
+            p.setColor(track);
+            c.drawRoundRect(0, 0, getWidth(), h, r, r, p);
+            p.setColor(fill);
+            if (frac > 0) c.drawRoundRect(0, 0, Math.max(h, getWidth() * frac), h, r, r, p);
+        }
+    }
+
+    // ---- layout ----
+
+    static LinearLayout vertical(Context c) {
         LinearLayout l = new LinearLayout(c);
         l.setOrientation(LinearLayout.VERTICAL);
-        int p = dp(c, padDp);
-        l.setPadding(p, p, p, p);
         return l;
     }
 
@@ -225,23 +325,93 @@ final class Ui {
     }
 
     static LinearLayout.LayoutParams weight(float w) {
-        return new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, w);
+        return new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, w);
     }
 
     static LinearLayout.LayoutParams matchWrap() {
-        return new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        return new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
     }
 
-    static View divider(Context c) {
-        View v = new View(c);
-        v.setBackgroundColor(0x14FFFFFF);
-        v.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 1));
+    static LinearLayout.LayoutParams wrap() {
+        return new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+    }
+
+    static LinearLayout.LayoutParams fill() { return new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1); }
+
+    static LinearLayout.LayoutParams margins(Context c, LinearLayout.LayoutParams lp, float l, float t, float r, float b) {
+        lp.setMargins(dp(c, l), dp(c, t), dp(c, r), dp(c, b));
+        return lp;
+    }
+
+    static ImageView art(Context c, float sizeDp, float radiusDp) {
+        ImageView v = new ImageView(c);
+        v.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        roundCorners(c, v, radiusDp);
+        int s = dp(c, sizeDp);
+        v.setLayoutParams(new LinearLayout.LayoutParams(s, s));
+        v.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         return v;
     }
 
-    static void toast(Context c, String s) {
-        Toast.makeText(c, s, Toast.LENGTH_LONG).show();
+    /** Icon, headline, explanation and an optional button, centred. For empty and error screens. */
+    static LinearLayout message(Context c, int icon, String title, String body, String action, View.OnClickListener l) {
+        LinearLayout box = vertical(c);
+        box.setGravity(Gravity.CENTER_HORIZONTAL);
+        box.setPadding(dp(c, 32), dp(c, compact(c) ? 20 : 48), dp(c, 32), dp(c, 24));
+        box.addView(icon(c, icon, compact(c) ? 36 : 48, SUBTLE));
+        TextView t = text(c, title, 18, TEXT, BOLD);
+        t.setGravity(Gravity.CENTER);
+        box.addView(t, margins(c, matchWrap(), 0, 12, 0, 0));
+        TextView b = text(c, body, 14, SUBTLE, REGULAR);
+        b.setGravity(Gravity.CENTER);
+        b.setLineSpacing(0, 1.2f);
+        box.addView(b, margins(c, matchWrap(), 0, 6, 0, 0));
+        if (action != null) box.addView(primary(c, action, l), margins(c, wrap(), 0, 16, 0, 0));
+        return box;
     }
+
+    // ---- feedback ----
+
+    static void toast(Context c, String s) {
+        if (c instanceof Activity && !((Activity) c).isFinishing()) snack((Activity) c, s, null, null);
+        else android.widget.Toast.makeText(c, s, android.widget.Toast.LENGTH_LONG).show();
+    }
+
+    /** Message bar above the mini player, with an optional action such as Undo. */
+    static void snack(final Activity a, String s, String action, final Runnable onAction) {
+        final FrameLayout content = a.findViewById(android.R.id.content);
+        if (content == null) return;
+        View old = content.findViewWithTag("snack");
+        if (old != null) content.removeView(old);
+        final LinearLayout bar = horizontal(a);
+        bar.setTag("snack");
+        bar.setBackground(round(a, 0xFFF1F2F5, 10));
+        bar.setPadding(dp(a, 16), dp(a, 4), dp(a, action == null ? 16 : 4), dp(a, 4));
+        bar.setMinimumHeight(dp(a, 46));
+        TextView t = lines(text(a, s, 14, 0xFF14171E, MEDIUM), 3);
+        bar.addView(t, weight(1));
+        final Runnable hide = () -> content.removeView(bar);
+        if (action != null) {
+            TextView b = text(a, action, 14, 0xFF7A4B00, BOLD);
+            b.setGravity(Gravity.CENTER);
+            b.setMinHeight(dp(a, 40));
+            b.setPadding(dp(a, 12), 0, dp(a, 12), 0);
+            tap(b, 8, v -> { hide.run(); onAction.run(); });
+            bar.addView(asButton(b));
+        }
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM);
+        int m = dp(a, 10);
+        int below = a instanceof Base ? ((Base) a).bottomBarHeight() : 0;
+        lp.setMargins(m, m, m, m + below);
+        content.addView(bar, lp);
+        bar.setAlpha(0f);
+        bar.setTranslationY(dp(a, 12));
+        bar.animate().alpha(1f).translationY(0).setDuration(160).start();
+        bar.announceForAccessibility(s);
+        bar.postDelayed(hide, action == null ? 2600 : 5000);
+    }
+
+    // ---- words ----
 
     static String time(long ms) {
         long s = Math.max(0, ms / 1000);
@@ -250,32 +420,52 @@ final class Ui {
         return String.format(Locale.US, "%d:%02d", m, sec);
     }
 
+    /** "1 hr 12 min", "23 min", "40 sec". */
+    static String length(long ms) {
+        long m = Math.round(ms / 60000.0);
+        if (ms <= 0) return "";
+        if (m < 1) return (ms / 1000) + " sec";
+        if (m < 60) return m + " min";
+        return (m / 60) + " hr" + (m % 60 == 0 ? "" : " " + (m % 60) + " min");
+    }
+
+    /** "Today", "Yesterday", "Tue", "Dec 5", "Dec 5, 2023". */
+    static String day(Context c, long t) {
+        if (t <= 0) return "";
+        long now = System.currentTimeMillis();
+        if (DateUtils.isToday(t) || t > now) return "Today";
+        if (DateUtils.isToday(t + DateUtils.DAY_IN_MILLIS)) return "Yesterday";
+        java.util.Calendar a = java.util.Calendar.getInstance(), b = java.util.Calendar.getInstance();
+        b.setTimeInMillis(t);
+        if (now - t < 6 * DateUtils.DAY_IN_MILLIS) return new java.text.SimpleDateFormat("EEEE", Locale.US).format(b.getTime());
+        return new java.text.SimpleDateFormat(a.get(java.util.Calendar.YEAR) == b.get(java.util.Calendar.YEAR) ? "MMM d" : "MMM d, yyyy", Locale.US).format(b.getTime());
+    }
+
+    static String count(int n, String one) { return String.format(Locale.US, "%,d %s%s", n, one, n == 1 ? "" : "s"); }
+
+    static int mix(int a, int b, float t) {
+        return Color.rgb((int) (Color.red(a) + (Color.red(b) - Color.red(a)) * t),
+                (int) (Color.green(a) + (Color.green(b) - Color.green(a)) * t),
+                (int) (Color.blue(a) + (Color.blue(b) - Color.blue(a)) * t));
+    }
+
+    // ---- questions ----
+
     static void confirm(Activity a, String title, String msg, String yes, final Runnable onYes) {
-        new AlertDialog.Builder(a).setTitle(title).setMessage(msg)
-                .setPositiveButton(yes, new DialogInterface.OnClickListener() {
-                    @Override public void onClick(DialogInterface d, int w) { onYes.run(); }
-                })
-                .setNegativeButton("Cancel", null).show();
+        new Sheet(a).title(title).message(msg).action(yes, onYes).show();
     }
 
     /** Runs the action now if no PIN is set, otherwise only after the correct PIN is entered. */
     static void withPin(final Activity a, final Runnable action) {
         final Store store = new Store(a);
         if (!store.hasPin()) { action.run(); return; }
-        final EditText in = new EditText(a);
+        final EditText in = field(a, "PIN");
         in.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
-        in.setHint("PIN");
-        LinearLayout box = vertical(a, 20);
-        box.addView(in);
-        new AlertDialog.Builder(a).setTitle("Enter PIN")
-                .setMessage("Changing the allowed list needs the PIN.")
-                .setView(box)
-                .setPositiveButton("OK", new DialogInterface.OnClickListener() {
-                    @Override public void onClick(DialogInterface d, int w) {
-                        if (store.checkPin(in.getText().toString())) action.run();
-                        else toast(a, "Wrong PIN");
-                    }
-                })
-                .setNegativeButton("Cancel", null).show();
+        new Sheet(a).title("Enter PIN").message("Changing the allowed list needs the PIN.").view(in)
+                .action("OK", () -> {
+                    if (store.checkPin(in.getText().toString())) action.run();
+                    else toast(a, "Wrong PIN");
+                }).show();
+        in.requestFocus();
     }
 }

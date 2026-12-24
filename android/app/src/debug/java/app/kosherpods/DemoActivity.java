@@ -50,7 +50,9 @@ public class DemoActivity extends Activity {
     }
 
     private void seed() throws Exception {
-        Sync.run(this);
+        // the screenshot build carries the list this branch would publish
+        try (java.io.InputStream in = getAssets().open("allowlist.json")) { new Store(this).setRemote(Net.readAll(in), ""); }
+        catch (java.io.IOException e) { Sync.run(this); }
         Store store = new Store(this);
         Library lib = new Library(this);
         List<Episode> q = new ArrayList<>();
@@ -68,6 +70,10 @@ public class DemoActivity extends Activity {
                     long d = f.episodes.get(1).withShow(s).durationMs();
                     store.setPosition(f.episodes.get(1).audioUrl, (int) (Math.max(600000, d) * (0.2 + 0.1 * (k % 6))));
                     store.setPlayed(f.episodes.get(3).audioUrl, true);
+                    lib.addHistory(f.episodes.get(3).withShow(s));
+                    if (k < 6) lib.addHistory(f.episodes.get(1));
+                    if (k % 2 == 0) lib.setSaved(f.episodes.get(2).withShow(s), true);
+                    if (k == 1 || k == 3) { lib.setWifiOnly(false); Downloads.start(this, f.episodes.get(k == 1 ? 1 : 0).withShow(s)); }
                 }
                 k++;
             } catch (Exception e) {
@@ -75,6 +81,12 @@ public class DemoActivity extends Activity {
             }
         }
         lib.setQueue(q);
+        Feeds.check(this);
+        android.content.SharedPreferences.Editor p = getSharedPreferences("kosherpods_library", MODE_PRIVATE).edit();
+        int[] minutes = {42, 75, 18, 0, 96, 55, 31};
+        for (int i = 0; i < 7; i++) p.putInt("listen:" + new java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.US)
+                .format(new java.util.Date(System.currentTimeMillis() - (6 - i) * 86400000L)), minutes[i] * 60);
+        p.commit();
     }
 
     private void play(final int n) {

@@ -1,0 +1,74 @@
+package app.kosherpods;
+
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/** Picks a background colour out of artwork, dark enough for white text. */
+final class Tint {
+    private static final Map<String, Integer> CACHE = new HashMap<>();
+
+    static int of(String key, Bitmap b) {
+        Integer hit = CACHE.get(key);
+        if (hit != null) return hit;
+        int c = pick(b);
+        CACHE.put(key, c);
+        return c;
+    }
+
+    private static int pick(Bitmap b) {
+        Bitmap s = Bitmap.createScaledBitmap(b, 24, 24, true);
+        int[] px = new int[24 * 24];
+        s.getPixels(px, 0, 24, 0, 0, 24, 24);
+        float[] weight = new float[12], hueX = new float[12], hueY = new float[12], sat = new float[12], val = new float[12];
+        float[] hsv = new float[3];
+        for (int p : px) {
+            Color.colorToHSV(p, hsv);
+            float w = hsv[1] * hsv[1] * (0.25f + hsv[2]);     // colourful and bright pixels count most
+            if (hsv[1] < 0.15f || hsv[2] < 0.12f) continue;
+            int bin = Math.min(11, (int) (hsv[0] / 30f));
+            weight[bin] += w;
+            hueX[bin] += w * (float) Math.cos(Math.toRadians(hsv[0]));
+            hueY[bin] += w * (float) Math.sin(Math.toRadians(hsv[0]));
+            sat[bin] += w * hsv[1];
+            val[bin] += w * hsv[2];
+        }
+        int best = 0;
+        for (int i = 1; i < 12; i++) if (weight[i] > weight[best]) best = i;
+        if (weight[best] < 6f) return 0xFF3A4152;             // black-and-white art: neutral slate
+        float h = (float) Math.toDegrees(Math.atan2(hueY[best], hueX[best]));
+        return safe(h < 0 ? h + 360 : h, sat[best] / weight[best]);
+    }
+
+    /** Same hue, brought to a brightness where white text has at least 5.5:1 contrast. */
+    private static int safe(float hue, float sat) {
+        float v = 0.62f;
+        int c = Color.HSVToColor(new float[]{hue, Math.min(0.78f, Math.max(0.35f, sat)), v});
+        while (luminance(c) > 0.14f && v > 0.2f) {
+            v -= 0.03f;
+            c = Color.HSVToColor(new float[]{hue, Math.min(0.78f, Math.max(0.35f, sat)), v});
+        }
+        return c;
+    }
+
+    static double luminance(int c) { return 0.2126 * lin(Color.red(c)) + 0.7152 * lin(Color.green(c)) + 0.0722 * lin(Color.blue(c)); }
+
+    private static double lin(int v) { double x = v / 255.0; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }
+
+    /** Top-to-bottom wash from the artwork colour into the app background. */
+    static GradientDrawable wash(int color, float strength) {
+        int top = Ui.mix(Ui.BG, color, strength);
+        return new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{top, Ui.mix(Ui.BG, color, strength * 0.55f), Ui.BG});
+    }
+
+    /** Steady colour for shows without artwork. */
+    static int fromName(String name) {
+        int h = 0;
+        for (int i = 0; i < name.length(); i++) h = h * 31 + name.charAt(i);
+        return safe(Math.abs(h % 360), 0.6f);
+    }
+}

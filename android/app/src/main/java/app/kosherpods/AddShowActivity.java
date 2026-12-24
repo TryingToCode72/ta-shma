@@ -1,18 +1,11 @@
 package app.kosherpods;
 
-import android.app.Activity;
-import android.app.ProgressDialog;
 import android.os.Bundle;
-import android.text.InputType;
-import android.view.KeyEvent;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
-import android.widget.AdapterView;
-import android.widget.BaseAdapter;
-import android.widget.Button;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
@@ -25,171 +18,106 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Approve a new show, either by pasting its RSS link or by searching and
- * picking a result. Search results can only be approved here, never played.
+ * Approve a new show: one box takes a name to search for, or an RSS link.
+ * Results can only be approved here, never played.
  */
-public class AddShowActivity extends Activity {
-    private Store store;
-    private EditText urlField, searchField;
-    private TextView status;
-    private final List<Show> results = new ArrayList<>();
-    private BaseAdapter adapter;
+public class AddShowActivity extends Base {
+    private EditText field;
+    private TextView hint;
+    private ListView list;
+    private FrameLayout holder;
+    private View over;
+    private Rows.Adapter<Show> adapter;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        store = new Store(this);
-        setTitle("");
-        getActionBar().setDisplayHomeAsUpEnabled(true);
-        getActionBar().setElevation(0);
-
-        LinearLayout root = Ui.vertical(this, 16);
-
-        root.addView(Ui.heading(this, "Approve a show"));
-        TextView sp0 = new TextView(this); sp0.setHeight(Ui.dp(this, 14)); root.addView(sp0);
-        root.addView(Ui.label(this, "Paste an RSS feed link"));
-        LinearLayout urlRow = Ui.horizontal(this);
-        urlField = Ui.field(this, "https://example.com/feed.xml");
-        urlField.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
-        urlField.setImeOptions(EditorInfo.IME_ACTION_GO);
-        urlRow.addView(urlField, Ui.weight(1));
-        Button check = Ui.primary(this, "Check");
-        urlRow.addView(check);
-        root.addView(urlRow, Ui.matchWrap());
-
-        TextView gap = new TextView(this);
-        gap.setHeight(Ui.dp(this, 20));
-        root.addView(gap);
-
-        root.addView(Ui.label(this, "Or search, then approve"));
-        LinearLayout searchRow = Ui.horizontal(this);
-        searchField = Ui.field(this, "Show name");
-        searchField.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
-        searchRow.addView(searchField, Ui.weight(1));
-        Button search = Ui.primary(this, "Search");
-        searchRow.addView(search);
-        root.addView(searchRow, Ui.matchWrap());
-
-        status = Ui.text(this, "Search results can't be played. Tap one to approve it first.", 13, Ui.SUBTLE, false);
-        status.setPadding(0, Ui.dp(this, 6), 0, Ui.dp(this, 6));
-        root.addView(status);
-
-        ListView list = new ListView(this);
-        Ui.styleList(this, list);
-        root.addView(list, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
-        setContentView(root);
-
-        adapter = new BaseAdapter() {
-            @Override public int getCount() { return results.size(); }
-            @Override public Object getItem(int i) { return results.get(i); }
-            @Override public long getItemId(int i) { return i; }
-            @Override public View getView(int i, View convert, ViewGroup parent) {
-                return MainActivity.showRow(AddShowActivity.this, convert, results.get(i));
+        LinearLayout page = Ui.vertical(this);
+        page.addView(topBar("Add a show"), Ui.matchWrap());
+        LinearLayout row = Ui.horizontal(this);
+        field = Ui.field(this, "Show name or RSS link");
+        field.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
+        field.setOnEditorActionListener((v, id, e) -> { go(); return true; });
+        row.addView(field, Ui.weight(1));
+        row.addView(Ui.primary(this, "Search", v -> go()), Ui.margins(this, Ui.wrap(), 8, 0, 0, 0));
+        page.addView(row, Ui.margins(this, Ui.matchWrap(), 16, 4, 16, 0));
+        hint = Ui.text(this, "Pick a show to review and approve it. Nothing plays until you approve.", 13, Ui.SUBTLE, Ui.REGULAR);
+        hint.setLineSpacing(0, 1.2f);
+        page.addView(hint, Ui.margins(this, Ui.matchWrap(), 16, 10, 16, 6));
+        holder = new FrameLayout(this);
+        list = Rows.list(this);
+        adapter = new Rows.Adapter<Show>() {
+            @Override View row(View convert, Show s, int pos) {
+                View v = Rows.show(AddShowActivity.this, convert, s, null, x -> review(s.feedUrl, s), null);
+                boolean ok = store.isAllowed(s.feedUrl);
+                Rows.Holder h = (Rows.Holder) v.getTag();
+                Ui.setIcon(h.more, ok ? R.drawable.ic_check_circle_fill : R.drawable.ic_add_circle, ok ? Ui.GREEN : Ui.SUBTLE, ok ? "Already allowed" : "Review " + s.name());
+                h.more.setOnClickListener(x -> review(s.feedUrl, s));
+                v.setLongClickable(false);
+                return v;
             }
+            @Override String id(Show s) { return s.key(); }
         };
         list.setAdapter(adapter);
-        list.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            @Override public void onItemClick(AdapterView<?> a, View v, int pos, long id) {
-                verifyAndApprove(results.get(pos).feedUrl, results.get(pos));
-            }
-        });
-
-        check.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { checkUrl(); }
-        });
-        urlField.setOnEditorActionListener(new TextView.OnEditorActionListener() {
-            @Override public boolean onEditorAction(TextView v, int id, KeyEvent e) { checkUrl(); return true; }
-        });
-        search.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { search(); }
-        });
-        searchField.setOnEditorActionListener(new TextView.OnEditorActionListener() {
-            @Override public boolean onEditorAction(TextView v, int id, KeyEvent e) { search(); return true; }
-        });
+        holder.addView(list);
+        page.addView(holder, Ui.fill());
+        frame(page, false, false);
+        field.requestFocus();
     }
 
-    @Override public boolean onNavigateUp() { finish(); return true; }
-
-    private void hideKeyboard() {
-        InputMethodManager im = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
-        if (getCurrentFocus() != null) im.hideSoftInputFromWindow(getCurrentFocus().getWindowToken(), 0);
+    private void over(View v) {
+        if (over != null) holder.removeView(over);
+        over = v;
+        if (v != null) holder.addView(v);
     }
 
-    private void checkUrl() {
-        String u = urlField.getText().toString().trim();
-        if (u.isEmpty()) return;
-        hideKeyboard();
-        verifyAndApprove(Store.normalize(u), null);
+    private void go() {
+        final String q = field.getText().toString().trim();
+        if (q.isEmpty()) return;
+        ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(field.getWindowToken(), 0);
+        if (q.contains("://") || q.matches("\\S+\\.\\S+/\\S*")) review(Store.normalize(q), null);
+        else search(q);
     }
 
-    @SuppressWarnings("deprecation")
-    private void verifyAndApprove(final String feedUrl, final Show hint) {
+    private void review(final String feedUrl, final Show hintShow) {
         if (store.isAllowed(feedUrl)) {
             store.setMine(feedUrl, true);
-            Ui.toast(this, "That show is already allowed. It's now in My shows.");
-            finish();
+            Rows.open(this, store.find(feedUrl));
             return;
         }
-        final ProgressDialog pd = ProgressDialog.show(this, null, "Checking feed…", true, false);
-        Net.async(new Net.Job<FeedParser.Feed>() {
-            @Override public FeedParser.Feed run() throws Exception {
-                return FeedParser.parse(Net.get(feedUrl));
-            }
-        }, new Net.Callback<FeedParser.Feed>() {
-            @Override public void done(final FeedParser.Feed f, Exception e) {
-                pd.dismiss();
-                if (isFinishing()) return;
-                if (f == null) {
-                    Ui.toast(AddShowActivity.this, "Couldn't read that feed: " + (e == null ? "unknown error" : e.getMessage()));
-                    return;
-                }
-                final String title = !f.title.isEmpty() ? f.title : hint != null ? hint.title : feedUrl;
-                final String author = !f.author.isEmpty() ? f.author : hint != null ? hint.author : "";
-                final String image = !f.imageUrl.isEmpty() ? f.imageUrl : hint != null ? hint.imageUrl : "";
-                String msg = title + (author.isEmpty() ? "" : "\nby " + author)
-                        + "\n\n" + f.episodes.size() + " episodes\n\n" + feedUrl
-                        + "\n\nApproving lets this show be browsed and played.";
-                Ui.confirm(AddShowActivity.this, "Approve this show?", msg, "Approve", new Runnable() {
-                    @Override public void run() {
-                        store.add(new Show(feedUrl, title, author, image));
-                        Ui.toast(AddShowActivity.this, "“" + title + "” is now allowed.");
-                        finish();
-                    }
-                });
-            }
+        Ui.toast(this, "Checking the feed\u2026");
+        Net.async(() -> FeedParser.parse(Net.get(feedUrl)), (f, e) -> {
+            if (isFinishing()) return;
+            if (f == null) { Ui.toast(this, "That link isn't a podcast feed, or it can't be reached."); return; }
+            final Show s = new Show(feedUrl, !f.title.isEmpty() ? f.title : hintShow != null ? hintShow.title : feedUrl,
+                    !f.author.isEmpty() ? f.author : hintShow != null ? hintShow.author : "",
+                    !f.imageUrl.isEmpty() ? f.imageUrl : hintShow != null ? hintShow.imageUrl : "");
+            String about = FeedParser.plain(f.description);
+            s.about = about.length() > 220 ? about.substring(0, 220) + "\u2026" : about;
+            new Sheet(this).header(s.imageUrl, s.title, s.author)
+                    .message(Ui.count(f.episodes.size(), "episode") + (about.isEmpty() ? "" : "\n\n" + (about.length() > 500 ? about.substring(0, 500) + "\u2026" : about)) + "\n\n" + feedUrl)
+                    .action("Approve", () -> { store.add(s); Rows.open(this, s); finish(); }).show();
         });
     }
 
-    private void search() {
-        final String q = searchField.getText().toString().trim();
-        if (q.isEmpty()) return;
-        hideKeyboard();
-        status.setText("Searching…");
-        Net.async(new Net.Job<List<Show>>() {
-            @Override public List<Show> run() throws Exception {
-                String url = "https://itunes.apple.com/search?media=podcast&entity=podcast&limit=30&term="
-                        + URLEncoder.encode(q, "UTF-8");
-                JSONObject o = new JSONObject(new String(Net.get(url), "UTF-8"));
-                JSONArray arr = o.optJSONArray("results");
-                List<Show> out = new ArrayList<>();
-                if (arr != null) for (int i = 0; i < arr.length(); i++) {
-                    JSONObject r = arr.getJSONObject(i);
-                    String feed = r.optString("feedUrl", "");
-                    if (feed.isEmpty()) continue;
-                    out.add(new Show(feed, r.optString("collectionName"), r.optString("artistName"),
-                            r.optString("artworkUrl100")));
-                }
-                return out;
+    private void search(final String q) {
+        adapter.set(new ArrayList<>());
+        over(Rows.skeleton(this, 5, true));
+        Net.async(() -> {
+            JSONObject o = new JSONObject(new String(Net.get("https://itunes.apple.com/search?media=podcast&entity=podcast&limit=30&term=" + URLEncoder.encode(q, "UTF-8")), "UTF-8"));
+            JSONArray arr = o.optJSONArray("results");
+            List<Show> out = new ArrayList<>();
+            if (arr != null) for (int i = 0; i < arr.length(); i++) {
+                JSONObject r = arr.getJSONObject(i);
+                String feed = r.optString("feedUrl", "");
+                if (!feed.isEmpty()) out.add(new Show(feed, r.optString("collectionName"), r.optString("artistName"), r.optString("artworkUrl600", r.optString("artworkUrl100"))));
             }
-        }, new Net.Callback<List<Show>>() {
-            @Override public void done(List<Show> r, Exception e) {
-                if (isFinishing()) return;
-                results.clear();
-                if (r != null) results.addAll(r);
-                adapter.notifyDataSetChanged();
-                if (e != null) status.setText("Search failed: " + e.getMessage());
-                else if (results.isEmpty()) status.setText("No shows found. Try pasting the RSS link instead.");
-                else status.setText("Tap a show to review and approve it. Results can't be played until approved.");
-            }
+            return out;
+        }, (r, e) -> {
+            if (isFinishing()) return;
+            over(null);
+            if (r != null) adapter.set(r);
+            if (e != null) over(Ui.message(this, R.drawable.ic_cloud_off, "Search didn't work", "Check your connection and try again.", "Try again", v -> search(q)));
+            else if (r.isEmpty()) over(Ui.message(this, R.drawable.ic_search, "No shows found", "Try another spelling, or paste the show's RSS link.", null, null));
         });
     }
 }

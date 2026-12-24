@@ -1,0 +1,195 @@
+package app.kosherpods;
+
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ListView;
+import android.widget.ScrollView;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** Search over allowed shows (and episodes of followed ones), and topic tiles. */
+final class BrowseTab extends MainActivity.Tab {
+    private EditText field;
+    private ImageView clear;
+    private FrameLayout below;
+    private ScrollView tiles;
+    private LinearLayout tileBox;
+    private ListView results;
+    private View none;
+    private String shown = "";
+    /** Show or Episode or String (a heading). */
+    private final Rows.Adapter<Object> adapter = new Rows.Adapter<Object>() {
+        @Override View row(View convert, Object o, int pos) {
+            if (o instanceof Show) return Rows.show(a, convert, (Show) o, null, v -> { remember(); Rows.open(a, (Show) o); }, () -> rebind(results));
+            if (o instanceof Episode) return Rows.episode(a, convert, (Episode) o, true, null, () -> rebind(results));
+            return Shelf.header(a, (String) o, null, null);
+        }
+        @Override String id(Object o) { return o instanceof Show ? "s" + ((Show) o).key() : o instanceof Episode ? "e" + ((Episode) o).audioUrl : (String) o; }
+        @Override public int getViewTypeCount() { return 3; }
+        @Override public int getItemViewType(int i) { return items.get(i) instanceof Show ? 0 : items.get(i) instanceof Episode ? 1 : 2; }
+    };
+
+    BrowseTab(MainActivity a) { super(a); }
+
+    @Override View build() {
+        LinearLayout root = Ui.vertical(a);
+        if (!Ui.compact(a)) {
+            LinearLayout head = Ui.horizontal(a);
+            head.setPadding(Ui.edge(a), Ui.dp(a, 8), Ui.dp(a, 6), Ui.dp(a, 4));
+            head.setMinimumHeight(Ui.dp(a, 60));
+            head.addView(Ui.heading(a, "Browse"), Ui.weight(1));
+            root.addView(head, Ui.matchWrap());
+        }
+        FrameLayout bar = new FrameLayout(a);
+        field = Ui.field(a, Ui.keypad(a) ? "Search shows (press \u2217)" : "Shows, hosts or episodes");
+        field.setPadding(Ui.dp(a, 44), Ui.dp(a, Ui.compact(a) ? 10 : 13), Ui.dp(a, 44), Ui.dp(a, Ui.compact(a) ? 10 : 13));
+        field.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
+        field.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        bar.addView(field, new FrameLayout.LayoutParams(-1, -2));
+        FrameLayout.LayoutParams il = new FrameLayout.LayoutParams(Ui.dp(a, 22), Ui.dp(a, 22), android.view.Gravity.CENTER_VERTICAL);
+        il.leftMargin = Ui.dp(a, 12);
+        bar.addView(Ui.icon(a, R.drawable.ic_search, 22, Ui.SUBTLE), il);
+        clear = Ui.iconButton(a, R.drawable.ic_close, "Clear search", 42, 20, Ui.SUBTLE, v -> { field.setText(""); field.requestFocus(); });
+        clear.setVisibility(View.GONE);
+        bar.addView(clear, new FrameLayout.LayoutParams(Ui.dp(a, 42), Ui.dp(a, 42), android.view.Gravity.CENTER_VERTICAL | android.view.Gravity.END));
+        root.addView(bar, Ui.margins(a, Ui.matchWrap(), Ui.compact(a) ? 14 : 16, 4, Ui.compact(a) ? 14 : 16, 8));
+
+        below = new FrameLayout(a);
+        tiles = new ScrollView(a);
+        tiles.setVerticalScrollBarEnabled(false);
+        tiles.setFocusable(false);
+        tiles.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        tileBox = Ui.vertical(a);
+        tileBox.setPadding(0, 0, 0, Ui.dp(a, 20));
+        tiles.addView(tileBox);
+        below.addView(tiles, new FrameLayout.LayoutParams(-1, -1));
+        results = Rows.list(a);
+        results.setAdapter(adapter);
+        results.setVisibility(View.GONE);
+        below.addView(results, new FrameLayout.LayoutParams(-1, -1));
+        root.addView(below, Ui.fill());
+
+        field.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int st, int c, int f) { }
+            @Override public void onTextChanged(CharSequence s, int st, int b, int c) { }
+            @Override public void afterTextChanged(Editable e) { field.removeCallbacks(search); field.postDelayed(search, 120); }
+        });
+        field.setOnEditorActionListener((v, id, e) -> { remember(); keyboard(false); results.requestFocus(); return true; });
+        // down from the box goes to the first result
+        field.setOnKeyListener((v, code, e) -> {
+            if (code == android.view.KeyEvent.KEYCODE_DPAD_DOWN && e.getAction() == android.view.KeyEvent.ACTION_DOWN && results.getVisibility() == View.VISIBLE) {
+                keyboard(false);
+                results.requestFocus();
+                return true;
+            }
+            return false;
+        });
+        return root;
+    }
+
+    private final Runnable search = this::search;
+
+    void focusSearch() {
+        field.requestFocus();
+        field.selectAll();
+        field.postDelayed(() -> keyboard(true), 80);
+    }
+
+    private void keyboard(boolean on) {
+        InputMethodManager im = (InputMethodManager) a.getSystemService(android.content.Context.INPUT_METHOD_SERVICE);
+        if (on) im.showSoftInput(field, 0); else im.hideSoftInputFromWindow(field.getWindowToken(), 0);
+    }
+
+    private void remember() {
+        String q = field.getText().toString().trim();
+        if (q.length() > 1) a.lib.addSearch(q);
+    }
+
+    private void search() {
+        String q = field.getText().toString().trim();
+        clear.setVisibility(q.isEmpty() ? View.GONE : View.VISIBLE);
+        tiles.setVisibility(q.isEmpty() ? View.VISIBLE : View.GONE);
+        if (none != null) { below.removeView(none); none = null; }
+        if (q.isEmpty()) { results.setVisibility(View.GONE); fillTiles(); return; }
+        List<Object> out = new ArrayList<>();
+        List<Show> shows = Search.shows(a.store.shows(), q);
+        List<Episode> pool = new ArrayList<>();
+        for (Episode e : a.lib.latest()) if (a.store.isAllowed(e.feedUrl)) pool.add(e);
+        for (Episode e : a.lib.history()) if (a.store.isAllowed(e.feedUrl) && !contains(pool, e)) pool.add(e);
+        List<Episode> eps = Search.episodes(pool, q, 6);
+        if (!shows.isEmpty() && !eps.isEmpty()) out.add("Shows");
+        out.addAll(eps.isEmpty() || shows.size() <= 6 ? shows : shows.subList(0, 6));
+        if (!eps.isEmpty()) { out.add("Episodes from your shows"); out.addAll(eps); }
+        if (!eps.isEmpty() && shows.size() > 6) { out.add("More shows"); out.addAll(shows.subList(6, shows.size())); }
+        adapter.set(out);
+        results.setSelection(0);
+        results.setVisibility(out.isEmpty() ? View.GONE : View.VISIBLE);
+        if (out.isEmpty()) {
+            none = Ui.message(a, R.drawable.ic_search, "Nothing for \u201c" + q + "\u201d",
+                    "Only allowed shows can be found here. Try another spelling, or part of the name.", null, null);
+            below.addView(none, new FrameLayout.LayoutParams(-1, -2));
+        }
+    }
+
+    private static boolean contains(List<Episode> l, Episode e) {
+        for (Episode x : l) if (x.audioUrl.equals(e.audioUrl)) return true;
+        return false;
+    }
+
+    private void fillTiles() {
+        String now = Store.version + "/" + a.lib.searches();
+        if (now.equals(shown)) return;
+        shown = now;
+        tileBox.removeAllViews();
+        List<String> recent = a.lib.searches();
+        if (!recent.isEmpty()) {
+            LinearLayout row = Shelf.strip(a, tileBox);
+            for (final String q : recent) row.addView(Ui.chip(a, q, false, v -> { field.setText(q); field.setSelection(q.length()); }), Ui.margins(a, Ui.wrap(), 6, 2, 2, 8));
+            row.addView(Ui.iconButton(a, R.drawable.ic_delete, "Clear recent searches", 40, 20, Ui.SUBTLE, v -> { a.lib.clearSearches(); fillTiles(); }));
+        }
+        final List<Object[]> cells = new ArrayList<>();
+        List<Show> used = new ArrayList<>();
+        for (Topics.Topic t : Topics.ALL) {
+            List<Show> in = a.store.inTopic(t.id);
+            if (in.isEmpty()) continue;
+            Show face = in.get(0);
+            for (Show s : in) if (!s.imageUrl.isEmpty() && !used.contains(s)) { face = s; break; }
+            used.add(face);
+            cells.add(new Object[]{t, face, in.size()});
+        }
+        final List<Show> all = a.store.shows();
+        final List<Show> pop = a.store.popular(1);
+        int cols = a.getResources().getConfiguration().screenWidthDp >= 600 ? 3 : 2;
+        Shelf.grid(a, tileBox, cells.size() + 2, cols, 10, i -> {
+            if (i == 0) return Shelf.topic(a, "Popular", 0xFF8A5A00, pop.isEmpty() ? "" : pop.get(0).imageUrl, "Popular", a.store.popular(200).size(), v -> ShowListActivity.open(a, ShowListActivity.POPULAR));
+            if (i == cells.size() + 1) return Shelf.topic(a, "All shows A\u2013Z", 0xFF3D4453, "", "\u05d0 A \u05d1 B", all.size(), v -> ShowListActivity.open(a, ShowListActivity.ALL));
+            Object[] c = cells.get(i - 1);
+            Topics.Topic t = (Topics.Topic) c[0];
+            Show s = (Show) c[1];
+            return Shelf.topic(a, t.name, t.color, s.imageUrl, s.name(), (Integer) c[2], v -> ShowListActivity.open(a, t.id));
+        });
+    }
+
+    @Override void refresh() { if (field.getText().length() == 0) fillTiles(); else adapter.rebind(results); }
+
+    @Override void tick() { if (results.getVisibility() == View.VISIBLE) adapter.rebind(results); }
+
+    @Override void scrollToTop() { tiles.smoothScrollTo(0, 0); results.setSelection(0); }
+
+    @Override void menu() { focusSearch(); }
+
+    @Override boolean back() {
+        if (field.getText().length() == 0) return false;
+        field.setText("");
+        return true;
+    }
+}

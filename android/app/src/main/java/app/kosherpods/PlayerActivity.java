@@ -1,183 +1,208 @@
 package app.kosherpods;
 
 import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.text.method.LinkMovementMethod;
 import android.view.Gravity;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.Button;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
+import java.util.ArrayList;
+import java.util.List;
 
-/** Full-screen player for the current episode. */
-public class PlayerActivity extends Activity implements PlayerService.Listener {
-    private ImageView art;
-    private TextView title, showName, elapsed, remaining, notes, err;
-    private SeekBar seek;
-    private Button playPause, speed;
-    private boolean dragging;
-    private final Handler handler = new Handler();
+/** Full-screen player. The first screenful is the player; Up Next, chapters and notes sit below it. */
+public class PlayerActivity extends Base {
+    private ScrollView scroll;
+    private LinearLayout first, below;
+    private ImageView art, play, heart, sleep;
+    private TextView from, title, showName, elapsed, remaining, speed, chapter, sleepLeft;
+    private LinearLayout sleepBox;
+    private Line seek;
+    private boolean dragging, small;
+    private String shownEpisode, shownBelow = "";
+    private int color = Ui.CARD_HI, top;
+    private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable ticker = new Runnable() {
-        @Override public void run() {
-            updateProgress();
-            handler.postDelayed(this, 500);
-        }
+        @Override public void run() { progress(); handler.postDelayed(this, 500); }
     };
+
+    static void open(Activity a) {
+        a.startActivity(new Intent(a, PlayerActivity.class));
+        a.overridePendingTransition(R.anim.up_in, R.anim.hold);
+    }
+
+    @Override public void finish() {
+        super.finish();
+        overridePendingTransition(R.anim.hold, R.anim.down_out);
+    }
+
+    /** Thin seek bar with a gap at each chapter. */
+    private static final class Line extends SeekBar {
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        List<PlayerService.Chapter> marks = new ArrayList<>();
+
+        Line(Context c) {
+            super(c);
+            setThumbTintList(ColorStateList.valueOf(Ui.TEXT));
+            setProgressTintList(ColorStateList.valueOf(0));
+            setProgressBackgroundTintList(ColorStateList.valueOf(0));
+            setBackground(null);
+            setSplitTrack(false);
+            int pad = Ui.dp(c, 8);
+            setPadding(pad, Ui.dp(c, 10), pad, Ui.dp(c, 10));
+        }
+
+        @Override protected synchronized void onDraw(Canvas c) {
+            float l = getPaddingLeft(), r = getWidth() - getPaddingRight(), y = getHeight() / 2f, h = Ui.dp(getContext(), isFocused() || isPressed() ? 3.2f : 2.2f);
+            float x = getMax() > 0 ? l + (r - l) * getProgress() / getMax() : l;
+            p.setColor(0x40FFFFFF);
+            c.drawRoundRect(l, y - h, r, y + h, h, h, p);
+            p.setColor(isFocused() && !isInTouchMode() ? Ui.ACCENT : Ui.TEXT);
+            c.drawRoundRect(l, y - h, Math.max(l + 2 * h, x), y + h, h, h, p);
+            p.setColor(0xFF10131A);
+            if (getMax() > 0 && marks.size() < 40) for (PlayerService.Chapter m : marks) {
+                float mx = l + (r - l) * m.startMs / getMax();
+                if (m.startMs > 0 && mx < r) c.drawRect(mx - h / 2, y - h, mx + h / 2, y + h, p);
+            }
+            super.onDraw(c);
+        }
+    }
+
+    /** Keeps its child square and as large as fits. */
+    private static final class Square extends FrameLayout {
+        Square(Context c) { super(c); }
+
+        @Override protected void onMeasure(int w, int h) {
+            super.onMeasure(w, h);
+            int s = Math.min(getMeasuredWidth(), getMeasuredHeight());
+            int spec = View.MeasureSpec.makeMeasureSpec(s, View.MeasureSpec.EXACTLY);
+            getChildAt(0).measure(spec, spec);
+        }
+    }
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        setTitle("");
-        getActionBar().setDisplayHomeAsUpEnabled(true);
-        ScrollView scroll = new ScrollView(this);
-        LinearLayout root = Ui.vertical(this, 20);
-        root.setGravity(Gravity.CENTER_HORIZONTAL);
-        scroll.addView(root);
+        small = Ui.compact(this);
+        scroll = new ScrollView(this);
+        scroll.setVerticalScrollBarEnabled(false);
+        scroll.setFocusable(false);
+        scroll.setFillViewport(true);
+        LinearLayout all = Ui.vertical(this);
+        scroll.addView(all);
+        first = Ui.vertical(this);
+        all.addView(first, new LinearLayout.LayoutParams(-1, -2));
 
+        // top bar
+        LinearLayout bar = Ui.horizontal(this);
+        bar.setPadding(Ui.dp(this, 4), 0, Ui.dp(this, 4), 0);
+        float box = small ? 42 : 48;
+        bar.addView(Ui.iconButton(this, R.drawable.ic_keyboard_arrow_down, "Close player", box, 28, Ui.TEXT, v -> finish()));
+        from = Ui.lines(Ui.text(this, "", 13, Ui.TEXT, Ui.MEDIUM), 1);
+        from.setGravity(Gravity.CENTER);
+        bar.addView(from, Ui.weight(1));
+        bar.addView(Ui.iconButton(this, R.drawable.ic_more_vert, "More options", box, 24, Ui.TEXT, v -> menu()));
+        first.addView(bar, Ui.matchWrap());
+
+        Square sq = new Square(this);
         art = new ImageView(this);
         art.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        Ui.roundCorners(this, art, 24);
-        if (!Ui.compact(this)) art.setElevation(Ui.dp(this, 10));
-        int size = Ui.dp(this, Ui.compact(this) ? 170 : 260);
-        android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
-        size = Math.min(size, Math.min(dm.widthPixels * 6 / 10, dm.heightPixels * 32 / 100)); // fit 480x640 at any density
-        root.addView(art, new LinearLayout.LayoutParams(size, size));
+        Ui.roundCorners(this, art, small ? 8 : 12);
+        sq.addView(art, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
+        first.addView(sq, Ui.margins(this, Ui.fill(), small ? 14 : 24, small ? 4 : 16, small ? 14 : 24, small ? 8 : 20));
 
-        title = Ui.text(this, "", 22, Ui.TEXT, true);
-        title.setGravity(Gravity.CENTER);
-        title.setPadding(0, Ui.dp(this, 16), 0, Ui.dp(this, 4));
-        root.addView(title, Ui.matchWrap());
-        showName = Ui.text(this, "", 15, Ui.ACCENT, true);
-        showName.setGravity(Gravity.CENTER);
-        root.addView(showName, Ui.matchWrap());
+        int side = small ? 14 : 24;
+        LinearLayout names = Ui.horizontal(this);
+        LinearLayout t = Ui.vertical(this);
+        title = Ui.lines(Ui.text(this, "", small ? 17 : 21, Ui.TEXT, Ui.BOLD), small ? 1 : 2);
+        if (small) { title.setEllipsize(android.text.TextUtils.TruncateAt.MARQUEE); title.setMarqueeRepeatLimit(3); title.setSelected(true); }
+        t.addView(title);
+        showName = Ui.lines(Ui.text(this, "", small ? 13 : 15, 0xFFD5D9E2, Ui.REGULAR), 1);
+        Ui.tap(showName, 6, v -> openShow());
+        showName.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 4));
+        t.addView(showName, Ui.wrap());
+        names.addView(t, Ui.weight(1));
+        heart = Ui.iconButton(this, R.drawable.ic_favorite, "Save episode", box, 25, Ui.TEXT, v -> toggleSaved());
+        names.addView(heart, Ui.margins(this, (LinearLayout.LayoutParams) heart.getLayoutParams(), 6, 0, 0, 0));
+        first.addView(names, Ui.margins(this, Ui.matchWrap(), side, 0, side - 10, 0));
 
-        err = Ui.text(this, "", 14, 0xFFB00020, false);
-        err.setGravity(Gravity.CENTER);
-        err.setVisibility(View.GONE);
-        root.addView(err, Ui.matchWrap());
+        chapter = Ui.lines(Ui.text(this, "", 13, Ui.TEXT, Ui.MEDIUM), 1);
+        chapter.setPadding(Ui.dp(this, 10), Ui.dp(this, 5), Ui.dp(this, 10), Ui.dp(this, 5));
+        chapter.setBackground(Ui.round(this, 0x26FFFFFF, 14));
+        chapter.setVisibility(View.GONE);
+        Ui.tap(chapter, 14, v -> chapters());
+        first.addView(chapter, Ui.margins(this, Ui.wrap(), side, 4, side, 0));
 
-        seek = new SeekBar(this);
-        seek.setProgressTintList(android.content.res.ColorStateList.valueOf(Ui.ACCENT));
-        seek.setThumbTintList(android.content.res.ColorStateList.valueOf(Ui.TEXT));
-        seek.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(Ui.CARD_HI));
-        LinearLayout.LayoutParams sl = Ui.matchWrap();
-        sl.topMargin = Ui.dp(this, 16);
-        root.addView(seek, sl);
-        // big "board" of elapsed / remaining, in cards
+        seek = new Line(this);
+        seek.setKeyProgressIncrement(15000);
+        seek.setContentDescription("Position in episode");
+        first.addView(seek, Ui.margins(this, Ui.matchWrap(), side - 8, small ? 0 : 8, side - 8, 0));
         LinearLayout times = Ui.horizontal(this);
-        LinearLayout c1 = Ui.card(this, true), c2 = Ui.card(this, true);
-        c1.addView(Ui.label(this, "Elapsed"));
-        c2.addView(Ui.label(this, "Remaining"));
-        elapsed = Ui.text(this, "0:00", 26, Ui.TEXT, true);
-        remaining = Ui.text(this, "--:--", 26, Ui.ACCENT, true);
-        elapsed.setTypeface(android.graphics.Typeface.create("monospace", android.graphics.Typeface.BOLD));
-        remaining.setTypeface(android.graphics.Typeface.create("monospace", android.graphics.Typeface.BOLD));
-        c1.addView(elapsed);
-        c2.addView(remaining);
-        LinearLayout.LayoutParams w1 = Ui.weight(1), w2 = Ui.weight(1);
-        w1.rightMargin = Ui.dp(this, 6);
-        w2.leftMargin = Ui.dp(this, 6);
-        times.addView(c1, w1);
-        times.addView(c2, w2);
-        LinearLayout.LayoutParams tlp = Ui.matchWrap();
-        tlp.topMargin = Ui.dp(this, 8);
-        root.addView(times, tlp);
+        elapsed = Ui.text(this, "0:00", 12, 0xFFE4E7ED, Ui.MEDIUM);
+        remaining = Ui.text(this, "", 12, 0xFFE4E7ED, Ui.MEDIUM);
+        elapsed.setFontFeatureSettings("tnum");
+        remaining.setFontFeatureSettings("tnum");
+        times.addView(elapsed, Ui.weight(1));
+        times.addView(remaining);
+        first.addView(times, Ui.margins(this, Ui.matchWrap(), side, 0, side, 0));
 
+        // speed, back, play, ahead, sleep
         LinearLayout controls = Ui.horizontal(this);
         controls.setGravity(Gravity.CENTER);
-        Library lib = new Library(this);
-        Button back = Ui.button(this, "↺ " + lib.skipBackSec());
-        playPause = Ui.primary(this, "Play");
-        playPause.setMinWidth(Ui.dp(this, 120));
-        playPause.setMinHeight(Ui.dp(this, 56));
-        playPause.setTextSize(18);
-        playPause.setBackground(Ui.round(this, Ui.ACCENT, 28));
-        Button fwd = Ui.button(this, lib.skipFwdSec() + " ↻");
-        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        cp.leftMargin = cp.rightMargin = Ui.dp(this, 8);
-        controls.addView(back, cp);
-        controls.addView(playPause, cp);
-        controls.addView(fwd, cp);
-        LinearLayout.LayoutParams clp = Ui.matchWrap();
-        clp.topMargin = Ui.dp(this, 12);
-        root.addView(controls, clp);
+        speed = Ui.text(this, "1\u00d7", 16, Ui.TEXT, Ui.BOLD);
+        speed.setGravity(Gravity.CENTER);
+        Ui.asButton(Ui.tap(speed, 24, v -> speed()));
+        controls.addView(speed, new LinearLayout.LayoutParams(0, Ui.dp(this, 48), 1));
+        addWeighted(controls, skipButton(false));
+        play = Ui.iconButton(this, R.drawable.ic_play_arrow_fill, "Play", small ? 58 : 72, small ? 36 : 44, Ui.ON_ACCENT, v -> mini().toggle());
+        play.setBackground(Ui.round(this, Ui.ACCENT, 36));
+        play.setForeground(Ui.focusOn(this, 36));
+        controls.addView(play);
+        addWeighted(controls, skipButton(true));
+        sleepBox = Ui.vertical(this);
+        sleepBox.setGravity(Gravity.CENTER);
+        sleep = Ui.icon(this, R.drawable.ic_bedtime, 24, Ui.TEXT);
+        sleepBox.addView(sleep);
+        sleepLeft = Ui.text(this, "", 11, Ui.ACCENT, Ui.BOLD);
+        sleepLeft.setVisibility(View.GONE);
+        sleepBox.addView(sleepLeft);
+        Ui.asButton(Ui.tap(sleepBox, 24, v -> sleep()));
+        sleepBox.setContentDescription("Sleep timer");
+        controls.addView(sleepBox, new LinearLayout.LayoutParams(0, Ui.dp(this, 48), 1));
+        first.addView(controls, Ui.margins(this, Ui.matchWrap(), small ? 6 : 12, small ? 2 : 14, small ? 6 : 12, small ? 6 : 18));
 
-        LinearLayout row2 = Ui.horizontal(this);
-        row2.setGravity(Gravity.CENTER);
-        speed = Ui.button(this, "1.0×");
-        Button stop = Ui.button(this, "Stop");
-        sleepBtn = Ui.button(this, "Sleep");
-        boostBtn = Ui.button(this, "Boost");
-        Button upNext = Ui.button(this, "Up Next");
-        LinearLayout.LayoutParams cp2 = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        cp2.leftMargin = cp2.rightMargin = Ui.dp(this, 4);
-        cp2.topMargin = Ui.dp(this, 8);
-        row2.addView(speed, cp2);
-        row2.addView(sleepBtn, cp2);
-        row2.addView(boostBtn, cp2);
-        root.addView(row2, Ui.matchWrap());
-        LinearLayout row3 = Ui.horizontal(this);
-        row3.setGravity(Gravity.CENTER);
-        trimBtn = Ui.button(this, "Trim");
-        chapBtn = Ui.button(this, "Chapters");
-        chapBtn.setVisibility(View.GONE);
-        row3.addView(trimBtn, cp2);
-        row3.addView(chapBtn, cp2);
-        row3.addView(upNext, cp2);
-        row3.addView(stop, cp2);
-        trimBtn.setOnClickListener(v -> toggleTrim());
-        chapBtn.setOnClickListener(v -> pickChapter());
-        root.addView(row3, Ui.matchWrap());
-        sleepBtn.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { pickSleep(); }
-        });
-        boostBtn.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { PlayerService s = PlayerService.get(); if (s != null) s.setBoost(!s.boost()); }
-        });
-        upNext.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { startActivity(new android.content.Intent(PlayerActivity.this, QueueActivity.class)); }
-        });
+        // Up Next, chapters, notes
+        below = Ui.vertical(this);
+        below.setPadding(0, 0, 0, Ui.dp(this, 24));
+        all.addView(below, Ui.matchWrap());
 
-        notes = Ui.text(this, "", 14, Ui.SUBTLE, false);
-        notes.setLinkTextColor(Ui.ACCENT);
-        notes.setPadding(0, Ui.dp(this, 20), 0, 0);
-        notes.setMovementMethod(LinkMovementMethod.getInstance());
-        root.addView(notes, Ui.matchWrap());
-
-        setContentView(scroll);
-        if (Ui.compact(this)) { title.setMaxLines(2); title.setEllipsize(android.text.TextUtils.TruncateAt.END); }
-        TextView keys = Ui.text(this, "5 play/pause \u00b7 4/6 skip \u00b7 1/3 \u00b12 min\n2 speed \u00b7 7 sleep \u00b7 8 boost \u00b7 9 Up Next\n* trim silence \u00b7 # chapters", 12, Ui.SUBTLE, false);
-        keys.setGravity(Gravity.CENTER);
-        keys.setPadding(0, Ui.dp(this, 10), 0, 0);
-        if (Ui.keypad(this)) ((LinearLayout) scroll.getChildAt(0)).addView(keys, ((LinearLayout) scroll.getChildAt(0)).indexOfChild(notes));
-        playPause.requestFocus();
-
-        back.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { PlayerService s = PlayerService.get(); if (s != null) s.skipBack(); }
-        });
-        fwd.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { PlayerService s = PlayerService.get(); if (s != null) s.skipForward(); }
-        });
-        playPause.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { PlayerService s = PlayerService.get(); if (s != null) s.toggle(); }
-        });
-        speed.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { pickSpeed(); }
-        });
-        stop.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                PlayerService s = PlayerService.get();
-                if (s != null) s.stopPlayback();
-                finish();
-            }
+        frame(scroll, false, false);
+        final int peek = Ui.dp(this, small ? 34 : 74);
+        scroll.addOnLayoutChangeListener((v, l, tt, r, bb, ol, ot, or, ob) -> {
+            int want = bb - tt - scroll.getPaddingTop() - peek;
+            ViewGroup.LayoutParams lp = first.getLayoutParams();
+            if (want > 0 && lp.height != want) { lp.height = want; first.post(() -> first.setLayoutParams(lp)); }
         });
         seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override public void onProgressChanged(SeekBar sb, int p, boolean fromUser) {
-                if (fromUser) elapsed.setText(Ui.time(p));
+            @Override public void onProgressChanged(SeekBar sb, int p, boolean user) {
+                if (!user) return;
+                elapsed.setText(Ui.time(p));
+                remaining.setText("-" + Ui.time(sb.getMax() - p));
+                if (!dragging) { PlayerService s = PlayerService.get(); if (s != null) s.seekTo(p); }   // keypad left/right
             }
             @Override public void onStartTrackingTouch(SeekBar sb) { dragging = true; }
             @Override public void onStopTrackingTouch(SeekBar sb) {
@@ -186,10 +211,115 @@ public class PlayerActivity extends Activity implements PlayerService.Listener {
                 if (s != null) s.seekTo(sb.getProgress());
             }
         });
+        play.requestFocus();
+        onStateChanged();
     }
 
-    private String shownEpisode;
-    private Button sleepBtn, boostBtn, trimBtn, chapBtn;
+    private MiniPlayer hidden;
+
+    /** Used for its "resume the last episode" logic; never shown here. */
+    private MiniPlayer mini() { if (hidden == null) hidden = new MiniPlayer(this); return hidden; }
+
+    @Override protected void topInset(int px) { top = px; scroll.setPadding(0, px, 0, 0); }
+
+    private void addWeighted(LinearLayout row, View v) {
+        FrameLayout f = new FrameLayout(this);
+        f.addView(v, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
+        row.addView(f, Ui.weight(1));
+    }
+
+    /** Circular arrow with the number of seconds inside. */
+    private View skipButton(final boolean ahead) {
+        int sec = ahead ? lib.skipFwdSec() : lib.skipBackSec();
+        FrameLayout f = new FrameLayout(this);
+        ImageView i = Ui.icon(this, R.drawable.ic_replay, small ? 34 : 40, Ui.TEXT);
+        if (ahead) i.setScaleX(-1f);
+        int box = Ui.dp(this, small ? 46 : 54);
+        f.addView(i, new FrameLayout.LayoutParams(Ui.dp(this, small ? 34 : 40), Ui.dp(this, small ? 34 : 40), Gravity.CENTER));
+        TextView n = Ui.text(this, String.valueOf(sec), sec > 99 ? 8 : 11, Ui.TEXT, Ui.BOLD);
+        n.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, Ui.dp(this, small ? 9.5f : 11));
+        FrameLayout.LayoutParams nl = new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER);
+        nl.topMargin = Ui.dp(this, small ? 2.5f : 3);
+        f.addView(n, nl);
+        f.setMinimumWidth(box);
+        f.setMinimumHeight(box);
+        f.setContentDescription((ahead ? "Skip ahead " : "Skip back ") + sec + " seconds");
+        n.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        Ui.asButton(Ui.tap(f, 27, v -> { PlayerService s = PlayerService.get(); if (s != null) { if (ahead) s.skipForward(); else s.skipBack(); } }));
+        return f;
+    }
+
+    private Episode episode() {
+        PlayerService s = PlayerService.get();
+        if (s != null && s.episode() != null) return s.episode();
+        if (PlayerService.pendingEpisode != null) return PlayerService.pendingEpisode;
+        return MiniPlayer.last(this);
+    }
+
+    private void openShow() {
+        Episode e = episode();
+        Show s = e == null ? null : store.find(e.feedUrl);
+        if (s != null) Rows.open(this, s);
+    }
+
+    private void toggleSaved() {
+        Episode e = episode();
+        if (e == null) return;
+        boolean on = !lib.isSaved(e.audioUrl);
+        lib.setSaved(e, on);
+        Ui.toast(this, on ? "Saved to your library" : "Removed from Saved");
+        onStateChanged();
+    }
+
+    private void speed() {
+        final PlayerService s = PlayerService.get();
+        if (s == null || s.show() == null) return;
+        Pickers.speed(this, "Speed for " + s.show().name(), s.speed(), false, v -> { s.setSpeed(v); lib.setShowSpeed(s.show().feedUrl, v); });
+    }
+
+    private void sleep() {
+        final PlayerService s = PlayerService.get();
+        if (s == null) return;
+        Pickers.sleep(this, s.sleepLabel(), m -> { s.setSleep(m); Ui.toast(this, m == 0 ? "Sleep timer off" : m < 0 ? "Stopping after this episode" : "Stopping in " + m + " minutes"); });
+    }
+
+    private void chapters() {
+        PlayerService s = PlayerService.get();
+        if (s == null) return;
+        List<PlayerService.Chapter> ch = s.chapters();
+        if (ch.isEmpty()) { Ui.toast(this, "This episode has no chapters"); return; }
+        Sheet sh = new Sheet(this).title("Chapters");
+        int now = s.currentChapter();
+        for (int i = 0; i < ch.size(); i++) {
+            final PlayerService.Chapter c = ch.get(i);
+            sh.row(0, c.title, Ui.time(c.startMs) + "  ", i == now, () -> { PlayerService p = PlayerService.get(); if (p != null) p.seekTo((int) c.startMs); });
+        }
+        sh.show();
+    }
+
+    @Override protected void menu() {
+        final PlayerService s = PlayerService.get();
+        final Episode e = episode();
+        if (e == null) return;
+        Sheet m = new Sheet(this).header(e.art(), e.title, e.showTitle);
+        m.row(R.drawable.ic_queue_music, "Up Next", lib.queue().size() + "  ", false, () -> startActivity(new Intent(this, QueueActivity.class)));
+        if (s != null && !s.chapters().isEmpty()) m.row(R.drawable.ic_format_list_bulleted, "Chapters", this::chapters);
+        if (s != null) {
+            m.row(R.drawable.ic_volume_up, "Volume boost", lib.boost() ? "On" : "Off", false, () -> { s.setBoost(!s.boost()); Ui.toast(this, s.boost() ? "Volume boost on" : "Volume boost off"); });
+            m.row(R.drawable.ic_graphic_eq, "Trim silence", lib.trimSilence() ? "On" : "Off", false, this::toggleTrim);
+        }
+        int dl = Downloads.state(this, e.audioUrl);
+        m.row(dl == Downloads.DONE ? R.drawable.ic_delete : R.drawable.ic_download, dl == Downloads.DONE ? "Delete download" : dl == Downloads.NONE || dl == Downloads.FAILED ? "Download" : "Cancel download", () -> Menus.toggleDownload(this, e));
+        m.row(R.drawable.ic_podcasts, "Go to show", this::openShow);
+        m.row(R.drawable.ic_share, "Share", () -> Menus.share(this, e.title + " \u2013 " + e.showTitle, e.audioUrl));
+        if (Ui.keypad(this)) m.row(R.drawable.ic_keyboard, "Keypad shortcuts", this::keys);
+        if (s != null) m.row(R.drawable.ic_stop_fill, "Stop and close", () -> { s.stopPlayback(); finish(); });
+        m.show();
+    }
+
+    private void keys() {
+        new Sheet(this).title("Keypad shortcuts").message("5  Play or pause\n4 / 6  Skip back / ahead\n1 / 3  Back / ahead 2 minutes\n2  Speed\n0  Next common speed\n7  Sleep timer\n8  Volume boost\n9  Up Next\n\u2217  Trim silence\n#  Chapters\nMenu  More options").show();
+    }
 
     private void toggleTrim() {
         PlayerService s = PlayerService.get();
@@ -198,129 +328,173 @@ public class PlayerActivity extends Activity implements PlayerService.Listener {
         Ui.toast(this, s.trimSilence() ? "Trim silence on" : "Trim silence off");
     }
 
-    private void pickChapter() {
-        PlayerService s = PlayerService.get();
-        if (s == null) return;
-        final java.util.List<PlayerService.Chapter> ch = s.chapters();
-        if (ch.isEmpty()) { Ui.toast(this, "No chapters in this episode"); return; }
-        String[] items = new String[ch.size()];
-        for (int i = 0; i < items.length; i++) items[i] = Ui.time(ch.get(i).startMs) + "  " + ch.get(i).title;
-        new android.app.AlertDialog.Builder(this).setTitle("Chapters")
-                .setSingleChoiceItems(items, s.currentChapter(), (d, w) -> {
-                    d.dismiss();
-                    PlayerService p = PlayerService.get();
-                    if (p != null) p.seekTo((int) ch.get(w).startMs);
-                }).setNegativeButton("Cancel", null).show();
-    }
-
-    private void pickSpeed() {
-        final PlayerService s = PlayerService.get();
-        if (s == null) return;
-        Pickers.speed(this, "Playback speed", s.speed(), null, new Pickers.FloatPick() {
-            @Override public void pick(float v) {
-                s.setSpeed(v);
-                // remember for this show
-                if (s.show() != null) new Library(PlayerActivity.this).setShowSpeed(s.show().feedUrl, v);
-            }
-        });
-    }
-
-    private void pickSleep() {
-        final PlayerService s = PlayerService.get();
-        if (s == null) return;
-        Pickers.sleep(this, new Pickers.IntPick() {
-            @Override public void pick(int m) { s.setSleep(m); }
-        });
-    }
-
     @Override public void onStateChanged() {
+        if (title == null) return;
         PlayerService s = PlayerService.get();
-        if (s == null || s.episode() == null) {
-            // the service may still be starting up right after tapping an episode
-            if (PlayerService.pendingEpisode != null) {
-                title.setText(PlayerService.pendingEpisode.title);
-                playPause.setText("…");
-                return;
-            }
+        Episode e = episode();
+        if (e == null) {
             title.setText("Nothing playing");
-            showName.setText("");
-            playPause.setText("Play");
+            showName.setText("Pick an episode to start");
+            play.setEnabled(false);
+            play.setAlpha(0.4f);
             return;
         }
-        Episode e = s.episode();
+        play.setEnabled(true);
+        play.setAlpha(1f);
         if (!e.audioUrl.equals(shownEpisode)) {
             shownEpisode = e.audioUrl;
             title.setText(e.title);
-            showName.setText(s.show().title);
-            notes.setText(FeedParser.plain(e.description));
-            ImageLoader.load(this, !e.imageUrl.isEmpty() ? e.imageUrl : s.show().imageUrl, art, Ui.dp(this, 220));
+            showName.setText(e.showTitle);
+            ImageLoader.load(this, e.art(), e.showTitle, art, 720, (c, b) -> {
+                color = c;
+                scroll.setBackground(Tint.wash(c, 0.95f));
+            });
+            scroll.scrollTo(0, 0);
         }
-        playPause.setText(s.isPreparing() ? "Loading…" : s.isPlaying() ? "Pause" : "Play");
-        speed.setText(Pickers.speed(s.speed()));
-        String sl = s.sleepLabel();
-        sleepBtn.setText(sl.isEmpty() ? "Sleep" : "☾ " + sl);
-        sleepBtn.setTextColor(sl.isEmpty() ? Ui.TEXT : Ui.ACCENT);
-        boostBtn.setText(s.boost() ? "Boost ✓" : "Boost");
-        boostBtn.setTextColor(s.boost() ? Ui.ACCENT : Ui.TEXT);
-        trimBtn.setText(s.trimSilence() ? "Trim ✓" : "Trim");
-        trimBtn.setTextColor(s.trimSilence() ? Ui.ACCENT : Ui.TEXT);
-        chapBtn.setVisibility(s.chapters().isEmpty() ? View.GONE : View.VISIBLE);
-        if (s.error() != null) { err.setText(s.error()); err.setVisibility(View.VISIBLE); }
-        else err.setVisibility(View.GONE);
-        updateProgress();
+        from.setText(Downloads.state(this, e.audioUrl) == Downloads.DONE ? "Playing from downloads" : "Now playing");
+        boolean playing = s != null && s.isPlaying(), loading = s != null && s.isPreparing();
+        Ui.setIcon(play, playing || loading ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, Ui.ON_ACCENT, playing ? "Pause" : "Play");
+        play.setImageAlpha(loading ? 110 : 255);
+        if (s != null && s.error() != null) from.setText("Couldn't play. Check your connection and try again");
+        from.setTextColor(s != null && s.error() != null ? Ui.RED : Ui.TEXT);
+        speed.setText(Pickers.speed(s != null && s.episode() != null ? s.speed() : lib.speedFor(e.feedUrl)));
+        speed.setContentDescription("Speed " + speed.getText());
+        speed.setTextColor("1\u00d7".contentEquals(speed.getText()) ? Ui.TEXT : Ui.ACCENT);
+        boolean saved = lib.isSaved(e.audioUrl);
+        Ui.setIcon(heart, saved ? R.drawable.ic_favorite_fill : R.drawable.ic_favorite, saved ? Ui.ACCENT : Ui.TEXT, saved ? "Remove from Saved" : "Save episode");
+        seek.marks = s == null ? new ArrayList<>() : s.chapters();
+        fillBelow(e, s);
+        progress();
     }
 
-    private void updateProgress() {
+    private void fillBelow(final Episode e, PlayerService s) {
+        List<Episode> q = lib.queue();
+        int ch = s == null ? 0 : s.chapters().size();
+        String now = e.audioUrl + "/" + Library.version + "/" + ch;
+        if (now.equals(shownBelow)) return;
+        shownBelow = now;
+        below.removeAllViews();
+        List<Episode> next = new ArrayList<>();
+        for (Episode x : q) if (store.isAllowed(x.feedUrl) && next.size() < 3) next.add(x);
+        below.addView(Shelf.header(this, "Up Next", null, v -> startActivity(new Intent(this, QueueActivity.class))));
+        if (next.isEmpty()) {
+            TextView t = Ui.text(this, "Nothing queued. Add episodes and they'll play one after another.", 14, Ui.SUBTLE, Ui.REGULAR);
+            t.setPadding(Ui.edge(this), 0, Ui.edge(this), 0);
+            t.setLineSpacing(0, 1.2f);
+            below.addView(t);
+        } else for (final Episode x : next) {
+            View r = Rows.episode(this, null, x, true, null, this::onStateChanged);
+            r.setOnClickListener(v -> { lib.dequeue(x.audioUrl); Rows.play(this, x); });
+            below.addView(r);
+        }
+        if (ch > 0) {
+            below.addView(Shelf.header(this, "Chapters", null, v -> chapters()), Shelf.gapAbove(this));
+            for (int i = 0; i < Math.min(5, ch); i++) {
+                final PlayerService.Chapter c = s.chapters().get(i);
+                LinearLayout r = Ui.horizontal(this);
+                r.setMinimumHeight(Ui.dp(this, 44));
+                r.setPadding(Ui.edge(this), Ui.dp(this, 6), Ui.edge(this), Ui.dp(this, 6));
+                r.addView(Ui.lines(Ui.text(this, c.title, 15, Ui.TEXT, Ui.MEDIUM), 2), Ui.weight(1));
+                r.addView(Ui.text(this, Ui.time(c.startMs), 13, Ui.SUBTLE, Ui.REGULAR), Ui.margins(this, Ui.wrap(), 12, 0, 0, 0));
+                below.addView(Ui.tap(r, 8, v -> { PlayerService p = PlayerService.get(); if (p != null) p.seekTo((int) c.startMs); }));
+            }
+        }
+        String notes = FeedParser.plain(e.description);
+        if (!notes.isEmpty()) {
+            below.addView(Shelf.header(this, "About this episode", null, null), Shelf.gapAbove(this));
+            String m = Rows.meta(this, store, e, true);
+            TextView d = Ui.text(this, m, 13, Ui.SUBTLE, Ui.REGULAR);
+            d.setPadding(Ui.edge(this), 0, Ui.edge(this), Ui.dp(this, 8));
+            below.addView(d);
+            TextView n = Ui.text(this, "", 15, 0xFFD5D9E2, Ui.REGULAR);
+            n.setAutoLinkMask(0);
+            n.setText(notes);
+            n.setLineSpacing(0, 1.3f);
+            n.setPadding(Ui.edge(this), 0, Ui.edge(this), 0);
+            n.setFocusable(true);
+            n.setForeground(Ui.focus(this, 8));
+            below.addView(n);
+        }
+    }
+
+    private void progress() {
         PlayerService s = PlayerService.get();
-        if (s == null || dragging) return;
-        String sl = s.sleepLabel();
-        if (sleepBtn != null && !sl.isEmpty()) sleepBtn.setText("☾ " + sl);
-        int d = s.duration(), p = s.position();
-        seek.setMax(Math.max(d, 1));
-        seek.setProgress(p);
-        elapsed.setText(Ui.time(p));
-        remaining.setText(d > 0 ? Ui.time(d - p) : "--:--");
+        Episode e = episode();
+        if (e == null) return;
+        long d = s != null && s.duration() > 0 ? s.duration() : e.durationMs();
+        long p = s != null && s.duration() > 0 ? s.position() : store.position(e.audioUrl);
+        if (!dragging && d > 0) {
+            seek.setMax((int) d);
+            seek.setProgress((int) p);
+            elapsed.setText(Ui.time(p));
+            remaining.setText("-" + Ui.time(d - p));
+        } else if (!dragging) {
+            elapsed.setText(s != null && s.isPreparing() ? "Loading\u2026" : "0:00");
+            remaining.setText("");
+        }
+        int c = s == null ? -1 : s.currentChapter();
+        chapter.setVisibility(c >= 0 && !small ? View.VISIBLE : View.GONE);
+        if (c >= 0) chapter.setText(s.chapters().get(c).title);
+        String sl = s == null ? "" : s.sleepLabel();
+        sleep.setImageTintList(ColorStateList.valueOf(sl.isEmpty() ? Ui.TEXT : Ui.ACCENT));
+        sleepLeft.setVisibility(sl.isEmpty() ? View.GONE : View.VISIBLE);
+        sleepLeft.setText(sl.startsWith("End") ? "End" : sl);
     }
 
     @Override protected void onResume() {
         super.onResume();
-        PlayerService.addListener(this);
         onStateChanged();
+        handler.removeCallbacks(ticker);
         handler.post(ticker);
         // re-check shortly in case the service was just being created
-        handler.postDelayed(new Runnable() { @Override public void run() { onStateChanged(); } }, 300);
+        handler.postDelayed(this::onStateChanged, 300);
     }
 
     @Override protected void onPause() {
-        PlayerService.removeListener(this);
-        handler.removeCallbacks(ticker);
+        handler.removeCallbacksAndMessages(null);
         super.onPause();
     }
 
-    @Override public boolean onNavigateUp() { finish(); return true; }
+    // swipe down on the first screen closes the player
+    private float downY, downX;
+    private boolean fromTop;
 
-    /** Keypad shortcuts: 5 / OK play-pause, 4 back 15s, 6 ahead 30s, 1 / 3 back / ahead 2 min, 0 speed. */
-    @Override public boolean onKeyDown(int code, android.view.KeyEvent e) {
+    @Override public boolean dispatchTouchEvent(MotionEvent e) {
+        if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
+            downY = e.getY();
+            downX = e.getX();
+            int[] at = new int[2];
+            seek.getLocationOnScreen(at);
+            fromTop = scroll.getScrollY() == 0 && e.getRawY() < at[1];
+        } else if (e.getActionMasked() == MotionEvent.ACTION_UP && fromTop) {
+            float dy = e.getY() - downY;
+            if (dy > Ui.dp(this, 110) && dy > 2 * Math.abs(e.getX() - downX)) { finish(); return true; }
+        }
+        return super.dispatchTouchEvent(e);
+    }
+
+    /** Keypad: 5 play/pause, 4/6 skip, 1/3 two minutes, 2 speed, 7 sleep, 8 boost, 9 Up Next, 0 next speed, * trim, # chapters. */
+    @Override public boolean onKeyDown(int code, KeyEvent e) {
         PlayerService s = PlayerService.get();
+        if (code == KeyEvent.KEYCODE_5 || code == KeyEvent.KEYCODE_SPACE) { mini().toggle(); return true; }
+        if (code == KeyEvent.KEYCODE_9) { startActivity(new Intent(this, QueueActivity.class)); return true; }
+        if (code == KeyEvent.KEYCODE_MENU) { menu(); return true; }
         if (s != null) {
             switch (code) {
-                case android.view.KeyEvent.KEYCODE_5:
-                case android.view.KeyEvent.KEYCODE_SPACE:
-                    s.toggle(); return true;
-                case android.view.KeyEvent.KEYCODE_4: s.skipBack(); return true;
-                case android.view.KeyEvent.KEYCODE_6: s.skipForward(); return true;
-                case android.view.KeyEvent.KEYCODE_2: pickSpeed(); return true;
-                case android.view.KeyEvent.KEYCODE_7: pickSleep(); return true;
-                case android.view.KeyEvent.KEYCODE_8: s.setBoost(!s.boost()); Ui.toast(this, s.boost() ? "Volume boost on" : "Volume boost off"); return true;
-                case android.view.KeyEvent.KEYCODE_9: startActivity(new android.content.Intent(this, QueueActivity.class)); return true;
-                case android.view.KeyEvent.KEYCODE_1: s.seekBy(-120000); return true;
-                case android.view.KeyEvent.KEYCODE_3: s.seekBy(120000); return true;
-                case android.view.KeyEvent.KEYCODE_0: s.cycleSpeed(); onStateChanged(); return true;
-                case android.view.KeyEvent.KEYCODE_STAR: toggleTrim(); return true;
-                case android.view.KeyEvent.KEYCODE_POUND: pickChapter(); return true;
+                case KeyEvent.KEYCODE_4: s.skipBack(); return true;
+                case KeyEvent.KEYCODE_6: s.skipForward(); return true;
+                case KeyEvent.KEYCODE_2: speed(); return true;
+                case KeyEvent.KEYCODE_7: sleep(); return true;
+                case KeyEvent.KEYCODE_8: s.setBoost(!s.boost()); Ui.toast(this, s.boost() ? "Volume boost on" : "Volume boost off"); return true;
+                case KeyEvent.KEYCODE_1: s.seekBy(-120000); return true;
+                case KeyEvent.KEYCODE_3: s.seekBy(120000); return true;
+                case KeyEvent.KEYCODE_0: s.cycleSpeed(); onStateChanged(); return true;
+                case KeyEvent.KEYCODE_STAR: toggleTrim(); return true;
+                case KeyEvent.KEYCODE_POUND: chapters(); return true;
                 default: break;
             }
         }
+        if (code >= KeyEvent.KEYCODE_0 && code <= KeyEvent.KEYCODE_POUND) return true;
         return super.onKeyDown(code, e);
     }
 }

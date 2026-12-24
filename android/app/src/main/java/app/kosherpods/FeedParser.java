@@ -46,6 +46,12 @@ final class FeedParser {
         }
     }
 
+    /** The last saved copy, or null. */
+    static Feed cached(Context c, String feedUrl) throws Exception {
+        byte[] old = Net.readFile(Net.cacheFile(c, "feeds", Store.normalize(feedUrl)));
+        return old == null ? null : parse(old);
+    }
+
     static Feed parse(byte[] data) throws Exception {
         XmlPullParser p = Xml.newPullParser();
         p.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, true);

@@ -8,31 +8,39 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- keeps the new-episode check scheduled after a restart -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
         android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher"
         android:theme="@style/TaShma"
+        android:supportsRtl="true"
         android:usesCleartextTraffic="true"
         android:allowBackup="false">
 
-        <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="stateHidden"
+        <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="stateHidden|adjustResize"
             android:launchMode="singleTop">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".EpisodesActivity" android:exported="false" />
+        <activity android:name=".EpisodesActivity" android:exported="false"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
         <activity android:name=".PlayerActivity" android:exported="false"
             android:launchMode="singleTop" />
         <activity android:name=".AddShowActivity" android:exported="false"
             android:windowSoftInputMode="stateHidden|adjustResize" />
         <activity android:name=".SettingsActivity" android:exported="false" />
         <activity android:name=".QueueActivity" android:exported="false" />
-        <activity android:name=".DownloadsActivity" android:exported="false" />
-        <activity android:name=".PlaybackSettingsActivity" android:exported="false" />
+        <activity android:name=".ShowListActivity" android:exported="false" />
+        <activity android:name=".EpisodeListActivity" android:exported="false" />
+        <activity android:name=".PinActivity" android:exported="false"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
 
         <service android:name=".PlayerService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
+        <service android:name=".Feeds" android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
     </application>
 </manifest>

@@ -11,7 +11,6 @@ import java.io.File;
 import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -37,6 +36,14 @@ public class Store {
     static final String REMOTE_FILE = "allowlist.json";
 
     private static List<Show> remoteCache;
+    // Rebuilt only when something changes: the list has well over a thousand shows.
+    private static List<Show> showsCache;
+    private static Map<String, Show> byKeyCache;
+    private static Set<String> mineCache;
+    /** Goes up whenever lists or follows change, so screens know to redraw. */
+    static int version;
+
+    private static void changed() { showsCache = null; byKeyCache = null; mineCache = null; version++; }
 
     private final Context app;
     private final SharedPreferences prefs;
@@ -78,10 +85,7 @@ public class Store {
             if (t.startsWith("{")) a = new JSONObject(t).optJSONArray("shows");
             else a = new JSONArray(t);
             if (a != null) for (int i = 0; i < a.length(); i++) {
-                JSONObject o = a.getJSONObject(i);
-                Show s = new Show(o.optString("url", o.optString("feedUrl")), o.optString("title"),
-                        o.optString("author"), o.optString("image"));
-                s.prevetted = o.optBoolean("prevetted", o.optString("source").startsWith("24six"));
+                Show s = Show.fromJson(a.getJSONObject(i));
                 if (!s.feedUrl.isEmpty()) out.add(s);
             }
         } catch (JSONException ignored) {
@@ -101,6 +105,7 @@ public class Store {
     synchronized void setRemote(byte[] json, String updated) {
         Net.writeFile(new File(app.getFilesDir(), REMOTE_FILE), json);
         remoteCache = null;
+        changed();
         prefs.edit().putLong(KEY_LAST_SYNC, System.currentTimeMillis()).putString(KEY_LIST_UPDATED, updated).apply();
     }
 
@@ -123,34 +128,71 @@ public class Store {
         } catch (JSONException ignored) {
         }
         prefs.edit().putString(KEY_LOCAL, a.toString()).apply();
+        changed();
     }
 
     private Set<String> set(String k) { return new HashSet<>(prefs.getStringSet(k, new HashSet<String>())); }
 
-    private void putSet(String k, Set<String> v) { prefs.edit().putStringSet(k, v).apply(); }
+    private void putSet(String k, Set<String> v) { prefs.edit().putStringSet(k, v).apply(); changed(); }
 
-    /** Every allowed show, sorted by title. */
-    public synchronized List<Show> shows() {
-        Set<String> hidden = set(KEY_HIDDEN);
-        Map<String, Show> byKey = new HashMap<>();
-        for (Show s : remote()) if (!hidden.contains(key(s.feedUrl))) byKey.put(key(s.feedUrl), s);
-        for (Show s : local()) if (!hidden.contains(key(s.feedUrl))) byKey.put(key(s.feedUrl), s);
-        List<Show> out = new ArrayList<>(byKey.values());
-        Collections.sort(out, new Comparator<Show>() {
-            @Override public int compare(Show a, Show b) { return a.title.compareToIgnoreCase(b.title); }
-        });
-        return out;
+    private Map<String, Show> byKey() {
+        synchronized (Store.class) {
+            if (byKeyCache == null) {
+                Set<String> hidden = set(KEY_HIDDEN);
+                Map<String, Show> m = new HashMap<>();
+                for (Show s : remote()) if (!hidden.contains(s.key())) m.put(s.key(), s);
+                for (Show s : local()) if (!hidden.contains(s.key())) m.put(s.key(), s);
+                for (Show s : m.values()) if (s.imageUrl.isEmpty()) s.imageUrl = prefs.getString("img:" + s.key(), "");
+                byKeyCache = m;
+            }
+            return byKeyCache;
+        }
+    }
+
+    /** Every allowed show, sorted by title. Treat as read-only. */
+    public List<Show> shows() {
+        synchronized (Store.class) {
+            if (showsCache == null) {
+                List<Show> out = new ArrayList<>(byKey().values());
+                Collections.sort(out, (a, b) -> a.title.compareToIgnoreCase(b.title));
+                showsCache = Collections.unmodifiableList(out);
+            }
+            return showsCache;
+        }
+    }
+
+    private Set<String> mine() {
+        synchronized (Store.class) {
+            if (mineCache == null) mineCache = set(KEY_MINE);
+            return mineCache;
+        }
     }
 
     /** Shows the user follows (and that are still allowed). */
-    public synchronized List<Show> myShows() {
-        Set<String> mine = set(KEY_MINE);
+    public List<Show> myShows() {
         List<Show> out = new ArrayList<>();
-        for (Show s : shows()) if (mine.contains(key(s.feedUrl))) out.add(s);
+        for (Show s : shows()) if (mine().contains(s.key())) out.add(s);
         return out;
     }
 
-    public synchronized boolean isMine(String feedUrl) { return set(KEY_MINE).contains(key(feedUrl)); }
+    public boolean isMine(String feedUrl) { return mine().contains(key(feedUrl)); }
+
+    boolean isMine(Show s) { return mine().contains(s.key()); }
+
+    /** Allowed shows in a Browse topic, best known first. */
+    List<Show> inTopic(String topic) {
+        List<Show> out = new ArrayList<>();
+        for (Show s : shows()) if (s.topics.contains(topic)) out.add(s);
+        Collections.sort(out, (a, b) -> a.rank - b.rank);
+        return out;
+    }
+
+    List<Show> popular(int max) {
+        List<Show> out = new ArrayList<>();
+        for (Show s : shows()) if (s.rank < 9999) out.add(s);
+        Collections.sort(out, (a, b) -> a.rank - b.rank);
+        return out.size() > max ? new ArrayList<>(out.subList(0, max)) : out;
+    }
 
     public synchronized void setMine(String feedUrl, boolean mine) {
         Set<String> s = set(KEY_MINE);
@@ -158,16 +200,9 @@ public class Store {
         putSet(KEY_MINE, s);
     }
 
-    public synchronized boolean isAllowed(String feedUrl) { return find(feedUrl) != null; }
+    public boolean isAllowed(String feedUrl) { return find(feedUrl) != null; }
 
-    public synchronized Show find(String feedUrl) {
-        if (feedUrl == null) return null;
-        String k = key(feedUrl);
-        if (set(KEY_HIDDEN).contains(k)) return null;
-        for (Show s : local()) if (key(s.feedUrl).equals(k)) return s;
-        for (Show s : remote()) if (key(s.feedUrl).equals(k)) return s;
-        return null;
-    }
+    public Show find(String feedUrl) { return feedUrl == null ? null : byKey().get(key(feedUrl)); }
 
     /** Approves a show on this phone and follows it. Returns false if it was already allowed. */
     public synchronized boolean add(Show show) {
@@ -188,6 +223,12 @@ public class Store {
     public synchronized void updateMeta(String feedUrl, String title, String author, String image) {
         List<Show> list = local();
         String k = key(feedUrl);
+        Show known = find(feedUrl);
+        if (known != null && known.imageUrl.isEmpty() && image != null && !image.isEmpty()) {
+            known.imageUrl = image;                          // remember artwork the shared list doesn't have
+            prefs.edit().putString("img:" + k, image).apply();
+            version++;
+        }
         boolean changed = false;
         for (Show s : list) {
             if (key(s.feedUrl).equals(k)) {

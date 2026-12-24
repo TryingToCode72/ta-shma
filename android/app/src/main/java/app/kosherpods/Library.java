@@ -20,7 +20,25 @@ final class Library {
     }
 
     // ---- Up Next ----
+    /** Parsed lists, so rows can ask "is this queued?" without re-reading JSON. */
+    private static final java.util.Map<String, List<Episode>> CACHE = new java.util.HashMap<>();
+    /** Goes up on every change, so screens know to redraw. */
+    static int version;
+
     private List<Episode> readList(String key) {
+        synchronized (CACHE) {
+            List<Episode> hit = CACHE.get(key);
+            if (hit == null) CACHE.put(key, hit = parse(key));
+            return new ArrayList<>(hit);
+        }
+    }
+
+    private static boolean has(List<Episode> l, String audioUrl) {
+        for (Episode e : l) if (e.audioUrl.equals(audioUrl)) return true;
+        return false;
+    }
+
+    private List<Episode> parse(String key) {
         List<Episode> out = new ArrayList<>();
         try {
             JSONArray a = new JSONArray(p.getString(key, "[]"));
@@ -31,6 +49,8 @@ final class Library {
     }
 
     private void writeList(String key, List<Episode> list) {
+        synchronized (CACHE) { CACHE.put(key, new ArrayList<>(list)); }
+        version++;
         JSONArray a = new JSONArray();
         for (Episode e : list) a.put(e.toJson());
         p.edit().putString(key, a.toString()).apply();
@@ -41,8 +61,7 @@ final class Library {
     synchronized void setQueue(List<Episode> q) { writeList("queue", q); }
 
     synchronized boolean inQueue(String audioUrl) {
-        for (Episode e : queue()) if (e.audioUrl.equals(audioUrl)) return true;
-        return false;
+        return has(queue(), audioUrl);
     }
 
     /** Adds to the top (next) or the end. Moves it if already queued. */
@@ -74,6 +93,81 @@ final class Library {
         setQueue(q);
         return next;
     }
+
+    // ---- history, saved episodes, new episodes from followed shows ----
+    synchronized List<Episode> history() { return readList("history"); }
+
+    synchronized void addHistory(Episode e) {
+        List<Episode> h = history();
+        for (int i = h.size() - 1; i >= 0; i--) if (h.get(i).audioUrl.equals(e.audioUrl)) h.remove(i);
+        h.add(0, e.brief());
+        while (h.size() > 150) h.remove(h.size() - 1);
+        writeList("history", h);
+    }
+
+    synchronized void clearHistory() { writeList("history", new ArrayList<Episode>()); }
+
+    synchronized void removeHistory(String audioUrl) {
+        List<Episode> h = history();
+        for (int i = h.size() - 1; i >= 0; i--) if (h.get(i).audioUrl.equals(audioUrl)) h.remove(i);
+        writeList("history", h);
+    }
+
+    synchronized List<Episode> saved() { return readList("saved"); }
+
+    synchronized boolean isSaved(String audioUrl) { return has(saved(), audioUrl); }
+
+    synchronized void setSaved(Episode e, boolean on) {
+        List<Episode> s = saved();
+        for (int i = s.size() - 1; i >= 0; i--) if (s.get(i).audioUrl.equals(e.audioUrl)) s.remove(i);
+        if (on) s.add(0, e.brief());
+        writeList("saved", s);
+    }
+
+    /** Newest episodes of followed shows, newest first. Filled by Feeds. */
+    synchronized List<Episode> latest() { return readList("latest"); }
+
+    synchronized void setLatest(List<Episode> l) { writeList("latest", l); }
+
+    long lastFeedCheck() { return p.getLong("feedCheck", 0); }
+    void setLastFeedCheck(long t) { p.edit().putLong("feedCheck", t).apply(); }
+
+    // ---- listening time, per day ----
+    private static String day(long t) { return new java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.US).format(new java.util.Date(t)); }
+
+    void addListening(int seconds) {
+        String k = "listen:" + day(System.currentTimeMillis());
+        p.edit().putInt(k, p.getInt(k, 0) + seconds).apply();
+    }
+
+    /** Seconds listened on each of the last 7 days, oldest first. */
+    int[] listeningWeek() {
+        int[] out = new int[7];
+        long now = System.currentTimeMillis();
+        for (int i = 0; i < 7; i++) out[i] = p.getInt("listen:" + day(now - (6 - i) * 86400000L), 0);
+        return out;
+    }
+
+    // ---- recent searches ----
+    List<String> searches() {
+        List<String> out = new ArrayList<>();
+        try {
+            JSONArray a = new JSONArray(p.getString("searches", "[]"));
+            for (int i = 0; i < a.length(); i++) out.add(a.getString(i));
+        } catch (Exception ignored) {
+        }
+        return out;
+    }
+
+    void addSearch(String q) {
+        List<String> s = searches();
+        for (int i = s.size() - 1; i >= 0; i--) if (s.get(i).equalsIgnoreCase(q)) s.remove(i);
+        s.add(0, q);
+        while (s.size() > 8) s.remove(s.size() - 1);
+        p.edit().putString("searches", new JSONArray(s).toString()).apply();
+    }
+
+    void clearSearches() { p.edit().remove("searches").apply(); }
 
     // ---- downloads (metadata; files handled by Downloads) ----
     synchronized List<Episode> downloads() { return readList("downloads"); }
@@ -118,7 +212,16 @@ final class Library {
     boolean deleteWhenPlayed() { return p.getBoolean("autoDelete", true); }
     void setDeleteWhenPlayed(boolean b) { p.edit().putBoolean("autoDelete", b).apply(); }
 
+    boolean newEpisodeAlerts() { return p.getBoolean("alerts", true); }
+    void setNewEpisodeAlerts(boolean b) { p.edit().putBoolean("alerts", b).apply(); }
+    boolean libraryGrid() { return p.getBoolean("libGrid", false); }
+    void setLibraryGrid(boolean b) { p.edit().putBoolean("libGrid", b).apply(); }
+    int librarySort() { return p.getInt("libSort", 0); }
+    void setLibrarySort(int s) { p.edit().putInt("libSort", s).apply(); }
+
     // ---- per-show settings ----
+    boolean oldestFirst(String feed) { return p.getBoolean(k(feed, "oldest"), false); }
+    void setOldestFirst(String feed, boolean b) { p.edit().putBoolean(k(feed, "oldest"), b).apply(); }
     private String k(String feed, String what) { return "show:" + Store.key(feed) + ":" + what; }
     /** 0 means "use the default speed". */
     float showSpeed(String feed) { return p.getFloat(k(feed, "speed"), 0f); }

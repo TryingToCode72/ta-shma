@@ -10,7 +10,8 @@ on:
         type: boolean
         default: false
   push:
-    paths: ["manual.json", "blocked.json", "approved.json", "config.json", "lists/**", "scripts/sync_24six.py"]
+    branches: [main]
+    paths: ["manual.json", "blocked.json", "approved.json", "config.json", "lists/**", "scripts/*.py"]
 
 permissions:
   contents: write
@@ -33,7 +34,7 @@ jobs:
           python-version: "3.12"
       - name: Update the allowed list
         run: |
-          if [ "${{ github.event_name }}" = "push" ] && git diff --quiet HEAD~1 HEAD -- config.json lists scripts/sync_24six.py; then
+          if [ "${{ github.event_name }}" = "push" ] && git diff --quiet HEAD~1 HEAD -- config.json lists scripts; then
             python scripts/sync_24six.py --build-only
           elif [ "${{ inputs.full }}" = "true" ]; then
             python scripts/sync_24six.py --full

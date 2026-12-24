@@ -1,354 +1,310 @@
 package app.kosherpods;
 
-import android.app.Activity;
-import android.app.AlertDialog;
-import android.content.Intent;
 import android.os.Bundle;
-import android.text.TextUtils;
-import android.text.format.DateUtils;
 import android.view.Gravity;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.AdapterView;
-import android.widget.BaseAdapter;
+import android.widget.AbsListView;
+import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
-import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
-/** Episode list for one allowlisted show. */
-public class EpisodesActivity extends Activity implements PlayerService.Listener {
-    private Store store;
+/** Show page: artwork, follow, play, filters and every episode. */
+public class EpisodesActivity extends Base {
+    private static final String[] FILTERS = {"All", "Unplayed", "In progress", "Downloaded"};
     private Show show;
-    private final List<Episode> episodes = new ArrayList<>();
-    private BaseAdapter adapter;
-    private TextView status;
-    private ProgressBar spinner;
-    private MiniPlayer mini;
+    private final List<Episode> all = new ArrayList<>();
+    private String about = "";
+    private int filter;
+    private String query = "";
+    private ListView list;
+    private Rows.Adapter<Episode> adapter;
+    private LinearLayout page, header, bar, state;
+    private View barTint;
+    private ImageView follow2;
+    private ImageView art;
+    private TextView title, author, facts, blurb, barTitle, follow, play;
+    private final TextView[] chips = new TextView[FILTERS.length];
+    private EditText find;
+    private int color = Ui.CARD_HI, top;
+    private boolean loading;
+
+    @Override protected int tab() { return -1; }
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        store = new Store(this);
-        lib = new Library(this);
         show = store.find(getIntent().getStringExtra("feed"));
         if (show == null) { // not on the allowlist: refuse
-            Ui.toast(this, "That show is not on your allowed list.");
+            android.widget.Toast.makeText(this, "That show is not on your allowed list.", android.widget.Toast.LENGTH_LONG).show();
             finish();
             return;
         }
-        setTitle("");
-        getActionBar().setDisplayHomeAsUpEnabled(true);
-
-        LinearLayout root = Ui.vertical(this, 0);
-        spinner = new ProgressBar(this);
-        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(Ui.dp(this, 40), Ui.dp(this, 40));
-        sp.gravity = Gravity.CENTER_HORIZONTAL;
-        sp.topMargin = Ui.dp(this, 24);
-        root.addView(spinner, sp);
-        status = Ui.text(this, "", 14, Ui.SUBTLE, false);
-        status.setGravity(Gravity.CENTER);
-        status.setPadding(Ui.dp(this, 16), Ui.dp(this, 8), Ui.dp(this, 16), Ui.dp(this, 8));
-        status.setVisibility(View.GONE);
-        root.addView(status, Ui.matchWrap());
-        ListView list = new ListView(this);
-        Ui.styleList(this, list);
-        list.setPadding(0, 0, 0, Ui.dp(this, 12));
+        about = show.about;
+        filter = lib.hidePlayed() ? 1 : 0;
+        FrameLayout stack = new FrameLayout(this);
+        page = Ui.vertical(this);
+        list = Rows.list(this);
         list.addHeaderView(header(), null, false);
-        root.addView(list, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
-        mini = new MiniPlayer(this);
-        root.addView(mini.view, Ui.matchWrap());
-        setContentView(root);
-
-        adapter = new BaseAdapter() {
-            @Override public int getCount() { return episodes.size(); }
-            @Override public Object getItem(int i) { return episodes.get(i); }
-            @Override public long getItemId(int i) { return i; }
-            @Override public View getView(int i, View convert, ViewGroup parent) { return row(convert, episodes.get(i)); }
+        adapter = new Rows.Adapter<Episode>() {
+            @Override View row(View convert, Episode e, int pos) { return Rows.episode(EpisodesActivity.this, convert, e, false, null, () -> apply()); }
+            @Override String id(Episode e) { return e.audioUrl; }
         };
         list.setAdapter(adapter);
-        list.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            @Override public void onItemClick(AdapterView<?> a, View v, int pos, long id) {
-                pos -= 1; // header
-                if (pos < 0) return;
-                PlayerService.play(EpisodesActivity.this, show, episodes.get(pos));
-                startActivity(new Intent(EpisodesActivity.this, PlayerActivity.class));
+        stack.addView(list, new FrameLayout.LayoutParams(-1, -1));
+
+        // collapsing bar: the show's name fades in once the header scrolls away
+        FrameLayout barBox = new FrameLayout(this);
+        barTint = new View(this);
+        barTint.setAlpha(0f);
+        barBox.addView(barTint, new FrameLayout.LayoutParams(-1, -1));
+        follow2 = Ui.iconButton(this, R.drawable.ic_search, "Search this show", v -> openFind());
+        bar = topBar(show.name(), follow2, Ui.iconButton(this, R.drawable.ic_more_vert, "More options", v -> menu()));
+        barTitle = (TextView) bar.getChildAt(1);
+        barTitle.setAlpha(0f);
+        barBox.addView(bar, new FrameLayout.LayoutParams(-1, -2));
+        stack.addView(barBox, new FrameLayout.LayoutParams(-1, -2));
+        list.setOnScrollListener(new AbsListView.OnScrollListener() {
+            @Override public void onScrollStateChanged(AbsListView v, int s) { }
+            @Override public void onScroll(AbsListView v, int first, int visible, int total) {
+                float gone = first > 0 ? 1f : header.getHeight() == 0 ? 0f : Math.min(1f, Math.max(0f, (-header.getTop() - title.getTop()) / (float) Ui.dp(EpisodesActivity.this, 50)));
+                barTint.setAlpha(gone);
+                barTitle.setAlpha(gone);
             }
         });
-        list.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
-            @Override public boolean onItemLongClick(AdapterView<?> a, View v, int pos, long id) {
-                if (pos < 1) return false;
-                episodeMenu(episodes.get(pos - 1));
-                return true;
-            }
-        });
+        frame(stack, true, !Ui.compact(this));
+        tint(show.imageUrl.isEmpty() ? Tint.fromName(show.name()) : Ui.CARD_HI);
+        ImageLoader.load(this, show.imageUrl, show.name(), art, art.getLayoutParams().width, (c, bmp) -> tint(c));
+        updateHeader();
         load();
+        play.requestFocus();
     }
 
-    private Library lib;
-    private final List<Episode> allEpisodes = new ArrayList<>();
-
-    private void episodeMenu(final Episode e) {
-        e.withShow(show);
-        final boolean done = store.played(e.audioUrl);
-        final int dl = Downloads.state(this, e.audioUrl);
-        final boolean queued = lib.inQueue(e.audioUrl);
-        final String[] opts = {
-                "Play next",
-                queued ? "Remove from Up Next" : "Add to end of Up Next",
-                dl == Downloads.NONE || dl == Downloads.FAILED ? "Download" : "Delete download",
-                done ? "Mark unplayed" : "Mark played",
-                "Show notes"};
-        new AlertDialog.Builder(this).setTitle(e.title).setItems(opts, new android.content.DialogInterface.OnClickListener() {
-            @Override public void onClick(android.content.DialogInterface d, int w) {
-                switch (w) {
-                    case 0: lib.enqueue(e, true); Ui.toast(EpisodesActivity.this, "Playing next"); break;
-                    case 1: if (queued) lib.dequeue(e.audioUrl); else { lib.enqueue(e, false); Ui.toast(EpisodesActivity.this, "Added to Up Next"); } break;
-                    case 2:
-                        if (dl == Downloads.NONE || dl == Downloads.FAILED) {
-                            if (Downloads.start(EpisodesActivity.this, e))
-                                Ui.toast(EpisodesActivity.this, lib.wifiOnly() && !Downloads.onWifi(EpisodesActivity.this) ? "Will download on Wi-Fi" : "Downloading");
-                            else Ui.toast(EpisodesActivity.this, "Couldn't start the download");
-                        } else Downloads.delete(EpisodesActivity.this, e.audioUrl);
-                        break;
-                    case 3: store.setPlayed(e.audioUrl, !done); applyFilter(); break;
-                    default:
-                        new AlertDialog.Builder(EpisodesActivity.this).setTitle(e.title)
-                                .setMessage(FeedParser.plain(e.description)).setPositiveButton("Close", null).show();
-                }
-                adapter.notifyDataSetChanged();
-            }
-        }).show();
+    @Override protected void topInset(int px) {
+        top = px;
+        ((View) bar.getParent()).setPadding(0, 0, 0, 0);
+        bar.setPadding(bar.getPaddingLeft(), px + Ui.dp(this, 2), bar.getPaddingRight(), Ui.dp(this, 2));
+        header.setPadding(0, px + Ui.dp(this, Ui.compact(this) ? 46 : 56), 0, Ui.dp(this, 4));
     }
 
-    private void applyFilter() {
-        episodes.clear();
-        boolean hide = lib.hidePlayed();
-        for (Episode e : allEpisodes) if (!hide || !store.played(e.audioUrl)) episodes.add(e);
-        adapter.notifyDataSetChanged();
+    private void tint(int c) {
+        color = c;
+        header.setBackground(Tint.wash(c, 0.85f));
+        barTint.setBackgroundColor(Ui.mix(Ui.BG, c, 0.7f));
     }
-
-    private void showSettings() {
-        final String f = show.feedUrl;
-        String[] opts = {
-                "Playback speed: " + (lib.showSpeed(f) > 0 ? Pickers.speed(lib.showSpeed(f)) : "default (" + Pickers.speed(lib.defaultSpeed()) + ")"),
-                "Skip intro: " + (lib.introSec(f) == 0 ? "off" : lib.introSec(f) + " s"),
-                "Skip outro: " + (lib.outroSec(f) == 0 ? "off" : lib.outroSec(f) + " s"),
-                "Auto-download new episodes: " + (lib.autoDownload(f) ? "on" : "off")};
-        final int[] secs = {0, 5, 10, 15, 20, 30, 45, 60, 90, 120, 180};
-        new AlertDialog.Builder(this).setTitle("Show settings").setItems(opts, new android.content.DialogInterface.OnClickListener() {
-            @Override public void onClick(android.content.DialogInterface d, int w) {
-                if (w == 0) Pickers.speed(EpisodesActivity.this, "Speed for this show", lib.showSpeed(f), "Use default", new Pickers.FloatPick() {
-                    @Override public void pick(float v) { lib.setShowSpeed(f, v); showSettings(); }
-                });
-                else if (w == 1) Pickers.seconds(EpisodesActivity.this, "Skip the first…", lib.introSec(f), secs, new Pickers.IntPick() {
-                    @Override public void pick(int v) { lib.setIntroSec(f, v); showSettings(); }
-                });
-                else if (w == 2) Pickers.seconds(EpisodesActivity.this, "Skip the last…", lib.outroSec(f), secs, new Pickers.IntPick() {
-                    @Override public void pick(int v) { lib.setOutroSec(f, v); showSettings(); }
-                });
-                else {
-                    boolean on = !lib.autoDownload(f);
-                    lib.setAutoDownload(f, on);
-                    if (on) { store.setMine(f, true); autoDownloadNewest(); invalidateOptionsMenu(); }
-                    showSettings();
-                }
-            }
-        }).setNegativeButton("Done", null).show();
-    }
-
-    /** Auto-download: fetch the newest unplayed episode if it isn't downloaded yet. */
-    private void autoDownloadNewest() {
-        if (!lib.autoDownload(show.feedUrl) || allEpisodes.isEmpty()) return;
-        Episode newest = allEpisodes.get(0);
-        if (!store.played(newest.audioUrl) && Downloads.state(this, newest.audioUrl) == Downloads.NONE) {
-            Downloads.start(this, newest.withShow(show));
-        }
-    }
-
-    private ImageView headArt;
-    private TextView headTitle, headSub, headCount;
 
     private View header() {
-        LinearLayout box = Ui.vertical(this, 0);
-        box.setPadding(Ui.dp(this, 18), Ui.dp(this, 4), Ui.dp(this, 18), Ui.dp(this, 12));
+        boolean small = Ui.compact(this);
+        header = Ui.vertical(this);
         LinearLayout row = Ui.horizontal(this);
-        headArt = new ImageView(this);
-        headArt.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        Ui.roundCorners(this, headArt, 18);
-        int size = Ui.dp(this, 112);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(size, size);
-        lp.rightMargin = Ui.dp(this, 16);
-        row.addView(headArt, lp);
-        LinearLayout texts = Ui.vertical(this, 0);
-        headTitle = Ui.text(this, show.title, 22, Ui.TEXT, true);
-        headTitle.setMaxLines(3);
-        headTitle.setEllipsize(TextUtils.TruncateAt.END);
-        headSub = Ui.text(this, show.author, 14, Ui.SUBTLE, false);
-        headCount = Ui.label(this, "");
-        headCount.setPadding(0, Ui.dp(this, 8), 0, 0);
-        texts.addView(headTitle);
-        texts.addView(headSub);
-        texts.addView(headCount);
-        row.addView(texts, Ui.weight(1));
-        box.addView(row, Ui.matchWrap());
-        ImageLoader.load(this, show.imageUrl, headArt, size);
-        return box;
+        row.setPadding(Ui.edge(this), 0, Ui.edge(this), 0);
+        art = Ui.art(this, small ? 92 : 128, 8);
+        row.addView(art);
+        LinearLayout t = Ui.vertical(this);
+        title = Ui.lines(Ui.text(this, show.name(), small ? 19 : 24, Ui.TEXT, Ui.BOLD), 3);
+        author = Ui.lines(Ui.text(this, "", 14, 0xFFE4E7ED, Ui.MEDIUM), 1);
+        facts = Ui.lines(Ui.text(this, "", 13, 0xFFD0D4DD, Ui.REGULAR), 1);
+        t.addView(title);
+        t.addView(author, Ui.margins(this, Ui.matchWrap(), 0, 6, 0, 0));
+        t.addView(facts, Ui.margins(this, Ui.matchWrap(), 0, 4, 0, 0));
+        row.addView(t, Ui.margins(this, Ui.weight(1), 14, 0, 0, 0));
+        header.addView(row, Ui.matchWrap());
+
+        LinearLayout buttons = Ui.horizontal(this);
+        play = Ui.primary(this, "Play", v -> playBest());
+        follow = Ui.button(this, "Follow", v -> Rows.toggleFollow(this, show, () -> { updateHeader(); }));
+        buttons.addView(play, Ui.weight(1));
+        buttons.addView(follow, Ui.margins(this, Ui.wrap(), 8, 0, 0, 0));
+        header.addView(buttons, Ui.margins(this, Ui.matchWrap(), small ? 14 : 16, small ? 12 : 16, small ? 14 : 16, 0));
+
+        blurb = Ui.lines(Ui.text(this, "", 14, 0xFFD5D9E2, Ui.REGULAR), small ? 2 : 3);
+        blurb.setPadding(Ui.edge(this), Ui.dp(this, 8), Ui.edge(this), Ui.dp(this, 8));
+        Ui.tap(blurb, 8, v -> new Sheet(this).header(show.imageUrl, show.name(), show.author).message(about).show());
+        header.addView(blurb, Ui.margins(this, Ui.matchWrap(), 0, 6, 0, 0));
+
+        find = Ui.field(this, "Search episodes");
+        find.setVisibility(View.GONE);
+        find.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
+            @Override public void onTextChanged(CharSequence s, int a, int b, int c) { query = s.toString().trim(); apply(); }
+            @Override public void afterTextChanged(android.text.Editable e) { }
+        });
+        header.addView(find, Ui.margins(this, Ui.matchWrap(), 16, 6, 16, 4));
+
+        LinearLayout strip = Shelf.strip(this, header);
+        for (int i = 0; i < FILTERS.length; i++) {
+            final int n = i;
+            chips[i] = Ui.chip(this, FILTERS[i], i == filter, v -> { filter = n; for (int j = 0; j < chips.length; j++) Ui.setChip(chips[j], j == n); apply(); });
+            strip.addView(chips[i], Ui.margins(this, Ui.wrap(), i == 0 ? 6 : 8, 6, 0, 6));
+        }
+        ImageView sort = Ui.iconButton(this, R.drawable.ic_sort, "Sort episodes", 44, 22, Ui.TEXT, v -> sort());
+        strip.addView(sort, Ui.margins(this, (LinearLayout.LayoutParams) sort.getLayoutParams(), 6, 0, 0, 0));
+        state = Ui.vertical(this);
+        header.addView(state, Ui.matchWrap());
+        return header;
     }
 
-    private View row(View convert, Episode e) {
-        LinearLayout frame;
-        TextView date, title, meta;
-        android.widget.ProgressBar bar;
-        if (convert instanceof LinearLayout && convert.getTag() instanceof Object[]) {
-            frame = (LinearLayout) convert;
-            Object[] h = (Object[]) frame.getTag();
-            date = (TextView) h[0]; title = (TextView) h[1]; meta = (TextView) h[2];
-            bar = (android.widget.ProgressBar) h[3];
-        } else {
-            LinearLayout card = Ui.card(this, true);
-            date = Ui.label(this, "");
-            title = Ui.text(this, "", 16, Ui.TEXT, true);
-            title.setMaxLines(3);
-            title.setEllipsize(TextUtils.TruncateAt.END);
-            title.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 4));
-            meta = Ui.text(this, "", 13, Ui.SUBTLE, false);
-            bar = new android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
-            bar.setMax(1000);
-            bar.setProgressTintList(android.content.res.ColorStateList.valueOf(Ui.ACCENT));
-            bar.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(Ui.CARD_HI));
-            card.addView(date);
-            card.addView(title);
-            card.addView(meta);
-            LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Ui.dp(this, 4));
-            bl.topMargin = Ui.dp(this, 10);
-            card.addView(bar, bl);
-            frame = Ui.rowFrame(this, card);
-            frame.setTag(new Object[]{date, title, meta, bar});
-        }
-        boolean done = store.played(e.audioUrl);
-        date.setText(e.pubMillis > 0 ? DateUtils.formatDateTime(this, e.pubMillis,
-                DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_YEAR | DateUtils.FORMAT_ABBREV_MONTH).toUpperCase(java.util.Locale.ROOT) : "");
-        title.setText(e.title);
-        title.setTextColor(done ? Ui.SUBTLE : Ui.TEXT);
-        String m = e.duration;
-        int pos = store.position(e.audioUrl);
-        long total = durationMs(e.duration);
-        PlayerService s = PlayerService.get();
-        boolean now = s != null && s.episode() != null && s.episode().audioUrl.equals(e.audioUrl);
-        if (now) { m = "\u25B6  Now playing"; meta.setTextColor(Ui.ACCENT); }
-        else if (done) { m = "\u2713  Played" + (m.isEmpty() ? "" : "  \u00b7  " + m); meta.setTextColor(Ui.GREEN); }
-        else {
-            meta.setTextColor(Ui.SUBTLE);
-            if (pos > 0) m = (total > 0 ? Ui.time(total - pos) + " left" : "Resume at " + Ui.time(pos));
-        }
-        String dl = Downloads.label(this, e.audioUrl);
-        if (!dl.isEmpty()) m = m.isEmpty() ? dl : m + "  \u00b7  " + dl;
-        if (lib.inQueue(e.audioUrl)) m = m.isEmpty() ? "\u2261 Up Next" : m + "  \u00b7  \u2261 Up Next";
-        meta.setText(m);
-        meta.setVisibility(m.isEmpty() ? View.GONE : View.VISIBLE);
-        if (!done && pos > 0 && total > 0) {
-            bar.setVisibility(View.VISIBLE);
-            bar.setProgress((int) Math.min(1000, pos * 1000L / total));
-        } else {
-            bar.setVisibility(View.GONE);
-        }
-        return frame;
+    private void updateHeader() {
+        boolean mine = store.isMine(show);
+        follow.setText(mine ? "Following" : "Follow");
+        follow.setBackground(Ui.round(this, mine ? 0x33FFFFFF : 0x4DFFFFFF, 24));
+        title.setText(show.name());
+        String by = show.author.contains("@") ? "" : show.author;
+        author.setText(by);
+        author.setVisibility(by.isEmpty() ? View.GONE : View.VISIBLE);
+        String f = all.isEmpty() ? "" : Ui.count(all.size(), "episode") + (all.get(0).pubMillis > 0 ? " \u00b7 " + Ui.day(this, all.get(0).pubMillis) : "");
+        facts.setText(f);
+        facts.setVisibility(f.isEmpty() ? View.GONE : View.VISIBLE);
+        blurb.setText(about);
+        blurb.setVisibility(about.isEmpty() ? View.GONE : View.VISIBLE);
+        Episode e = best();
+        if (e == null) play.setText("Play");
+        else if (Rows.isPlaying(e)) play.setText("Pause");
+        else play.setText(store.position(e.audioUrl) > 0 ? "Resume" : lib.oldestFirst(show.feedUrl) ? "Play next" : "Play latest");
+        play.setContentDescription(e == null ? "Play" : play.getText() + ": " + e.title);
     }
 
-    /** "1:02:03" or "12:34" back to milliseconds. */
-    private static long durationMs(String d) {
-        if (d == null || d.isEmpty()) return 0;
-        try {
-            long t = 0;
-            for (String p : d.split(":")) t = t * 60 + Long.parseLong(p.trim());
-            return t * 1000;
-        } catch (Exception ex) {
-            return 0;
+    /** What the big button plays: the loaded episode, else the last one left unfinished, else the next in order. */
+    private Episode best() {
+        for (Episode e : all) if (Rows.isCurrent(e)) return e;
+        for (Episode h : lib.history()) {
+            if (!Store.key(h.feedUrl).equals(show.key())) continue;
+            if (!store.played(h.audioUrl) && store.position(h.audioUrl) > 0) for (Episode e : all) if (e.audioUrl.equals(h.audioUrl)) return e;
         }
+        List<Episode> in = ordered();
+        for (Episode e : in) if (!store.played(e.audioUrl)) return e;
+        return in.isEmpty() ? null : in.get(0);
+    }
+
+    private void playBest() {
+        Episode e = best();
+        if (e == null) return;
+        if (Rows.isCurrent(e)) PlayerService.get().toggle(); else Rows.play(this, e);
+    }
+
+    private List<Episode> ordered() {
+        List<Episode> l = new ArrayList<>(all);
+        if (lib.oldestFirst(show.feedUrl)) Collections.reverse(l);
+        return l;
+    }
+
+    private void apply() {
+        List<Episode> out = new ArrayList<>();
+        for (Episode e : ordered()) {
+            boolean ok = filter == 0 || filter == 1 && !store.played(e.audioUrl)
+                    || filter == 2 && !store.played(e.audioUrl) && store.position(e.audioUrl) > 0
+                    || filter == 3 && Downloads.state(this, e.audioUrl) == Downloads.DONE;
+            if (ok) out.add(e);
+        }
+        if (!query.isEmpty()) out = Search.episodes(out, query, 500);
+        boolean same = out.size() == adapter.items.size();
+        for (int i = 0; same && i < out.size(); i++) same = out.get(i) == adapter.items.get(i);
+        if (same) adapter.rebind(list); else adapter.set(out);
+        updateHeader();
+        if (loading || all.isEmpty()) return;
+        state.removeAllViews();
+        if (out.isEmpty()) state.addView(Ui.message(this, R.drawable.ic_filter_list, !query.isEmpty() ? "No episode matches" : filter == 3 ? "No downloads from this show" : filter == 2 ? "Nothing in progress" : "All caught up",
+                !query.isEmpty() ? "Try fewer words." : "Choose All to see every episode.", null, null));
+    }
+
+    private void openFind() {
+        find.setVisibility(View.VISIBLE);
+        list.setSelection(0);
+        find.requestFocus();
+        find.postDelayed(() -> ((android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(find, 0), 100);
+    }
+
+    private void sort() {
+        final String f = show.feedUrl;
+        boolean old = lib.oldestFirst(f);
+        new Sheet(this).title("Sort episodes")
+                .row(0, "Newest first", null, !old, () -> { lib.setOldestFirst(f, false); apply(); })
+                .row(0, "Oldest first", null, old, () -> { lib.setOldestFirst(f, true); apply(); }).show();
+    }
+
+    @Override protected void menu() {
+        final String f = show.feedUrl;
+        final int[] secs = {0, 5, 10, 15, 20, 30, 45, 60, 90, 120, 180};
+        float sp = lib.showSpeed(f);
+        new Sheet(this).header(show.imageUrl, show.name(), show.author.contains("@") ? "" : show.author)
+                .row(R.drawable.ic_download, "Auto-download new episodes", lib.autoDownload(f) ? "On" : "Off", false, () -> {
+                    boolean on = !lib.autoDownload(f);
+                    lib.setAutoDownload(f, on);
+                    if (on) { store.setMine(f, true); newest(); updateHeader(); }
+                    Ui.toast(this, on ? "New episodes will download by themselves" : "Auto-download is off");
+                })
+                .row(R.drawable.ic_speed, "Speed for this show", sp > 0 ? Pickers.speed(sp) : "Default", false, () -> Pickers.speed(this, "Speed for this show", lib.speedFor(f), true, v -> lib.setShowSpeed(f, v)))
+                .row(R.drawable.ic_forward_media, "Skip intro", secs(lib.introSec(f)), false, () -> Pickers.seconds(this, "Skip the first\u2026", lib.introSec(f), secs, v -> lib.setIntroSec(f, v)))
+                .row(R.drawable.ic_skip_next_fill, "Skip outro", secs(lib.outroSec(f)), false, () -> Pickers.seconds(this, "Skip the last\u2026", lib.outroSec(f), secs, v -> lib.setOutroSec(f, v)))
+                .row(R.drawable.ic_sync, "Check for new episodes", this::load)
+                .row(R.drawable.ic_done_all, "Mark all as played", () -> Ui.confirm(this, "Mark all as played?", "Every episode of this show will be marked as played.", "Mark played",
+                        () -> { for (Episode e : all) store.setPlayed(e.audioUrl, true); apply(); }))
+                .row(R.drawable.ic_share, "Share show", () -> Menus.share(this, show.name(), f))
+                .row(R.drawable.ic_block, "Block on this phone", () -> Menus.block(this, show, this::finish))
+                .show();
+    }
+
+    private static String secs(int s) { return s == 0 ? "Off" : s + " sec"; }
+
+    /** Auto-download: fetch the newest unplayed episode if it isn't downloaded yet. */
+    private void newest() {
+        if (!lib.autoDownload(show.feedUrl) || all.isEmpty()) return;
+        Episode e = all.get(0);
+        if (!store.played(e.audioUrl) && Downloads.state(this, e.audioUrl) == Downloads.NONE) Downloads.start(this, e);
     }
 
     private void load() {
-        spinner.setVisibility(View.VISIBLE);
-        status.setVisibility(View.GONE);
-        Net.async(new Net.Job<FeedParser.Feed>() {
-            @Override public FeedParser.Feed run() throws Exception { return FeedParser.load(EpisodesActivity.this, show.feedUrl); }
-        }, new Net.Callback<FeedParser.Feed>() {
-            @Override public void done(FeedParser.Feed f, Exception e) {
+        if (loading) return;
+        loading = true;
+        state.removeAllViews();
+        if (all.isEmpty()) state.addView(Rows.skeleton(this, 5, false), Ui.matchWrap());
+        // show the saved copy at once, then the fresh one
+        Net.async(() -> all.isEmpty() ? FeedParser.cached(this, show.feedUrl) : null, (f, e) -> {
+            if (isFinishing()) return;
+            if (f != null && all.isEmpty()) take(f);
+            Net.async(() -> FeedParser.load(this, show.feedUrl), (g, err) -> {
                 if (isFinishing()) return;
-                spinner.setVisibility(View.GONE);
-                if (f == null) {
-                    status.setText("Couldn't load episodes: " + (e == null ? "unknown error" : e.getMessage()));
-                    status.setVisibility(View.VISIBLE);
+                loading = false;
+                state.removeAllViews();
+                if (g == null) {
+                    if (all.isEmpty()) state.addView(Ui.message(this, R.drawable.ic_cloud_off, "Couldn't load episodes",
+                            "Check your connection and try again.", "Try again", v -> load()));
                     return;
                 }
-                store.updateMeta(show.feedUrl, f.title, f.author, f.imageUrl);
-                if (!f.title.isEmpty()) headTitle.setText(f.title);
-                if (!f.author.isEmpty()) headSub.setText(f.author);
-                if (!f.imageUrl.isEmpty()) ImageLoader.load(EpisodesActivity.this, f.imageUrl, headArt, Ui.dp(EpisodesActivity.this, 112));
-                headCount.setText(f.episodes.size() + " EPISODES");
-                allEpisodes.clear();
-                for (Episode ep : f.episodes) allEpisodes.add(ep.withShow(show));
-                applyFilter();
-                autoDownloadNewest();
-                if (f.fromCache) {
-                    status.setText("Offline: showing the last saved episode list.");
-                    status.setVisibility(View.VISIBLE);
-                } else if (episodes.isEmpty()) {
-                    status.setText("This feed has no playable episodes.");
-                    status.setVisibility(View.VISIBLE);
-                }
-            }
+                take(g);
+                newest();
+                if (g.fromCache) Ui.toast(this, "You're offline. Showing the last saved list.");
+                if (all.isEmpty()) state.addView(Ui.message(this, R.drawable.ic_podcasts, "No episodes yet", "This show hasn't published anything playable.", null, null));
+            });
         });
     }
 
-    @Override public void onStateChanged() { adapter.notifyDataSetChanged(); }
-
-    @Override protected void onResume() {
-        super.onResume();
-        if (adapter != null) adapter.notifyDataSetChanged();
-        mini.attach();
-        PlayerService.addListener(this);
+    private void take(FeedParser.Feed f) {
+        store.updateMeta(show.feedUrl, f.title, f.author, f.imageUrl);
+        if (show.author.isEmpty()) show.author = f.author;
+        if (show.title.isEmpty()) show.title = f.title;
+        String d = FeedParser.plain(f.description);
+        if (d.length() > about.length()) about = d;
+        if (show.imageUrl.isEmpty() && !f.imageUrl.isEmpty()) show.imageUrl = f.imageUrl;
+        ImageLoader.load(this, show.imageUrl, show.name(), art, art.getLayoutParams().width, (c, b) -> tint(c));
+        all.clear();
+        for (Episode ep : f.episodes) all.add(ep.withShow(show));
+        state.removeAllViews();
+        apply();
     }
 
-    @Override protected void onPause() {
-        mini.detach();
-        PlayerService.removeListener(this);
-        super.onPause();
-    }
+    @Override public void onStateChanged() { if (adapter != null) { adapter.rebind(list); updateHeader(); } }
 
-    @Override public boolean onCreateOptionsMenu(Menu m) {
-        boolean mine = store.isMine(show.feedUrl);
-        m.add(0, 2, 0, mine ? "Following \u2713" : "Follow").setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
-        m.add(0, 1, 1, "Refresh");
-        m.add(0, 3, 2, "Show settings (speed, skip intro/outro, auto-download)");
-        m.add(0, 4, 3, lib.hidePlayed() ? "Show played episodes" : "Hide played episodes");
-        m.add(0, 5, 4, "Mark all played");
-        return true;
-    }
+    @Override protected void onResume() { super.onResume(); if (adapter != null) apply(); }
 
-    @Override public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == 1) { load(); return true; }
-        if (item.getItemId() == 3) { showSettings(); return true; }
-        if (item.getItemId() == 4) { lib.setHidePlayed(!lib.hidePlayed()); applyFilter(); invalidateOptionsMenu(); return true; }
-        if (item.getItemId() == 5) {
-            Ui.confirm(this, "Mark all played?", "Every episode of this show will be marked as played.", "Mark played", new Runnable() {
-                @Override public void run() { for (Episode e : allEpisodes) store.setPlayed(e.audioUrl, true); applyFilter(); }
-            });
-            return true;
-        }
-        if (item.getItemId() == 2) {
-            store.setMine(show.feedUrl, !store.isMine(show.feedUrl));
-            invalidateOptionsMenu();
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
+    @SuppressWarnings("deprecation")
+    @Override public void onBackPressed() {
+        if (find != null && find.getVisibility() == View.VISIBLE) { find.setText(""); find.setVisibility(View.GONE); return; }
+        super.onBackPressed();
     }
-
-    @Override public boolean onNavigateUp() { finish(); return true; }
 }
