@@ -27,7 +27,8 @@ swipe_up; shot 41-show-scrolled
 open_ EpisodesActivity "18Forty" "" 8; shot 42-show-noart
 key KEYCODE_MENU; sleep 2; shot 43-show-menu; key KEYCODE_BACK
 key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; sleep 1; shot 44-show-keypad-focus
-sh_ input keyevent --longpress KEYCODE_DPAD_CENTER; sleep 2; shot 45-episode-menu; key KEYCODE_BACK
+sh_ input keyevent --longpress KEYCODE_DPAD_CENTER; sleep 2; shot 45-episode-menu; swipe_up; tap_text "Episode details" 5; shot 46-episode
+swipe_up; shot 47-episode-notes
 open_ QueueActivity "" "" 5; shot 50-queue
 open_ EpisodeListActivity "" "mode=downloads" 5; shot 51-downloads
 open_ EpisodeListActivity "" "mode=new" 5; shot 52-new-episodes

@@ -194,7 +194,14 @@ public class PlayerActivity extends Base {
         scroll.addOnLayoutChangeListener((v, l, tt, r, bb, ol, ot, or, ob) -> {
             int want = bb - tt - scroll.getPaddingTop() - peek;
             ViewGroup.LayoutParams lp = first.getLayoutParams();
-            if (want > 0 && lp.height != want) { lp.height = want; first.post(() -> first.setLayoutParams(lp)); }
+            if (want <= 0 || lp.height == want) return;
+            final boolean opening = lp.height < 0;
+            lp.height = want;
+            first.post(() -> {
+                first.setLayoutParams(lp);
+                // before this the artwork was full size and the buttons below the screen, so only now is there a right place to look
+                if (opening) scroll.post(() -> { scroll.scrollTo(0, 0); play.requestFocus(); });
+            });
         });
         seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override public void onProgressChanged(SeekBar sb, int p, boolean user) {
@@ -210,7 +217,6 @@ public class PlayerActivity extends Base {
             }
         });
         onStateChanged();
-        play.post(() -> play.requestFocus());
     }
 
     private MiniPlayer hidden;

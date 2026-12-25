@@ -46,7 +46,7 @@ public class EpisodesActivity extends Base {
             finish();
             return;
         }
-        about = show.about;
+        about = tidy(show.about);
         filter = lib.hidePlayed() ? 1 : 0;
         FrameLayout stack = new FrameLayout(this);
         page = Ui.vertical(this);
@@ -309,6 +309,13 @@ public class EpisodesActivity extends Base {
         });
     }
 
+    /** Drops the "Become a supporter: https://..." lines that hosting companies add. */
+    static String tidy(String s) {
+        StringBuilder out = new StringBuilder();
+        for (String line : s.split("\n")) if (!line.matches("(?i).*(become a supporter|support this podcast|learn more about your ad choices|hosted on acast|privacy policy|megaphone\\.fm/adchoices).*")) out.append(line).append('\n');
+        return out.toString().trim();
+    }
+
     private LinearLayout more;
 
     /** "More like this" under the last episode. */
@@ -326,7 +333,7 @@ public class EpisodesActivity extends Base {
         store.updateMeta(show.feedUrl, f.title, f.author, f.imageUrl);
         if (show.author.isEmpty()) show.author = f.author;
         if (show.title.isEmpty()) show.title = f.title;
-        String d = FeedParser.plain(f.description);
+        String d = tidy(FeedParser.plain(f.description));
         if (d.length() > about.length()) about = d;
         if (show.imageUrl.isEmpty() && !f.imageUrl.isEmpty()) show.imageUrl = f.imageUrl;
         ImageLoader.load(this, show.imageUrl, show.name(), art, art.getLayoutParams().width, (c, b) -> tint(c));

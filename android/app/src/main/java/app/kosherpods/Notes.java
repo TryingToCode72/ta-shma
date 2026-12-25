@@ -53,7 +53,7 @@ final class Notes {
             if (to < 0) to = s.length();
             CharSequence line = trim(all.subSequence(from, to));
             from = to + 1;
-            if (line.length() == 0) { gap = box.getChildCount() > 0; continue; }
+            if (EpisodesActivity.tidy(line.toString()).isEmpty()) { gap = box.getChildCount() > 0; continue; }
             box.addView(paragraph(a, line, e), Ui.margins(a, Ui.matchWrap(), 0, gap ? 8 : 0, 0, 0));
             gap = false;
             n++;
