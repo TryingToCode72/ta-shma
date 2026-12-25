@@ -616,6 +616,11 @@ final class Library {
     /** 0 means "use the default speed". */
     float showSpeed(String feed) { return p.getFloat(k(feed, "speed"), 0f); }
     void setShowSpeed(String feed, float s) { p.edit().putFloat(k(feed, "speed"), s).apply(); }
+    /** Boost and trimming as last chosen for this show, or else as in Settings. */
+    boolean boost(String feed) { return p.getBoolean(k(feed, "boost"), boost()); }
+    void setBoost(String feed, boolean b) { p.edit().putBoolean(k(feed, "boost"), b).apply(); }
+    boolean trimSilence(String feed) { return p.getBoolean(k(feed, "trim"), trimSilence()); }
+    void setTrimSilence(String feed, boolean b) { p.edit().putBoolean(k(feed, "trim"), b).apply(); }
     int introSec(String feed) { return p.getInt(k(feed, "intro"), 0); }
     void setIntroSec(String feed, int s) { p.edit().putInt(k(feed, "intro"), s).apply(); }
     int outroSec(String feed) { return p.getInt(k(feed, "outro"), 0); }

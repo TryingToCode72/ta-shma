@@ -50,8 +50,8 @@ public class SettingsActivity extends Base {
         flag(R.drawable.ic_podcasts, "Keep playing the show", "When Up Next is empty, go on to the show's next episode", lib.keepPlaying(), lib::setKeepPlaying);
         flag(R.drawable.ic_skip_next_fill, "Next button skips ahead", "On a headset or in the car. Off: goes to the next episode", lib.nextButtonSkips(), lib::setNextButtonSkips);
         flag(R.drawable.ic_history, "Step back after a break", "Resume a few seconds earlier, to pick up the thread", lib.stepBack(), lib::setStepBack);
-        flag(R.drawable.ic_graphic_eq, "Trim silence", "Shorten long pauses", lib.trimSilence(), on -> { PlayerService s = PlayerService.get(); if (s != null) s.setTrimSilence(on); else lib.setTrimSilence(on); });
-        flag(R.drawable.ic_volume_up, "Volume boost", "Make quiet recordings louder", lib.boost(), on -> { PlayerService s = PlayerService.get(); if (s != null) s.setBoost(on); else lib.setBoost(on); });
+        flag(R.drawable.ic_graphic_eq, "Trim silence", "Shorten long pauses. The player sets it for one show", lib.trimSilence(), on -> { lib.setTrimSilence(on); PlayerService s = PlayerService.get(); if (s != null) s.settle(); });
+        flag(R.drawable.ic_volume_up, "Volume boost", "Make quiet recordings louder. The player sets it for one show", lib.boost(), on -> { lib.setBoost(on); PlayerService s = PlayerService.get(); if (s != null) s.settle(); });
         head("Downloads and data");
         flag(R.drawable.ic_wifi, "Wi-Fi only", "Don't use mobile data for downloads", lib.wifiOnly(), on -> { lib.setWifiOnly(on); Downloads.requeue(this); });
         flag(R.drawable.ic_signal, "Play on mobile data", "Off: away from Wi-Fi only downloads play", lib.streamMobile(), on -> { lib.setStreamMobile(on); PlayerService.mobileChanged(); });

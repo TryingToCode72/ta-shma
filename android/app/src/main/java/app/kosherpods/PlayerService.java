@@ -402,7 +402,7 @@ public class PlayerService extends Service {
                 .setSeekBackIncrementMs(lib.skipBackSec() * 1000L)
                 .setSeekForwardIncrementMs(lib.skipFwdSec() * 1000L)
                 .build();
-        mp.setSkipSilenceEnabled(lib.trimSilence());
+        mp.setSkipSilenceEnabled(trimSilence());
         mp.addListener(new Player.Listener() {
             @Override public void onPlaybackStateChanged(int state) {
                 if (state == Player.STATE_READY && !prepared) {
@@ -873,19 +873,25 @@ public class PlayerService extends Service {
             if (mp == null || mp.getAudioSessionId() == C.AUDIO_SESSION_ID_UNSET) { enhancer = null; return; }
             enhancer = new android.media.audiofx.LoudnessEnhancer(mp.getAudioSessionId());
             enhancer.setTargetGain(900);    // +9 dB
-            enhancer.setEnabled(lib.boost());
+            enhancer.setEnabled(boost());
         } catch (Throwable t) {
             enhancer = null;
         }
     }
 
     void setBoost(boolean on) {
-        lib.setBoost(on);
-        if (enhancer != null) try { enhancer.setEnabled(on); } catch (Throwable ignored) { }
-        notifyListeners();
+        if (show != null) lib.setBoost(show.feedUrl, on);
+        settle();
     }
 
-    boolean boost() { return lib.boost(); }
+    boolean boost() { return show == null ? lib.boost() : lib.boost(show.feedUrl); }
+
+    /** Boost and trimming may have changed. */
+    void settle() {
+        if (enhancer != null) try { enhancer.setEnabled(boost()); } catch (Throwable ignored) { }
+        if (mp != null) mp.setSkipSilenceEnabled(trimSilence());
+        notifyListeners();
+    }
 
     void seekBy(int deltaMs) {
         if (episode != null) seekTo((mp != null && prepared ? (int) mp.getCurrentPosition() : store.position(episode.audioUrl)) + deltaMs);
@@ -907,12 +913,11 @@ public class PlayerService extends Service {
 
     /** Pocket Casts' "Trim silence": ExoPlayer skips quiet gaps. */
     void setTrimSilence(boolean on) {
-        lib.setTrimSilence(on);
-        if (mp != null) mp.setSkipSilenceEnabled(on);
-        notifyListeners();
+        if (show != null) lib.setTrimSilence(show.feedUrl, on);
+        settle();
     }
 
-    boolean trimSilence() { return lib.trimSilence(); }
+    boolean trimSilence() { return show == null ? lib.trimSilence() : lib.trimSilence(show.feedUrl); }
 
     private void readChapters(Metadata m) {
         boolean added = false;

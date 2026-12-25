@@ -431,8 +431,8 @@ public class PlayerActivity extends Base {
         if (s != null && !s.chapters().isEmpty()) m.row(R.drawable.ic_format_list_bulleted, "Chapters", this::chapters)
                 .row(R.drawable.ic_skip_next_fill, "Next chapter", () -> chapter(1)).row(R.drawable.ic_skip_previous_fill, "Previous chapter", () -> chapter(-1));
         if (s != null) {
-            m.row(R.drawable.ic_volume_up, "Volume boost", lib.boost() ? "On" : "Off", false, () -> { s.setBoost(!s.boost()); Ui.toast(this, s.boost() ? "Volume boost on" : "Volume boost off"); });
-            m.row(R.drawable.ic_graphic_eq, "Trim silence", lib.trimSilence() ? "On" : "Off", false, this::toggleTrim);
+            m.row(R.drawable.ic_volume_up, "Volume boost", s.boost() ? "On" : "Off", false, () -> toggleBoost(s));
+            m.row(R.drawable.ic_graphic_eq, "Trim silence", s.trimSilence() ? "On" : "Off", false, this::toggleTrim);
         }
         m.row(lib.isSaved(e.audioUrl) ? R.drawable.ic_favorite_fill : R.drawable.ic_favorite, lib.isSaved(e.audioUrl) ? "Remove from Saved" : "Save episode", this::toggleSaved);
         m.row(R.drawable.ic_library_music, "Add to playlist\u2026", () -> Menus.playlist(this, e, () -> { }));
@@ -453,11 +453,16 @@ public class PlayerActivity extends Base {
         new Sheet(this).title("Keypad shortcuts").message("5  Play or pause\n4 / 6  Skip back / ahead\nHold 4 / 6  Previous / next chapter\n1 / 3  Back / ahead 2 minutes, hold for more\n2  Speed\n7  Sleep timer\n8  Volume boost\n9  Up Next\n\u2217  Trim silence\n#  Chapters\n0  Close the player\nMenu  More options\n\nIn lists\n1 / 2 / 3  Home, Browse, Library\n4 / 6  A page up / down, hold for the top / end\n7  Clear or remove\n8  Undo\n9  Up Next, hold to add an episode\n0  Player\n\u2217  Search").show();
     }
 
+    private void toggleBoost(PlayerService s) {
+        s.setBoost(!s.boost());
+        Ui.toast(this, s.boost() ? "Volume boost on for this show" : "Volume boost off for this show");
+    }
+
     private void toggleTrim() {
         PlayerService s = PlayerService.get();
         if (s == null) return;
         s.setTrimSilence(!s.trimSilence());
-        Ui.toast(this, s.trimSilence() ? "Trim silence on" : "Trim silence off");
+        Ui.toast(this, s.trimSilence() ? "Trim silence on for this show" : "Trim silence off for this show");
     }
 
     @Override public void onStateChanged() {
@@ -682,7 +687,7 @@ public class PlayerActivity extends Base {
         if (code == KeyEvent.KEYCODE_7) { sleep(); return true; }
         if (s != null) {
             switch (code) {
-                case KeyEvent.KEYCODE_8: s.setBoost(!s.boost()); Ui.toast(this, s.boost() ? "Volume boost on" : "Volume boost off"); return true;
+                case KeyEvent.KEYCODE_8: toggleBoost(s); return true;
                 case KeyEvent.KEYCODE_STAR: toggleTrim(); return true;
                 case KeyEvent.KEYCODE_POUND: chapters(); return true;
                 default: break;

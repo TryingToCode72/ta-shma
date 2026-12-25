@@ -61,7 +61,7 @@ final class Backup {
         if (k.startsWith("show:")) {
             String w = k.substring(k.lastIndexOf(':') + 1);
             return w.equals("speed") ? "f" : w.equals("seen") ? "l" : w.equals("intro") || w.equals("outro") || w.equals("keep") || w.equals("autoq") ? "i"
-                    : w.equals("autodl") || w.equals("alerts") || w.equals("oldest") || w.equals("serial") ? "b" : null;
+                    : w.equals("autodl") || w.equals("alerts") || w.equals("oldest") || w.equals("serial") || w.equals("boost") || w.equals("trim") ? "b" : null;
         }
         if (k.startsWith("listen:") || java.util.Arrays.asList("skipBack", "skipFwd", "libSort", "savedSort", "checkHours").contains(k)) return "i";
         if (k.equals("speed")) return "f";
