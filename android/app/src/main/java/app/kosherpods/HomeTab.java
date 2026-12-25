@@ -426,5 +426,6 @@ final class HomeTab extends MainActivity.Tab {
             if (first == null || first.getParent() == null) first = r[0];
         }
         box.addView(restore, Ui.margins(a, Ui.matchWrap(), 8, 8, 8, 0));
+        box.addView(Ui.textButton(a, "I'm coming from Pocket Casts", v -> a.startActivity(new Intent(a, ImportActivity.class))), Ui.margins(a, Ui.matchWrap(), 8, 0, 8, 0));
     }
 }
