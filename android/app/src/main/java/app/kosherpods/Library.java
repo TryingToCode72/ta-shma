@@ -121,7 +121,7 @@ final class Library {
     /** A publisher moved its audio: the lists follow it to the new address. */
     void renamed(java.util.Map<String, String> to) {
         synchronized (Library.class) {
-            List<String> lists = new ArrayList<>(java.util.Arrays.asList("queue", "saved", "history"));
+            List<String> lists = new ArrayList<>(java.util.Arrays.asList("queue", "saved", "history", "nextup"));
             for (String[] l : playlists()) lists.add("pl:" + l[0]);
             for (String k : lists) {
                 List<Episode> l = readList(k);
@@ -129,6 +129,16 @@ final class Library {
                 for (Episode e : l) { String n = to.get(e.audioUrl); if (n != null) { e.audioUrl = n; any = true; } }
                 if (any) writeList(k, l);
             }
+        }
+    }
+
+    /** One finished download goes by another address now. */
+    void renameDownload(String was, String is) {
+        synchronized (Library.class) {
+            List<Episode> l = readList("downloads");
+            if (has(l, is)) return;
+            for (Episode e : l) if (e.audioUrl.equals(was)) e.audioUrl = is;
+            writeList("downloads", l);
         }
     }
 

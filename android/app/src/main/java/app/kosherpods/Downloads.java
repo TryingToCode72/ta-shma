@@ -142,6 +142,11 @@ final class Downloads {
 
     /** anyNetwork: this once, also on mobile data. */
     static boolean start(Context c, Episode e, boolean anyNetwork) {
+        if (e.restored && android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) {        // its feed may have to be read first
+            final Context app = c.getApplicationContext();
+            Net.async(() -> start(app, e, anyNetwork), (ok, x) -> { if (ok == null || !ok) Ui.toast(app, "That episode isn't in the show's feed"); });
+            return new Store(c).isAllowed(e.feedUrl);
+        }
         if (!begin(c, e, anyNetwork)) return false;
         new Library(c).addDownload(e);
         return true;
@@ -152,10 +157,16 @@ final class Downloads {
         final Context app = c.getApplicationContext();
         final List<Episode> all = new java.util.ArrayList<>(l);
         Net.async(() -> {
-            List<Episode> ok = new java.util.ArrayList<>();
-            for (Episode e : all) if (begin(app, e, false)) ok.add(e);
-            new Library(app).addDownloads(ok);
-            return ok.size();
+            int n = 0;
+            Library lib = new Library(app);
+            for (int i = 0; i < all.size(); i += 20) {                 // written down first, so none is lost if the app is stopped halfway
+                List<Episode> part = all.subList(i, Math.min(all.size(), i + 20));
+                java.util.Set<String> not = new java.util.HashSet<>();
+                lib.addDownloads(part);
+                for (Episode e : part) if (begin(app, e, false)) n++; else not.add(e.audioUrl);
+                if (!not.isEmpty()) lib.removeDownloads(not);
+            }
+            return n;
         }, then);
     }
 
@@ -169,7 +180,9 @@ final class Downloads {
 
     private static boolean begin(Context c, Episode e, boolean anyNetwork) {
         Show show = new Store(c).find(e.feedUrl);
-        if (show == null || e.restored && !EpisodeIndex.contains(c, show, e.audioUrl)) return false;       // from a backup file: only what is really in the feed
+        if (show == null) return false;
+        if (e.restored && !EpisodeIndex.contains(c, show, e.audioUrl)) try { FeedParser.load(c, show.feedUrl); } catch (Exception ignored) { }
+        if (e.restored && !EpisodeIndex.contains(c, show, e.audioUrl)) return false;       // from a backup file: only what is really in the feed
         Library lib = new Library(c);
         int st = state(c, e.audioUrl);
         if (st == DONE || st == RUNNING || st == QUEUED) return true;
@@ -204,7 +217,40 @@ final class Downloads {
 
     /** The Wi-Fi setting changed: the system keeps the old rule for downloads already in line, so line them up again. */
     static void requeue(Context c) {
-        for (Episode e : new Library(c).downloads()) if (state(c, e.audioUrl) == QUEUED) { delete(c, e.audioUrl); start(c, e); }
+        final Context app = c.getApplicationContext();
+        Net.async(() -> {
+            for (Episode e : new Library(app).downloads()) if (state(app, e.audioUrl) == QUEUED) { drop(app, e.audioUrl); begin(app, e, false); }
+            return 0;
+        }, (n, x) -> { });
+    }
+
+    /** Episodes whose address changed: their finished files go along. One that is playing keeps its file until it is done. */
+    static void renamed(Context c, java.util.Map<String, String> to) {
+        Library lib = new Library(c);
+        PlayerService s = PlayerService.get();
+        String busy = s == null || s.episode() == null ? "" : s.episode().audioUrl;
+        for (java.util.Map.Entry<String, String> m : to.entrySet()) {
+            String was = m.getKey();
+            if (was.equals(busy) || !lib.isDownload(was) || state(c, was) != DONE) continue;
+            if (!kept(c, was).renameTo(kept(c, m.getValue()))) continue;
+            FINISHED.remove(was);
+            SIZES.remove(was);
+            lib.renameDownload(was, m.getValue());
+        }
+    }
+
+    /** Files that no entry owns any more, left by an app that was stopped halfway. */
+    static void tidy(Context c) {
+        List<Episode> l = new Library(c).downloads();
+        File[] all = file(c, "x").getParentFile().listFiles();
+        if (l.isEmpty() || all == null) return;
+        java.util.Set<String> ours = new java.util.HashSet<>();
+        for (Episode e : l) ours.add(Net.sha(e.audioUrl));
+        long hour = System.currentTimeMillis() - 3_600_000L;
+        for (File f : all) {
+            String n = f.getName();
+            if ((n.endsWith(".audio") || n.endsWith(".episode")) && f.lastModified() < hour && !ours.contains(n.substring(0, n.indexOf('.')))) f.delete();
+        }
     }
 
     static void delete(Context c, String audioUrl) {

@@ -310,9 +310,11 @@ public class Store {
             setMine(feedUrl, false);
             // nothing of it stays behind: downloads, queue, saved
             Library lib = new Library(app);
-            for (Episode e : lib.downloads()) if (key(e.feedUrl).equals(k)) Downloads.delete(app, e.audioUrl);
+            List<Episode> files = new ArrayList<>();
+            for (Episode e : lib.downloads()) if (key(e.feedUrl).equals(k)) files.add(e);
+            Downloads.deleteAll(app, files);
             lib.forget(k);
-        Widget.update(app);
+            Widget.update(app);
         }
     }
 
@@ -367,6 +369,7 @@ public class Store {
         e.apply();
         progressVersion++;
         new Library(app).renamed(to);
+        Downloads.renamed(app, to);
     }
 
     /** Is anything kept about this address? */

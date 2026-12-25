@@ -141,12 +141,7 @@ public class QueueActivity extends Base {
         list.requestFocus();
     }
 
-    private void play(Episode e) {
-        Show s = store.find(e.feedUrl);
-        if (s == null) { Ui.toast(this, "That show is no longer allowed."); return; }
-        lib.dequeue(e.audioUrl);
-        PlayerService.play(this, s, e);
-    }
+    private void play(Episode e) { Rows.play(this, e); }
 
     private void more(final Episode e) {
         final int pos = adapter.items.indexOf(e);

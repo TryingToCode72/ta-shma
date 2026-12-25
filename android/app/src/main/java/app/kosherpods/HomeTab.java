@@ -111,7 +111,7 @@ final class HomeTab extends MainActivity.Tab {
         playing = p != null && p.episode() != null ? p.episode().audioUrl : "";
         // while picking shows on the first run the page stays put: following one only changes its tick
         String now = picking() ? "picking" + a.store.shows().size() + loading()
-                : Store.version + "/" + Store.progressVersion + "/" + Library.version + "/" + loading() + "/" + places() + Base.offline + a.feeding + Luach.today() + about.size() + "/" + greeting() + "/" + playing;
+                : Store.version + "/" + Store.progressVersion + "/" + Library.version + "/" + loading() + "/" + places() + Base.offline + a.feeding + Luach.today() + "/" + aboutVersion + "/" + greeting() + "/" + playing;
         if (now.equals(shown)) { badges(); done(); return; }
         shown = now;
         final Runnable back = keep(scroll, box, a.getCurrentFocus() == null || !settled);
@@ -291,6 +291,8 @@ final class HomeTab extends MainActivity.Tab {
     /** Episodes about this week's parsha or the Yom Tov coming up, from the feeds read so far. */
     private static List<Episode> about = new ArrayList<>();
     private static String aboutFor = "";
+    private static long aboutDay;
+    private static int aboutVersion;
 
     /** Today's daf, the parsha and the season: each looks for shiurim about it. */
     private void today(Runnable changed) {
@@ -304,6 +306,7 @@ final class HomeTab extends MainActivity.Tab {
         if (parsha.length > 0) chip(row, week, Topics.byId("parsha").color, (parsha[0].length() < 5 ? "parsha " : "") + parsha[0].replaceAll("^Ki | Mos$", ""));
         if (season != null) chip(row, season, Topics.byId("yomtov").color, season.replace("Tisha B'Av", "Tisha"));
 
+        if (aboutDay != day) { about = new ArrayList<>(); aboutDay = day; }          // last week's parsha
         List<Episode> l = new ArrayList<>();
         for (Episode e : about) if (a.store.isAllowed(e.feedUrl) && !a.store.played(e.audioUrl)) l.add(e);
         if (l.size() >= 2) {
@@ -322,6 +325,7 @@ final class HomeTab extends MainActivity.Tab {
         }, (found, err) -> {
             if (found == null) return;
             about = found;
+            aboutVersion++;
             if (!a.isFinishing() && !picking) a.refresh();
         });
     }

@@ -247,6 +247,13 @@ final class Rows {
         return n.isEmpty() ? d : d.isEmpty() ? n : d + " \u00b7 " + n;
     }
 
+    /** Play or pause what is loaded; where that needs mobile data that is off, ask first. */
+    static void toggle(Activity a) {
+        PlayerService s = PlayerService.get();
+        if (s == null || s.episode() == null) return;
+        if (!s.isPlaying() && !s.isPreparing() && s.blocked()) play(a, s.episode()); else s.toggle();
+    }
+
     static void playOrOpen(Activity a, Episode e) {
         if (isCurrent(e)) { PlayerActivity.open(a); return; }
         play(a, e);
@@ -258,12 +265,12 @@ final class Rows {
         if (!Downloads.online(a) && Downloads.local(a, e.audioUrl) == null) {
             new Sheet(a).title("You're offline").message("This episode isn't downloaded.")
                     .row(R.drawable.ic_download_done_fill, "See what's downloaded", () -> EpisodeListActivity.open(a, EpisodeListActivity.DOWNLOADS))
-                    .row(R.drawable.ic_schedule, "Play it when the connection is back", () -> PlayerService.play(a, s, e)).show();
+                    .row(R.drawable.ic_schedule, "Play it when the connection is back", () -> { PlayerService.patient = e.audioUrl; PlayerService.play(a, s, e); }).show();
             return;
         }
-        if (Downloads.online(a) && !Downloads.canStream(a) && Downloads.local(a, e.audioUrl) == null) {
+        if (Downloads.online(a) && !Downloads.canStream(a) && !e.audioUrl.equals(PlayerService.anyway) && Downloads.local(a, e.audioUrl) == null) {
             new Sheet(a).title("You're on mobile data").message("Playing over mobile data is switched off in Settings.")
-                    .row(R.drawable.ic_play_arrow_fill, "Play this one anyway", () -> PlayerService.play(a, s, e))
+                    .row(R.drawable.ic_play_arrow_fill, "Play this one anyway", () -> { PlayerService.anyway = e.audioUrl; PlayerService.play(a, s, e); })
                     .row(R.drawable.ic_download_done_fill, "See what's downloaded", () -> EpisodeListActivity.open(a, EpisodeListActivity.DOWNLOADS)).show();
             return;
         }
@@ -426,7 +433,7 @@ final class Rows {
         Ui.setIcon(h.play, on ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, Ui.BG, null);
         View box = (View) h.play.getParent();
         box.setContentDescription(on ? "Pause" : "Play");
-        box.setOnClickListener(v -> { if (isCurrent(e)) PlayerService.get().toggle(); else play(a, e); });
+        box.setOnClickListener(v -> { if (isCurrent(e)) toggle(a); else play(a, e); });
     }
 
     /** Touch target around the small play circle. */

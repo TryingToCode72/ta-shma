@@ -253,7 +253,7 @@ public class EpisodesActivity extends Base {
     private void playBest() {
         Episode e = best();
         if (e == null) { if (!loading) load(); return; }
-        if (Rows.isCurrent(e)) PlayerService.get().toggle(); else Rows.play(this, e);
+        if (Rows.isCurrent(e)) Rows.toggle(this); else Rows.play(this, e);
     }
 
     private List<Episode> ordered() {
@@ -514,7 +514,7 @@ public class EpisodesActivity extends Base {
     }
 
     /** Gets the titles ready for searching while still in the background. */
-    private static FeedParser.Feed folded(FeedParser.Feed f) { if (f != null) for (Episode e : f.episodes) { e.folded(); e.blurb(); } return f; }
+    private static FeedParser.Feed folded(FeedParser.Feed f) { if (f != null) for (int i = 0; i < f.episodes.size(); i++) { f.episodes.get(i).folded(); if (i < 30) f.episodes.get(i).blurb(); } return f; }
 
     private void load() {
         if (loading) return;

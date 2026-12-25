@@ -46,22 +46,29 @@ final class EpisodeIndex {
         byte[] d = Net.readFile(file(c, feedUrl));
         if (d == null) return;
         Map<String, String> now = new HashMap<>(), to = new HashMap<>();
-        for (Episode e : eps) if (!e.guid.isEmpty()) now.put(e.guid, e.audioUrl);
+        java.util.Set<String> twice = new java.util.HashSet<>(), here = new java.util.HashSet<>(), before = new java.util.HashSet<>();
+        for (Episode e : eps) {
+            here.add(e.audioUrl);
+            if (!e.guid.isEmpty() && now.put(e.guid, e.audioUrl) != null) twice.add(e.guid);            // not really an id
+        }
         Store store = new Store(c);
         java.util.Set<String> listed = new java.util.HashSet<>();
         Library lib = new Library(c);
-        for (List<Episode> l : java.util.Arrays.asList(lib.queue(), lib.saved(), lib.history())) for (Episode e : l) listed.add(e.audioUrl);
+        for (List<Episode> l : java.util.Arrays.asList(lib.queue(), lib.saved(), lib.history(), lib.downloads(), lib.nextUp())) for (Episode e : l) listed.add(e.audioUrl);
         for (String[] p : lib.playlists()) for (Episode e : lib.playlist(p[0])) listed.add(e.audioUrl);
         try {
             JSONArray a = new JSONArray(new String(d, StandardCharsets.UTF_8));
+            for (int i = 0; i < a.length(); i++) if (!before.add(a.getJSONObject(i).optString("g"))) twice.add(a.getJSONObject(i).optString("g"));
             for (int i = 0; i < a.length(); i++) {
-                String was = a.getJSONObject(i).getString("a"), is = now.get(a.getJSONObject(i).optString("g"));
+                String was = a.getJSONObject(i).getString("a"), id = a.getJSONObject(i).optString("g"), is = twice.contains(id) || here.contains(was) ? null : now.get(id);
                 if (is != null && !is.equals(was) && (listed.contains(was) || store.knows(was))) to.put(was, is);
             }
         } catch (Exception ignored) {
             return;
         }
-        if (!to.isEmpty()) store.renamed(to);
+        if (to.isEmpty()) return;
+        store.renamed(to);
+        Net.MAIN.post(() -> PlayerService.renamed(to));
     }
 
     static boolean contains(Context c, Show s, String audioUrl) { for (Episode e : read(c, s)) if (e.audioUrl.equals(audioUrl)) return true; return false; }

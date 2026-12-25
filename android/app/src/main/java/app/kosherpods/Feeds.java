@@ -61,6 +61,7 @@ public class Feeds extends JobService {
         final Store store = new Store(c);
         final Library lib = new Library(c);
         for (Episode e : lib.downloads()) Downloads.state(c, e.audioUrl);          // takes finished files over from the system
+        Downloads.tidy(c);
         List<Episode> old = lib.latest();
         // first run after an update: what the list already shows isn't new
         for (Episode e : old) if (lib.newestSeen(e.feedUrl) == 0) lib.setNewestSeen(e.feedUrl, e.pubMillis);

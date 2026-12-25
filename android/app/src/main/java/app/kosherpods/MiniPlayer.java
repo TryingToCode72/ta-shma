@@ -36,7 +36,7 @@ final class MiniPlayer implements PlayerService.Listener {
         card = Ui.vertical(a);
         Ui.tap(card, 10, v -> {
             PlayerService s = PlayerService.get();
-            if (s != null && s.error() != null) s.toggle(); else open();
+            if (s != null && s.error() != null) Rows.toggle(a); else open();
         });
         card.setOnTouchListener(new View.OnTouchListener() {                 // a swipe up opens the player too
             private float x, y;
@@ -108,10 +108,10 @@ final class MiniPlayer implements PlayerService.Listener {
 
     void toggle() {
         PlayerService s = PlayerService.get();
-        if (s != null && s.episode() != null) { s.toggle(); return; }
+        if (s != null && s.episode() != null) { Rows.toggle(a); return; }
         Episode e = last(a);
         if (e == null) Ui.toast(a, "Nothing to resume yet");
-        else PlayerService.play(a, new Store(a).find(e.feedUrl), e);
+        else Rows.play(a, e);
     }
 
     void open() { if (episode() != null) PlayerActivity.open(a); else Ui.toast(a, "Nothing is playing yet"); }
@@ -137,7 +137,7 @@ final class MiniPlayer implements PlayerService.Listener {
         title.setText(e.title);
         boolean playing = s != null && s.isPlaying(), loading = s != null && s.isPreparing();
         String err = s == null ? null : s.error();
-        sub.setText(err != null ? "Couldn't play. Tap to retry" : s != null && s.waiting() ? "Waiting for connection\u2026" : loading ? "Loading\u2026" : e.showTitle);
+        sub.setText(err != null ? s.trouble().equals(PlayerService.MOBILE_OFF) ? PlayerService.MOBILE_OFF : "Couldn't play. Tap to retry" : s != null && s.waiting() ? "Waiting for connection\u2026" : loading ? "Loading\u2026" : e.showTitle);
         Ui.setIcon(toggle, playing || loading ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, Ui.TEXT, playing || loading ? "Pause" : "Play");
         card.setContentDescription(err != null ? "Couldn't play " + e.title + ". Double tap to try again"
                 : (s != null && s.waiting() ? "Waiting for connection: " : loading ? "Loading: " : playing ? "Now playing: " : "Paused: ") + e.title + ", " + e.showTitle);

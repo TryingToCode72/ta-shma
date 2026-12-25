@@ -98,8 +98,8 @@ public class MainActivity extends Base {
         tabs[NavBar.LIBRARY] = new LibraryTab(this);
         host = new FrameLayout(this);
         frame(host, true, true);
-        select(b != null ? b.getInt("tab") : getIntent().getIntExtra("tab", NavBar.HOME));
-        if (getIntent().getBooleanExtra("search", false)) ((BrowseTab) tabs[NavBar.BROWSE]).focusSearch();
+        select(b != null ? b.getInt("tab") : tabIn(getIntent()));
+        if (b == null && getIntent().getBooleanExtra("search", false)) ((BrowseTab) tabs[NavBar.BROWSE]).focusSearch();
         if (b == null) go(getIntent());
         try { Feeds.schedule(this); } catch (RuntimeException ignored) { }
     }
@@ -111,8 +111,10 @@ public class MainActivity extends Base {
         setIntent(i);
         if (!begun) return;
         go(i);
-        if (i.hasExtra("tab")) goTab(i.getIntExtra("tab", 0), i.getBooleanExtra("search", false));
+        if (i.hasExtra("tab")) goTab(tabIn(i), i.getBooleanExtra("search", false));
     }
+
+    private static int tabIn(Intent i) { return Math.max(0, Math.min(2, i.getIntExtra("tab", NavBar.HOME))); }
 
     /** Launcher shortcuts. */
     private void go(Intent i) {

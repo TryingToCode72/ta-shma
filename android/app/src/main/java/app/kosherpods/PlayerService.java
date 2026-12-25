@@ -64,6 +64,29 @@ public class PlayerService extends Service {
 
     static void removeListener(Listener l) { LISTENERS.remove(l); }
 
+    /** One episode that may use mobile data although that is switched off, and one that waits as long as it takes for a connection. */
+    static volatile String anyway = "", patient = "";
+
+    static final String MOBILE_OFF = "Mobile data is off for playing";
+
+    /** Would playing this need mobile data that is switched off? */
+    boolean blocked() { return episode != null && !local && !episode.audioUrl.equals(anyway) && Downloads.online(this) && !Downloads.canStream(this); }
+
+    /** What went wrong, for the screen; null when nothing did. */
+    String trouble() { return error == null || error.equals(MOBILE_OFF) ? error : "Couldn't play"; }
+
+    /** The audio of what is loaded moved to another address: go on under the new one. */
+    static void renamed(java.util.Map<String, String> to) {
+        PlayerService s = instance;
+        String n = s == null || s.episode == null ? null : to.get(s.episode.audioUrl);
+        if (n == null) return;
+        s.savePosition();
+        int at = s.store.position(s.episode.audioUrl);
+        s.episode.audioUrl = n;
+        if (!s.finished) s.store.setPosition(n, at);
+        s.notifyListeners();
+    }
+
     static void play(Context c, Show show, Episode ep) {
         if (!new Store(c).isAllowed(show.feedUrl)) {
             Ui.toast(c, "That show is not on your allowed list.");
@@ -250,8 +273,9 @@ public class PlayerService extends Service {
 
     private Episode playable(List<Episode> l) {
         if (l.isEmpty()) return null;
-        if (!Downloads.canStream(this)) for (Episode e : l) if (Downloads.local(this, e.audioUrl) != null) return e;
-        return l.get(0);
+        if (Downloads.canStream(this)) return l.get(0);
+        for (Episode e : l) if (Downloads.local(this, e.audioUrl) != null) return e;
+        return Downloads.online(this) ? null : l.get(0);         // without any connection the first one can wait for it; on mobile data that is switched off it can't
     }
 
     /** Keeps the phone awake while an episode loads or a lost connection is retried with the screen off. */
@@ -307,8 +331,10 @@ public class PlayerService extends Service {
                 .setAudioAttributes(new androidx.media3.common.AudioAttributes.Builder()
                         .setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_SPEECH).build(), true)
                 // many feeds send http addresses on to https ones, which isn't followed unless asked for
-                .setMediaSourceFactory(new androidx.media3.exoplayer.source.DefaultMediaSourceFactory(new androidx.media3.datasource.DefaultDataSource.Factory(this,
-                        new androidx.media3.datasource.DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setUserAgent("TaShma/1.0 (Android podcast player)"))))
+                .setMediaSourceFactory(new androidx.media3.exoplayer.source.DefaultMediaSourceFactory(new androidx.media3.datasource.ResolvingDataSource.Factory(
+                        new androidx.media3.datasource.DefaultDataSource.Factory(this,
+                                new androidx.media3.datasource.DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setUserAgent("TaShma/1.0 (Android podcast player)")),
+                        spec -> { if (blocked()) throw new java.io.IOException(MOBILE_OFF); return spec; })))       // Wi-Fi was lost while playing
                 .setHandleAudioBecomingNoisy(true)
                 .setWakeMode(C.WAKE_MODE_NETWORK)
                 .setLoadControl(new androidx.media3.exoplayer.DefaultLoadControl.Builder()     // a good few minutes ahead, for tunnels and lifts
@@ -354,6 +380,12 @@ public class PlayerService extends Service {
                 prepared = false;
                 handler.removeCallbacks(saver);
                 if (local && Downloads.local(PlayerService.this, episode.audioUrl) == null) { start(show, episode); return; }      // its file was deleted meanwhile: stream it
+                if (local && !network && Downloads.canStream(PlayerService.this)) {       // the file is damaged
+                    Downloads.delete(PlayerService.this, episode.audioUrl);
+                    start(show, episode);                         // from the internet, then
+                    return;
+                }
+                if (blocked()) { mobileOff(); return; }
                 boolean auto = byItself;
                 if (!network && auto && misses < 3 && Downloads.online(PlayerService.this)) {       // nobody may be looking: a dead episode must not end the listening
                     misses++;
@@ -366,6 +398,9 @@ public class PlayerService extends Service {
                     stayAwake(true);
                     handler.removeCallbacks(retry);
                     handler.postDelayed(retry, 5000);
+                } else if (network && was && episode.audioUrl.equals(patient) && !Downloads.online(PlayerService.this)) {
+                    stayAwake(false);
+                    awaitNetwork();
                 } else {
                     waitingSince = 0;
                     stayAwake(false);
@@ -374,13 +409,18 @@ public class PlayerService extends Service {
                 updateNotification();
                 notifyListeners();
             }
-            @Override public void onMetadata(Metadata m) { readChapters(m); }
+            @Override public void onMetadata(Metadata m) { if (!readId3) readChapters(m); }
+            @Override public void onTracksChanged(androidx.media3.common.Tracks t) {              // where an MP3's own tags come in
+                for (androidx.media3.common.Tracks.Group g : t.getGroups())
+                    for (int i = 0; i < g.length; i++) if (!readId3 && g.getTrackFormat(i).metadata != null) readChapters(g.getTrackFormat(i).metadata);
+            }
         });
         try {
             java.io.File file = Downloads.local(this, e.audioUrl);
             local = file != null;
             android.net.Uri uri = local ? android.net.Uri.fromFile(file) : android.net.Uri.parse(e.audioUrl);
             mp.setMediaItem(MediaItem.fromUri(uri));
+            if (blocked()) { mobileOff(); return; }
             if (!e.restored) mp.prepare();           // one from a backup file waits until it is found in the feed
         } catch (Exception ex) {
             error = "Could not open this episode: " + ex.getMessage();
@@ -389,10 +429,45 @@ public class PlayerService extends Service {
         notifyListeners();
     }
 
+    private void mobileOff() {
+        preparing = false;
+        wantPlay = false;
+        waitingSince = 0;
+        stayAwake(false);
+        error = MOBILE_OFF;
+        updateNotification();
+        notifyListeners();
+    }
+
+    private android.net.ConnectivityManager.NetworkCallback back;
+
+    /** The listener asked for this one as soon as there is a connection, however long that takes. */
+    private void awaitNetwork() {
+        if (back != null) return;
+        back = new android.net.ConnectivityManager.NetworkCallback() {
+            @Override public void onAvailable(android.net.Network n) {
+                handler.post(() -> { if (back == null) return; dontAwait(); if (waitingSince > 0) { waitingSince = System.currentTimeMillis(); stayAwake(true); handler.removeCallbacks(retry); handler.postDelayed(retry, 2000); } });
+            }
+        };
+        try {
+            ((android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE)).registerNetworkCallback(
+                    new android.net.NetworkRequest.Builder().addCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET).build(), back);
+        } catch (RuntimeException e) {
+            back = null;
+        }
+    }
+
+    private void dontAwait() {
+        if (back == null) return;
+        try { ((android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE)).unregisterNetworkCallback(back); } catch (RuntimeException ignored) { }
+        back = null;
+    }
+
     /** After losing the connection: try again every few seconds, from the same place. */
     private final Runnable retry = new Runnable() {
         @Override public void run() {
             if (mp == null || waitingSince == 0) return;
+            if (blocked()) { mobileOff(); return; }
             preparing = true;
             mp.prepare();
             notifyListeners();
@@ -413,6 +488,11 @@ public class PlayerService extends Service {
             try {
                 FeedParser.Feed f = FeedParser.cached(app, s.feedUrl);
                 if (f == null) f = FeedParser.load(app, s.feedUrl);
+                else if (e.restored) {                          // newer than the copy kept here?
+                    boolean in = false;
+                    for (Episode x : f.episodes) if (x.audioUrl.equals(e.audioUrl)) in = true;
+                    if (!in) try { f = FeedParser.load(app, s.feedUrl); } catch (Exception ignored) { }
+                }
                 read = !f.episodes.isEmpty();
                 boolean oldest = chosen || Series.inOrder(f.episodes);
                 order = oldest;
@@ -433,7 +513,7 @@ public class PlayerService extends Service {
             handler.post(() -> {
                 if (episode != e) return;
                 if (refuse != null) { stopPlayback(); Ui.toast(this, refuse); return; }      // came from a backup file, which anyone can edit
-                if (e.restored) { e.restored = false; if (mp != null) mp.prepare(); }
+                if (e.restored) { e.restored = false; if (mp != null && !blocked()) mp.prepare(); }
                 later = next;
                 inOrder = goesOn;
                 if (found != null && found.description.length() > e.description.length()) { e.description = found.description; e.cut = false; }
@@ -499,6 +579,7 @@ public class PlayerService extends Service {
     void resume() {
         if (mp == null || !prepared) { keepGoing(); return; }
         if (!store.isAllowed(show.feedUrl)) { stopPlayback(); return; }
+        if (blocked()) { start(show, episode); return; }         // says so
         applySpeed();
         wantPlay = true;
         if (mp.getPlaybackState() == Player.STATE_ENDED || finished) {     // replay from the start
@@ -520,6 +601,7 @@ public class PlayerService extends Service {
         wantPlay = false;
         waitingSince = 0;
         stayAwake(false);
+        dontAwait();
         handler.removeCallbacks(retry);
         if (mp != null) mp.pause();      // also while loading or reconnecting, so the sleep timer always works
         savePosition();
@@ -607,7 +689,7 @@ public class PlayerService extends Service {
         }
         List<Episode> q = new ArrayList<>();
         for (Episode e : lib.queue()) if (store.isAllowed(e.feedUrl)) q.add(e);
-        Episode next = lib.autoPlayNext() ? upNext() : null, more = q.isEmpty() ? nextInShow() : null;
+        Episode next = lib.autoPlayNext() ? upNext() : null, more = q.isEmpty() || lib.autoPlayNext() && next == null ? nextInShow() : null;
         if (next != null && !ready(next)) { Episode m = nextInShow(); if (m != null && ready(m)) next = m; }     // offline: a downloaded one from this show will do
         if (next == null) next = more;
         Show ns = next == null ? null : store.find(next.feedUrl);
@@ -805,6 +887,7 @@ public class PlayerService extends Service {
     private void release() {
         handler.removeCallbacks(saver);
         handler.removeCallbacks(retry);
+        dontAwait();
         if (enhancer != null) { try { enhancer.release(); } catch (Throwable ignored) { } enhancer = null; }
         if (mp != null) {
             try { mp.release(); } catch (Exception ignored) { }
@@ -888,7 +971,7 @@ public class PlayerService extends Service {
                 .setLargeIcon(artwork)
                 .setColor(Ui.ACCENT)
                 .setContentTitle(episode != null ? episode.title : "Ta Shma")
-                .setContentText(error != null ? "Couldn't play this episode" : waitingSince > 0 ? "Waiting for connection\u2026" : show != null ? show.title : "")
+                .setContentText(error != null ? trouble() : waitingSince > 0 ? "Waiting for connection\u2026" : show != null ? show.title : "")
                 .setContentIntent(open)
                 .setDeleteIntent(stop)
                 .setOngoing(playing)

@@ -444,7 +444,7 @@ public class PlayerActivity extends Base {
         if (android.os.Build.VERSION.SDK_INT >= 30) play.setStateDescription(loading ? "Loading" : null);
         play.setImageAlpha(loading ? 110 : 255);
         if (s != null && s.waiting()) from.setText("Waiting for connection\u2026");
-        if (s != null && s.error() != null) from.setText("Couldn't play. Check your connection and try again");
+        if (s != null && s.error() != null) from.setText(s.error().equals(PlayerService.MOBILE_OFF) ? PlayerService.MOBILE_OFF : "Couldn't play. Check your connection and try again");
         said = small && s != null && (s.waiting() || s.error() != null) ? from.getText().toString() : "";
         showName.setTextColor(s != null && s.error() != null && small ? Ui.RED : 0xFFD5D9E2);
         from.setTextColor(s != null && s.error() != null ? Ui.RED : Ui.TEXT);
@@ -490,7 +490,7 @@ public class PlayerActivity extends Base {
         } else for (final Episode x : next) {
             View r = Rows.episode(this, null, x, true, null, this::onStateChanged);
             ((Rows.Holder) r.getTag()).icon2.setVisibility(View.GONE);
-            r.setOnClickListener(v -> { lib.dequeue(x.audioUrl); Rows.play(this, x); });
+            r.setOnClickListener(v -> Rows.play(this, x));
             below.addView(r);
         }
         if (ch > 0) {

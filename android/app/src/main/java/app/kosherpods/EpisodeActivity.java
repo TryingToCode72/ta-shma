@@ -68,7 +68,7 @@ public class EpisodeActivity extends Base {
         head.addView(bar, Ui.margins(this, new LinearLayout.LayoutParams(-1, Ui.dp(this, 3)), small ? 14 : 16, 8, small ? 14 : 16, 0));
 
         LinearLayout buttons = Ui.horizontal(this);
-        play = Ui.primary(this, "Play", v -> { if (Rows.isCurrent(e)) PlayerService.get().toggle(); else Rows.play(this, e); });
+        play = Ui.primary(this, "Play", v -> { if (Rows.isCurrent(e)) Rows.toggle(this); else Rows.play(this, e); });
         buttons.addView(play, Ui.margins(this, Ui.weight(1), 0, 0, 6, 0));
         queue = Ui.iconButton(this, R.drawable.ic_playlist_add, "", v -> { Menus.toggleQueue(this, e); update(); });
         download = Ui.iconButton(this, R.drawable.ic_download, "", v -> { Menus.toggleDownload(this, e); update(); });

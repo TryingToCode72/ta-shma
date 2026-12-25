@@ -146,7 +146,7 @@ final class BrowseTab extends MainActivity.Tab {
         Ui.toast(a, "Looking in more shows\u2026");
         search();
         final android.content.Context app = a.getApplicationContext();
-        finder.execute(() -> {
+        further.execute(() -> {
             Store st = new Store(app);
             java.util.LinkedHashSet<Show> in = new java.util.LinkedHashSet<>(Search.shows(st.shows(), q));
             for (String w : q.split(" ")) if (w.length() > 2) in.addAll(Search.shows(st.shows(), w));
@@ -169,7 +169,7 @@ final class BrowseTab extends MainActivity.Tab {
             });
         });
     }
-    private static final java.util.concurrent.ExecutorService finder = java.util.concurrent.Executors.newSingleThreadExecutor();
+    private static final java.util.concurrent.ExecutorService finder = java.util.concurrent.Executors.newSingleThreadExecutor(), further = java.util.concurrent.Executors.newSingleThreadExecutor();      // reading feeds must not hold up typing
     private volatile String searched = "";
     private String drawn = "";
     private Runnable say = () -> { };
