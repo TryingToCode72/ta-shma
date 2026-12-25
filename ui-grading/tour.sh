@@ -9,7 +9,8 @@ home 7; shot 01-first-run
 sh_ am force-stop $M; sh_ "run-as $M sh -c 'cp keep.xml shared_prefs/kosherpods.xml'"
 play 0 10; shot 10-player
 swipe_up; shot 11-player-below
-play 0 3; key KEYCODE_2; sleep 2; shot 12-player-speed; key KEYCODE_BACK
+play 0 3; key KEYCODE_2; sleep 2; shot 12-player-speed
+sh_ dumpsys window | grep -E "mCurrentFocus|mFocusedApp|mFocusedWindow" > "$OUT/$DEV-focus.txt"; key KEYCODE_BACK; sleep 1; sh_ dumpsys window | grep -E "mCurrentFocus|mFocusedWindow" >> "$OUT/$DEV-focus.txt"
 key KEYCODE_7; sleep 2; shot 13-player-sleep; key KEYCODE_BACK
 key KEYCODE_MENU; sleep 2; shot 14-player-menu; key KEYCODE_BACK
 sh_ input keyevent --duration 1500 KEYCODE_3 || true; sleep 1; shot 15-player-held-3

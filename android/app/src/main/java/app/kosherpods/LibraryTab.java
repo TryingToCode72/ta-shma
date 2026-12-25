@@ -85,16 +85,17 @@ final class LibraryTab extends MainActivity.Tab {
             final String n = i == 4 ? Ui.count(counts[i], "playlist") : i == 3 ? counts[i] + " unplayed" : Ui.count(counts[i], "episode");
             LinearLayout c = Ui.horizontal(a);
             c.setBackground(Ui.round(a, Ui.CARD, 10));
-            c.setPadding(Ui.dp(a, 10), Ui.dp(a, 9), Ui.dp(a, 10), Ui.dp(a, 9));
-            ImageView ic = Ui.icon(a, icons[i], 34, 0xFFFFFFFF);
-            int p = Ui.dp(a, 8);
+            boolean tiny = Ui.tiny(a);
+            c.setPadding(Ui.dp(a, tiny ? 8 : 10), Ui.dp(a, 9), Ui.dp(a, tiny ? 4 : 10), Ui.dp(a, 9));
+            ImageView ic = Ui.icon(a, icons[i], tiny ? 28 : 34, 0xFFFFFFFF);
+            int p = Ui.dp(a, tiny ? 5 : 8);
             ic.setPadding(p, p, p, p);
             ic.setBackground(Ui.round(a, colors[i], 8));
             c.addView(ic);
             LinearLayout t = Ui.vertical(a);
-            t.addView(Ui.lines(Ui.text(a, names[i], 14, Ui.TEXT, Ui.BOLD), 1));
+            t.addView(Ui.lines(Ui.text(a, tiny && i == 3 ? "New" : names[i], tiny ? 12 : 14, Ui.TEXT, Ui.BOLD), 1));
             t.addView(Ui.lines(Ui.text(a, counts[i] == 0 ? i == 3 ? "All caught up" : i == 4 ? "Make your own" : "Empty" : n, 12, Ui.SUBTLE, Ui.REGULAR), 1), Ui.margins(a, Ui.matchWrap(), 0, 2, 0, 0));
-            c.addView(t, Ui.margins(a, Ui.weight(1), 10, 0, 0, 0));
+            c.addView(t, Ui.margins(a, Ui.weight(1), tiny ? 7 : 10, 0, 0, 0));
             c.setContentDescription(names[i] + ", " + n);
             return Ui.asButton(Ui.tap(c, 10, v -> {
                 if (i == 2) a.startActivity(new android.content.Intent(a, QueueActivity.class));

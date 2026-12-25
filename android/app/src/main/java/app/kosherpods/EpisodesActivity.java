@@ -224,7 +224,7 @@ public class EpisodesActivity extends Base {
     private void updateHeader() {
         boolean mine = store.isMine(show);
         follow.setText(mine ? "Following" : "Follow");
-        follow.setBackground(Ui.round(this, 0x33FFFFFF, 24));
+        follow.setBackground(Ui.round(this, 0x33FFFFFF, 34));
         follow.setContentDescription(mine ? "Following " + show.name() + ", press to unfollow" : "Follow " + show.name());
         if (!show.name().contentEquals(title.getText())) { title.setMaxLines(2); title.setText(show.name()); Ui.fit(title, Ui.compact(this) ? 22 : 24, Ui.compact(this) ? 17 : 20, 3); }
         String by = Rows.host(show);

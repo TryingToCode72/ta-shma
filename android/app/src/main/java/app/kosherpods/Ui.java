@@ -89,6 +89,9 @@ final class Ui {
         return c.createConfigurationContext(cf);
     }
 
+    /** Smaller still than the F21: the Atom. Two columns of words don't fit there. */
+    static boolean tiny(Context c) { int w = c.getResources().getConfiguration().smallestScreenWidthDp; return w > 0 && w < 280; }
+
     /** Layout scale: spacing and artwork shrink a little on small screens. */
     static float k(Context c) {
         int w = c.getResources().getConfiguration().smallestScreenWidthDp;
@@ -109,6 +112,7 @@ final class Ui {
     static boolean keypad(Context c) {
         if (keypadSeen == null) keypadSeen = c.getSharedPreferences("kosherpods_ui", 0).getBoolean("keypad", false);
         if (keypadSeen) return true;
+        if (c.getSharedPreferences("kosherpods_ui", 0).getBoolean("touch", false)) return false;
         android.content.res.Configuration cf = c.getResources().getConfiguration();
         return cf.navigation == android.content.res.Configuration.NAVIGATION_DPAD
                 || cf.keyboard == android.content.res.Configuration.KEYBOARD_12KEY;
@@ -260,7 +264,7 @@ final class Ui {
     }
 
     static TextView heading(Context c, String s) {
-        TextView t = text(c, s, compact(c) ? 24 : 28, TEXT, BOLD);
+        TextView t = text(c, s, tiny(c) ? 20 : compact(c) ? 24 : 28, TEXT, BOLD);
         t.setLetterSpacing(-0.015f);
         if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
         return cap(t, 1.35f);
@@ -341,6 +345,13 @@ final class Ui {
         return v;
     }
 
+    /** For an icon as tall as its row: it stays its own size when the row is low. */
+    static ImageView upright(ImageView v, float glyphDp) {
+        int p = (touch(v.getContext(), 48) - dp(v.getContext(), glyphDp)) / 2;
+        v.setPadding(p, 0, p, 0);
+        return v;
+    }
+
     static ImageView iconButton(Context c, int res, String desc, View.OnClickListener l) {
         return iconButton(c, res, desc, 48, 24, TEXT, l);
     }
@@ -360,11 +371,11 @@ final class Ui {
     private static TextView pillButton(Context c, String label, int bg, int fg, View.OnClickListener l) {
         TextView b = text(c, label, 15, fg, BOLD);
         oneLine(centered(b));
-        b.setBackground(round(c, bg, 24));
+        b.setBackground(round(c, bg, 34));
         b.setMinHeight(Math.max(dp(c, 44), touch(c, 44)));
         b.setPadding(dp(c, 20), 0, dp(c, 20), 0);
         tap(b, 24, l);
-        b.setForeground(bg == ACCENT ? focusOn(c, 24) : focusOver(c, 24));
+        b.setForeground(bg == ACCENT ? focusOn(c, 34) : focusOver(c, 34));
         return asButton(b);
     }
 
@@ -532,11 +543,11 @@ final class Ui {
 
     static void setChip(TextView t, boolean on) {
         Context c = t.getContext();
-        int in = dp(c, compact(c) ? 5 : 6);
+        int in = tiny(c) ? touch(c, 7) : dp(c, compact(c) ? 5 : 6);
         int l = t.getPaddingLeft(), r = t.getPaddingRight();
-        t.setBackground(new android.graphics.drawable.InsetDrawable(round(c, on ? TEXT : 0x24FFFFFF, 18), 0, in, 0, in));
+        t.setBackground(new android.graphics.drawable.InsetDrawable(round(c, on ? TEXT : 0x24FFFFFF, 24), 0, in, 0, in));
         t.setPadding(l, 0, r, 0);              // an inset background brings padding of its own
-        t.setForeground(new android.graphics.drawable.InsetDrawable(on ? focusOver(c, 18) : focus(c, 18), 0, in, 0, in));
+        t.setForeground(new android.graphics.drawable.InsetDrawable(on ? focusOver(c, 24) : focus(c, 24), 0, in, 0, in));
         t.setTextColor(on ? BG : TEXT);
         t.setSelected(on);
     }

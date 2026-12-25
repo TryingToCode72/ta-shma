@@ -291,16 +291,17 @@ public class PlayerActivity extends Base {
 
     /** Circular arrow with the number of seconds inside. */
     private View skipButton(final boolean ahead) {
+        int glyph = Ui.tiny(this) ? 46 : small ? 34 : 40;          // on the Atom the number would be six pixels high
         int sec = ahead ? lib.skipFwdSec() : lib.skipBackSec();
         FrameLayout f = new FrameLayout(this);
-        ImageView i = Ui.icon(this, R.drawable.ic_replay, small ? 34 : 40, Ui.TEXT);
+        ImageView i = Ui.icon(this, R.drawable.ic_replay, glyph, Ui.TEXT);
         if (ahead) i.setScaleX(-1f);
         int box = Math.max(Ui.dp(this, small ? 46 : 54), Ui.touch(this, 48));
-        f.addView(i, new FrameLayout.LayoutParams(Ui.dp(this, small ? 34 : 40), Ui.dp(this, small ? 34 : 40), Gravity.CENTER));
+        f.addView(i, new FrameLayout.LayoutParams(Ui.dp(this, glyph), Ui.dp(this, glyph), Gravity.CENTER));
         TextView n = Ui.text(this, String.valueOf(sec), sec > 99 ? 8 : 11, Ui.TEXT, Ui.BOLD);
-        n.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, Ui.dp(this, small ? 9.5f : 11));
+        n.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, Ui.dp(this, glyph * 0.28f));
         FrameLayout.LayoutParams nl = new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER);
-        nl.topMargin = Ui.dp(this, small ? 2.5f : 3);
+        nl.topMargin = Ui.dp(this, glyph * 0.074f);
         f.addView(n, nl);
         f.setMinimumWidth(box);
         f.setMinimumHeight(box);

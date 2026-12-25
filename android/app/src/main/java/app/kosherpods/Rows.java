@@ -180,7 +180,7 @@ final class Rows {
             row.addView(t, Ui.margins(a, Ui.weight(1), 12, 0, 4, 0));
             h.more = Ui.iconButton(a, R.drawable.ic_add_circle, "", 44, 24, Ui.SUBTLE, null);
             h.more.setFocusable(false);     // keypad: right, or hold OK, on the row instead
-            row.addView(h.more, new LinearLayout.LayoutParams(Ui.touch(a, 48), ViewGroup.LayoutParams.MATCH_PARENT));
+            row.addView(Ui.upright(h.more, 24), new LinearLayout.LayoutParams(Ui.touch(a, 48), ViewGroup.LayoutParams.MATCH_PARENT));
             row.setTag(h);
         }
         h.title.setText(Ui.tied(s.name()));
@@ -333,7 +333,7 @@ final class Rows {
                 h.more = Ui.iconButton(a, R.drawable.ic_more_vert, "More options", 42, 22, Ui.SUBTLE, null);
                 h.more.setFocusable(false);
                 h.more.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);      // the row offers the same
-                top.addView(h.more, new LinearLayout.LayoutParams(Ui.touch(a, 48), small ? ViewGroup.LayoutParams.MATCH_PARENT : Ui.dp(a, 48)));       // tall, so it is easy to hit
+                top.addView(small ? Ui.upright(h.more, 22) : h.more, new LinearLayout.LayoutParams(Ui.touch(a, 48), small ? ViewGroup.LayoutParams.MATCH_PARENT : Ui.dp(a, 48)));       // tall, so it is easy to hit
             } else {
                 h.actions = Ui.horizontal(a);
                 h.actions.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);

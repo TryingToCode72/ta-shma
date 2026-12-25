@@ -268,7 +268,7 @@ final class HomeTab extends MainActivity.Tab {
             if (s != null && store.isMine(s) && !quick.contains(s)) quick.add(s);
         }
         for (Show s : mine) if (!quick.contains(s)) quick.add(s);
-        int cols = Ui.compact(a) && a.getResources().getConfiguration().fontScale >= 1.5f ? 1 : 2, max = Ui.compact(a) ? 4 : 6;
+        int cols = Ui.tiny(a) || Ui.compact(a) && a.getResources().getConfiguration().fontScale >= 1.5f ? 1 : 2, max = Ui.tiny(a) ? 3 : Ui.compact(a) ? 4 : 6;
         first = Shelf.grid(a, box, Math.min(max, quick.size()), cols, 8, i -> Shelf.shortcut(a, quick.get(i), fresh.contains(quick.get(i).key()), changed));
 
         List<Episode> resume = unfinished(store, lib, 10);

@@ -33,7 +33,7 @@ shot() {
   echo "shot $DEV-$1"; }
 
 sh_ cmd overlay enable com.android.internal.systemui.navbar.gestural >/dev/null 2>&1   # the F21 has no on-screen buttons
-[ "$(sh_ getprop ro.build.version.sdk | tr -d '\r')" -lt 29 ] && sh_ settings put global policy_control 'immersive.navigation=*'
+[ "$(sh_ getprop ro.build.version.sdk | tr -d '\r')" -lt 29 ] && sh_ settings put secure immersive_mode_confirmations confirmed && sh_ settings put global policy_control 'immersive.navigation=*'
 sh_ settings put global sysui_demo_allowed 1
 airplane() { # enable or disable
   if [ "$(sh_ getprop ro.build.version.sdk | tr -d '\r')" -ge 30 ]; then sh_ cmd connectivity airplane-mode "$1"; else sh_ svc wifi "$2"; sh_ svc data "$2"; fi; }

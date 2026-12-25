@@ -146,7 +146,7 @@ abstract class Base extends Activity implements PlayerService.Listener {
         LinearLayout bar = Ui.horizontal(this);
         bar.setPadding(Ui.dp(this, 4), Ui.dp(this, 2), Ui.dp(this, 4), Ui.dp(this, 2));
         bar.addView(Ui.iconButton(this, R.drawable.ic_arrow_back, "Back", v -> finish()));
-        TextView t = Ui.lines(Ui.text(this, title, Ui.compact(this) ? 18 : 20, Ui.TEXT, Ui.BOLD), 1);
+        TextView t = Ui.lines(Ui.text(this, title, Ui.tiny(this) ? 16 : Ui.compact(this) ? 18 : 20, Ui.TEXT, Ui.BOLD), 1);
         if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
         bar.addView(t, Ui.margins(this, Ui.weight(1), 6, 0, 6, 0));
         for (View v : buttons) bar.addView(v);
