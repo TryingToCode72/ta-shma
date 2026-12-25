@@ -79,7 +79,19 @@ final class Library {
         synchronized (Library.class) {
             List<Episode> q = queue();
             for (int i = q.size() - 1; i >= 0; i--) if (q.get(i).audioUrl.equals(e.audioUrl)) q.remove(i);
-            if (next) q.add(0, e); else q.add(e);
+            if (next) q.add(0, e.brief()); else q.add(e.brief());
+            setQueue(q);
+        }
+    }
+
+    /** The same for many at once, in the order given, with a single write. */
+    void enqueueAll(List<Episode> l, boolean next) {
+        synchronized (Library.class) {
+            List<Episode> q = queue(), add = new ArrayList<>();
+            java.util.Set<String> urls = new java.util.HashSet<>();
+            for (Episode e : l) if (urls.add(e.audioUrl)) add.add(e.brief());
+            for (int i = q.size() - 1; i >= 0; i--) if (urls.contains(q.get(i).audioUrl)) q.remove(i);
+            q.addAll(next ? 0 : q.size(), add);
             setQueue(q);
         }
     }
@@ -92,12 +104,31 @@ final class Library {
         }
     }
 
-    void move(int from, int to) {
+    /** By address, because the screen may leave out episodes that are hidden just now. */
+    void move(String what, String beside, boolean after) {
         synchronized (Library.class) {
             List<Episode> q = queue();
-            if (from < 0 || from >= q.size() || to < 0 || to >= q.size()) return;
-            q.add(to, q.remove(from));
+            Episode e = null;
+            for (int i = q.size() - 1; i >= 0; i--) if (q.get(i).audioUrl.equals(what)) e = q.remove(i);
+            if (e == null) return;
+            int at = q.size();
+            for (int i = 0; i < q.size(); i++) if (q.get(i).audioUrl.equals(beside)) at = after ? i + 1 : i;
+            q.add(at, e);
             setQueue(q);
+        }
+    }
+
+    /** A publisher moved its audio: the lists follow it to the new address. */
+    void renamed(java.util.Map<String, String> to) {
+        synchronized (Library.class) {
+            List<String> lists = new ArrayList<>(java.util.Arrays.asList("queue", "saved", "history"));
+            for (String[] l : playlists()) lists.add("pl:" + l[0]);
+            for (String k : lists) {
+                List<Episode> l = readList(k);
+                boolean any = false;
+                for (Episode e : l) { String n = to.get(e.audioUrl); if (n != null) { e.audioUrl = n; any = true; } }
+                if (any) writeList(k, l);
+            }
         }
     }
 
@@ -343,7 +374,23 @@ final class Library {
         synchronized (Library.class) {
             List<Episode> d = downloads();
             for (Episode x : d) if (x.audioUrl.equals(e.audioUrl)) return;
-            d.add(0, e);
+            d.add(0, e.brief());
+            writeList("downloads", d);
+        }
+    }
+
+    void addDownloads(List<Episode> l) {
+        synchronized (Library.class) {
+            List<Episode> d = downloads();
+            for (Episode e : l) if (!has(d, e.audioUrl)) d.add(e.brief());
+            writeList("downloads", d);
+        }
+    }
+
+    void removeDownloads(java.util.Collection<String> urls) {
+        synchronized (Library.class) {
+            List<Episode> d = downloads();
+            for (int i = d.size() - 1; i >= 0; i--) if (urls.contains(d.get(i).audioUrl)) d.remove(i);
             writeList("downloads", d);
         }
     }

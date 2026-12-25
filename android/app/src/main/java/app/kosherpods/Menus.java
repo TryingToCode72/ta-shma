@@ -68,14 +68,15 @@ final class Menus {
             if (!rest.isEmpty()) {
                 s.row(R.drawable.ic_format_list_bulleted, "Play from here on", () -> {
                     final java.util.List<Episode> before = lib.queue();
-                    for (int i = Math.min(30, rest.size()) - 1; i >= 0; i--) lib.enqueue(rest.get(i), true);
+                    lib.enqueueAll(rest.subList(0, Math.min(30, rest.size())), true);
                     Rows.play(a, e);
                     Ui.snack(a, Ui.count(Math.min(30, rest.size()), "episode") + " follow in Up Next", "Undo", () -> lib.setQueue(before));
                 });
                 s.row(R.drawable.ic_playlist_add, "Queue this and the next " + Math.min(5, rest.size()), () -> {
                     final java.util.List<Episode> before = lib.queue();
-                    lib.enqueue(e, false);
-                    for (int i = 0; i < Math.min(5, rest.size()); i++) lib.enqueue(rest.get(i), false);
+                    java.util.List<Episode> six = new java.util.ArrayList<>(rest.subList(0, Math.min(5, rest.size())));
+                    six.add(0, e);
+                    lib.enqueueAll(six, false);
                     changed.run();
                     Ui.snack(a, "Added to Up Next", "Undo", () -> { lib.setQueue(before); changed.run(); });
                 });

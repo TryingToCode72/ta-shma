@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 
 /** Home, Browse and Library. Only allowed shows ever appear. */
 public class MainActivity extends Base {
@@ -70,6 +71,24 @@ public class MainActivity extends Base {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         PlayerService.createChannel(this);
+        if (Store.ready()) { begin(b); return; }
+        // the first time, the list of shows has to be read: not while Android waits for the screen
+        LinearLayout wait = Ui.vertical(this);
+        wait.setBackgroundColor(Ui.BG);
+        wait.setPadding(0, Ui.dp(this, 90), 0, 0);
+        wait.addView(Rows.skeleton(this, 8, true));
+        setContentView(wait);
+        Net.async(() -> { store.warm(); return 0; }, (n, e) -> {
+            if (isFinishing() || isDestroyed()) return;
+            begin(b);
+            if (showing) { attach(); resumed(); }
+        });
+    }
+
+    private boolean begun, showing;
+
+    private void begin(Bundle b) {
+        begun = true;
         if (!store.myShows().isEmpty()) askNotifications();         // new users are asked once they follow something
         tabs[NavBar.HOME] = new HomeTab(this);
         tabs[NavBar.BROWSE] = new BrowseTab(this);
@@ -82,10 +101,12 @@ public class MainActivity extends Base {
         try { Feeds.schedule(this); } catch (RuntimeException ignored) { }
     }
 
-    @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); b.putInt("tab", current); }
+    @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); b.putInt("tab", Math.max(0, current)); }
 
     @Override protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
+        setIntent(i);
+        if (!begun) return;
         go(i);
         if (i.hasExtra("tab")) goTab(i.getIntExtra("tab", 0), i.getBooleanExtra("search", false));
     }
@@ -175,27 +196,41 @@ public class MainActivity extends Base {
         if (Feeds.due(this) && !store.myShows().isEmpty()) Feeds.refresh(this, () -> { if (!isFinishing() && current >= 0) tabs[current].refresh(); });
     }
 
-    @Override protected void onConnection() { if (current >= 0) tabs[current].refresh(); }
+    @Override protected void onConnection() {
+        if (current < 0) return;
+        tabs[current].refresh();
+        if (!offline && (store.shows().isEmpty() || Sync.due(this))) sync(false);
+    }
 
     @Override public void onStateChanged() { if (current >= 0) tabs[current].tick(); }
 
     @Override protected void onResume() {
         super.onResume();
+        showing = true;
+        if (begun) resumed();
+    }
+
+    @Override protected void onPause() { showing = false; super.onPause(); }
+
+    private void resumed() {
         refresh();
         if (Sync.due(this)) sync(false);
         else checkFeeds();
     }
 
-    @Override protected void menu() { tabs[current].menu(); }
+    @Override protected void menu() {
+        if (!begun) return; tabs[current].menu(); }
 
     @SuppressWarnings("deprecation")
     @Override public void onBackPressed() {
+        if (!begun) { super.onBackPressed(); return; }
         if (tabs[current].back()) return;
         if (current != NavBar.HOME) { select(NavBar.HOME); return; }
         super.onBackPressed();
     }
 
     @Override public boolean onKeyDown(int code, android.view.KeyEvent e) {
+        if (!begun) return super.onKeyDown(code == android.view.KeyEvent.KEYCODE_BACK ? code : 0, e);
         if (!(getCurrentFocus() instanceof android.widget.EditText) && tabs[current].key(code)) return true;
         return super.onKeyDown(code, e);
     }

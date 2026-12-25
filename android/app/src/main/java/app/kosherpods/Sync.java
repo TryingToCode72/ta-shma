@@ -9,7 +9,8 @@ import java.util.List;
 /** Downloads the shared allowed list. */
 final class Sync {
     static boolean due(Context c) {
-        return System.currentTimeMillis() - new Store(c).lastSync() > Config.SYNC_EVERY_MS;
+        long gone = System.currentTimeMillis() - new Store(c).lastSync();
+        return gone < 0 || gone > Config.SYNC_EVERY_MS;          // below zero: the clock was wrong last time
     }
 
     /** Blocking. Returns the number of shows in the downloaded list. */
@@ -25,9 +26,10 @@ final class Sync {
         if (shows.isEmpty()) throw new Exception("List could not be read");
         Store store = new Store(c);
         int before = store.shows().size();
-        if (!store.setRemote(data, updated)) throw new Exception("Couldn't save the list");
+        if (!store.setRemote(data, shows, updated)) throw new Exception("Couldn't save the list");
         // a list that suddenly lost half its shows may be a mistake: hide them, but keep the files until the next check
         if (shows.size() * 2 > before) Downloads.dropNotAllowed(c);
+        store.warm();
         Widget.update(c);
         return shows.size();
     }

@@ -25,12 +25,13 @@ final class EpisodeIndex {
     static boolean has(Context c, Show s) { return file(c, s.feedUrl).exists(); }
 
     static void write(Context c, String feedUrl, List<Episode> eps) {
+        moved(c, feedUrl, eps);
         JSONArray a = new JSONArray();
         try {
             for (int i = 0; i < Math.min(4000, eps.size()); i++) {
                 Episode e = eps.get(i);
                 a.put(new JSONObject().put("t", e.title).put("a", e.audioUrl).put("pm", e.pubMillis).put("du", e.duration)
-                        .put("i", e.imageUrl).put("l", e.link).put("x", true));
+                        .put("i", e.imageUrl).put("l", e.link).put("x", true).put("g", e.guid));
             }
         } catch (org.json.JSONException ignored) {
             return;
@@ -38,6 +39,31 @@ final class EpisodeIndex {
         Net.writeFile(file(c, feedUrl), a.toString().getBytes(StandardCharsets.UTF_8));
         synchronized (MEM) { MEM.remove(Store.key(feedUrl)); }
     }
+
+    /** Publishers change hosts, and with them the address of every episode. Its id in the feed stays the same: carry the listener's place over. */
+    private static void moved(Context c, String feedUrl, List<Episode> eps) {
+        byte[] d = Net.readFile(file(c, feedUrl));
+        if (d == null) return;
+        Map<String, String> now = new HashMap<>(), to = new HashMap<>();
+        for (Episode e : eps) if (!e.guid.isEmpty()) now.put(e.guid, e.audioUrl);
+        Store store = new Store(c);
+        java.util.Set<String> listed = new java.util.HashSet<>();
+        Library lib = new Library(c);
+        for (List<Episode> l : java.util.Arrays.asList(lib.queue(), lib.saved(), lib.history())) for (Episode e : l) listed.add(e.audioUrl);
+        for (String[] p : lib.playlists()) for (Episode e : lib.playlist(p[0])) listed.add(e.audioUrl);
+        try {
+            JSONArray a = new JSONArray(new String(d, StandardCharsets.UTF_8));
+            for (int i = 0; i < a.length(); i++) {
+                String was = a.getJSONObject(i).getString("a"), is = now.get(a.getJSONObject(i).optString("g"));
+                if (is != null && !is.equals(was) && (listed.contains(was) || store.knows(was))) to.put(was, is);
+            }
+        } catch (Exception ignored) {
+            return;
+        }
+        if (!to.isEmpty()) store.renamed(to);
+    }
+
+    static boolean contains(Context c, Show s, String audioUrl) { for (Episode e : read(c, s)) if (e.audioUrl.equals(audioUrl)) return true; return false; }
 
     private static int held;
 

@@ -51,7 +51,7 @@ public class DemoActivity extends Activity {
 
     private void seed() throws Exception {
         // the screenshot build carries the list this branch would publish
-        try (java.io.InputStream in = getAssets().open("allowlist.json")) { new Store(this).setRemote(Net.readAll(in), ""); }
+        try (java.io.InputStream in = getAssets().open("allowlist.json")) { new Store(this).setRemote(Net.readAll(in), null, ""); }
         catch (java.io.IOException e) { Sync.run(this); }
         Store store = new Store(this);
         Library lib = new Library(this);

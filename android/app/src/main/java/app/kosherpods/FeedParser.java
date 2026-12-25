@@ -25,6 +25,7 @@ final class FeedParser {
         String description = "", link = "";
         final List<Episode> episodes = new ArrayList<>();
         boolean fromCache;
+        boolean broken;          // ended in the middle of something unreadable
         boolean serial;          // meant to be heard in order
     }
 
@@ -45,6 +46,11 @@ final class FeedParser {
                 m = new String[2];
             }
             Feed f = parse(data);
+            if (f.broken) {                                  // what was saved before may hold more
+                byte[] old = Net.readFile(cache);
+                Feed was = old == null ? null : parse(old);
+                if (was != null && was.episodes.size() > f.episodes.size()) { was.fromCache = true; return was; }
+            }
             if (Net.writeFile(cache, data)) marks.edit().putString("e:" + k, m[0]).putString("m:" + k, m[1]).apply();
             EpisodeIndex.write(c, feedUrl, f.episodes);
             return f;
@@ -66,6 +72,7 @@ final class FeedParser {
     static Feed parse(byte[] data) throws Exception {
         XmlPullParser p = Xml.newPullParser();
         p.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, true);
+        try { p.setFeature("http://xmlpull.org/v1/doc/features.html#relaxed", true); } catch (Exception ignored) { }       // a stray & is no reason to give up
         p.setInput(new ByteArrayInputStream(data), null);
         Feed feed = new Feed();
         Episode ep = null;
@@ -98,7 +105,7 @@ final class FeedParser {
                     String text = null;
                     if ("title".equals(name) || "pubDate".equals(name) || "author".equals(name)
                             || "duration".equals(name) || "description".equals(name)
-                            || "summary".equals(name) || "url".equals(name) || "encoded".equals(name) || "link".equals(name) || "season".equals(name) || "episode".equals(name) || "type".equals(name)) {
+                            || "summary".equals(name) || "url".equals(name) || "encoded".equals(name) || "link".equals(name) || "season".equals(name) || "episode".equals(name) || "type".equals(name) || "guid".equals(name)) {
                         text = safeText(p);
                     }
                     if (text != null) {
@@ -106,6 +113,7 @@ final class FeedParser {
                         if (ep != null) {
                             if ("title".equals(name) && (ns == null || ns.isEmpty())) ep.title = text;
                             else if ("link".equals(name) && text.startsWith("http")) ep.link = text;
+                            else if ("guid".equals(name)) ep.guid = text;
                             else if ("season".equals(name)) ep.season = number(text);
                             else if ("episode".equals(name)) ep.number = number(text);
                             else if ("pubDate".equals(name)) { ep.pubDate = text; ep.pubMillis = parseDate(text); }
@@ -135,7 +143,7 @@ final class FeedParser {
                     inImage = false;
                 }
             }
-            ev = p.next();
+            try { ev = p.next(); } catch (Exception e) { if (feed.episodes.isEmpty()) throw e; feed.broken = true; break; }
         }
         if (!sawRss) throw new Exception("That link is not a podcast RSS feed");
         Collections.sort(feed.episodes, new Comparator<Episode>() {

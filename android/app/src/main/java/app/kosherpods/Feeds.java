@@ -27,7 +27,7 @@ public class Feeds extends JobService {
     private static final String CHANNEL = "new_episodes";
     static volatile boolean running;
 
-    static boolean due(Context c) { return System.currentTimeMillis() - new Library(c).lastFeedCheck() > EVERY_MS; }
+    static boolean due(Context c) { long gone = System.currentTimeMillis() - new Library(c).lastFeedCheck(); return gone < 0 || gone > EVERY_MS; }
 
     /** Refreshes in the background; then runs on the main thread when finished. */
     static void refresh(Context c, final Runnable then) {
@@ -60,6 +60,7 @@ public class Feeds extends JobService {
     static List<Episode> check(final Context c) throws Exception {
         final Store store = new Store(c);
         final Library lib = new Library(c);
+        for (Episode e : lib.downloads()) Downloads.state(c, e.audioUrl);          // takes finished files over from the system
         List<Episode> old = lib.latest();
         // first run after an update: what the list already shows isn't new
         for (Episode e : old) if (lib.newestSeen(e.feedUrl) == 0) lib.setNewestSeen(e.feedUrl, e.pubMillis);

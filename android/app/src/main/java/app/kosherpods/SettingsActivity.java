@@ -39,7 +39,12 @@ public class SettingsActivity extends Base {
         final int focus = f == null ? 1 : box.indexOfChild(f), y = scroll.getScrollY();
         box.removeAllViews();
         head("Playback");
-        value(R.drawable.ic_speed, "Default speed", Pickers.speed(lib.defaultSpeed()), () -> Pickers.speed(this, "Default speed", lib.defaultSpeed(), false, v -> { lib.setDefaultSpeed(v); fillSoon(); }));
+        value(R.drawable.ic_speed, "Default speed", Pickers.speed(lib.defaultSpeed()), () -> Pickers.speed(this, "Default speed", lib.defaultSpeed(), false, v -> {
+            lib.setDefaultSpeed(v);
+            PlayerService s = PlayerService.get();
+            if (s != null && s.show() != null && lib.showSpeed(s.show().feedUrl) <= 0) s.setSpeed(v);
+            fillSoon();
+        }));
         value(R.drawable.ic_replay, "Skip back", lib.skipBackSec() + " sec", () -> Pickers.seconds(this, "Skip back", lib.skipBackSec(), SKIPS, v -> { lib.setSkipBackSec(v); fill(); }));
         value(R.drawable.ic_forward_media, "Skip ahead", lib.skipFwdSec() + " sec", () -> Pickers.seconds(this, "Skip ahead", lib.skipFwdSec(), SKIPS, v -> { lib.setSkipFwdSec(v); fill(); }));
         flag(R.drawable.ic_playlist_play, "Autoplay Up Next", "Start the next queued episode by itself", lib.autoPlayNext(), lib::setAutoPlayNext);

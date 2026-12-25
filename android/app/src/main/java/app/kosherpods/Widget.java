@@ -20,6 +20,7 @@ public class Widget extends AppWidgetProvider {
     @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) { update(c); }
 
     static void update(final Context c) {
+        if (android.os.Looper.myLooper() != android.os.Looper.getMainLooper()) { final Context app = c.getApplicationContext(); Net.MAIN.post(() -> update(app)); return; }      // it asks the player, which answers on one thread only
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         ComponentName me = new ComponentName(c, Widget.class);
         if (m == null || m.getAppWidgetIds(me).length == 0) return;

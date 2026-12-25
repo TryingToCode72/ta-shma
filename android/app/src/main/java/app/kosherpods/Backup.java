@@ -42,6 +42,10 @@ final class Backup {
                 else continue;
                 o.put(e.getKey(), a);
             }
+            if (f.equals("kosherpods_progress")) {            // the place in the episode playing now is kept apart
+                SharedPreferences now = c.getSharedPreferences("kosherpods_place", Context.MODE_PRIVATE);
+                if (now.contains("u")) o.put("p:" + now.getString("u", ""), new JSONArray().put("i").put(now.getInt("ms", 0)));
+            }
             all.put(f, o);
         }
         return new JSONObject().put("tashma", 1).put("data", all).toString().getBytes("UTF-8");
@@ -62,6 +66,14 @@ final class Backup {
         if (k.startsWith("listen:") || java.util.Arrays.asList("skipBack", "skipFwd", "libSort", "savedSort", "checkHours").contains(k)) return "i";
         if (k.equals("speed")) return "f";
         return java.util.Arrays.asList("trimSilence", "boost", "autoNext", "keepPlaying", "welcomed", "wifiOnly", "hidePlayed", "autoDelete", "alerts", "libGrid", "dlSaved", "nextSkips").contains(k) ? "b" : null;
+    }
+
+    /** Numbers the app could have written itself. */
+    private static int within(String k, int n) {
+        if (k.equals("skipBack") || k.equals("skipFwd")) return Math.max(5, Math.min(300, n));
+        if (k.equals("checkHours")) return Math.max(1, Math.min(24, n));
+        if (k.equals("libSort") || k.equals("savedSort") || k.endsWith(":autoq")) return n < 0 || n > 2 ? 0 : n;
+        return Math.max(0, Math.min(k.endsWith(":keep") ? 50 : 3600, n));
     }
 
     private static boolean list(String k) { return k.equals("queue") || k.equals("saved") || k.equals("history") || k.startsWith("pl:"); }
@@ -87,9 +99,9 @@ final class Backup {
                 boolean most = f.equals("kosherpods_progress") || f.equals("kosherpods_stats");
                 switch (kind) {
                     case "b": p.putBoolean(k, a.getBoolean(1) || most && now.getBoolean(k, false)); break;
-                    case "i": p.putInt(k, most ? Math.max(a.getInt(1), now.getInt(k, 0)) : a.getInt(1)); break;
+                    case "i": p.putInt(k, most ? Math.max(a.getInt(1), now.getInt(k, 0)) : within(k, a.getInt(1))); break;
                     case "l": p.putLong(k, Math.max(a.getLong(1), now.getLong(k, 0))); break;
-                    case "f": p.putFloat(k, Math.max(0f, Math.min(3f, (float) a.getDouble(1)))); break;
+                    case "f": p.putFloat(k, a.getDouble(1) <= 0 ? k.equals("speed") ? 1f : 0f : Math.max(0.5f, Math.min(3f, (float) a.getDouble(1)))); break;
                     case "s": p.putString(k, k.equals("searches") ? new JSONArray(a.getString(1)).toString() : join(now.getString(k, "[]"), a.getString(1), list(k) ? "a" : "id")); break;
                     default: {
                         Set<String> s = new HashSet<>(now.getStringSet(k, new HashSet<String>()));

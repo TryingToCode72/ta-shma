@@ -52,7 +52,7 @@ public class EpisodesActivity extends Base {
             return;
         }
         about = tidy(show.about);
-        filter = lib.hidePlayed() ? 1 : 0;
+        filter = b != null ? b.getInt("filter") : lib.hidePlayed() ? 1 : 0;
         FrameLayout stack = new FrameLayout(this);
         page = Ui.vertical(this);
         list = Rows.list(this);
@@ -97,6 +97,10 @@ public class EpisodesActivity extends Base {
         tint(show.imageUrl.isEmpty() ? Tint.fromName(show.name()) : Ui.CARD_HI);
         ImageLoader.load(this, show.imageUrl, show.name(), art, art.getLayoutParams().width, (c, bmp) -> tint(c));
         updateHeader();
+        if (b != null) {
+            if (b.getInt("season") > 0) pickSeason(b.getInt("season"));
+            if (!b.getString("query", "").isEmpty()) { openFind(); find.setText(b.getString("query")); }
+        }
         load();
         focusPlay();
     }
@@ -444,7 +448,7 @@ public class EpisodesActivity extends Base {
             final List<Episode> some = l.subList(0, n);
             long t = 0;
             for (Episode e : some) t += e.durationMs();
-            final Runnable go = () -> { for (Episode e : some) Downloads.start(this, e); apply(); Ui.toast(this, lib.wifiOnly() && !Downloads.onWifi(this) ? "Will download on Wi-Fi" : "Downloading " + Ui.count(some.size(), "episode")); };
+            final Runnable go = () -> Downloads.startAll(this, some, (k, err) -> { if (isFinishing()) return; apply(); Ui.toast(this, lib.wifiOnly() && !Downloads.onWifi(this) ? "Will download on Wi-Fi" : "Downloading " + Ui.count(k == null ? 0 : k, "episode")); });
             if (n == l.size() || n < l.size()) s.row(0, n == l.size() ? "All " + n + " unplayed" : "Next " + n, Ui.length(t), false, n <= 25 ? go : () -> Ui.confirm(this, "Download " + some.size() + " episodes?", "They may take a lot of space on this phone.", "Download", go));
             if (n == l.size()) break;
         }
@@ -484,7 +488,7 @@ public class EpisodesActivity extends Base {
                     return;
                 }
                 take(g);
-                if (g.fromCache) Ui.toast(this, "You're offline. Showing the last saved list.");
+                if (g.fromCache && !Base.offline) Ui.toast(this, Downloads.online(this) ? "This show's feed has a problem. Showing the last saved list." : "You're offline. Showing the last saved list.");
                 if (all.isEmpty()) state.addView(Ui.message(this, R.drawable.ic_podcasts, "No episodes yet", "This show hasn't published anything playable.", null, null));
             });
         });
@@ -527,6 +531,17 @@ public class EpisodesActivity extends Base {
         moreLikeThis();
         apply();
         focusPlay();
+    }
+
+    @Override protected void onConnection() { if (adapter == null) return; if (all.isEmpty() && !offline) load(); else apply(); }
+
+    @Override protected boolean stillAllowed() { return show == null || store.isAllowed(show.feedUrl); }
+
+    @Override protected void onSaveInstanceState(Bundle b) {
+        super.onSaveInstanceState(b);
+        b.putInt("filter", filter);
+        b.putInt("season", season);
+        b.putString("query", query);
     }
 
     @Override protected void onDownloads() { if (adapter != null) adapter.rebind(list); }

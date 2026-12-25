@@ -18,6 +18,8 @@ public class Episode {
     public String showImage = "";
     /** Web page and chapter file, when the feed gives them. */
     String link = "", chaptersUrl = "";
+    /** The feed's own id for it, which outlives a change of address. */
+    String guid = "";
     /** Came from a backup file, so its audio is checked against the feed when it plays. */
     boolean restored;
     /** From the feed; 0 when it gives none. */

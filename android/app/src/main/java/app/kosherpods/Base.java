@@ -148,9 +148,13 @@ abstract class Base extends Activity implements PlayerService.Listener {
     /** A download moved on or finished: redraw its row. */
     protected void onDownloads() { }
 
+    /** False once this page's show has been taken off the list. */
+    protected boolean stillAllowed() { return true; }
+
     private boolean wasBusy;
     private final Runnable watch = new Runnable() {
         @Override public void run() {
+            if (!stillAllowed()) { finish(); return; }
             boolean busy = Downloads.busy(Base.this);
             if (busy || wasBusy) onDownloads();
             wasBusy = busy;
@@ -158,10 +162,14 @@ abstract class Base extends Activity implements PlayerService.Listener {
         }
     };
 
-    @Override protected void onResume() {
-        super.onResume();
+    protected final void attach() {
         if (root != null) { root.removeCallbacks(watch); root.postDelayed(watch, 1500); }
         if (mini != null) mini.attach();
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        attach();
         PlayerService.addListener(this);
         checkOnline();
         android.net.ConnectivityManager cm = (android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);

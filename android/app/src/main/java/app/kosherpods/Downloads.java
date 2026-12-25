@@ -9,12 +9,26 @@ import android.net.Uri;
 import android.os.Environment;
 
 import java.io.File;
+import java.util.List;
 
 /** Episode downloads through the system download manager, into the app's own folder (no permissions needed). */
 final class Downloads {
     static final int NONE = 0, QUEUED = 1, RUNNING = 2, DONE = 3, FAILED = 4;
 
-    static File file(Context c, String audioUrl) {
+    /** Where a finished episode lives: the system tidies away files it still has a record of, so they are renamed and the record dropped. */
+    private static File kept(Context c, String audioUrl) { File f = file(c, audioUrl); return new File(f.getParentFile(), f.getName().replace(".audio", ".episode")); }
+
+    private static File have(Context c, String audioUrl) { File k = kept(c, audioUrl); return k.exists() ? k : file(c, audioUrl); }
+
+    private static synchronized void keep(Context c, String audioUrl, long id) {
+        File f = file(c, audioUrl);
+        if (!f.exists() || !f.renameTo(kept(c, audioUrl))) return;
+        new Library(c).setDownloadId(audioUrl, -1);
+        DownloadManager dm = (DownloadManager) c.getSystemService(Context.DOWNLOAD_SERVICE);
+        if (id >= 0 && dm != null) try { dm.remove(id); } catch (Exception ignored) { }
+    }
+
+    private static File file(Context c, String audioUrl) {
         File dir = c.getExternalFilesDir(Environment.DIRECTORY_PODCASTS);
         if (dir == null) dir = new File(c.getFilesDir(), "podcasts");
         dir.mkdirs();
@@ -23,10 +37,10 @@ final class Downloads {
 
     /** The file to play, or null if not fully downloaded. */
     static File local(Context c, String audioUrl) {
-        File f = file(c, audioUrl);
-        if (!f.exists() || f.length() < 1024) return null;
         int st = state(c, audioUrl);
-        return st == DONE || st == NONE ? f : null;   // NONE: record gone but file complete
+        if (st != DONE && st != NONE) return null;    // NONE: record gone but file complete
+        File f = have(c, audioUrl);
+        return f.exists() && f.length() >= 1024 ? f : null;
     }
 
     /** What the system download manager last said, by download id: {status, percent}. */
@@ -64,13 +78,14 @@ final class Downloads {
         if (FINISHED.contains(audioUrl)) return DONE;
         Library lib = new Library(c);
         if (!lib.isDownload(audioUrl)) return NONE;             // the usual answer, straight from memory
+        if (kept(c, audioUrl).exists()) { FINISHED.add(audioUrl); return DONE; }
         long id = lib.downloadId(audioUrl);
         int[] d = id < 0 ? null : all(c).get(id);
         int s = d == null ? id >= 0 && !asked ? QUEUED : file(c, audioUrl).exists() ? DONE : NONE
                 : d[0] == DownloadManager.STATUS_SUCCESSFUL ? DONE
                 : d[0] == DownloadManager.STATUS_FAILED ? FAILED
                 : d[0] == DownloadManager.STATUS_RUNNING ? RUNNING : QUEUED;
-        if (s == DONE) FINISHED.add(audioUrl);
+        if (s == DONE) { keep(c, audioUrl, id); FINISHED.add(audioUrl); }
         return s;
     }
 
@@ -102,7 +117,7 @@ final class Downloads {
     static long size(Context c, String audioUrl) {
         Long s = SIZES.get(audioUrl);
         if (s != null) return s;
-        long n = file(c, audioUrl).length();
+        long n = have(c, audioUrl).length();
         if (FINISHED.contains(audioUrl)) SIZES.put(audioUrl, n);
         return n;
     }
@@ -124,14 +139,43 @@ final class Downloads {
 
     /** anyNetwork: this once, also on mobile data. */
     static boolean start(Context c, Episode e, boolean anyNetwork) {
-        if (!new Store(c).isAllowed(e.feedUrl)) return false;
+        if (!begin(c, e, anyNetwork)) return false;
+        new Library(c).addDownload(e);
+        return true;
+    }
+
+    /** Many at once, in the background and with a single write of the list. then runs on the main thread with the number started. */
+    static void startAll(Context c, List<Episode> l, final Net.Callback<Integer> then) {
+        final Context app = c.getApplicationContext();
+        final List<Episode> all = new java.util.ArrayList<>(l);
+        Net.async(() -> {
+            List<Episode> ok = new java.util.ArrayList<>();
+            for (Episode e : all) if (begin(app, e, false)) ok.add(e);
+            new Library(app).addDownloads(ok);
+            return ok.size();
+        }, then);
+    }
+
+    static void deleteAll(Context c, List<Episode> l) {
+        final Context app = c.getApplicationContext();
+        final java.util.Set<String> urls = new java.util.HashSet<>();
+        for (Episode e : l) urls.add(e.audioUrl);
+        new Library(app).removeDownloads(urls);
+        Net.async(() -> { for (String u : urls) drop(app, u); return 0; }, (n, e) -> { });
+    }
+
+    private static boolean begin(Context c, Episode e, boolean anyNetwork) {
+        Show show = new Store(c).find(e.feedUrl);
+        if (show == null || e.restored && !EpisodeIndex.contains(c, show, e.audioUrl)) return false;       // from a backup file: only what is really in the feed
         Library lib = new Library(c);
         int st = state(c, e.audioUrl);
-        if (st == DONE || st == RUNNING || st == QUEUED) { lib.addDownload(e); return true; }
-        File f = file(c, e.audioUrl);
-        if (f.exists()) f.delete();
+        if (st == DONE || st == RUNNING || st == QUEUED) return true;
         DownloadManager dm = (DownloadManager) c.getSystemService(Context.DOWNLOAD_SERVICE);
         if (dm == null) return false;
+        long old = lib.downloadId(e.audioUrl);                 // a failed try still points at the same file
+        if (old >= 0) try { dm.remove(old); } catch (Exception ignored) { }
+        File f = file(c, e.audioUrl);
+        if (f.exists()) f.delete();
         try {
             DownloadManager.Request r = new DownloadManager.Request(Uri.parse(e.audioUrl))
                     .setTitle(e.title)
@@ -143,7 +187,6 @@ final class Downloads {
             r.addRequestHeader("User-Agent", "TaShma/1.0 (Android podcast player)");
             long id = dm.enqueue(r);
             lib.setDownloadId(e.audioUrl, id);
-            lib.addDownload(e);
             changed();
             return true;
         } catch (Exception ex) {
@@ -162,19 +205,22 @@ final class Downloads {
     }
 
     static void delete(Context c, String audioUrl) {
+        drop(c, audioUrl);
+        new Library(c).removeDownload(audioUrl);
+    }
+
+    private static void drop(Context c, String audioUrl) {
         Library lib = new Library(c);
         long id = lib.downloadId(audioUrl);
         DownloadManager dm = (DownloadManager) c.getSystemService(Context.DOWNLOAD_SERVICE);
         if (id >= 0 && dm != null) {
             try { dm.remove(id); } catch (Exception ignored) { }
         }
-        File f = file(c, audioUrl);
-        if (f.exists()) f.delete();
+        for (File f : new File[]{file(c, audioUrl), kept(c, audioUrl)}) if (f.exists()) f.delete();
         FINISHED.remove(audioUrl);
         SIZES.remove(audioUrl);
         changed();
         lib.setDownloadId(audioUrl, -1);
-        lib.removeDownload(audioUrl);
     }
 
     static String label(Context c, String audioUrl) {

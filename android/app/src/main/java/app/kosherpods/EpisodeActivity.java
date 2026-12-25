@@ -113,6 +113,8 @@ public class EpisodeActivity extends Base {
         Ui.setIcon(save, saved ? R.drawable.ic_favorite_fill : R.drawable.ic_favorite, saved ? Ui.ACCENT : Ui.TEXT, saved ? "Remove from Saved" : "Save episode");
     }
 
+    @Override protected boolean stillAllowed() { return e == null || store.isAllowed(e.feedUrl); }
+
     @Override protected void menu() { Menus.episode(this, e, this::update); }
 
     @Override public void onStateChanged() { if (save != null) update(); }

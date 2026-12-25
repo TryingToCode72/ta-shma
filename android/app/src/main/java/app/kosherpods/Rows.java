@@ -88,7 +88,7 @@ final class Rows {
         final Store store = new Store(a);
         final Holder h;
         final LinearLayout row;
-        if (convert != null && convert.getTag() instanceof Holder) {
+        if (convert != null && convert.getTag() instanceof Holder && ((Holder) convert.getTag()).meta == null) {
             row = (LinearLayout) convert;
             h = (Holder) row.getTag();
         } else {
@@ -204,7 +204,7 @@ final class Rows {
         final boolean small = Ui.compact(a);
         final Holder h;
         final LinearLayout row;
-        if (convert != null && convert.getTag() instanceof Holder) {
+        if (convert != null && convert.getTag() instanceof Holder && ((Holder) convert.getTag()).meta != null) {
             row = (LinearLayout) convert;
             h = (Holder) row.getTag();
         } else {

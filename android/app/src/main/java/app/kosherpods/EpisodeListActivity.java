@@ -31,7 +31,7 @@ public class EpisodeListActivity extends Base {
         if (Rows.isCurrent(e) || playlist() == null || i < 0) { Rows.playOrOpen(this, e); return; }
         List<Episode> rest = episodes.subList(i + 1, Math.min(episodes.size(), i + 31));
         final List<Episode> before = lib.queue();
-        for (int k = rest.size() - 1; k >= 0; k--) lib.enqueue(rest.get(k), true);
+        lib.enqueueAll(rest, true);
         Rows.play(this, e);
         if (!rest.isEmpty()) Ui.snack(this, Ui.count(rest.size(), "episode") + " follow in Up Next", "Undo", () -> lib.setQueue(before));
     }
@@ -153,7 +153,7 @@ public class EpisodeListActivity extends Base {
         for (Episode e : episodes) if (!store.played(e.audioUrl) && l.size() < 50) l.add(e);
         if (l.isEmpty()) l.addAll(episodes);
         final List<Episode> before = lib.queue();
-        for (int i = l.size() - 1; i > 0; i--) lib.enqueue(l.get(i), true);
+        lib.enqueueAll(l.subList(1, l.size()), true);
         Rows.play(this, l.get(0));
         if (l.size() > 1) Ui.snack(this, Ui.count(l.size() - 1, "episode") + " added to Up Next", "Undo", () -> lib.setQueue(before));
     }
@@ -169,7 +169,7 @@ public class EpisodeListActivity extends Base {
                 if (p < episodes.size() - 1) s.row(R.drawable.ic_keyboard_arrow_down, "Move this episode down", () -> move(p, p + 1));
                 s.row(R.drawable.ic_remove, "Take this episode out", () -> takeOut(episodes.get(p)));
             }
-            s.row(R.drawable.ic_download, "Download all", () -> { for (Episode e : episodes) Downloads.start(this, e); refresh(); })
+            s.row(R.drawable.ic_download, "Download all", this::downloadAll)
                     .row(R.drawable.ic_more_horiz, "Rename or delete", () -> PlaylistsActivity.options(this, new String[]{pl, lib.playlistName(pl)}, () -> { if (lib.playlistName(pl) == null) finish(); else recreate(); })).show();
             return;
         }
@@ -182,7 +182,7 @@ public class EpisodeListActivity extends Base {
                 });
         else if (is(HISTORY)) s.row(R.drawable.ic_delete, "Clear history", () -> Ui.confirm(this, "Clear history?", "Your place in each episode is kept.", "Clear", () -> { lib.clearHistory(); refresh(); }));
         else if (is(DOWNLOADS)) s.row(R.drawable.ic_delete, "Delete all downloads", () -> Ui.confirm(this, "Delete all downloads?", "Every downloaded episode will be removed from this phone.", "Delete",
-                () -> { for (Episode e : new ArrayList<>(episodes)) Downloads.delete(this, e.audioUrl); refresh(); }));
+                () -> { Downloads.deleteAll(this, episodes); refresh(); }));
         else {
             final String[] sorts = {"Recently saved", "Newest episode", "By show"};
             s.row(R.drawable.ic_sort, "Sort", sorts[lib.savedSort()], false, () -> {
@@ -190,7 +190,7 @@ public class EpisodeListActivity extends Base {
                 for (int i = 0; i < 3; i++) { final int n = i; k.row(0, sorts[i], null, lib.savedSort() == i, () -> { lib.setSavedSort(n); refresh(); }); }
                 k.show();
             });
-            s.row(R.drawable.ic_download, "Download all", () -> { for (Episode e : episodes) Downloads.start(this, e); refresh(); });
+            s.row(R.drawable.ic_download, "Download all", this::downloadAll);
             s.row(R.drawable.ic_downloading, "Download when I save", lib.downloadSaved() ? "On" : "Off", false, () -> { lib.setDownloadSaved(!lib.downloadSaved()); Ui.toast(this, lib.downloadSaved() ? "Saved episodes will download by themselves" : "Off"); });
         }
         s.show();
@@ -205,6 +205,8 @@ public class EpisodeListActivity extends Base {
         refresh();
         list.post(() -> { View v = list.getChildAt(to - list.getFirstVisiblePosition()); if (v != null) v.requestFocus(); });
     }
+
+    private void downloadAll() { Downloads.startAll(this, episodes, (n, e) -> { if (isFinishing()) return; refresh(); Ui.toast(this, "Downloading " + Ui.count(n == null ? 0 : n, "episode")); }); }
 
     private void takeOut(Episode e) {
         final String pl = playlist();

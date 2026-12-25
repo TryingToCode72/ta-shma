@@ -100,6 +100,8 @@ public class PlayerService extends Service {
     private long waitingSince;       // connection lost: when we began waiting for it, 0 = not waiting
     private List<Episode> later = new ArrayList<>();      // what follows in the same show
     private String error;
+    private boolean byItself;        // this episode was started by the one before it ending
+    private int misses;              // episodes in a row that wouldn't play
     private float speed = 1.0f;
     private Store store;
     private Library lib;
@@ -149,6 +151,10 @@ public class PlayerService extends Service {
                 boolean down = k != null && k.getAction() == android.view.KeyEvent.ACTION_DOWN && k.getRepeatCount() == 0;
                 if (code == android.view.KeyEvent.KEYCODE_MEDIA_NEXT) { if (down) nextButton(); return true; }
                 if (code == android.view.KeyEvent.KEYCODE_MEDIA_PREVIOUS) { if (down) skipBack(); return true; }
+                if (code == android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) {               // the system would only send Play while it loads
+                    if (down) { if (wantPlay && (isPlaying() || isPreparing())) pause(); else keepGoing(); }
+                    return true;
+                }
                 if (code == android.view.KeyEvent.KEYCODE_HEADSETHOOK) {                  // one press: play or pause; two: next
                     if (!down) return true;
                     if (hookPending) { hookPending = false; handler.removeCallbacks(hook); nextButton(); }
@@ -275,6 +281,7 @@ public class PlayerService extends Service {
         release();
         stayAwake(true);
         lib.setDropped(e.audioUrl, false);
+        byItself = false;
         show = s;
         episode = e;
         prepared = false;
@@ -313,6 +320,7 @@ public class PlayerService extends Service {
                 if (state == Player.STATE_READY && !prepared) {
                     prepared = true;
                     preparing = false;
+                    misses = 0;
                     long d = mp.getDuration();
                     int pos = store.position(episode.audioUrl);
                     int intro = lib.introSec(show.feedUrl) * 1000;
@@ -343,6 +351,13 @@ public class PlayerService extends Service {
                 preparing = false;
                 prepared = false;
                 handler.removeCallbacks(saver);
+                if (local && Downloads.local(PlayerService.this, episode.audioUrl) == null) { start(show, episode); return; }      // its file was deleted meanwhile: stream it
+                boolean auto = byItself;
+                if (!network && auto && misses < 3 && Downloads.online(PlayerService.this)) {       // nobody may be looking: a dead episode must not end the listening
+                    misses++;
+                    Episode bad = episode;
+                    if (next()) { byItself = true; Ui.toast(PlayerService.this, "Skipped \u201c" + bad.title + "\u201d, which couldn't be played"); return; }
+                }
                 if (network && was && (waitingSince == 0 || System.currentTimeMillis() - waitingSince < 10 * 60_000L)) {
                     if (waitingSince == 0) waitingSince = System.currentTimeMillis();
                     error = null;
@@ -364,7 +379,7 @@ public class PlayerService extends Service {
             local = file != null;
             android.net.Uri uri = local ? android.net.Uri.fromFile(file) : android.net.Uri.parse(e.audioUrl);
             mp.setMediaItem(MediaItem.fromUri(uri));
-            mp.prepare();
+            if (!e.restored) mp.prepare();           // one from a backup file waits until it is found in the feed
         } catch (Exception ex) {
             error = "Could not open this episode: " + ex.getMessage();
             preparing = false;
@@ -407,12 +422,13 @@ public class PlayerService extends Service {
                 }
             } catch (Throwable ignored) {
             }
-            final boolean unknown = full == null && e.restored && read;
+            final String refuse = !e.restored || full != null ? null : read ? "That episode isn't in the show's feed" : "Connect to the internet once to play this episode";
             final Episode found = full;
             final List<Chapter> ch = marks;
             handler.post(() -> {
                 if (episode != e) return;
-                if (unknown) { stopPlayback(); Ui.toast(this, "That episode isn't in the show's feed."); return; }      // came from a backup file, which anyone can edit
+                if (refuse != null) { stopPlayback(); Ui.toast(this, refuse); return; }      // came from a backup file, which anyone can edit
+                if (e.restored) { e.restored = false; if (mp != null) mp.prepare(); }
                 later = next;
                 if (found != null && found.description.length() > e.description.length()) { e.description = found.description; e.cut = false; }
                 if (found != null && e.link.isEmpty()) e.link = found.link;
@@ -488,6 +504,7 @@ public class PlayerService extends Service {
         mp.play();
         store.setPlayed(episode.audioUrl, false);
         handler.removeCallbacks(saver);
+        handler.removeCallbacks(idle);
         handler.postDelayed(saver, 5000);
         startForeground(NOTIF_ID, buildNotification());
         notifyListeners();
@@ -502,9 +519,14 @@ public class PlayerService extends Service {
         savePosition();
         countListening();
         handler.removeCallbacks(saver);
+        handler.removeCallbacks(idle);
+        if (Build.VERSION.SDK_INT < 31) handler.postDelayed(idle, 10 * 60_000L);
         updateNotification();
         notifyListeners();
     }
+
+    /** Paused for a while: from here on the notification may be swiped away. Later versions of Android allow that by themselves. */
+    private final Runnable idle = () -> { if (!isPlaying() && !isPreparing()) stopForeground(false); };
 
     void toggle() {
         if (mp != null && prepared && mp.getPlayWhenReady() && mp.getPlaybackState() != Player.STATE_ENDED) {
@@ -583,6 +605,7 @@ public class PlayerService extends Service {
         if (ns != null) {
             if (!q.isEmpty() && !q.get(0).audioUrl.equals(next.audioUrl) && !Downloads.online(this)) Ui.toast(this, "Offline: playing a downloaded episode");
             start(ns, next);
+            byItself = true;
             return;
         }
         if (mp != null && prepared) { try { if (mp.isPlaying()) mp.pause(); } catch (Exception ignored) { } }

@@ -96,6 +96,12 @@ public class Store {
         return out;
     }
 
+    /** Has the list been read since the app started? Until then asking for it takes a moment. */
+    static boolean ready() { return showsCache != null; }
+
+    /** Blocking: reads the list and gets it ready for searching and suggestions. */
+    void warm() { for (Show s : shows()) { s.folded(); s.foldedTitle(); s.foldedAuthor(); } }
+
     private List<Show> remote() {
         synchronized (Store.class) {
             if (remoteCache == null) {
@@ -107,10 +113,10 @@ public class Store {
     }
 
     /** Called after a successful download. */
-    boolean setRemote(byte[] json, String updated) {
+    boolean setRemote(byte[] json, List<Show> parsed, String updated) {
         synchronized (Store.class) {
             if (!Net.writeFile(new File(app.getFilesDir(), REMOTE_FILE), json)) return false;   // keep the old list and try again later
-            remoteCache = null;
+            remoteCache = parsed;
             changed();
             prefs.edit().putLong(KEY_LAST_SYNC, System.currentTimeMillis()).putString(KEY_LIST_UPDATED, updated).apply();
             return true;
@@ -349,6 +355,23 @@ public class Store {
     }
 
     // ---- progress ----
+    /** Audio that moved: old address to new. Places, played marks and lists go along. */
+    void renamed(Map<String, String> to) {
+        SharedPreferences.Editor e = progress.edit();
+        for (Map.Entry<String, String> m : to.entrySet()) {
+            int ms = position(m.getKey());
+            if (ms > 0 && position(m.getValue()) == 0) e.putInt("p:" + m.getValue(), ms);
+            if (played(m.getKey())) e.putBoolean("done:" + m.getValue(), true);
+            e.remove("p:" + m.getKey()).remove("done:" + m.getKey());
+        }
+        e.apply();
+        progressVersion++;
+        new Library(app).renamed(to);
+    }
+
+    /** Is anything kept about this address? */
+    boolean knows(String audioUrl) { return position(audioUrl) > 0 || played(audioUrl); }
+
     /** Goes up when an episode is marked played or unplayed. */
     static int progressVersion;
 

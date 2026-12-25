@@ -161,11 +161,9 @@ public class QueueActivity extends Base {
 
     private boolean tipped;
 
-    private List<Episode> all() { return new ArrayList<>(adapter.items); }
-
     private void move(int from, int to) {
-        lib.setQueue(all());
-        lib.move(from, to);
+        if (to < 0 || to >= adapter.items.size()) return;
+        lib.move(adapter.items.get(from).audioUrl, adapter.items.get(to).audioUrl, to > from);
         refresh();
         list.announceForAccessibility("Moved to " + (to + 1) + " of " + adapter.items.size());
     }
