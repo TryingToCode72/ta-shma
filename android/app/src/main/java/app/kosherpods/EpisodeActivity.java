@@ -50,7 +50,8 @@ public class EpisodeActivity extends Base {
         if (android.os.Build.VERSION.SDK_INT >= 28) title.setAccessibilityHeading(true);
         t.addView(title);
         TextView by = Ui.lines(Ui.text(this, show.name(), 14, 0xFFE4E7ED, Ui.MEDIUM), 1);
-        by.setPadding(0, Ui.dp(this, 5), 0, Ui.dp(this, 5));
+        by.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        by.setMinHeight(Ui.dp(this, small ? 40 : 48));
         Ui.tap(by, 6, v -> Rows.open(this, show));
         t.addView(by, Ui.wrap());
         row.addView(t, Ui.margins(this, Ui.weight(1), 14, 0, 0, 0));

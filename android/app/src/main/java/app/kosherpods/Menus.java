@@ -32,7 +32,9 @@ final class Menus {
         final boolean done = store.played(e.audioUrl), queued = lib.inQueue(e.audioUrl), saved = lib.isSaved(e.audioUrl);
         final int dl = Downloads.state(a, e.audioUrl);
         Sheet s = new Sheet(a).header(e.art(), e.title, e.showTitle);
-        if (!Rows.isCurrent(e)) s.row(R.drawable.ic_playlist_play, "Play next", () -> { lib.enqueue(e, true); Ui.toast(a, "Playing next"); changed.run(); });
+        // the number keys must mean the same for every episode, so the first place is never left out
+        if (Rows.isCurrent(e)) s.row(R.drawable.ic_replay, "Start from the beginning", () -> { PlayerService p = PlayerService.get(); if (p != null) { p.seekTo(0); p.keepGoing(); } });
+        else s.row(R.drawable.ic_playlist_play, "Play next", () -> { lib.enqueue(e, true); Ui.toast(a, "Playing next"); changed.run(); });
         s.row(queued ? R.drawable.ic_remove : R.drawable.ic_playlist_add, queued ? "Remove from Up Next" : "Add to Up Next", () -> { toggleQueue(a, e); changed.run(); });
         s.row(saved ? R.drawable.ic_favorite_fill : R.drawable.ic_favorite, saved ? "Remove from Saved" : "Save episode", () -> {
             lib.setSaved(e, !saved);
@@ -84,7 +86,7 @@ final class Menus {
         final Runnable changed = changedOrNull == null ? NOTHING : changedOrNull;
         final Store store = new Store(a);
         boolean mine = store.isMine(s);
-        new Sheet(a).header(s.imageUrl, s.name(), s.author.contains("@") ? "" : s.author)
+        new Sheet(a).header(s.imageUrl, s.name(), Rows.host(s))
                 .row(mine ? R.drawable.ic_check_circle_fill : R.drawable.ic_add_circle, mine ? "Unfollow" : "Follow", () -> Rows.toggleFollow(a, s, changed))
                 .row(R.drawable.ic_podcasts, "Go to show", () -> Rows.open(a, s))
                 .row(R.drawable.ic_share, "Share show", () -> shareShow(a, s))

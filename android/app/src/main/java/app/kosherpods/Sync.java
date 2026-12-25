@@ -24,6 +24,7 @@ final class Sync {
         // refuse an obviously broken download rather than wiping the list
         if (shows.isEmpty()) throw new Exception("List could not be read");
         new Store(c).setRemote(data, updated);
+        Downloads.dropNotAllowed(c);
         return shows.size();
     }
 }

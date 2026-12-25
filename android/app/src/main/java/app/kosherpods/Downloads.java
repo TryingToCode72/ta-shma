@@ -32,6 +32,7 @@ final class Downloads {
     /** What the system download manager last said, by download id: {status, percent}. */
     private static java.util.Map<Long, int[]> seen = new java.util.HashMap<>();
     private static long seenAt;
+    private static volatile boolean asked;
     /** Finished downloads: their state never needs asking again. */
     private static final java.util.Set<String> FINISHED = java.util.Collections.synchronizedSet(new java.util.HashSet<String>());
 
@@ -41,6 +42,7 @@ final class Downloads {
         if (seenAt != 0 && now - seenAt < 1000) return seen;
         java.util.Map<Long, int[]> m = new java.util.HashMap<>();
         DownloadManager dm = (DownloadManager) c.getSystemService(Context.DOWNLOAD_SERVICE);
+        boolean ok = false;
         try (Cursor cur = dm == null ? null : dm.query(new DownloadManager.Query())) {
             while (cur != null && cur.moveToNext()) {
                 long done = cur.getLong(cur.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR));
@@ -48,11 +50,12 @@ final class Downloads {
                 m.put(cur.getLong(cur.getColumnIndexOrThrow(DownloadManager.COLUMN_ID)),
                         new int[]{cur.getInt(cur.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS)), total > 0 ? (int) (done * 100 / total) : -1});
             }
+            ok = cur != null;
         } catch (Exception ignored) {
         }
-        seen = m;
+        if (ok) { seen = m; asked = true; }              // otherwise go by the last answer
         seenAt = now;
-        return m;
+        return seen;
     }
 
     private static synchronized void changed() { seenAt = 0; }
@@ -63,7 +66,7 @@ final class Downloads {
         if (!lib.isDownload(audioUrl)) return NONE;             // the usual answer, straight from memory
         long id = lib.downloadId(audioUrl);
         int[] d = id < 0 ? null : all(c).get(id);
-        int s = d == null ? file(c, audioUrl).exists() ? DONE : NONE
+        int s = d == null ? id >= 0 && !asked ? QUEUED : file(c, audioUrl).exists() ? DONE : NONE
                 : d[0] == DownloadManager.STATUS_SUCCESSFUL ? DONE
                 : d[0] == DownloadManager.STATUS_FAILED ? FAILED
                 : d[0] == DownloadManager.STATUS_RUNNING ? RUNNING : QUEUED;
@@ -84,6 +87,30 @@ final class Downloads {
             if (s == RUNNING || s == QUEUED) return true;
         }
         return false;
+    }
+
+    @SuppressWarnings("deprecation")
+    static boolean online(Context c) {
+        ConnectivityManager cm = (ConnectivityManager) c.getSystemService(Context.CONNECTIVITY_SERVICE);
+        NetworkInfo n = cm == null ? null : cm.getActiveNetworkInfo();
+        return n != null && n.isConnected();
+    }
+
+    private static final java.util.Map<String, Long> SIZES = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Bytes on the phone, remembered once the download is finished. */
+    static long size(Context c, String audioUrl) {
+        Long s = SIZES.get(audioUrl);
+        if (s != null) return s;
+        long n = file(c, audioUrl).length();
+        if (FINISHED.contains(audioUrl)) SIZES.put(audioUrl, n);
+        return n;
+    }
+
+    /** Files of shows that are no longer allowed: they can't be played, so they shouldn't fill the phone. */
+    static void dropNotAllowed(Context c) {
+        Store store = new Store(c);
+        for (Episode e : new Library(c).downloads()) if (!store.isAllowed(e.feedUrl)) delete(c, e.audioUrl);
     }
 
     static boolean onWifi(Context c) {
@@ -131,6 +158,7 @@ final class Downloads {
         File f = file(c, audioUrl);
         if (f.exists()) f.delete();
         FINISHED.remove(audioUrl);
+        SIZES.remove(audioUrl);
         changed();
         lib.setDownloadId(audioUrl, -1);
         lib.removeDownload(audioUrl);

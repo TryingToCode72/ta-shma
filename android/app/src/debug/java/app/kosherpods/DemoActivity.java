@@ -87,6 +87,7 @@ public class DemoActivity extends Activity {
         for (int i = 0; i < 7; i++) p.putInt("listen:" + new java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.US)
                 .format(new java.util.Date(System.currentTimeMillis() - (6 - i) * 86400000L)), minutes[i] * 60);
         p.commit();
+        if (Ui.compact(this)) getSharedPreferences("kosherpods_ui", MODE_PRIVATE).edit().putBoolean("keypad", true).commit();       // as after the first key press on an F21
     }
 
     private void play(final int n) {

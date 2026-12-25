@@ -78,8 +78,8 @@ public class Episode {
     String blurb() {
         if (blurb == null) {
             String d = description.length() > 700 ? description.substring(0, 700) : description;
-            blurb = d.replaceAll("(?s)<(style|script).*?</\\1>", " ").replaceAll("<[^>]*>?", " ").replace("&nbsp;", " ").replace("&amp;", "&")
-                    .replace("&#39;", "'").replace("&rsquo;", "\u2019").replace("&quot;", "\"").replaceAll("&[a-z#0-9]+;", " ").replaceAll("\\s+", " ").trim();
+            blurb = d.replaceAll("(?s)<(style|script).*?</\\1>", " ").replaceAll("(?i)</?(i|em|b|strong|a|span|u|font)\\b[^>]*>", "").replaceAll("<[^>]*>?", " ").replace("&nbsp;", " ").replace("&amp;", "&")
+                    .replace("&#39;", "'").replace("&rsquo;", "\u2019").replace("&quot;", "\"").replaceAll("&[a-z#0-9]+;", " ").replaceAll("\\s+", " ").replaceAll(" ([,.;:!?])", "$1").trim();
         }
         return blurb;
     }

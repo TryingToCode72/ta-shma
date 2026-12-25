@@ -43,7 +43,7 @@ public class Store {
     /** Goes up whenever lists or follows change, so screens know to redraw. */
     static int version;
 
-    private static void changed() { showsCache = null; byKeyCache = null; mineCache = null; version++; }
+    private static void changed() { synchronized (Store.class) { showsCache = null; byKeyCache = null; mineCache = null; version++; } }
 
     private final Context app;
     private final SharedPreferences prefs;
@@ -93,20 +93,24 @@ public class Store {
         return out;
     }
 
-    private synchronized List<Show> remote() {
-        if (remoteCache == null) {
-            byte[] data = Net.readFile(new File(app.getFilesDir(), REMOTE_FILE));
-            remoteCache = data == null ? new ArrayList<Show>() : parseList(new String(data, java.nio.charset.Charset.forName("UTF-8")));
+    private List<Show> remote() {
+        synchronized (Store.class) {
+            if (remoteCache == null) {
+                byte[] data = Net.readFile(new File(app.getFilesDir(), REMOTE_FILE));
+                remoteCache = data == null ? new ArrayList<Show>() : parseList(new String(data, java.nio.charset.Charset.forName("UTF-8")));
+            }
+            return remoteCache;
         }
-        return remoteCache;
     }
 
     /** Called after a successful download. */
-    synchronized void setRemote(byte[] json, String updated) {
-        if (!Net.writeFile(new File(app.getFilesDir(), REMOTE_FILE), json)) return;   // keep the old list and try again later
-        remoteCache = null;
-        changed();
-        prefs.edit().putLong(KEY_LAST_SYNC, System.currentTimeMillis()).putString(KEY_LIST_UPDATED, updated).apply();
+    void setRemote(byte[] json, String updated) {
+        synchronized (Store.class) {
+            if (!Net.writeFile(new File(app.getFilesDir(), REMOTE_FILE), json)) return;   // keep the old list and try again later
+            remoteCache = null;
+            changed();
+            prefs.edit().putLong(KEY_LAST_SYNC, System.currentTimeMillis()).putString(KEY_LIST_UPDATED, updated).apply();
+        }
     }
 
     static List<Show> parseRemote(byte[] json) {
@@ -191,13 +195,19 @@ public class Store {
         List<Show> out = new ArrayList<>();
         for (Show s : shows()) if (s.rank < 9999) out.add(s);
         Collections.sort(out, (a, b) -> a.rank - b.rank);
+        if (out.isEmpty()) {                                  // a list without ranks: any vetted show with artwork, in a fixed mixed order
+            for (Show s : shows()) if (s.prevetted && !s.imageUrl.isEmpty()) out.add(s);
+            Collections.shuffle(out, new java.util.Random(7));
+        }
         return out.size() > max ? new ArrayList<>(out.subList(0, max)) : out;
     }
 
-    public synchronized void setMine(String feedUrl, boolean mine) {
-        Set<String> s = set(KEY_MINE);
-        if (mine) s.add(key(feedUrl)); else s.remove(key(feedUrl));
-        putSet(KEY_MINE, s);
+    public void setMine(String feedUrl, boolean mine) {
+        synchronized (Store.class) {
+            Set<String> s = set(KEY_MINE);
+            if (mine) s.add(key(feedUrl)); else s.remove(key(feedUrl));
+            putSet(KEY_MINE, s);
+        }
     }
 
     public boolean isAllowed(String feedUrl) { return find(feedUrl) != null; }
@@ -205,55 +215,61 @@ public class Store {
     public Show find(String feedUrl) { return feedUrl == null ? null : byKey().get(key(feedUrl)); }
 
     /** Approves a show on this phone and follows it. Returns false if it was already allowed. */
-    public synchronized boolean add(Show show) {
-        String k = key(show.feedUrl);
-        Set<String> hidden = set(KEY_HIDDEN);
-        boolean wasHidden = hidden.remove(k);
-        putSet(KEY_HIDDEN, hidden);
-        setMine(show.feedUrl, true);
-        if (!wasHidden && find(show.feedUrl) != null) return false;
-        List<Show> list = local();
-        for (Show s : list) if (key(s.feedUrl).equals(k)) return true;
-        list.add(show);
-        saveLocal(list);
-        return true;
+    public boolean add(Show show) {
+        synchronized (Store.class) {
+            String k = key(show.feedUrl);
+            Set<String> hidden = set(KEY_HIDDEN);
+            boolean wasHidden = hidden.remove(k);
+            putSet(KEY_HIDDEN, hidden);
+            setMine(show.feedUrl, true);
+            if (!wasHidden && find(show.feedUrl) != null) return false;
+            List<Show> list = local();
+            for (Show s : list) if (key(s.feedUrl).equals(k)) return true;
+            list.add(show);
+            saveLocal(list);
+            return true;
+        }
     }
 
     /** Refreshes title/art for a show approved on this phone. Never adds. */
-    public synchronized void updateMeta(String feedUrl, String title, String author, String image) {
-        List<Show> list = local();
-        String k = key(feedUrl);
-        Show known = find(feedUrl);
-        if (known != null && known.imageUrl.isEmpty() && image != null && !image.isEmpty()) {
-            known.imageUrl = image;                          // remember artwork the shared list doesn't have
-            prefs.edit().putString("img:" + k, image).apply();
-            version++;
-        }
-        boolean changed = false;
-        for (Show s : list) {
-            if (key(s.feedUrl).equals(k)) {
-                if (title != null && !title.isEmpty() && !title.equals(s.title)) { s.title = title; changed = true; }
-                if (author != null && !author.isEmpty() && !author.equals(s.author)) { s.author = author; changed = true; }
-                if (image != null && !image.isEmpty() && !image.equals(s.imageUrl)) { s.imageUrl = image; changed = true; }
+    public void updateMeta(String feedUrl, String title, String author, String image) {
+        synchronized (Store.class) {
+            List<Show> list = local();
+            String k = key(feedUrl);
+            Show known = find(feedUrl);
+            if (known != null && known.imageUrl.isEmpty() && image != null && !image.isEmpty()) {
+                known.imageUrl = image;                          // remember artwork the shared list doesn't have
+                prefs.edit().putString("img:" + k, image).apply();
+                version++;
             }
+            boolean changed = false;
+            for (Show s : list) {
+                if (key(s.feedUrl).equals(k)) {
+                    if (title != null && !title.isEmpty() && !title.equals(s.title)) { s.title = title; changed = true; }
+                    if (author != null && !author.isEmpty() && !author.equals(s.author)) { s.author = author; changed = true; }
+                    if (image != null && !image.isEmpty() && !image.equals(s.imageUrl)) { s.imageUrl = image; changed = true; }
+                }
+            }
+            if (changed) saveLocal(list);
         }
-        if (changed) saveLocal(list);
     }
 
     /** Blocks a show on this phone, whichever list it came from. */
-    public synchronized void remove(String feedUrl) {
-        String k = key(feedUrl);
-        List<Show> out = new ArrayList<>();
-        for (Show s : local()) if (!key(s.feedUrl).equals(k)) out.add(s);
-        saveLocal(out);
-        Set<String> hidden = set(KEY_HIDDEN);
-        hidden.add(k);
-        putSet(KEY_HIDDEN, hidden);
-        setMine(feedUrl, false);
-        // nothing of it stays behind: downloads, queue, saved
-        Library lib = new Library(app);
-        for (Episode e : lib.downloads()) if (key(e.feedUrl).equals(k)) Downloads.delete(app, e.audioUrl);
-        lib.forget(k);
+    public void remove(String feedUrl) {
+        synchronized (Store.class) {
+            String k = key(feedUrl);
+            List<Show> out = new ArrayList<>();
+            for (Show s : local()) if (!key(s.feedUrl).equals(k)) out.add(s);
+            saveLocal(out);
+            Set<String> hidden = set(KEY_HIDDEN);
+            hidden.add(k);
+            putSet(KEY_HIDDEN, hidden);
+            setMine(feedUrl, false);
+            // nothing of it stays behind: downloads, queue, saved
+            Library lib = new Library(app);
+            for (Episode e : lib.downloads()) if (key(e.feedUrl).equals(k)) Downloads.delete(app, e.audioUrl);
+            lib.forget(k);
+        }
     }
 
     // ---- PIN ----

@@ -94,7 +94,7 @@ public class EpisodeListActivity extends Base {
         for (int i = 0; same && i < rows.size(); i++) same = adapter.id(rows.get(i)).equals(adapter.id(adapter.items.get(i)));
         if (same) adapter.rebind(list); else adapter.set(rows);
         long total = 0, bytes = 0;
-        for (Episode e : l) { total += e.durationMs(); if (is(DOWNLOADS)) bytes += Downloads.file(this, e.audioUrl).length(); }
+        for (Episode e : l) { total += e.durationMs(); if (is(DOWNLOADS)) bytes += Downloads.size(this, e.audioUrl); }
         count.setText(l.isEmpty() ? "" : Ui.count(l.size(), "episode") + (is(DOWNLOADS) && bytes > 0 ? " \u00b7 " + size(bytes) + " \u00b7 " + size(getFilesDir().getUsableSpace()) + " free" : total > 0 && !is(HISTORY) ? " \u00b7 " + Ui.length(total) : ""));
         playAll.setVisibility(l.isEmpty() || is(HISTORY) ? View.GONE : View.VISIBLE);
         if (empty != null) { holder.removeView(empty); empty = null; }

@@ -23,7 +23,7 @@ final class NavBar extends LinearLayout {
             final int n = i;
             LinearLayout t = small ? Ui.horizontal(a) : Ui.vertical(a);
             t.setGravity(Gravity.CENTER);
-            t.setMinimumHeight(Ui.dp(a, small ? 42 : 58));
+            t.setMinimumHeight(Ui.dp(a, small ? 46 : 58));
             icons[i] = Ui.icon(a, OFF[i], small ? 20 : 24, Ui.SUBTLE);
             t.addView(icons[i]);
             labels[i] = Ui.text(a, NAMES[i], 12, Ui.SUBTLE, Ui.MEDIUM);

@@ -137,6 +137,12 @@ final class Ui {
         return v;
     }
 
+    /** The ring of a full-width row stops short of the screen's edges. */
+    static void rowFocus(View v) {
+        Context c = v.getContext();
+        v.setForeground(new android.graphics.drawable.InsetDrawable(focus(c, 10), dp(c, 4), 1, dp(c, 4), 1));
+    }
+
     /** Clips a view (e.g. artwork) to rounded corners. */
     static void roundCorners(Context c, View v, float radiusDp) {
         final float r = dp(c, radiusDp);
@@ -207,6 +213,28 @@ final class Ui {
         e.setTextSize(TypedValue.COMPLEX_UNIT_SP, size(c, 16));
         e.setPadding(dp(c, 14), dp(c, 12), dp(c, 14), dp(c, 12));
         return e;
+    }
+
+    /** A field with a magnifier and, once there is text in it, a button to clear it. */
+    static FrameLayout searchBox(Context c, EditText e) {
+        int side = dp(c, 44), v = dp(c, compact(c) ? 10 : 13), box = dp(c, compact(c) ? 42 : 48);
+        e.setPadding(side, v, side, v);
+        e.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+        e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        FrameLayout f = new FrameLayout(c);
+        f.addView(e, new FrameLayout.LayoutParams(-1, -2));
+        FrameLayout.LayoutParams il = new FrameLayout.LayoutParams(dp(c, 22), dp(c, 22), Gravity.CENTER_VERTICAL);
+        il.leftMargin = dp(c, 12);
+        f.addView(icon(c, R.drawable.ic_search, 22, SUBTLE), il);
+        final ImageView clear = iconButton(c, R.drawable.ic_close, "Clear search", 42, 20, SUBTLE, x -> { e.setText(""); e.requestFocus(); });
+        clear.setVisibility(View.GONE);
+        f.addView(clear, new FrameLayout.LayoutParams(box, box, Gravity.CENTER_VERTICAL | Gravity.END));
+        e.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int a, int b, int d) { }
+            @Override public void onTextChanged(CharSequence s, int a, int b, int d) { }
+            @Override public void afterTextChanged(android.text.Editable t) { clear.setVisibility(t.length() == 0 ? View.GONE : View.VISIBLE); }
+        });
+        return f;
     }
 
     // ---- controls ----
@@ -352,7 +380,7 @@ final class Ui {
         Context c = t.getContext();
         int in = dp(c, compact(c) ? 3 : 6);
         int l = t.getPaddingLeft(), r = t.getPaddingRight();
-        t.setBackground(new android.graphics.drawable.InsetDrawable(round(c, on ? TEXT : CARD_HI, 18), 0, in, 0, in));
+        t.setBackground(new android.graphics.drawable.InsetDrawable(round(c, on ? TEXT : 0x24FFFFFF, 18), 0, in, 0, in));
         t.setPadding(l, 0, r, 0);              // an inset background brings padding of its own
         t.setForeground(new android.graphics.drawable.InsetDrawable(focus(c, 18), 0, in, 0, in));
         t.setTextColor(on ? BG : TEXT);
@@ -501,7 +529,10 @@ final class Ui {
         bar.setTranslationY(dp(a, 12));
         bar.animate().alpha(1f).translationY(0).setDuration(160).start();
         bar.announceForAccessibility(s);
-        bar.postDelayed(hide, action == null ? 2600 : keypad(a) ? 8000 : 5000);
+        int stay = action == null ? 2600 : keypad(a) ? 8000 : 5000;
+        if (android.os.Build.VERSION.SDK_INT >= 29) stay = ((android.view.accessibility.AccessibilityManager) a.getSystemService(Context.ACCESSIBILITY_SERVICE))
+                .getRecommendedTimeoutMillis(stay, 4 /* text */ | (action == null ? 0 : 1 /* controls */));
+        bar.postDelayed(hide, stay);
     }
 
     // ---- words ----

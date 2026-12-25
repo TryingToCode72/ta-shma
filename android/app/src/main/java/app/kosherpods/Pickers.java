@@ -20,6 +20,9 @@ final class Pickers {
         return t + "\u00d7";
     }
 
+    /** Common speeds: the chips, and what key 0 steps through. */
+    static final float[] QUICK = {0.8f, 1f, 1.2f, 1.5f, 1.7f, 2f};
+
     /** Big value with - and +, and common speeds below. Applies as you go. With reset, offers the default speed (0). */
     static void speed(final Activity a, String title, float current, boolean reset, final FloatPick cb) {
         final float[] v = {current};
@@ -29,7 +32,8 @@ final class Pickers {
         final TextView big = Ui.text(a, speed(current), 34, Ui.TEXT, Ui.BOLD);
         Ui.centered(big);
         big.setMinWidth(Ui.dp(a, 130));
-        final float[] common = {0.8f, 1f, 1.2f, 1.5f, 1.7f, 2f};
+        final float[] common = QUICK;
+        big.setAccessibilityLiveRegion(android.view.View.ACCESSIBILITY_LIVE_REGION_POLITE);
         final TextView[] chips = new TextView[common.length];
         final FloatPick set = x -> {
             v[0] = Math.round(Math.max(0.5f, Math.min(3f, x)) * 20) / 20f;
@@ -55,8 +59,7 @@ final class Pickers {
         box.addView(row, Ui.matchWrap());
         Sheet s = new Sheet(a).title(title).view(box);
         if (reset) s.row(R.drawable.ic_replay, "Use the default speed", () -> cb.pick(0));
-        s.show();
-        plus.requestFocus();
+        s.focus(plus).show();
     }
 
     static final int ADD_FIVE = -5;
@@ -83,8 +86,8 @@ final class Pickers {
         if (running.contains(":")) s.row(R.drawable.ic_add, "Add 5 minutes", () -> cb.pick(ADD_FIVE));
         s.row(R.drawable.ic_skip_next_fill, "End of this episode", () -> cb.pick(-1));
         s.view(box);
+        if (running.isEmpty() && thirty != null) s.focus(thirty);
         s.show();
-        if (running.isEmpty() && thirty != null) thirty.requestFocus();
     }
 
     static String seconds(int s) { return s == 0 ? "Off" : s < 60 ? s + " seconds" : (s / 60) + " min" + (s % 60 != 0 ? " " + s % 60 + " sec" : ""); }

@@ -8,7 +8,6 @@ import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.ScrollView;
@@ -19,7 +18,6 @@ import java.util.List;
 /** Search over allowed shows (and episodes of followed ones), and topic tiles. */
 final class BrowseTab extends MainActivity.Tab {
     private EditText field;
-    private ImageView clear;
     private FrameLayout below;
     private ScrollView tiles;
     private LinearLayout tileBox;
@@ -51,18 +49,8 @@ final class BrowseTab extends MainActivity.Tab {
             head.addView(Ui.heading(a, "Browse"), Ui.weight(1));
             root.addView(head, Ui.matchWrap());
         }
-        FrameLayout bar = new FrameLayout(a);
         field = Ui.field(a, Ui.keypad(a) ? "Search shows (press \u2217)" : "Shows, hosts or episodes");
-        field.setPadding(Ui.dp(a, 44), Ui.dp(a, Ui.compact(a) ? 10 : 13), Ui.dp(a, 44), Ui.dp(a, Ui.compact(a) ? 10 : 13));
-        field.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
-        field.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        bar.addView(field, new FrameLayout.LayoutParams(-1, -2));
-        FrameLayout.LayoutParams il = new FrameLayout.LayoutParams(Ui.dp(a, 22), Ui.dp(a, 22), android.view.Gravity.CENTER_VERTICAL);
-        il.leftMargin = Ui.dp(a, 12);
-        bar.addView(Ui.icon(a, R.drawable.ic_search, 22, Ui.SUBTLE), il);
-        clear = Ui.iconButton(a, R.drawable.ic_close, "Clear search", 42, 20, Ui.SUBTLE, v -> { field.setText(""); field.requestFocus(); });
-        clear.setVisibility(View.GONE);
-        bar.addView(clear, new FrameLayout.LayoutParams(Ui.dp(a, Ui.compact(a) ? 42 : 48), Ui.dp(a, Ui.compact(a) ? 42 : 48), android.view.Gravity.CENTER_VERTICAL | android.view.Gravity.END));
+        FrameLayout bar = Ui.searchBox(a, field);
         root.addView(bar, Ui.margins(a, Ui.matchWrap(), Ui.compact(a) ? 14 : 16, 4, Ui.compact(a) ? 14 : 16, 8));
 
         below = new FrameLayout(a);
@@ -96,6 +84,8 @@ final class BrowseTab extends MainActivity.Tab {
             }
             return false;
         });
+        final List<Show> all = a.store.shows();
+        finder.execute(() -> { for (Show s : all) { s.folded(); s.foldedTitle(); } });        // so the first letter typed is as quick as the rest
         return root;
     }
 
@@ -128,7 +118,6 @@ final class BrowseTab extends MainActivity.Tab {
 
     private void search() {
         String q = field.getText().toString().trim();
-        clear.setVisibility(q.isEmpty() ? View.GONE : View.VISIBLE);
         tiles.setVisibility(q.isEmpty() ? View.VISIBLE : View.GONE);
         if (none != null) { below.removeView(none); none = null; }
         if (q.isEmpty()) { results.setVisibility(View.GONE); fillTiles(); return; }
@@ -145,6 +134,7 @@ final class BrowseTab extends MainActivity.Tab {
                 Net.MAIN.post(() -> { if (q.equals(searched) && !a.isFinishing() && !l.isEmpty()) { found = l; search(); } });
             });
         }
+        for (java.util.Iterator<Episode> it = found.iterator(); it.hasNext(); ) if (!a.store.isAllowed(it.next().feedUrl)) it.remove();      // blocked meanwhile
         final int max = allEpisodes ? 100 : 5;
         List<Episode> eps = found.size() > max ? found.subList(0, max) : found;
         if (!shows.isEmpty() && !eps.isEmpty()) out.add("Shows");
@@ -155,7 +145,7 @@ final class BrowseTab extends MainActivity.Tab {
             if (found.size() > max) out.add(MORE + found.size() + " episodes");
         }
         if (!eps.isEmpty() && shows.size() > 6) { out.add("More shows"); out.addAll(shows.subList(6, shows.size())); }
-        boolean first = !q.equals(drawn);
+        boolean first = !q.equals(drawn) || results.getFirstVisiblePosition() == 0 && results.getChildCount() > 0 && results.getChildAt(0).getTop() >= 0;      // a heading may have come in above
         drawn = q;
         adapter.set(out);
         if (first) results.setSelection(0);
@@ -212,6 +202,9 @@ final class BrowseTab extends MainActivity.Tab {
     @Override boolean back() {
         if (field.getText().length() == 0) return false;
         field.setText("");
+        field.removeCallbacks(search);
+        search();
+        if (!field.isInTouchMode()) tileBox.post(() -> tileBox.requestFocus(View.FOCUS_DOWN));      // not the search box, which would swallow the number keys
         return true;
     }
 }

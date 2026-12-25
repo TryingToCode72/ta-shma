@@ -65,6 +65,14 @@ final class Rows {
 
     // ---- shows ----
 
+    /** Who presents it, unless that only repeats the title. */
+    static String host(Show s) { return s.author.contains("@") || Search.fold(s.author).equals(s.foldedTitle()) ? "" : s.author; }
+
+    private static void describe(View row, Store store, Show s) {
+        String by = host(s);
+        row.setContentDescription(s.name() + (by.isEmpty() ? "" : ", " + by) + (store.isMine(s) ? ", following" : ""));
+    }
+
     /** Artwork, title, host and a follow button (tick when followed). */
     static View show(final Activity a, View convert, final Show s, String extra, View.OnClickListener open, final Runnable changed) {
         final Store store = new Store(a);
@@ -91,18 +99,19 @@ final class Rows {
             row.setTag(h);
         }
         h.title.setText(s.name());
-        String by = s.author.contains("@") ? "" : s.author;
+        String by = host(s);
         String sub = extra != null ? extra : by;
         h.sub.setText(sub);
         h.sub.setVisibility(sub.isEmpty() ? View.GONE : View.VISIBLE);
         ImageLoader.load(a, s.imageUrl, s.name(), h.art, Ui.dp(a, 56));
         followIcon(h.more, store.isMine(s), s);
         h.more.setOnClickListener(v -> {
-            toggleFollow(a, s, () -> { followIcon(h.more, store.isMine(s), s); if (changed != null) changed.run(); });
+            toggleFollow(a, s, () -> { followIcon(h.more, store.isMine(s), s); describe(row, store, s); if (changed != null) changed.run(); });
         });
         Ui.tap(row, 10, open);
         row.setOnLongClickListener(v -> { Menus.show(a, s, changed); return true; });
-        row.setContentDescription(s.name() + (by.isEmpty() ? "" : ", " + by) + (store.isMine(s) ? ", following" : ""));
+        Ui.rowFocus(row);
+        describe(row, store, s);
         return row;
     }
 
@@ -188,7 +197,7 @@ final class Rows {
             h.bar = new Ui.Bar(a);
             boolean strip = !withShow && !small;             // room for a line of buttons under the text
             if (withShow || strip) t.addView(h.sub, Ui.margins(a, Ui.matchWrap(), 0, 0, 0, 3));
-            t.addView(h.title);
+            t.addView(h.title, Ui.margins(a, Ui.matchWrap(), 0, 0, strip ? 10 : 0, 0));
             if (!withShow) t.addView(h.about, Ui.margins(a, Ui.matchWrap(), 0, 5, 10, 0));
             LinearLayout m = Ui.horizontal(a);
             h.icon1 = Ui.icon(a, R.drawable.ic_arrow_circle_down_fill, 15, Ui.GREEN);
@@ -206,7 +215,7 @@ final class Rows {
             if (withShow || small) {
                 h.more = Ui.iconButton(a, R.drawable.ic_more_vert, "More options", 42, 22, Ui.SUBTLE, null);
                 h.more.setFocusable(false);
-                top.addView(h.more);
+                top.addView(h.more, new LinearLayout.LayoutParams(Ui.dp(a, small ? 48 : 42), small ? ViewGroup.LayoutParams.MATCH_PARENT : Ui.dp(a, 48)));       // tall, so it is easy to hit
             } else {
                 h.actions = Ui.horizontal(a);
                 h.actions.setPadding(0, 0, Ui.dp(a, 10), 0);
@@ -244,9 +253,27 @@ final class Rows {
         if (h.actions != null) actions(a, h, e, dl, queued, changed);
         // where the row has its own play button, the rest of it opens the episode, as in Spotify
         Ui.tap(row, 10, v -> { if (h.actions != null && !Ui.keypad(a)) EpisodeActivity.open(a, e); else playOrOpen(a, e); });
+        Ui.rowFocus(row);
         row.setOnLongClickListener(v -> { Menus.episode(a, e, changed); return true; });
+        spoken(a, row, e, queued, dl, changed);
         row.setContentDescription(e.title + ". " + (withShow ? e.showTitle + ". " : "") + m + (dl == Downloads.DONE ? ". Downloaded" : "") + (queued ? ". In Up Next" : ""));
         return row;
+    }
+
+    /** What TalkBack offers for an episode without opening its menu. */
+    private static void spoken(final Activity a, View row, final Episode e, final boolean queued, final int dl, final Runnable changed) {
+        row.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override public void onInitializeAccessibilityNodeInfo(View v, android.view.accessibility.AccessibilityNodeInfo i) {
+                super.onInitializeAccessibilityNodeInfo(v, i);
+                i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.a11y_queue, queued ? "Remove from Up Next" : "Add to Up Next"));
+                i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.a11y_download, dl == Downloads.NONE || dl == Downloads.FAILED ? "Download" : dl == Downloads.DONE ? "Delete download" : "Cancel download"));
+            }
+            @Override public boolean performAccessibilityAction(View v, int action, android.os.Bundle b) {
+                if (action == R.id.a11y_queue) { Menus.toggleQueue(a, e); changed.run(); return true; }
+                if (action == R.id.a11y_download) { Menus.toggleDownload(a, e); changed.run(); return true; }
+                return super.performAccessibilityAction(v, action, b);
+            }
+        });
     }
 
     /** Queue, download, more ... play: the button strip under an episode on normal phones. */

@@ -14,7 +14,7 @@ public class HeadsetReceiver extends BroadcastReceiver {
         int code = k.getKeyCode();
         if (code != KeyEvent.KEYCODE_MEDIA_PLAY && code != KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE && code != KeyEvent.KEYCODE_HEADSETHOOK) return;
         Library lib = new Library(c);
-        if (lib.history().isEmpty() || !new Store(c).isAllowed(lib.history().get(0).feedUrl)) return;
+        if (lib.history().isEmpty() && lib.queue().isEmpty()) return;
         Intent s = new Intent(c, PlayerService.class).setAction(PlayerService.ACTION_LAST);
         try {
             if (android.os.Build.VERSION.SDK_INT >= 26) c.startForegroundService(s); else c.startService(s);

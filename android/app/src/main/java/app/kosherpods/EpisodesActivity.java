@@ -35,6 +35,7 @@ public class EpisodesActivity extends Base {
     private TextView title, author, facts, blurb, barTitle, follow, play;
     private final TextView[] chips = new TextView[FILTERS.length];
     private EditText find;
+    private FrameLayout findBox;
     private int color = Ui.CARD_HI, top;
     private boolean loading;
 
@@ -78,7 +79,7 @@ public class EpisodesActivity extends Base {
             @Override public void onScrollStateChanged(AbsListView v, int s) { }
             @Override public void onScroll(AbsListView v, int first, int visible, int total) {
                 backdrop.setTranslationY(first > 0 || header.getHeight() == 0 ? (first > 0 ? -backdrop.getHeight() : 0) : header.getTop() - list.getPaddingTop());
-                float gone = first > 0 ? 1f : header.getHeight() == 0 ? 0f : Math.min(1f, Math.max(0f, (list.getPaddingTop() - header.getTop() - title.getTop()) / (float) Ui.dp(EpisodesActivity.this, 50)));
+                float gone = first > 0 || findBox.getVisibility() == View.VISIBLE ? 1f : header.getHeight() == 0 ? 0f : Math.min(1f, Math.max(0f, (list.getPaddingTop() - header.getTop() - title.getTop()) / (float) Ui.dp(EpisodesActivity.this, 50)));
                 barShown = gone;
                 barTint.setAlpha((int) (255 * gone));
                 barTitle.setAlpha(gone);
@@ -118,7 +119,7 @@ public class EpisodesActivity extends Base {
         header = Ui.vertical(this);
         LinearLayout row = Ui.horizontal(this);
         row.setPadding(Ui.edge(this), 0, Ui.edge(this), 0);
-        art = Ui.art(this, small ? 92 : 128, 8);
+        art = Ui.art(this, small ? 78 : 128, 8);
         row.addView(art);
         LinearLayout t = Ui.vertical(this);
         title = Ui.lines(Ui.text(this, show.name(), small ? 19 : 24, Ui.TEXT, Ui.BOLD), 3);
@@ -136,32 +137,36 @@ public class EpisodesActivity extends Base {
         follow = Ui.button(this, "Follow", v -> Rows.toggleFollow(this, show, () -> { updateHeader(); }));
         buttons.addView(play, Ui.weight(1));
         buttons.addView(follow, Ui.margins(this, Ui.wrap(), 8, 0, 0, 0));
-        header.addView(buttons, Ui.margins(this, Ui.matchWrap(), small ? 14 : 16, small ? 12 : 16, small ? 14 : 16, 0));
+        header.addView(buttons, Ui.margins(this, Ui.matchWrap(), small ? 14 : 16, small ? 9 : 16, small ? 14 : 16, 0));
         top3.add(buttons);
 
-        blurb = Ui.lines(Ui.text(this, "", 14, 0xFFD5D9E2, Ui.REGULAR), small ? 2 : 3);
-        blurb.setPadding(Ui.edge(this), Ui.dp(this, 8), Ui.edge(this), Ui.dp(this, 8));
+        blurb = Ui.lines(Ui.text(this, "", 14, 0xFFD5D9E2, Ui.REGULAR), small ? 1 : 3);
+        blurb.setPadding(Ui.edge(this), Ui.dp(this, small ? 6 : 8), Ui.edge(this), Ui.dp(this, small ? 6 : 8));
         Ui.tap(blurb, 8, v -> new Sheet(this).header(show.imageUrl, show.name(), show.author).message(about).show());
         header.addView(blurb, Ui.margins(this, Ui.matchWrap(), 0, 6, 0, 0));
 
-        find = Ui.field(this, "Search episodes");
-        find.setVisibility(View.GONE);
-        find.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+        find = Ui.field(this, "Search this show");
+        findBox = Ui.searchBox(this, find);
+        findBox.setVisibility(View.GONE);
+        find.setOnEditorActionListener((v, id, e) -> { hideKeyboard(); toFirstRow(); return true; });
         find.addTextChangedListener(new android.text.TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
             @Override public void onTextChanged(CharSequence s, int a, int b, int c) { query = s.toString().trim(); find.removeCallbacks(search); find.postDelayed(search, 180); }
             @Override public void afterTextChanged(android.text.Editable e) { }
         });
-        header.addView(find, Ui.margins(this, Ui.matchWrap(), 16, 6, 16, 4));
+        header.addView(findBox, Ui.margins(this, Ui.matchWrap(), 16, 6, 16, 4));
 
-        LinearLayout strip = Shelf.strip(this, header);
+        LinearLayout tools = Ui.horizontal(this);          // the sort button stays put at the right while the chips scroll
+        header.addView(tools, Ui.matchWrap());
+        LinearLayout strip = Shelf.strip(this, tools);
+        ((View) strip.getParent()).setLayoutParams(Ui.weight(1));
         for (int i = 0; i < FILTERS.length; i++) {
             final int n = i;
             chips[i] = Ui.chip(this, FILTERS[i], i == filter, v -> { filter = n; for (int j = 0; j < chips.length; j++) Ui.setChip(chips[j], j == n); apply(); });
             strip.addView(chips[i], Ui.margins(this, Ui.wrap(), i == 0 ? 6 : 8, 6, 0, 6));
         }
         ImageView sort = Ui.iconButton(this, R.drawable.ic_sort, "Sort episodes", 44, 22, Ui.TEXT, v -> sort());
-        strip.addView(sort, Ui.margins(this, (LinearLayout.LayoutParams) sort.getLayoutParams(), 6, 0, 0, 0));
+        tools.addView(sort, Ui.margins(this, (LinearLayout.LayoutParams) sort.getLayoutParams(), 0, 0, 6, 0));
         state = Ui.vertical(this);
         header.addView(state, Ui.matchWrap());
         return header;
@@ -172,14 +177,14 @@ public class EpisodesActivity extends Base {
         follow.setText(mine ? "Following" : "Follow");
         follow.setBackground(Ui.round(this, mine ? 0x33FFFFFF : 0x4DFFFFFF, 24));
         title.setText(show.name());
-        String by = show.author.contains("@") ? "" : show.author;
+        String by = Rows.host(show);
         author.setText(by);
         author.setVisibility(by.isEmpty() ? View.GONE : View.VISIBLE);
         String f = all.isEmpty() ? "" : Ui.count(all.size(), "episode") + (all.get(0).pubMillis > 0 ? " \u00b7 " + Ui.day(this, all.get(0).pubMillis) : "");
         facts.setText(f);
         facts.setVisibility(f.isEmpty() ? View.GONE : View.VISIBLE);
         blurb.setText(about);
-        blurb.setVisibility(about.isEmpty() || find.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
+        blurb.setVisibility(about.isEmpty() || findBox.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
         Episode e = best();
         final String label = e == null ? "Play" : Rows.isPlaying(e) ? "Pause" : (store.position(e.audioUrl) > 0 ? "Resume" : lib.oldestFirst(show.feedUrl) ? "Play next" : "Play latest");
         play.setText(Ui.withIcon(play, label.equals("Pause") ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, label));
@@ -232,12 +237,66 @@ public class EpisodesActivity extends Base {
     private final Runnable search = this::apply;
 
     private void openFind() {
-        find.setVisibility(View.VISIBLE);
+        findBox.setVisibility(View.VISIBLE);
+        follow2.setVisibility(View.GONE);
         blurb.setVisibility(View.GONE);
         for (View v : top3) v.setVisibility(View.GONE);
         list.setSelection(0);
         find.requestFocus();
         find.postDelayed(() -> ((android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(find, 0), 100);
+    }
+
+    private void hideKeyboard() { ((android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(find.getWindowToken(), 0); }
+
+    private boolean toFirstRow() {
+        if (adapter.items.isEmpty()) return false;
+        View row = list.getChildAt(1 - list.getFirstVisiblePosition());
+        if (row == null) { list.setSelectionFromTop(1, list.getHeight() / 3); list.post(() -> { View r = list.getChildAt(1 - list.getFirstVisiblePosition()); if (r != null) r.requestFocus(); }); return true; }
+        if (!row.requestFocus()) return false;
+        row.requestRectangleOnScreen(new android.graphics.Rect(0, 0, row.getWidth(), row.getHeight()), true);
+        return true;
+    }
+
+    /**
+     * Up and down inside the header. The list sees the header as one item and would jump past the
+     * description, the filters and the sort button.
+     */
+    private boolean walkHeader(boolean down) {
+        View f = getCurrentFocus();
+        boolean inside = header.hasFocus();
+        if (inside) {
+            View to = android.view.FocusFinder.getInstance().findNextFocus(header, f, down ? View.FOCUS_DOWN : View.FOCUS_UP);
+            if (to != null && to != f) {
+                if (down && to.getParent() != null && isChip(to)) to = chips[filter];
+                to.requestFocus();
+                to.requestRectangleOnScreen(new android.graphics.Rect(0, -Ui.dp(this, 8), to.getWidth(), to.getHeight()), true);
+                return true;
+            }
+            return down && toFirstRow();
+        }
+        if (down || f == null || list.getFirstVisiblePosition() > 0 || f != list.getChildAt(1)) return false;
+        chips[filter].requestFocus();
+        chips[filter].requestRectangleOnScreen(new android.graphics.Rect(0, -Ui.dp(this, 8), 1, chips[filter].getHeight()), true);
+        return true;
+    }
+
+    private boolean isChip(View v) { for (View c : chips) if (c == v) return true; return false; }
+
+    @Override public boolean dispatchKeyEvent(android.view.KeyEvent e) {
+        int c = e.getKeyCode();
+        if (adapter != null && e.getAction() == android.view.KeyEvent.ACTION_DOWN && !list.isInTouchMode()) {
+            if ((c == android.view.KeyEvent.KEYCODE_DPAD_DOWN || c == android.view.KeyEvent.KEYCODE_DPAD_UP) && walkHeader(c == android.view.KeyEvent.KEYCODE_DPAD_DOWN)) {
+                if (!(getCurrentFocus() instanceof EditText)) hideKeyboard();
+                return true;
+            }
+        }
+        return super.dispatchKeyEvent(e);
+    }
+
+    /** The search key looks in this show; a second press goes to all shows. */
+    @Override public boolean onKeyDown(int code, android.view.KeyEvent e) {
+        if (code == android.view.KeyEvent.KEYCODE_STAR && adapter != null && !(getCurrentFocus() instanceof EditText) && findBox.getVisibility() != View.VISIBLE) { openFind(); return true; }
+        return super.onKeyDown(code, e);
     }
 
     private void sort() {
@@ -252,7 +311,9 @@ public class EpisodesActivity extends Base {
         final String f = show.feedUrl;
         final int[] secs = {0, 5, 10, 15, 20, 30, 45, 60, 90, 120, 180};
         float sp = lib.showSpeed(f);
-        new Sheet(this).header(show.imageUrl, show.name(), show.author.contains("@") ? "" : show.author)
+        new Sheet(this).header(show.imageUrl, show.name(), Rows.host(show))
+                .row(R.drawable.ic_search, "Search this show", Ui.keypad(this) ? "\u2217 key" : null, false, this::openFind)
+                .row(R.drawable.ic_sort, "Sort episodes", lib.oldestFirst(f) ? "Oldest first" : "Newest first", false, this::sort)
                 .row(R.drawable.ic_download, "Auto-download new episodes", lib.autoDownload(f) ? "On" : "Off", false, () -> {
                     boolean on = !lib.autoDownload(f);
                     lib.setAutoDownload(f, on);
@@ -318,7 +379,6 @@ public class EpisodesActivity extends Base {
                     return;
                 }
                 take(g);
-                newest();
                 if (g.fromCache) Ui.toast(this, "You're offline. Showing the last saved list.");
                 if (all.isEmpty()) state.addView(Ui.message(this, R.drawable.ic_podcasts, "No episodes yet", "This show hasn't published anything playable.", null, null));
             });
@@ -369,9 +429,10 @@ public class EpisodesActivity extends Base {
 
     @SuppressWarnings("deprecation")
     @Override public void onBackPressed() {
-        if (find != null && find.getVisibility() == View.VISIBLE) {
+        if (findBox != null && findBox.getVisibility() == View.VISIBLE) {
             find.setText("");
-            find.setVisibility(View.GONE);
+            findBox.setVisibility(View.GONE);
+            follow2.setVisibility(View.VISIBLE);
             for (View v : top3) v.setVisibility(View.VISIBLE);
             updateHeader();
             list.setSelection(0);

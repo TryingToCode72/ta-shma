@@ -127,7 +127,7 @@ public class PlayerActivity extends Base {
         int side = small ? 14 : 24;
         LinearLayout names = Ui.horizontal(this);
         LinearLayout t = Ui.vertical(this);
-        title = Ui.lines(Ui.text(this, "", small ? 16 : 21, Ui.TEXT, Ui.BOLD), 2);
+        title = Ui.lines(Ui.text(this, "", small ? 16 : 20, Ui.TEXT, Ui.BOLD), small ? 2 : 3);
         t.addView(title);
         showName = Ui.lines(Ui.text(this, "", small ? 13 : 15, 0xFFD5D9E2, Ui.REGULAR), 1);
         Ui.tap(showName, 6, v -> openShow());
@@ -191,7 +191,7 @@ public class PlayerActivity extends Base {
         all.addView(below, Ui.matchWrap());
 
         frame(scroll, false, false);
-        final int peek = Ui.dp(this, small ? 34 : 74);
+        final int peek = (int) (Ui.dp(this, small ? 34 : 74) * Math.max(1f, getResources().getConfiguration().fontScale));
         scroll.addOnLayoutChangeListener((v, l, tt, r, bb, ol, ot, or, ob) -> {
             int want = bb - tt - scroll.getPaddingTop() - peek;
             ViewGroup.LayoutParams lp = first.getLayoutParams();
@@ -393,7 +393,8 @@ public class PlayerActivity extends Base {
         }
         from.setText(Downloads.state(this, e.audioUrl) == Downloads.DONE ? "Playing from downloads" : "Now playing");
         boolean playing = s != null && s.isPlaying(), loading = s != null && s.isPreparing();
-        Ui.setIcon(play, playing || loading ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, Ui.ON_ACCENT, playing ? "Pause" : "Play");
+        Ui.setIcon(play, playing || loading ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, Ui.ON_ACCENT, playing || loading ? "Pause" : "Play");
+        if (android.os.Build.VERSION.SDK_INT >= 30) play.setStateDescription(loading ? "Loading" : null);
         play.setImageAlpha(loading ? 110 : 255);
         if (s != null && s.waiting()) from.setText("Waiting for connection\u2026");
         if (s != null && s.error() != null) from.setText("Couldn't play. Check your connection and try again");
@@ -489,6 +490,9 @@ public class PlayerActivity extends Base {
         sleep.setImageTintList(ColorStateList.valueOf(sl.isEmpty() ? Ui.TEXT : Ui.ACCENT));
         sleepLeft.setVisibility(sl.isEmpty() ? View.GONE : View.VISIBLE);
         sleepLeft.setText(sl.startsWith("End") ? "End" : sl);
+        int left = sl.indexOf(':') < 0 ? 0 : sl.split(":").length == 3 ? 60 * Integer.parseInt(sl.split(":")[0]) + Integer.parseInt(sl.split(":")[1]) : Integer.parseInt(sl.split(":")[0]);
+        String say = "Sleep timer, " + (sl.isEmpty() ? "off" : sl.startsWith("End") ? "stops after this episode" : left < 1 ? "less than a minute left" : Ui.count(left, "minute") + " left");
+        if (!say.contentEquals(sleepBox.getContentDescription())) sleepBox.setContentDescription(say);
     }
 
     @Override protected void onResume() {
@@ -537,13 +541,13 @@ public class PlayerActivity extends Base {
         if (s != null) {
             switch (code) {
                 case KeyEvent.KEYCODE_8: s.setBoost(!s.boost()); Ui.toast(this, s.boost() ? "Volume boost on" : "Volume boost off"); return true;
-                case KeyEvent.KEYCODE_0: s.cycleSpeed(); onStateChanged(); return true;
+                case KeyEvent.KEYCODE_0: Ui.toast(this, "Speed " + Pickers.speed(s.cycleSpeed())); onStateChanged(); return true;
                 case KeyEvent.KEYCODE_STAR: toggleTrim(); return true;
                 case KeyEvent.KEYCODE_POUND: chapters(); return true;
                 default: break;
             }
         }
-        if (code >= KeyEvent.KEYCODE_0 && code <= KeyEvent.KEYCODE_POUND) return true;
+        if (code >= KeyEvent.KEYCODE_0 && code <= KeyEvent.KEYCODE_POUND) { if (s == null) Ui.toast(this, "Start playing first"); return true; }
         return super.onKeyDown(code, e);
     }
 

@@ -21,6 +21,9 @@ public class ShowListActivity extends Base {
 
     static void open(Activity a, String topic) { a.startActivity(new Intent(a, ShowListActivity.class).putExtra("topic", topic)); }
 
+    /** From the welcome page: a tap or OK follows instead of opening. */
+    static void pick(Activity a, String topic) { a.startActivity(new Intent(a, ShowListActivity.class).putExtra("topic", topic).putExtra("pick", true)); }
+
     @Override protected int tab() { return NavBar.BROWSE; }
 
     @Override protected void onCreate(Bundle b) {
@@ -34,12 +37,19 @@ public class ShowListActivity extends Base {
         LinearLayout page = Ui.vertical(this);
         page.setBackground(Tint.header(color, 0.6f, Ui.dp(this, 230)));
         View sort = Ui.iconButton(this, R.drawable.ic_sort, "Sort", v -> sort());
-        page.addView(topBar(name, topic.equals(ALL) ? new View[0] : new View[]{sort}), Ui.matchWrap());
+        page.addView(topBar(name, topic.equals(ALL) ? new View[]{Ui.iconButton(this, R.drawable.ic_sort, "Jump to a letter", v -> letters())} : new View[]{sort}), Ui.matchWrap());
         list = Rows.list(this);
         list.setFastScrollEnabled(topic.equals(ALL));
+        final boolean pick = getIntent().getBooleanExtra("pick", false);
+        if (pick || Ui.compact(this) && Ui.keypad(this)) {
+            android.widget.TextView hint = Ui.text(this, pick ? "Choose a show to follow it" : "Hold OK to follow", 13, Ui.SUBTLE, Ui.REGULAR);
+            hint.setPadding(Ui.edge(this), 0, Ui.edge(this), Ui.dp(this, 6));
+            page.addView(hint);
+        }
         adapter = new Rows.Adapter<Show>() {
             @Override View row(View convert, Show s, int pos) {
                 View v = Rows.show(ShowListActivity.this, convert, s, null, x -> Rows.open(ShowListActivity.this, s), () -> changed());
+                if (pick) v.setOnClickListener(x -> ((Rows.Holder) v.getTag()).more.performClick());
                 return v;
             }
             @Override String id(Show s) { return s.key(); }
@@ -69,7 +79,29 @@ public class ShowListActivity extends Base {
                 .row(0, "A\u2013Z", null, az, () -> { az = true; fill(); list.setSelection(0); }).show();
     }
 
-    @Override protected void menu() { if (!topic.equals(ALL)) sort(); }
+    @Override protected void menu() { if (topic.equals(ALL)) letters(); else sort(); }
+
+    /** All shows: first letters as chips. */
+    private void letters() {
+        final java.util.LinkedHashMap<String, Integer> at = new java.util.LinkedHashMap<>();
+        for (int i = 0; i < adapter.items.size(); i++) {
+            String t = adapter.items.get(i).title.trim();
+            String l = t.isEmpty() || !Character.isLetter(t.charAt(0)) ? "#" : t.substring(0, 1).toUpperCase(java.util.Locale.ROOT);
+            if (!at.containsKey(l)) at.put(l, i);
+        }
+        final Sheet s = new Sheet(this).title("Jump to");
+        LinearLayout box = Ui.vertical(this), row = null;
+        int n = 0;
+        for (final java.util.Map.Entry<String, Integer> e : at.entrySet()) {
+            if (n % 6 == 0) box.addView(row = Ui.horizontal(this), Ui.matchWrap());
+            android.widget.TextView c = Ui.chip(this, e.getKey(), false, v -> { s.dismiss(); list.setSelection(e.getValue()); list.requestFocus(); });
+            c.setPadding(0, 0, 0, 0);
+            row.addView(c, Ui.margins(this, Ui.weight(1), 3, 2, 3, 2));
+            if (n++ == 0) s.focus(c);
+        }
+        for (; n % 6 != 0; n++) row.addView(new View(this), Ui.margins(this, Ui.weight(1), 3, 2, 3, 2));
+        s.view(box).show();
+    }
 
     @Override protected void onResume() { super.onResume(); changed(); }
 }

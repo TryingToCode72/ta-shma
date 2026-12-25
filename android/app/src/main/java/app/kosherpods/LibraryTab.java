@@ -43,7 +43,7 @@ final class LibraryTab extends MainActivity.Tab {
     @Override void menu() { sort(); }
 
     @Override void refresh() {
-        String now = Store.version + "/" + Library.version + "/" + a.lib.librarySort() + a.lib.libraryGrid();
+        String now = Store.version + "/" + Library.version + "/" + a.lib.librarySort() + a.lib.libraryGrid() + "/" + a.lib.listening(1)[0] / 60;
         if (now.equals(shown)) return;
         shown = now;
         final Runnable back = keep(scroll, box, false);
@@ -78,7 +78,7 @@ final class LibraryTab extends MainActivity.Tab {
         box.addView(head, Ui.matchWrap());
 
         final int[] icons = {R.drawable.ic_favorite_fill, R.drawable.ic_download_done_fill, R.drawable.ic_playlist_play, R.drawable.ic_history};
-        final int[] colors = {0xFF8E3B5E, 0xFF2B7A5B, 0xFF8A5A00, 0xFF3F4FA3};
+        final int[] colors = {0xFF8E3B5E, 0xFF2B7A5B, QueueActivity.COLOR, 0xFF3F4FA3};
         final String[] names = {"Saved", "Downloads", "Up Next", "History"};
         final int[] counts = {allowed(lib.saved()), allowed(lib.downloads()), allowed(lib.queue()), allowed(lib.history())};
         first = Shelf.grid(a, box, 4, 2, 8, i -> {
@@ -156,7 +156,7 @@ final class LibraryTab extends MainActivity.Tab {
             g.setPadding(side, 0, side, 0);
         } else for (final Show s : mine) {
             Long t = newest.get(s.key());
-            String by = s.author.contains("@") ? "" : s.author;
+            String by = Rows.host(s);
             String d = t == null || t <= 0 ? "" : Ui.day(a, t);
             View r = Rows.show(a, null, s, d.isEmpty() ? by : by.isEmpty() ? "Latest: " + d : d + " \u00b7 " + by, v -> Rows.open(a, s), a::refresh);
             ImageView more = ((Rows.Holder) r.getTag()).more;      // everything here is followed: a tick would say nothing

@@ -23,20 +23,44 @@ final class HomeTab extends MainActivity.Tab {
     HomeTab(MainActivity a) { super(a); }
 
     @Override View build() {
-        scroll = new ScrollView(a);
+        scroll = new ScrollView(a) {
+            /** Keypad: rows scrolled to stay clear of the status bar. */
+            @Override protected int computeScrollDeltaToGetChildRectOnScreen(android.graphics.Rect r) {
+                r.top -= inset;
+                return super.computeScrollDeltaToGetChildRectOnScreen(r);
+            }
+        };
         scroll.setVerticalScrollBarEnabled(false);
         scroll.setFocusable(false);
         scroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
         box = Ui.vertical(a);
         box.setPadding(0, 0, 0, Ui.dp(a, 20));
         scroll.addView(box);
-        return scroll;
+        // the colour runs up behind the clock; once the page moves, the clock gets a plain background
+        final android.widget.FrameLayout f = new android.widget.FrameLayout(a);
+        f.addView(scroll, new android.widget.FrameLayout.LayoutParams(-1, -1));
+        clock = new View(a);
+        clock.setBackgroundColor(Ui.BG);
+        clock.setAlpha(0);
+        f.addView(clock, new android.widget.FrameLayout.LayoutParams(-1, 0));
+        scroll.setOnScrollChangeListener((v, x, y, ox, oy) -> clock.setAlpha(Math.min(1f, y / (float) Ui.dp(a, 32))));
+        return f;
+    }
+
+    private View clock;
+    private int inset;
+
+    @Override void inset(int px) {
+        inset = px;
+        box.setPadding(0, px, 0, Ui.dp(a, 20));
+        clock.getLayoutParams().height = px;
+        clock.requestLayout();
     }
 
     @Override void scrollToTop() { scroll.smoothScrollTo(0, 0); }
 
     @Override void menu() {
-        if (picking && doneButton != null) { doneButton.performClick(); return; }      // saves climbing back up on a keypad
+        if (picking && doneButton != null) { welcomed(); return; }      // saves climbing back up on a keypad
         a.startActivity(new Intent(a, SettingsActivity.class));
     }
 
@@ -61,8 +85,8 @@ final class HomeTab extends MainActivity.Tab {
         PlayerService p = PlayerService.get();
         playing = p != null && p.episode() != null ? p.episode().audioUrl : "";
         // while picking shows on the first run the page stays put: following one only changes its tick
-        String now = picking() ? "picking" + a.store.shows().size() + a.syncing()
-                : Store.version + "/" + Store.progressVersion + "/" + Library.version + "/" + a.syncing() + "/" + greeting() + "/" + playing;
+        String now = picking() ? "picking" + a.store.shows().size() + loading()
+                : Store.version + "/" + Store.progressVersion + "/" + Library.version + "/" + loading() + "/" + places() + "/" + greeting() + "/" + playing;
         if (now.equals(shown)) { badges(); done(); return; }
         shown = now;
         final Runnable back = keep(scroll, box, a.getCurrentFocus() == null || !settled);
@@ -77,6 +101,15 @@ final class HomeTab extends MainActivity.Tab {
             if (now2.size() == across.size()) for (int i = 0; i < across.size(); i++) now2.get(i).scrollTo(across.get(i), 0);
         });
         back.run();
+    }
+
+    private boolean loading() { return a.syncing() && a.store.shows().isEmpty(); }
+
+    /** Minutes into each unfinished episode, so the bars move on after listening. */
+    private long places() {
+        long n = 0;
+        for (Episode e : unfinished(a.store, a.lib, 10)) n = n * 31 + a.store.position(e.audioUrl) / 60000;
+        return n;
     }
 
     private String playing = "";
@@ -104,10 +137,9 @@ final class HomeTab extends MainActivity.Tab {
     private void done() {
         if (doneButton == null) return;
         int n = a.store.myShows().size();
-        doneButton.setText(n == 0 ? "Skip" : "Done \u00b7 " + n + " followed");
-        doneButton.setBackground(Ui.round(a, n == 0 ? Ui.CARD_HI : Ui.ACCENT, 24));
-        doneButton.setForeground(n == 0 ? Ui.focus(a, 24) : Ui.focusOn(a, 24));
-        doneButton.setTextColor(n == 0 ? Ui.TEXT : Ui.ON_ACCENT);
+        doneButton.setText("Done \u00b7 " + n + " followed");
+        doneButton.setVisibility(n == 0 ? View.GONE : View.VISIBLE);
+        skip.setVisibility(n == 0 ? View.VISIBLE : View.GONE);
     }
 
     private boolean settled;       // the first real screenful has been drawn
@@ -131,7 +163,9 @@ final class HomeTab extends MainActivity.Tab {
         LinearLayout head = Ui.horizontal(a);
         head.setPadding(Ui.edge(a), Ui.dp(a, Ui.compact(a) ? 2 : 8), Ui.dp(a, 6), Ui.dp(a, 4));
         head.addView(Ui.lines(Ui.heading(a, picking ? "Welcome" : greeting()), 1), Ui.weight(1));
-        head.addView(Ui.iconButton(a, R.drawable.ic_history, "Listening history", v -> EpisodeListActivity.open(a, EpisodeListActivity.HISTORY)));
+        doneButton = null;
+        if (picking) head.addView(skip = Ui.textButton(a, "Skip", v -> welcomed()));
+        else head.addView(Ui.iconButton(a, R.drawable.ic_history, "Listening history", v -> EpisodeListActivity.open(a, EpisodeListActivity.HISTORY)));
         head.addView(Ui.iconButton(a, R.drawable.ic_settings, "Settings", v -> menu()));
         box.addView(head, Ui.matchWrap());
 
@@ -148,7 +182,7 @@ final class HomeTab extends MainActivity.Tab {
         Map<String, Integer> perShow = new HashMap<>();
         long week = System.currentTimeMillis() - 14L * 86400000;
         for (Episode e : lib.latest()) {
-            if (!store.isMine(e.feedUrl) || !store.isAllowed(e.feedUrl) || store.played(e.audioUrl) || store.position(e.audioUrl) > 0) continue;
+            if (!store.isMine(e.feedUrl) || !store.isAllowed(e.feedUrl) || store.played(e.audioUrl) || store.position(e.audioUrl) > 0 || Rows.isCurrent(e)) continue;
             String k = Store.key(e.feedUrl);
             if (e.pubMillis > System.currentTimeMillis() - 3L * 86400000) fresh.add(k);
             int n = perShow.containsKey(k) ? perShow.get(k) : 0;
@@ -158,7 +192,7 @@ final class HomeTab extends MainActivity.Tab {
         // a little of the current (or last) artwork's colour behind the greeting
         Episode face = resume0(store, lib);
         if (face != null && !face.art().isEmpty()) ImageLoader.load(a, face.art(), face.showTitle, new android.widget.ImageView(a), 120,
-                (c, bmp) -> box.setBackground(Tint.header(c, 0.42f, Ui.dp(a, 240))));
+                (c, bmp) -> box.setBackground(Tint.header(c, 0.42f, Ui.dp(a, 240) + inset)));
 
         // shows listened to lately come first, then the rest
         final List<Show> quick = new ArrayList<>();
@@ -175,9 +209,9 @@ final class HomeTab extends MainActivity.Tab {
             box.addView(Shelf.header(a, "Continue listening", null, null), Shelf.gapAbove(a));
             plays.addAll(Ui.compact(a) ? Shelf.wide(a, box, resume, changed) : Shelf.episodes(a, box, resume, changed));
         }
-        if (!mine.isEmpty()) {
-            box.addView(Shelf.header(a, "New episodes", latest.isEmpty() ? "You're all caught up" : null, v -> EpisodeListActivity.open(a, EpisodeListActivity.NEW)), Shelf.gapAbove(a));
-            if (!latest.isEmpty()) plays.addAll(Shelf.wide(a, box, latest, changed));
+        if (!latest.isEmpty()) {
+            box.addView(Shelf.header(a, "New episodes", null, v -> EpisodeListActivity.open(a, EpisodeListActivity.NEW)), Shelf.gapAbove(a));
+            plays.addAll(Shelf.wide(a, box, latest, changed));
         }
 
         // suggestions from the topics of the shows listened to most recently
@@ -221,29 +255,33 @@ final class HomeTab extends MainActivity.Tab {
         return out;
     }
 
+    private View skip;
+
+    private void welcomed() {
+        a.lib.setWelcomed();
+        picking = false;
+        doneButton = null;
+        scroll.scrollTo(0, 0);
+        a.askNotifications();
+        a.refresh();
+        a.checkFeeds();
+    }
+
     /** First run: pick shows to follow. */
     private void welcome(final Runnable changed) {
-        android.widget.TextView t = Ui.text(a, "Choose a few shows to follow. Their new episodes will show up here." + (Ui.compact(a) && Ui.keypad(a) ? " Press Menu when you're done." : ""), 15, Ui.SUBTLE, Ui.REGULAR);
+        android.widget.TextView t = Ui.text(a, "Choose a few shows to follow. Their new episodes will show up here." + (Ui.compact(a) && Ui.keypad(a) ? " OK follows a show, Menu finishes." : ""), 15, Ui.SUBTLE, Ui.REGULAR);
         t.setLineSpacing(0, 1.2f);
         t.setPadding(Ui.edge(a), 0, Ui.edge(a), Ui.dp(a, 6));
         box.addView(t);
-        doneButton = Ui.button(a, "Skip", v -> {
-            a.lib.setWelcomed();
-            picking = false;
-            doneButton = null;
-            scroll.scrollTo(0, 0);
-            a.askNotifications();
-            a.refresh();
-            a.checkFeeds();
-        });
+        doneButton = Ui.primary(a, "Done", v -> welcomed());
         box.addView(doneButton, Ui.margins(a, Ui.matchWrap(), Ui.compact(a) ? 14 : 16, 4, Ui.compact(a) ? 14 : 16, 8));
         done();
         LinearLayout chips = Shelf.strip(a, box);
         for (int i = 0; i < 9; i++) {
             final Topics.Topic tp = Topics.ALL.get(i);
-            chips.addView(Ui.chip(a, tp.name, false, v -> ShowListActivity.open(a, tp.id)), Ui.margins(a, Ui.wrap(), 6, 4, 2, 8));
+            chips.addView(Ui.chip(a, tp.name, false, v -> ShowListActivity.pick(a, tp.id)), Ui.margins(a, Ui.wrap(), 6, 4, 2, 8));
         }
-        box.addView(Shelf.header(a, "Popular on Ta Shma", null, v -> ShowListActivity.open(a, ShowListActivity.POPULAR)));
+        box.addView(Shelf.header(a, "Popular on Ta Shma", null, v -> ShowListActivity.pick(a, ShowListActivity.POPULAR)));
         for (final Show s : a.store.popular(20)) {
             final View[] r = new View[1];
             r[0] = Rows.show(a, null, s, null, v -> ((Rows.Holder) r[0].getTag()).more.performClick(), changed);     // here OK or a tap chooses

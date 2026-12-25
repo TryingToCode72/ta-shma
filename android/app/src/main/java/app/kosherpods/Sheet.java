@@ -63,7 +63,7 @@ final class Sheet {
             if (e.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) { fromX = e.getRawX(); fromY = e.getRawY(); pulling = false; }
             else if (e.getActionMasked() == android.view.MotionEvent.ACTION_MOVE && scroll.getScrollY() == 0) {
                 float dy = e.getRawY() - fromY;
-                pulling = dy > Ui.dp(a, 12) && dy > 1.5f * Math.abs(e.getRawX() - fromX);
+                pulling = dy > android.view.ViewConfiguration.get(a).getScaledTouchSlop() * 0.8f && dy > 1.5f * Math.abs(e.getRawX() - fromX);
             }
             return pulling;
         }
@@ -83,11 +83,32 @@ final class Sheet {
     }
 
     private static final class MaxScroll extends ScrollView {
-        MaxScroll(Activity a) { super(a); setVerticalScrollBarEnabled(false); setFocusable(false); }
+        MaxScroll(Activity a) {
+            super(a);
+            setVerticalScrollBarEnabled(false);
+            setFocusable(false);
+            setVerticalFadingEdgeEnabled(true);
+            setFadingEdgeLength(Ui.dp(a, 30));
+        }
+
+        @Override public int getSolidColor() { return 0xFF1A1F2A; }
+
+        @Override protected float getTopFadingEdgeStrength() { return 0; }
 
         @Override protected void onMeasure(int w, int h) {
             int max = getResources().getDisplayMetrics().heightPixels * 66 / 100;
             super.onMeasure(w, View.MeasureSpec.makeMeasureSpec(max, View.MeasureSpec.AT_MOST));
+            ViewGroup in = (ViewGroup) getChildAt(0);
+            if (in == null || in.getMeasuredHeight() <= max) return;
+            // end in the middle of a row, so it's plain that there is more below
+            int y = 0, best = max;
+            for (int i = 0; i < in.getChildCount(); i++) {
+                int row = in.getChildAt(i).getMeasuredHeight(), half = y + row * 55 / 100;
+                if (half > max) break;
+                if (i > 0) best = half;
+                y += row;
+            }
+            super.onMeasure(w, View.MeasureSpec.makeMeasureSpec(best, View.MeasureSpec.EXACTLY));
         }
     }
 
@@ -129,6 +150,9 @@ final class Sheet {
     }
 
     private View reading;
+
+    /** Where the keypad starts. */
+    Sheet focus(View v) { first = v; return this; }
 
     Sheet view(View v) {
         body.addView(v, Ui.margins(a, Ui.matchWrap(), 20, 6, 20, 6));
@@ -176,6 +200,10 @@ final class Sheet {
         return this;
     }
 
+    private boolean settled;
+
+    private void start() { if (!first.isFocused() && !first.isInTouchMode()) first.requestFocus(); }
+
     void dismiss() { d.dismiss(); }
 
     Sheet onClose(Runnable r) { d.setOnDismissListener(x -> r.run()); return this; }
@@ -204,9 +232,9 @@ final class Sheet {
         d.show();
         if (first != null) {
             first.requestFocus();
-            first.post(() -> {
-                if (first.getParent() == body) scroll.scrollTo(0, Math.max(0, first.getTop() - scroll.getHeight() / 3));
-            });
+            // Android picks a view of its own when the window gets the focus, so choose again after that
+            box.getViewTreeObserver().addOnWindowFocusChangeListener(has -> { if (has && !settled) { settled = true; box.post(this::start); } });
+            box.post(() -> { if (first.getParent() == body) scroll.scrollTo(0, Math.max(0, first.getTop() - scroll.getHeight() / 3)); });
         }
         return this;
     }

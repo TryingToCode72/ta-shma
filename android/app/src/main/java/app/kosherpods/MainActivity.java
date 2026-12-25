@@ -21,6 +21,9 @@ public class MainActivity extends Base {
 
         abstract View build();
 
+        /** Room for the status bar. */
+        void inset(int px) { view.setPadding(0, px, 0, 0); }
+
         /** Data may have changed: redraw what differs. */
         abstract void refresh();
 
@@ -84,7 +87,7 @@ public class MainActivity extends Base {
 
     @Override protected int tab() { return NavBar.HOME; }
 
-    @Override protected void topInset(int px) { top = px; host.setPadding(0, px, 0, 0); }
+    @Override protected void topInset(int px) { top = px; for (Tab t : tabs) if (t != null && t.view != null) t.inset(px); }
 
     @Override protected void goTab(int tab, boolean search) {
         if (tab == current && !search) {
@@ -105,7 +108,7 @@ public class MainActivity extends Base {
         if (current >= 0) tabs[current].view.setVisibility(View.GONE);
         current = tab;
         Tab t = tabs[tab];
-        if (t.view == null) { t.view = t.build(); host.addView(t.view, new FrameLayout.LayoutParams(-1, -1)); }
+        if (t.view == null) { t.view = t.build(); t.inset(top); host.addView(t.view, new FrameLayout.LayoutParams(-1, -1)); }
         t.view.setVisibility(View.VISIBLE);
         t.refresh();
         nav.select(tab);
@@ -127,6 +130,7 @@ public class MainActivity extends Base {
     void sync(final boolean manual) {
         if (syncing) return;
         syncing = true;
+        if (current >= 0 && store.shows().isEmpty()) tabs[current].refresh();        // show that it is loading
         if (manual) Ui.toast(this, "Checking for new shows\u2026");
         Net.async(() -> Sync.run(MainActivity.this), (n, e) -> {
             syncing = false;
@@ -168,9 +172,5 @@ public class MainActivity extends Base {
         super.onBackPressed();
     }
 
-    /** # updates the list now. */
-    @Override public boolean onKeyDown(int code, android.view.KeyEvent e) {
-        if (code == android.view.KeyEvent.KEYCODE_POUND && !(getCurrentFocus() instanceof android.widget.EditText)) { sync(true); return true; }
-        return super.onKeyDown(code, e);
-    }
+    @Override protected void updateList() { sync(true); }
 }

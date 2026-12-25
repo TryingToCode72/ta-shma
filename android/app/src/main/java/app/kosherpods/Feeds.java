@@ -23,7 +23,7 @@ import java.util.concurrent.TimeUnit;
 /** Checks followed shows for new episodes, for Home, notifications and auto-download. */
 public class Feeds extends JobService {
     private static final long EVERY_MS = 60L * 60 * 1000;
-    private static final int PER_SHOW = 4, MAX = 80;
+    private static final int PER_SHOW = 40, MAX = 300, DAYS = 30;
     private static final String CHANNEL = "new_episodes";
     static volatile boolean running;
 
@@ -32,14 +32,29 @@ public class Feeds extends JobService {
     /** Refreshes in the background; then runs on the main thread when finished. */
     static void refresh(Context c, final Runnable then) {
         final Context app = c.getApplicationContext();
-        if (running) return;
-        running = true;
+        synchronized (WAITING) {
+            WAITING.add(then);
+            if (running) { again = true; return; }        // something was followed meanwhile: go round once more
+            running = true;
+        }
         new Thread(() -> {
-            try { check(app); } catch (Throwable ignored) { }
-            running = false;
-            Net.MAIN.post(then);
+            boolean more = true;
+            while (more) {
+                again = false;
+                try { check(app); } catch (Throwable ignored) { }
+                synchronized (WAITING) {
+                    for (Runnable r : WAITING) Net.MAIN.post(r);
+                    more = again;
+                    if (more) continue;
+                    WAITING.clear();
+                    running = false;
+                }
+            }
         }, "feeds").start();
     }
+
+    private static final List<Runnable> WAITING = new ArrayList<>();
+    private static volatile boolean again;
 
     /** Blocking. Returns episodes that weren't known before. */
     static List<Episode> check(final Context c) throws Exception {
@@ -56,16 +71,22 @@ public class Feeds extends JobService {
             try {
                 FeedParser.Feed f = FeedParser.load(c, s.feedUrl);
                 if (s.imageUrl.isEmpty()) store.updateMeta(s.feedUrl, "", "", f.imageUrl);
-                for (int i = 0; !f.fromCache && i < Math.min(PER_SHOW, f.episodes.size()); i++) found.add(f.episodes.get(i).withShow(s).brief());
+                long month = System.currentTimeMillis() - DAYS * 86_400_000L;
+                for (int i = 0; !f.fromCache && i < Math.min(PER_SHOW, f.episodes.size()); i++) {       // always the newest one, and a month's worth
+                    if (i > 0 && f.episodes.get(i).pubMillis < month) break;
+                    found.add(f.episodes.get(i).withShow(s).brief());
+                }
                 if (!f.fromCache) ok.add(s.key());
                 else return;
                 long seen = lib.newestSeen(s.feedUrl), newest = seen;
                 for (Episode e : f.episodes) {
                     if (e.pubMillis <= seen) break;                       // newest first
-                    newest = Math.max(newest, e.pubMillis);
+                    if (e.pubMillis > System.currentTimeMillis()) { if (!lib.announce(e.audioUrl)) continue; }     // dated ahead by mistake: told once
+                    else newest = Math.max(newest, e.pubMillis);
                     if (seen > 0 && !store.played(e.audioUrl) && fresh.size() < 60) fresh.add(e.withShow(s));
                 }
-                if (newest > seen) lib.setNewestSeen(s.feedUrl, Math.min(newest, System.currentTimeMillis()));
+                if (seen == 0 && newest == 0) newest = 1;
+                if (newest > seen) lib.setNewestSeen(s.feedUrl, newest);
             } catch (Throwable ignored) {
             }
         });
@@ -75,13 +96,15 @@ public class Feeds extends JobService {
         for (Episode e : old) if (!ok.contains(Store.key(e.feedUrl)) && store.isMine(e.feedUrl)) found.add(e);
         List<Episode> all = new ArrayList<>(found);
         Collections.sort(all, (a, b) -> Long.compare(b.pubMillis, a.pubMillis));
-        if (all.size() > MAX) all = new ArrayList<>(all.subList(0, MAX));
+        Set<String> once = new HashSet<>();
+        for (int i = 0; i < all.size(); ) if (!once.add(Store.key(all.get(i).feedUrl)) && i >= MAX) all.remove(i); else i++;     // each show keeps its newest
         lib.setLatest(all);
         if (!ok.isEmpty()) lib.setLastFeedCheck(System.currentTimeMillis());
         List<Episode> out = new ArrayList<>(fresh);
         Collections.sort(out, (a, b) -> Long.compare(b.pubMillis, a.pubMillis));
         Set<String> trimmed = new HashSet<>();
-        for (Episode e : out) if (lib.autoDownload(e.feedUrl) && Downloads.start(c, e) && trimmed.add(Store.key(e.feedUrl))) trim(c, e.feedUrl);
+        for (Episode e : out) if (lib.autoDownload(e.feedUrl) && Downloads.start(c, e)) trimmed.add(e.feedUrl);
+        for (String f : trimmed) trim(c, f);
         return out;
     }
 
@@ -101,9 +124,10 @@ public class Feeds extends JobService {
     static void schedule(Context c) {
         JobScheduler js = (JobScheduler) c.getSystemService(JOB_SCHEDULER_SERVICE);
         if (js == null) return;
-        for (JobInfo j : js.getAllPendingJobs()) if (j.getId() == 7) return;
+        long every = new Library(c).checkHours() * 60L * 60 * 1000;
+        for (JobInfo j : js.getAllPendingJobs()) if (j.getId() == 7 && j.getIntervalMillis() == every) return;
         js.schedule(new JobInfo.Builder(7, new ComponentName(c, Feeds.class))
-                .setPeriodic(4L * 60 * 60 * 1000).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setPersisted(true).build());
+                .setPeriodic(every).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setPersisted(true).build());
     }
 
     @Override public boolean onStartJob(final JobParameters params) {
@@ -138,7 +162,14 @@ public class Feeds extends JobService {
         if (channels) nm.createNotificationChannel(new android.app.NotificationChannel(CHANNEL, "New episodes", NotificationManager.IMPORTANCE_DEFAULT));
         int flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE, n = 0;
         for (List<Episode> l : byShow.values()) {
-            if (++n > 6) break;
+            if (++n > 6) {
+                int more = byShow.size() - 6;
+                Notification.Builder b = channels ? new Notification.Builder(this, CHANNEL) : new Notification.Builder(this);
+                nm.notify(999, b.setSmallIcon(R.drawable.ic_podcasts).setColor(Ui.ACCENT).setAutoCancel(true).setGroup("new").setContentTitle("New episodes")
+                        .setContentText("And " + Ui.count(more, "more show") + " with something new")
+                        .setContentIntent(PendingIntent.getActivity(this, 999, new Intent(this, EpisodeListActivity.class).putExtra("mode", EpisodeListActivity.NEW).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), flags)).build());
+                break;
+            }
             Episode e = l.get(0);
             int id = 1000 + (Store.key(e.feedUrl).hashCode() & 0xffff);
             Notification.InboxStyle in = new Notification.InboxStyle();
@@ -146,7 +177,7 @@ public class Feeds extends JobService {
             Notification.Builder b = channels ? new Notification.Builder(this, CHANNEL) : new Notification.Builder(this);
             b.setSmallIcon(R.drawable.ic_podcasts).setContentTitle(e.showTitle).setContentText(l.size() == 1 ? e.title : l.size() + " new episodes")
                     .setStyle(l.size() == 1 ? new Notification.BigTextStyle().bigText(e.title) : in)
-                    .setAutoCancel(true).setColor(Ui.ACCENT).setGroup("new").setOnlyAlertOnce(true)
+                    .setAutoCancel(true).setColor(Ui.ACCENT).setGroup("new")
                     .setContentIntent(PendingIntent.getActivity(this, id, new Intent(this, EpisodesActivity.class).putExtra("feed", e.feedUrl).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), flags));
             try { b.setLargeIcon(ImageLoader.fetch(this, e.art(), 240)); } catch (Throwable ignored) { }
             String json = e.brief().toJson().toString();

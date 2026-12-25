@@ -53,6 +53,7 @@ abstract class Base extends Activity implements PlayerService.Listener {
             nav = new NavBar(this, tab());
             root.addView(nav, Ui.matchWrap());
         }
+        if (withMini && !withNav) mini.view.setPadding(mini.view.getPaddingLeft(), mini.view.getPaddingTop(), mini.view.getPaddingRight(), Ui.dp(this, Ui.compact(this) ? 6 : 8));
         root.setOnApplyWindowInsetsListener((v, in) -> {
             topInset(in.getSystemWindowInsetTop());
             v.setPadding(in.getSystemWindowInsetLeft(), 0, in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
@@ -156,11 +157,23 @@ abstract class Base extends Activity implements PlayerService.Listener {
             case KeyEvent.KEYCODE_1: goTab(NavBar.HOME, false); return true;
             case KeyEvent.KEYCODE_2: goTab(NavBar.BROWSE, false); return true;
             case KeyEvent.KEYCODE_3: goTab(NavBar.LIBRARY, false); return true;
+            case KeyEvent.KEYCODE_9: startActivity(new Intent(this, QueueActivity.class).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)); return true;
+            case KeyEvent.KEYCODE_POUND: updateList(); return true;
             case KeyEvent.KEYCODE_4: page(content, false); return true;
             case KeyEvent.KEYCODE_6: page(content, true); return true;
             case KeyEvent.KEYCODE_MENU: menu(); return true;
             default: return super.onKeyDown(code, e);
         }
+    }
+
+    /** Key #: fetch the allowed list now. */
+    protected void updateList() {
+        Ui.toast(this, "Checking for new shows\u2026");
+        Net.async(() -> Sync.run(this), (n, e) -> {
+            if (isFinishing()) return;
+            Ui.toast(this, e != null ? "Couldn't update the list. Check your connection." : "List updated: " + Ui.count(n, "show"));
+            PlayerService.dropIfNotAllowed();
+        });
     }
 
     protected void goTab(int tab, boolean search) {

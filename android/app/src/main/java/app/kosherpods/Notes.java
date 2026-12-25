@@ -54,11 +54,13 @@ final class Notes {
             CharSequence line = trim(all.subSequence(from, to));
             from = to + 1;
             if (EpisodesActivity.tidy(line.toString()).isEmpty()) { gap = box.getChildCount() > 0; continue; }
-            box.addView(paragraph(a, line, e), Ui.margins(a, Ui.matchWrap(), 0, gap ? 8 : 0, 0, 0));
+            box.addView(paragraph(a, line, e), Ui.margins(a, Ui.matchWrap(), 0, !gap ? 0 : bullet(line) ? 2 : 8, 0, 0));
             gap = false;
             n++;
         }
     }
+
+    private static boolean bullet(CharSequence l) { return l instanceof Spanned && ((Spanned) l).getSpans(0, l.length(), android.text.style.BulletSpan.class).length > 0; }
 
     private static CharSequence trim(CharSequence c) {
         int a = 0, b = c.length();
@@ -79,6 +81,11 @@ final class Notes {
             if (!url.startsWith("http") && !url.startsWith("mailto:")) continue;
             links.add(url);
             t.setSpan(new Tap(() -> link(a, url)), from, to, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        for (android.text.style.BulletSpan u : t.getSpans(0, t.length(), android.text.style.BulletSpan.class)) {
+            int from = t.getSpanStart(u), to = t.getSpanEnd(u);
+            t.removeSpan(u);
+            t.setSpan(new android.text.style.BulletSpan(Ui.dp(a, 10), Ui.SUBTLE), from, to, Spannable.SPAN_INCLUSIVE_EXCLUSIVE);
         }
         Matcher m = URL.matcher(t);
         while (m.find()) if (t.getSpans(m.start(), m.end(), Tap.class).length == 0) {
@@ -101,7 +108,7 @@ final class Notes {
         v.setLineSpacing(0, 1.3f);
         v.setPadding(Ui.edge(a), Ui.dp(a, 4), Ui.edge(a), Ui.dp(a, 4));
         final Runnable ok = times.size() + links.size() > 1 ? () -> choose(a, e, times, links) : !times.isEmpty() ? () -> jump(a, e, times.get(0)) : links.isEmpty() ? null : () -> link(a, links.iterator().next());
-        if (ok != null) Ui.tap(v, 8, x -> ok.run());
+        if (ok != null) Ui.tap(v, 8, x -> { if (android.os.SystemClock.uptimeMillis() - tapped > 400) ok.run(); });       // unless the tap already hit a word
         else { v.setFocusable(true); v.setForeground(Ui.focus(a, 8)); }
         if (times.size() + links.size() > 1) v.setMovementMethod(new SpanTouch());
         return v;
@@ -115,12 +122,14 @@ final class Notes {
         @Override public void onTakeFocus(TextView w, Spannable t, int dir) { }
     }
 
+    private static long tapped;
+
     private static final class Tap extends ClickableSpan {
         private final Runnable r;
 
         Tap(Runnable r) { this.r = r; }
 
-        @Override public void onClick(View v) { r.run(); }
+        @Override public void onClick(View v) { tapped = android.os.SystemClock.uptimeMillis(); r.run(); }
 
         @Override public void updateDrawState(TextPaint p) { p.setColor(Ui.ACCENT); }
     }
@@ -134,7 +143,7 @@ final class Notes {
 
     static void jump(Activity a, Episode e, long ms) {
         PlayerService s = PlayerService.get();
-        if (Rows.isCurrent(e) && s.duration() > 0) { s.seekTo((int) ms); s.resume(); }
+        if (Rows.isCurrent(e)) { s.seekTo((int) ms); s.keepGoing(); }
         else { new Store(a).setPosition(e.audioUrl, (int) ms); Rows.play(a, e); }
         Ui.toast(a, "Playing from " + Ui.time(ms));
     }

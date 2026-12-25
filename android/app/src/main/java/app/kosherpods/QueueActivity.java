@@ -17,6 +17,7 @@ import java.util.List;
 
 /** Up Next: what's playing, then the queue. Drag the handles, or press 4 / 6 on a keypad, to reorder. */
 public class QueueActivity extends Base {
+    static final int COLOR = 0xFF25767A;
     private DragList list;
     private Rows.Adapter<Episode> adapter;
     private LinearLayout nowBox;
@@ -83,6 +84,8 @@ public class QueueActivity extends Base {
         }
     }
 
+    @Override protected int tab() { return NavBar.LIBRARY; }
+
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         LinearLayout page = Ui.vertical(this);
@@ -112,6 +115,19 @@ public class QueueActivity extends Base {
                 ((Rows.Holder) v.getTag()).icon2.setVisibility(View.GONE);
                 v.setOnClickListener(x -> play(e));
                 v.setOnLongClickListener(x -> { more(e); return true; });
+                v.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+                    @Override public void onInitializeAccessibilityNodeInfo(View h, android.view.accessibility.AccessibilityNodeInfo i) {
+                        super.onInitializeAccessibilityNodeInfo(h, i);
+                        if (pos > 0) i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.a11y_up, "Move up"));
+                        if (pos < adapter.items.size() - 1) i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.a11y_down, "Move down"));
+                        i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.a11y_queue, "Remove from Up Next"));
+                    }
+                    @Override public boolean performAccessibilityAction(View h, int action, Bundle b) {
+                        if (action == R.id.a11y_up || action == R.id.a11y_down) { move(pos, action == R.id.a11y_up ? pos - 1 : pos + 1); return true; }
+                        if (action == R.id.a11y_queue) { remove(e); return true; }
+                        return super.performAccessibilityAction(h, action, b);
+                    }
+                });
                 return v;
             }
             @Override String id(Episode e) { return e.audioUrl; }
@@ -119,7 +135,8 @@ public class QueueActivity extends Base {
         list.setAdapter(adapter);
         holder.addView(list);
         page.addView(holder, Ui.fill());
-        frame(page, true, false);
+        page.setBackground(Tint.header(COLOR, 0.6f, Ui.dp(this, 230)));
+        frame(page, true, !Ui.compact(this));
         refresh();
         list.requestFocus();
     }
@@ -136,13 +153,20 @@ public class QueueActivity extends Base {
         Sheet s = new Sheet(this).header(e.art(), e.title, e.showTitle)
                 .row(R.drawable.ic_play_arrow_fill, "Play now", () -> play(e));
         if (pos > 0) s.row(R.drawable.ic_keyboard_arrow_up, "Move to top", () -> { lib.enqueue(e, true); refresh(); });
-        if (pos > 0) s.row(R.drawable.ic_keyboard_arrow_up, "Move up", () -> { lib.setQueue(all()); lib.move(pos, pos - 1); refresh(); });
-        if (pos >= 0 && pos < adapter.items.size() - 1) s.row(R.drawable.ic_keyboard_arrow_down, "Move down", () -> { lib.setQueue(all()); lib.move(pos, pos + 1); refresh(); });
+        if (pos > 0) s.row(R.drawable.ic_keyboard_arrow_up, "Move up", () -> move(pos, pos - 1));
+        if (pos >= 0 && pos < adapter.items.size() - 1) s.row(R.drawable.ic_keyboard_arrow_down, "Move down", () -> move(pos, pos + 1));
         s.row(R.drawable.ic_remove, "Remove from Up Next", () -> remove(e))
                 .row(R.drawable.ic_more_horiz, "More", () -> Menus.episode(this, e, this::refresh)).show();
     }
 
     private List<Episode> all() { return new ArrayList<>(adapter.items); }
+
+    private void move(int from, int to) {
+        lib.setQueue(all());
+        lib.move(from, to);
+        refresh();
+        list.announceForAccessibility("Moved to " + (to + 1) + " of " + adapter.items.size());
+    }
 
     private void remove(final Episode e) {
         final List<Episode> before = lib.queue();
@@ -215,9 +239,7 @@ public class QueueActivity extends Base {
         if (p >= 0) {
             int to = code == KeyEvent.KEYCODE_4 ? p - 1 : code == KeyEvent.KEYCODE_6 ? p + 1 : -1;
             if (to >= 0 && to < adapter.items.size()) {
-                lib.setQueue(adapter.items);
-                lib.move(p, to);
-                refresh();
+                move(p, to);
                 final int row = to + list.getHeaderViewsCount();
                 list.post(() -> { View v = list.getChildAt(row - list.getFirstVisiblePosition()); if (v != null) v.requestFocus(); });
                 return true;

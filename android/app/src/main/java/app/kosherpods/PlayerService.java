@@ -116,7 +116,7 @@ public class PlayerService extends Service {
     private final Runnable saver = new Runnable() {
         @Override public void run() {
             savePosition();
-            if (heardSeconds > 0) { lib.addListening(heardSeconds); heardSeconds = 0; }
+            if (heardSeconds >= 60) countListening();
             handler.postDelayed(this, 5000);
         }
     };
@@ -131,14 +131,29 @@ public class PlayerService extends Service {
         // hardware media keys (keypad, wired/Bluetooth headset buttons)
         session = new android.media.session.MediaSession(this, "TaShma");
         session.setCallback(new android.media.session.MediaSession.Callback() {
-            @Override public void onPlay() { if (prepared) resume(); else toggle(); }
+            @Override public void onPlay() { keepGoing(); }
             @Override public void onPause() { pause(); }
             @Override public void onStop() { stopPlayback(); }
             @Override public void onFastForward() { skipForward(); }
             @Override public void onRewind() { skipBack(); }
             @Override public void onSeekTo(long pos) { seekTo((int) pos); }
-            @Override public void onSkipToNext() { skipForward(); }
+            @Override public void onSkipToNext() { nextButton(); }
             @Override public void onSkipToPrevious() { skipBack(); }
+            /** Next and Previous come here directly: the system only passes them on when it may also draw them over the 15 and 30 second buttons. */
+            @Override public boolean onMediaButtonEvent(Intent i) {
+                @SuppressWarnings("deprecation") android.view.KeyEvent k = i.getParcelableExtra(Intent.EXTRA_KEY_EVENT);
+                int code = k == null ? 0 : k.getKeyCode();
+                boolean down = k != null && k.getAction() == android.view.KeyEvent.ACTION_DOWN && k.getRepeatCount() == 0;
+                if (code == android.view.KeyEvent.KEYCODE_MEDIA_NEXT) { if (down) nextButton(); return true; }
+                if (code == android.view.KeyEvent.KEYCODE_MEDIA_PREVIOUS) { if (down) skipBack(); return true; }
+                if (code == android.view.KeyEvent.KEYCODE_HEADSETHOOK) {                  // one press: play or pause; two: next
+                    if (!down) return true;
+                    if (hookPending) { hookPending = false; handler.removeCallbacks(hook); nextButton(); }
+                    else { hookPending = true; handler.postDelayed(hook, 350); }
+                    return true;
+                }
+                return super.onMediaButtonEvent(i);
+            }
             @Override public void onCustomAction(String action, android.os.Bundle extras) {
                 if (ACTION_BACK.equals(action)) skipBack();
                 else if (ACTION_SKIP.equals(action)) skipForward();
@@ -163,8 +178,8 @@ public class PlayerService extends Service {
         } else if (ACTION_PLAY.equals(action) && given != null || ACTION_LAST.equals(action)) {
             // started from outside the app, so Android wants the notification up at once, whatever happens next
             startForeground(NOTIF_ID, buildNotification());
-            if (ACTION_LAST.equals(action) && episode != null) { if (!isPlaying()) toggle(); return START_NOT_STICKY; }
-            Episode e = given != null ? given : lib.history().isEmpty() ? null : lib.history().get(0);
+            if (ACTION_LAST.equals(action) && episode != null) { keepGoing(); return START_NOT_STICKY; }
+            Episode e = given != null ? given : last();
             Show s = e == null ? null : store.find(e.feedUrl);
             if (s != null) start(s, e);
             else if (show == null) stopForeground(true);
@@ -188,6 +203,62 @@ public class PlayerService extends Service {
         return START_NOT_STICKY;
     }
 
+    /** What a bare Play button carries on with: the last episode, or what's queued once that is finished. */
+    private Episode last() {
+        List<Episode> h = lib.history();
+        Episode e = h.isEmpty() || !store.isAllowed(h.get(0).feedUrl) ? null : h.get(0);
+        Episode next = e == null || store.played(e.audioUrl) ? upNext() : null;
+        return next != null ? next : e;
+    }
+
+    private boolean hookPending;
+    private final Runnable hook = () -> { hookPending = false; toggle(); };
+
+    private void nextButton() { if (lib.nextButtonSkips() || !next()) skipForward(); }
+
+    /** Plays whatever comes after this episode. False if there is nothing. */
+    boolean next() {
+        Episode e = following();
+        Show s = e == null ? null : store.find(e.feedUrl);
+        if (s == null) return false;
+        start(s, e);
+        return true;
+    }
+
+    /** What comes next: Up Next first, then this show. */
+    Episode following() { Episode e = upNext(); return e != null ? e : nextInShow(); }
+
+    /** First episode in Up Next that can play now. Without a connection that means a downloaded one, if there is any. */
+    private Episode upNext() {
+        List<Episode> q = new ArrayList<>();
+        for (Episode e : lib.queue()) if (store.isAllowed(e.feedUrl) && !isLoaded(e)) q.add(e);
+        return playable(q);
+    }
+
+    private boolean isLoaded(Episode e) { return episode != null && episode.audioUrl.equals(e.audioUrl); }
+
+    private Episode playable(List<Episode> l) {
+        if (l.isEmpty()) return null;
+        if (!Downloads.online(this)) for (Episode e : l) if (Downloads.local(this, e.audioUrl) != null) return e;
+        return l.get(0);
+    }
+
+    /** Keeps the phone awake while an episode loads or a lost connection is retried with the screen off. */
+    private PowerManager.WakeLock awake;
+
+    private void stayAwake(boolean on) {
+        if (awake == null) {
+            awake = ((PowerManager) getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "tashma:loading");
+            awake.setReferenceCounted(false);
+        }
+        if (on) awake.acquire(11 * 60_000L); else if (awake.isHeld()) awake.release();
+    }
+
+    private void countListening() {
+        if (heardSeconds > 0 && show != null) lib.addListening(heardSeconds, show.feedUrl);
+        heardSeconds = 0;
+    }
+
     private static Episode given(Intent i) {
         String json = i == null ? null : i.getStringExtra("episode");
         try { return json == null ? null : Episode.fromJson(new org.json.JSONObject(json)); } catch (org.json.JSONException e) { return null; }
@@ -196,7 +267,9 @@ public class PlayerService extends Service {
     private void start(Show s, Episode e) {
         if (!store.isAllowed(s.feedUrl)) { stopPlayback(); return; }
         savePosition();
+        countListening();
         release();
+        stayAwake(true);
         show = s;
         episode = e;
         prepared = false;
@@ -236,6 +309,7 @@ public class PlayerService extends Service {
                     int pos = store.position(episode.audioUrl);
                     int intro = lib.introSec(show.feedUrl) * 1000;
                     int outro = lib.outroSec(show.feedUrl) * 1000;
+                    stayAwake(false);
                     if (pos > 0 && (d <= 0 || pos < d - 5000 - outro)) mp.seekTo(pos);
                     else if (intro > 0 && (d <= 0 || intro < d)) mp.seekTo(intro);
                     setupBoost();
@@ -264,10 +338,12 @@ public class PlayerService extends Service {
                 if (network && was && (waitingSince == 0 || System.currentTimeMillis() - waitingSince < 10 * 60_000L)) {
                     if (waitingSince == 0) waitingSince = System.currentTimeMillis();
                     error = null;
+                    stayAwake(true);
                     handler.removeCallbacks(retry);
                     handler.postDelayed(retry, 5000);
                 } else {
                     waitingSince = 0;
+                    stayAwake(false);
                     error = "Could not play this episode (" + ex.getErrorCodeName() + ")";
                 }
                 updateNotification();
@@ -348,8 +424,9 @@ public class PlayerService extends Service {
     /** The next unplayed episode of this show, for when Up Next is empty. Null if switched off or there is none. */
     Episode nextInShow() {
         if (!lib.keepPlaying()) return null;
-        for (Episode x : later) if (!store.played(x.audioUrl) && store.isAllowed(x.feedUrl)) return x;
-        return null;
+        List<Episode> l = new ArrayList<>();
+        for (Episode x : later) if (!store.played(x.audioUrl) && store.isAllowed(x.feedUrl)) l.add(x);
+        return playable(l);
     }
 
     private void loadArtwork(final Episode e) {
@@ -386,7 +463,7 @@ public class PlayerService extends Service {
     }
 
     void resume() {
-        if (mp == null || !prepared) return;
+        if (mp == null || !prepared) { keepGoing(); return; }
         if (!store.isAllowed(show.feedUrl)) { stopPlayback(); return; }
         applySpeed();
         wantPlay = true;
@@ -407,10 +484,11 @@ public class PlayerService extends Service {
     void pause() {
         wantPlay = false;
         waitingSince = 0;
-        if (mp != null && prepared) {
-            mp.pause();                  // also while buffering, so the sleep timer always works
-            savePosition();
-        }
+        stayAwake(false);
+        handler.removeCallbacks(retry);
+        if (mp != null) mp.pause();      // also while loading or reconnecting, so the sleep timer always works
+        savePosition();
+        countListening();
         handler.removeCallbacks(saver);
         updateNotification();
         notifyListeners();
@@ -420,10 +498,18 @@ public class PlayerService extends Service {
         if (mp != null && prepared && mp.getPlayWhenReady() && mp.getPlaybackState() != Player.STATE_ENDED) {
             if (mp.getPlaybackSuppressionReason() != Player.PLAYBACK_SUPPRESSION_REASON_NONE) { mp.pause(); resume(); }   // silenced by another app
             else pause();
-        } else if (prepared) resume();
+        } else if (prepared && finished && !lib.queue().isEmpty() && lib.autoPlayNext() && next()) { return; }      // done with this one: go on
+        else if (prepared) resume();
         else if (preparing) { if (wantPlay) pause(); else { wantPlay = true; notifyListeners(); } }
         else if (waitingSince > 0) pause();
         else if (show != null && episode != null) start(show, episode);
+    }
+
+    /** Play, never pause: from a headset, a car or the notes. */
+    void keepGoing() {
+        if (prepared) { if (!isPlaying()) toggle(); }
+        else if (preparing || waitingSince > 0) { wantPlay = true; notifyListeners(); }
+        else toggle();
     }
 
     void seekTo(int ms) {
@@ -437,6 +523,10 @@ public class PlayerService extends Service {
             }
             savePosition();
             notifyListeners();
+        } else if (episode != null) {                          // still loading: it will start from there
+            long d = episode.durationMs();
+            store.setPosition(episode.audioUrl, (int) Math.max(0, d > 0 ? Math.min(ms, d - 1000) : ms));
+            notifyListeners();
         }
     }
 
@@ -448,32 +538,36 @@ public class PlayerService extends Service {
     private void finishEpisode() {
         if (episode == null) return;
         Episode done = episode;
+        if (!finished) lib.finishedOne();
         store.setPlayed(done.audioUrl, true);
         finished = true;                 // don't write a position back over "played"
         handler.removeCallbacks(saver);
         if (lib.deleteWhenPlayed() && !lib.isSaved(done.audioUrl) && Downloads.state(this, done.audioUrl) == Downloads.DONE) Downloads.delete(this, done.audioUrl);
-        Episode next = lib.popNext(done.audioUrl);
-        while (next != null && !store.isAllowed(next.feedUrl)) next = lib.popNext(next.audioUrl);
+        lib.dequeue(done.audioUrl);
+        countListening();
         if (sleepAtEnd) {
             sleepAtEnd = false;
-            if (next != null) lib.enqueue(next, true);
             if (mp != null && prepared && mp.isPlaying()) mp.pause();
             updateNotification();
             notifyListeners();
             return;
         }
-        if (next != null && lib.autoPlayNext() && store.isAllowed(next.feedUrl)) {
-            Show ns = store.find(next.feedUrl);
-            start(ns != null ? ns : next.show(), next);
+        List<Episode> q = lib.queue();
+        Episode next = lib.autoPlayNext() ? upNext() : null, more = q.isEmpty() ? nextInShow() : null;
+        if (next != null && !ready(next)) { Episode m = nextInShow(); if (m != null && ready(m)) next = m; }     // offline: a downloaded one from this show will do
+        if (next == null) next = more;
+        Show ns = next == null ? null : store.find(next.feedUrl);
+        if (ns != null) {
+            if (!q.isEmpty() && !q.get(0).audioUrl.equals(next.audioUrl) && !Downloads.online(this)) Ui.toast(this, "Offline: playing a downloaded episode");
+            start(ns, next);
             return;
         }
-        if (next != null) lib.enqueue(next, true);
-        Episode more = next == null ? nextInShow() : null;
-        if (more != null) { start(show, more); return; }
         if (mp != null && prepared) { try { if (mp.isPlaying()) mp.pause(); } catch (Exception ignored) { } }
         updateNotification();
         notifyListeners();
     }
+
+    private boolean ready(Episode e) { return Downloads.online(this) || Downloads.local(this, e.audioUrl) != null; }
 
     /** Once a second: sleep timer and outro skipping. */
     private void tick() {
@@ -534,14 +628,13 @@ public class PlayerService extends Service {
     boolean boost() { return lib.boost(); }
 
     void seekBy(int deltaMs) {
-        if (mp != null && prepared) seekTo((int) mp.getCurrentPosition() + deltaMs);
+        if (episode != null) seekTo((mp != null && prepared ? (int) mp.getCurrentPosition() : store.position(episode.audioUrl)) + deltaMs);
     }
 
     float cycleSpeed() {
-        float[] speeds = {1.0f, 1.25f, 1.5f, 1.75f, 2.0f, 0.8f};
-        int idx = 0;
-        for (int i = 0; i < speeds.length; i++) if (Math.abs(speeds[i] - speed) < 0.01f) idx = i;
-        speed = speeds[(idx + 1) % speeds.length];
+        float to = Pickers.QUICK[0];
+        for (int i = Pickers.QUICK.length - 1; i >= 0; i--) if (Pickers.QUICK[i] > speed + 0.01f) to = Pickers.QUICK[i];      // the next faster one, or round to the start
+        speed = to;
         applySpeed();
         if (show != null) lib.setShowSpeed(show.feedUrl, speed);
         return speed;
@@ -619,6 +712,8 @@ public class PlayerService extends Service {
 
     int position() { return mp != null && prepared ? (int) mp.getCurrentPosition() : 0; }
 
+    boolean finished() { return finished; }
+
     int duration() {
         if (mp == null || !prepared) return 0;
         long d = mp.getDuration();
@@ -637,6 +732,8 @@ public class PlayerService extends Service {
 
     void stopPlayback() {
         savePosition();
+        countListening();
+        stayAwake(false);
         release();
         show = null;
         episode = null;
@@ -750,6 +847,9 @@ public class PlayerService extends Service {
 
     @Override public void onDestroy() {
         savePosition();
+        countListening();
+        stayAwake(false);
+        handler.removeCallbacks(hook);
         release();
         handler.removeCallbacks(ticker);
         if (session != null) { session.setActive(false); session.release(); session = null; }

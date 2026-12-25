@@ -20,7 +20,7 @@ public class Show {
     /** Place in the top list (1 = first), or a large number. */
     public int rank = 9999;
     List<String> topics = new ArrayList<>();
-    private String key, folded;
+    private String key, folded, foldedTitle, fileName;
 
     public Show(String feedUrl, String title, String author, String imageUrl) {
         this.feedUrl = feedUrl;
@@ -41,6 +41,11 @@ public class Show {
         if (folded == null) folded = Search.fold(title + " " + author);
         return folded;
     }
+
+    String foldedTitle() { if (foldedTitle == null) foldedTitle = Search.fold(title); return foldedTitle; }
+
+    /** Name of its file in the search index. */
+    String fileName() { if (fileName == null) fileName = Net.sha(key()); return fileName; }
 
     JSONObject toJson() throws JSONException {
         JSONObject o = new JSONObject();

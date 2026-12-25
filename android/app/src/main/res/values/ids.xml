@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="id" name="a11y_queue" />
+    <item type="id" name="a11y_download" />
+    <item type="id" name="a11y_up" />
+    <item type="id" name="a11y_down" />
+</resources>

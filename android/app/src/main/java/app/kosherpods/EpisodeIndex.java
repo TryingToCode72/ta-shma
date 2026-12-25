@@ -37,6 +37,8 @@ final class EpisodeIndex {
         synchronized (MEM) { MEM.remove(Store.key(feedUrl)); }
     }
 
+    private static int held;
+
     private static List<Episode> read(Context c, Show s) {
         synchronized (MEM) { if (MEM.containsKey(s.key())) return MEM.get(s.key()); }
         List<Episode> out = new ArrayList<>();
@@ -47,14 +49,17 @@ final class EpisodeIndex {
             for (int i = 0; i < a.length(); i++) out.add(Episode.fromJson(a.getJSONObject(i)).withShow(s));
         } catch (Exception ignored) {
         }
-        synchronized (MEM) { if (MEM.size() > 60) MEM.clear(); MEM.put(s.key(), out); }
+        synchronized (MEM) { if (held > 40_000) { MEM.clear(); held = 0; } MEM.put(s.key(), out); held += out.size(); }
         return out;
     }
 
     /** Blocking. Matches in allowed shows only, newest first. */
     static List<Episode> find(Context c, Store store, String query, int max) {
         List<Episode> hits = new ArrayList<>();
-        for (Show s : store.shows()) hits.addAll(Search.episodes(read(c, s), query, 200));
+        java.io.File[] have = file(c, "x").getParentFile().listFiles();
+        java.util.Set<String> names = new java.util.HashSet<>();
+        if (have != null) for (File f : have) names.add(f.getName());
+        for (Show s : store.shows()) if (names.contains(s.fileName())) hits.addAll(Search.episodes(read(c, s), query, 200));
         Collections.sort(hits, (x, y) -> Long.compare(y.pubMillis, x.pubMillis));
         return hits.size() > max ? new ArrayList<>(hits.subList(0, max)) : hits;
     }

@@ -27,8 +27,10 @@ public class SettingsActivity extends Base {
         box.setPadding(0, 0, 0, Ui.dp(this, 24));
         scroll.addView(box);
         page.addView(scroll, Ui.fill());
-        frame(page, true, false);
+        frame(page, true, !Ui.compact(this));
     }
+
+    @Override protected int tab() { return NavBar.LIBRARY; }
 
     @Override protected void onResume() { super.onResume(); fill(); }
 
@@ -42,6 +44,7 @@ public class SettingsActivity extends Base {
         value(R.drawable.ic_forward_media, "Skip ahead", lib.skipFwdSec() + " sec", () -> Pickers.seconds(this, "Skip ahead", lib.skipFwdSec(), SKIPS, v -> { lib.setSkipFwdSec(v); fill(); }));
         flag(R.drawable.ic_playlist_play, "Autoplay Up Next", "Start the next queued episode by itself", lib.autoPlayNext(), lib::setAutoPlayNext);
         flag(R.drawable.ic_podcasts, "Keep playing the show", "When Up Next is empty, go on to the show's next episode", lib.keepPlaying(), lib::setKeepPlaying);
+        flag(R.drawable.ic_skip_next_fill, "Next button skips ahead", "On a headset or in the car. Off: goes to the next episode", lib.nextButtonSkips(), lib::setNextButtonSkips);
         flag(R.drawable.ic_graphic_eq, "Trim silence", "Shorten long pauses", lib.trimSilence(), on -> { PlayerService s = PlayerService.get(); if (s != null) s.setTrimSilence(on); else lib.setTrimSilence(on); });
         flag(R.drawable.ic_volume_up, "Volume boost", "Make quiet recordings louder", lib.boost(), on -> { PlayerService s = PlayerService.get(); if (s != null) s.setBoost(on); else lib.setBoost(on); });
         head("Downloads");
@@ -49,6 +52,11 @@ public class SettingsActivity extends Base {
         flag(R.drawable.ic_delete, "Delete when played", "Frees up space. Saved episodes stay", lib.deleteWhenPlayed(), lib::setDeleteWhenPlayed);
         head("Shows");
         flag(R.drawable.ic_notifications, "New episode alerts", "For the shows you follow", lib.newEpisodeAlerts(), lib::setNewEpisodeAlerts);
+        value(R.drawable.ic_schedule, "Check for new episodes", every(lib.checkHours()), () -> {
+            Sheet s = new Sheet(this).title("Check for new episodes");
+            for (final int h : new int[]{1, 2, 4, 12}) s.row(0, every(h), null, h == lib.checkHours(), () -> { lib.setCheckHours(h); Feeds.schedule(this); fill(); });
+            s.show();
+        });
         flag(R.drawable.ic_visibility_off, "Hide played episodes", "Show pages open on Unplayed", lib.hidePlayed(), lib::setHidePlayed);
         head("Allowed list");
         long t = store.lastSync();
@@ -57,7 +65,7 @@ public class SettingsActivity extends Base {
         value(R.drawable.ic_lock, "PIN lock", store.hasPin() ? "On" : "Off", () -> startActivity(new Intent(this, PinActivity.class)));
         if (Ui.keypad(this)) {
             head("Keypad");
-            TextView k = Ui.text(this, "1 Home  \u00b7  2 Browse  \u00b7  3 Library\n5 play or pause  \u00b7  0 open player\n\u2217 search  \u00b7  # update list\n4 / 6 page up or down (in Up Next: move an episode)\n7 remove from a list  \u00b7  8 undo\nHold OK for more options", 14, Ui.SUBTLE, Ui.REGULAR);
+            TextView k = Ui.text(this, "1 Home  \u00b7  2 Browse  \u00b7  3 Library\n5 play or pause  \u00b7  0 open player  \u00b7  9 Up Next\n\u2217 search  \u00b7  # update list  \u00b7  Menu options\n4 / 6 page up or down (in Up Next: move an episode)\n7 remove from a list  \u00b7  8 undo\nHold OK for more about a show or episode\n\nIn the player: 4 / 6 skip, hold for chapters\n1 / 3 two minutes  \u00b7  2 or 0 speed  \u00b7  7 sleep timer\n8 volume boost  \u00b7  \u2217 trim silence  \u00b7  # chapters", 14, Ui.SUBTLE, Ui.REGULAR);
             k.setLineSpacing(0, 1.35f);
             k.setPadding(Ui.edge(this), 0, Ui.edge(this), 0);
             k.setFocusable(true);
@@ -71,6 +79,8 @@ public class SettingsActivity extends Base {
         box.addView(v);
         scroll.post(() -> { scroll.scrollTo(0, y); View n = box.getChildAt(focus); if (n != null && !n.isInTouchMode()) n.requestFocus(); });
     }
+
+    private static String every(int h) { return h == 1 ? "Every hour" : "Every " + h + " hours"; }
 
     /** The speed sheet reports every step; refresh once it settles. */
     private final Runnable refill = this::fill;
@@ -121,13 +131,14 @@ public class SettingsActivity extends Base {
         });
     }
 
-    private void sync() {
+    private void sync() { updateList(); }
+
+    @Override protected void updateList() {
         Ui.toast(this, "Checking for new shows\u2026");
         Net.async(() -> Sync.run(this), (n, e) -> {
             if (isFinishing()) return;
             Ui.toast(this, e != null ? "Couldn't update the list. Check your connection." : "List updated: " + Ui.count(n, "show"));
-            PlayerService ps = PlayerService.get();
-            if (ps != null && ps.show() != null && !store.isAllowed(ps.show().feedUrl)) ps.stopPlayback();
+            PlayerService.dropIfNotAllowed();
             fill();
         });
     }

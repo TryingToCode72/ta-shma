@@ -39,6 +39,7 @@ final class ImageLoader {
         into.setImageDrawable(new android.graphics.drawable.ColorDrawable(Ui.CARD_HI));
         final Context app = c.getApplicationContext();
         POOL.execute(() -> {
+            if (!key.equals(into.getTag())) return;            // scrolled past before its turn
             Bitmap b = null;
             try { b = fetch(app, url, bucket(sizePx)); } catch (Throwable ignored) { }
             final Bitmap r = b;

@@ -33,7 +33,37 @@ final class Shelf {
 
     /** Left and right stop at the ends instead of jumping to another part of the screen. */
     private static final class Strip extends HorizontalScrollView {
+        private boolean snap, flung;      // rows of cards come to rest with a card at the margin
+        private int edge;
+
         Strip(Activity a) { super(a); }
+
+        private int nearest(int x) {
+            LinearLayout row = (LinearLayout) getChildAt(0);
+            int best = 0;
+            for (int i = 0; i < row.getChildCount(); i++) {
+                int at = row.getChildAt(i).getLeft() - edge;
+                if (Math.abs(at - x) < Math.abs(best - x)) best = at;
+            }
+            return best;
+        }
+
+        @Override protected int computeScrollDeltaToGetChildRectOnScreen(android.graphics.Rect r) {
+            return snap ? Math.max(0, Math.min(r.left - edge, getChildAt(0).getWidth() - getWidth())) - getScrollX() : super.computeScrollDeltaToGetChildRectOnScreen(r);
+        }
+
+        @Override public void fling(int v) {
+            flung = true;
+            if (!snap) super.fling(v);
+            else smoothScrollTo(nearest(getScrollX() + v / 5), 0);
+        }
+
+        @Override public boolean onTouchEvent(android.view.MotionEvent e) {
+            flung = false;
+            boolean r = super.onTouchEvent(e);
+            if (snap && !flung && (e.getActionMasked() == android.view.MotionEvent.ACTION_UP || e.getActionMasked() == android.view.MotionEvent.ACTION_CANCEL)) smoothScrollTo(nearest(getScrollX()), 0);
+            return r;
+        }
 
         @Override public View focusSearch(View focused, int dir) { return within(this, focused, super.focusSearch(focused, dir), dir); }
     }
@@ -63,6 +93,14 @@ final class Shelf {
         return row;
     }
 
+    private static LinearLayout cards(Activity a, LinearLayout into) {
+        LinearLayout row = strip(a, into);
+        Strip s = (Strip) row.getParent();
+        s.snap = true;
+        s.edge = Ui.edge(a) - Ui.dp(a, 6);
+        return row;
+    }
+
     private static LinearLayout card(Activity a, float w, View.OnClickListener l) {
         LinearLayout c = Ui.vertical(a);
         int p = Ui.dp(a, 6);
@@ -74,7 +112,7 @@ final class Shelf {
     private static float cardWidth(Activity a) { return Ui.compact(a) ? 104 : 148; }
 
     static void shows(final Activity a, LinearLayout into, List<Show> shows, final Runnable changed) {
-        LinearLayout row = strip(a, into);
+        LinearLayout row = cards(a, into);
         float w = cardWidth(a);
         for (final Show s : shows) {
             LinearLayout c = card(a, w, v -> Rows.open(a, s));
@@ -82,8 +120,8 @@ final class Shelf {
             ImageLoader.load(a, s.imageUrl, s.name(), art, Ui.dp(a, w));
             c.addView(art);
             c.addView(Ui.lines(Ui.text(a, s.name(), 14, Ui.TEXT, Ui.MEDIUM), 2), Ui.margins(a, Ui.matchWrap(), 0, 8, 0, 0));
-            String by = s.author.contains("@") ? "" : s.author;
-            if (!by.isEmpty() && !Search.fold(by).equals(Search.fold(s.title)))
+            String by = Rows.host(s);
+            if (!by.isEmpty())
                 c.addView(Ui.lines(Ui.text(a, by, 12, Ui.SUBTLE, Ui.REGULAR), 1), Ui.margins(a, Ui.matchWrap(), 0, 3, 0, 0));
             c.setOnLongClickListener(v -> { Menus.show(a, s, changed); return true; });
             c.setContentDescription(s.name() + (by.isEmpty() ? "" : ", " + by));
@@ -93,7 +131,7 @@ final class Shelf {
 
     /** Returns the play badges, each tagged with its episode, so they can follow playback without a rebuild. */
     static List<ImageView> episodes(final Activity a, LinearLayout into, List<Episode> eps, final Runnable changed) {
-        LinearLayout row = strip(a, into);
+        LinearLayout row = cards(a, into);
         List<ImageView> badges = new java.util.ArrayList<>();
         float w = cardWidth(a);
         Store store = new Store(a);
@@ -142,7 +180,7 @@ final class Shelf {
      * Several to a column on normal phones, one on the small screen.
      */
     static List<ImageView> wide(final Activity a, LinearLayout into, List<Episode> eps, final Runnable changed) {
-        LinearLayout row = strip(a, into);
+        LinearLayout row = cards(a, into);
         List<ImageView> badges = new java.util.ArrayList<>();
         boolean small = Ui.compact(a);
         int per = small ? 1 : 3;
@@ -206,7 +244,7 @@ final class Shelf {
     /** Spotify-style shortcut: small artwork and a name in a filled box. */
     static View shortcut(final Activity a, final Show s, boolean fresh, final Runnable changed) {
         LinearLayout c = Ui.horizontal(a);
-        c.setBackground(Ui.round(a, Ui.CARD_HI, 8));
+        c.setBackground(Ui.round(a, 0x1FFFFFFF, 8));
         Ui.roundCorners(a, c, 8);
         int h = Ui.compact(a) ? 46 : 56;
         ImageView art = new ImageView(a);
