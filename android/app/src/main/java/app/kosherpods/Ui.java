@@ -598,6 +598,18 @@ final class Ui {
 
     // ---- feedback ----
 
+    /** Does Android let the app show notifications? */
+    static boolean canNotify(Context c) {
+        return android.os.Build.VERSION.SDK_INT < 24 || ((android.app.NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE)).areNotificationsEnabled();
+    }
+
+    static void allowNotify(Activity a) {
+        android.content.Intent i = android.os.Build.VERSION.SDK_INT >= 26
+                ? new android.content.Intent("android.settings.APP_NOTIFICATION_SETTINGS").putExtra("android.provider.extra.APP_PACKAGE", a.getPackageName())
+                : new android.content.Intent("android.settings.APPLICATION_DETAILS_SETTINGS", android.net.Uri.parse("package:" + a.getPackageName()));
+        try { a.startActivity(i); } catch (RuntimeException e) { toast(a, "Allow notifications for Ta Shma in this phone's settings"); }
+    }
+
     static void toast(Context c, String s) {
         if (c instanceof Activity && !((Activity) c).isFinishing()) snack((Activity) c, s, null, null);
         else android.widget.Toast.makeText(c, s, android.widget.Toast.LENGTH_LONG).show();

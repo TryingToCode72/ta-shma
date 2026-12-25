@@ -97,6 +97,7 @@ public class Episode {
     private String folded;
     /** Title normalised for search. */
     String folded() { if (folded == null) folded = Search.fold(title); return folded; }
+    void folded(String ready) { folded = ready; }
 
     Show show() { return new Show(feedUrl, showTitle, "", showImage); }
 

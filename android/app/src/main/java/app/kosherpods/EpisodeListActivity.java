@@ -14,7 +14,7 @@ import java.util.List;
 
 /** Saved, Downloads, History and New episodes. */
 public class EpisodeListActivity extends Base {
-    static final String SAVED = "saved", DOWNLOADS = "downloads", HISTORY = "history", NEW = "new", PLAYLIST = "playlist:";
+    static final String SAVED = "saved", DOWNLOADS = "downloads", HISTORY = "history", STARTED = "started", NEW = "new", PLAYLIST = "playlist:";
     private String mode;
     private ListView list;
     private Rows.Adapter<Object> adapter;
@@ -49,8 +49,8 @@ public class EpisodeListActivity extends Base {
         mode = getIntent().getStringExtra("mode");
         if (mode == null) mode = DOWNLOADS;
         if (playlist() != null && lib.playlistName(playlist()) == null) { finish(); return; }
-        String name = playlist() != null ? lib.playlistName(playlist()) : is(SAVED) ? "Saved" : is(HISTORY) ? "History" : is(NEW) ? "New episodes" : "Downloads";
-        int color = playlist() != null ? PlaylistsActivity.COLOR : is(SAVED) ? 0xFF8E3B5E : is(HISTORY) ? 0xFF3F4FA3 : is(NEW) ? 0xFFA8641A : 0xFF2B7A5B;
+        String name = playlist() != null ? lib.playlistName(playlist()) : is(SAVED) ? "Saved" : is(HISTORY) ? "History" : is(STARTED) ? "Continue listening" : is(NEW) ? "New episodes" : "Downloads";
+        int color = playlist() != null ? PlaylistsActivity.COLOR : is(SAVED) ? 0xFF8E3B5E : is(HISTORY) || is(STARTED) ? 0xFF3F4FA3 : is(NEW) ? 0xFFA8641A : 0xFF2B7A5B;
         LinearLayout page = Ui.vertical(this);
         page.setBackground(Tint.header(color, 0.6f, Ui.dp(this, 230)));
         page.addView(topBar(name, Ui.iconButton(this, R.drawable.ic_more_vert, "More options", v -> menu())), Ui.matchWrap());
@@ -102,7 +102,7 @@ public class EpisodeListActivity extends Base {
     private TextView playAll;
 
     private List<Episode> load() {
-        List<Episode> in = is(SAVED) ? lib.saved() : is(HISTORY) ? lib.history() : playlist() != null ? lib.playlist(playlist()) : is(NEW) ? lib.latest() : lib.downloads(), out = new ArrayList<>();
+        List<Episode> in = is(SAVED) ? lib.saved() : is(HISTORY) ? lib.history() : is(STARTED) ? HomeTab.unfinished(store, lib, 200) : playlist() != null ? lib.playlist(playlist()) : is(NEW) ? lib.latest() : lib.downloads(), out = new ArrayList<>();
         for (Episode e : in) {
             if (!store.isAllowed(e.feedUrl)) continue;
             if (is(NEW) && (!store.isMine(e.feedUrl) || !everything && store.played(e.audioUrl))) continue;
@@ -135,13 +135,13 @@ public class EpisodeListActivity extends Base {
         for (Episode e : l) { total += e.durationMs(); if (is(DOWNLOADS)) bytes += Downloads.size(this, e.audioUrl); }
         count.setText(l.isEmpty() ? "" : Ui.count(l.size(), "episode") + (is(DOWNLOADS) && bytes > 0 ? " \u00b7 " + size(bytes) + " \u00b7 " + size(getFilesDir().getUsableSpace()) + " free" : total > 0 && !is(HISTORY) ? " \u00b7 " + Ui.length(total) : ""));
         ((View) count.getParent()).setVisibility(is(HISTORY) ? View.GONE : View.VISIBLE);
-        playAll.setVisibility(l.isEmpty() || is(HISTORY) ? View.GONE : View.VISIBLE);
+        playAll.setVisibility(l.isEmpty() || is(HISTORY) || is(STARTED) ? View.GONE : View.VISIBLE);
         if (empty != null) { holder.removeView(empty); empty = null; }
         if (l.isEmpty()) {
             boolean dl = is(DOWNLOADS);
             empty = Ui.message(this, is(SAVED) ? R.drawable.ic_favorite : is(HISTORY) ? R.drawable.ic_history : dl ? R.drawable.ic_download : R.drawable.ic_podcasts,
-                    playlist() != null ? "This playlist is empty" : is(SAVED) ? "Nothing saved yet" : is(HISTORY) ? "Nothing played yet" : dl ? "No downloads yet" : "All caught up",
-                    playlist() != null ? "Choose \u201cAdd to playlist\u201d on any episode." : is(SAVED) ? "Tap the heart while an episode plays to keep it here." : is(HISTORY) ? "Episodes you play are listed here."
+                    playlist() != null ? "This playlist is empty" : is(SAVED) ? "Nothing saved yet" : is(HISTORY) ? "Nothing played yet" : is(STARTED) ? "Nothing half finished" : dl ? "No downloads yet" : "All caught up",
+                    playlist() != null ? "Choose \u201cAdd to playlist\u201d on any episode." : is(SAVED) ? "Tap the heart while an episode plays to keep it here." : is(HISTORY) ? "Episodes you play are listed here." : is(STARTED) ? "Episodes you start and don't finish wait here."
                             : dl ? "Downloaded episodes play without internet. Choose Download on any episode." : "New episodes from the shows you follow appear here.",
                     "Find something to play", v -> goTab(NavBar.BROWSE, false));
             holder.addView(empty);
@@ -174,8 +174,13 @@ public class EpisodeListActivity extends Base {
                     .row(R.drawable.ic_more_horiz, "Rename or delete", () -> PlaylistsActivity.options(this, new String[]{pl, lib.playlistName(pl)}, () -> { if (lib.playlistName(pl) == null) finish(); else recreate(); })).show();
             return;
         }
-        Sheet s = new Sheet(this).title(is(SAVED) ? "Saved" : is(HISTORY) ? "History" : is(NEW) ? "New episodes" : "Downloads");
-        if (is(NEW)) s.row(R.drawable.ic_sync, "Check for new episodes", () -> { Ui.toast(this, "Checking your shows\u2026"); Feeds.refresh(this, this::refresh); })
+        Sheet s = new Sheet(this).title(is(SAVED) ? "Saved" : is(HISTORY) ? "History" : is(STARTED) ? "Continue listening" : is(NEW) ? "New episodes" : "Downloads");
+        if (is(STARTED)) s.row(R.drawable.ic_done_all, "Mark all as played", () -> {
+            final List<Episode> marked = store.setAllPlayed(episodes, true);
+            refresh();
+            Ui.snack(this, Ui.count(marked.size(), "episode") + " marked as played", "Undo", () -> { store.setAllPlayed(marked, false); refresh(); });
+        });
+        else if (is(NEW)) s.row(R.drawable.ic_sync, "Check for new episodes", () -> { Ui.toast(this, "Checking your shows\u2026"); Feeds.refresh(this, this::refresh); })
                 .row(R.drawable.ic_done_all, "Mark all as played", () -> {
                     final List<Episode> marked = store.setAllPlayed(episodes, true);
                     refresh();
@@ -234,9 +239,9 @@ public class EpisodeListActivity extends Base {
             final Episode e = (Episode) adapter.items.get(p);
             if (playlist() != null) takeOut(e);
             else if (is(NEW)) {
-                final boolean was = store.played(e.audioUrl);
-                store.setPlayed(e.audioUrl, !was);
-                Ui.snack(this, was ? "Marked as unplayed" : "Marked as played", "Undo", () -> { store.setPlayed(e.audioUrl, was); refresh(); });
+                Menus.played(this, e, !store.played(e.audioUrl), this::refresh);
+            } else if (is(STARTED)) {
+                if (Rows.isCurrent(e)) Ui.toast(this, "This one is in the player"); else Menus.drop(this, e, this::refresh);
             } else if (is(DOWNLOADS)) Menus.toggleDownload(this, e);
             else if (is(SAVED)) { lib.setSaved(e, false); Ui.snack(this, "Removed from Saved", "Undo", () -> { lib.setSaved(e, true); refresh(); }); }
             else { final List<Episode> before = lib.history(); lib.removeHistory(e.audioUrl); Ui.snack(this, "Removed from history", "Undo", () -> { lib.setHistory(before); refresh(); }); }

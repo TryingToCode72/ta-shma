@@ -323,6 +323,7 @@ public class PlayerService extends Service {
         lib.dequeue(e.audioUrl);
         loadArtwork(e);
         startForeground(NOTIF_ID, buildNotification());
+        Downloads.queue(this);
         chapters.clear();
         readId3 = false;
         chapters.addAll(notesChapters(e.description));
@@ -701,6 +702,18 @@ public class PlayerService extends Service {
         }
         if (mp != null && prepared) { try { if (mp.isPlaying()) mp.pause(); } catch (Exception ignored) { } }
         updateNotification();
+        notifyListeners();
+    }
+
+    /** Marked as played by hand while it is loaded: goes on to the next, or just stops here when it was paused. */
+    void markPlayed() {
+        if (episode == null) return;
+        sleepAtEnd = false;
+        if (isPlaying()) { finishEpisode(); return; }
+        pause();
+        finished = true;
+        store.setPlayed(episode.audioUrl, true);
+        lib.dequeue(episode.audioUrl);
         notifyListeners();
     }
 

@@ -246,18 +246,26 @@ final class Search {
         List<Episode> out = new ArrayList<>();
         if (q.length() < 2) return out;
         for (Episode e : all) {
-            String f = e.folded();
-            boolean ok = true;
-            for (String w : words) if (find(f, w) < 0) { ok = false; break; }
-            if (ok) { out.add(e); if (out.size() >= max) break; }
+            if (all(e.folded(), words)) { out.add(e); if (out.size() >= max) break; }
         }
         return out;
     }
 
+    /** Are all these folded words in it? */
+    static boolean all(String folded, String[] words) {
+        for (String w : words) if (find(folded, w) < 0) return false;
+        return true;
+    }
+
     /** Every word of the phrase as a word of its own, in either alphabet: Bo, but not book. */
-    static boolean whole(String folded, String phrase) {
-        java.util.Set<String> have = new java.util.HashSet<>(java.util.Arrays.asList(folded.split(" ")));
-        for (String w : fold(phrase).split(" ")) if (!have.contains(w) && !have.contains(String.valueOf(OTHER_WAY.get(w)))) return false;
+    static boolean whole(String folded, String phrase) { return whole(folded, fold(phrase).split(" ")); }
+
+    static boolean whole(String folded, String[] words) {
+        String t = " " + folded + " ";
+        for (String w : words) {
+            String other = OTHER_WAY.get(w);
+            if (!t.contains(" " + w + " ") && (other == null || !t.contains(" " + other + " "))) return false;
+        }
         return true;
     }
 

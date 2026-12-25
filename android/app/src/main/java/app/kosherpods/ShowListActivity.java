@@ -13,7 +13,7 @@ import java.util.List;
 
 /** One Browse topic, the popular list, or every allowed show. */
 public class ShowListActivity extends Base {
-    static final String POPULAR = "popular", ALL = "all", HOST = "host:";
+    static final String POPULAR = "popular", ALL = "all", MINE = "mine", HOST = "host:";
     private String topic;
     private ListView list;
     private Rows.Adapter<Show> adapter;
@@ -24,7 +24,10 @@ public class ShowListActivity extends Base {
     /** From the welcome page: a tap or OK follows instead of opening. */
     static void pick(Activity a, String topic) { a.startActivity(new Intent(a, ShowListActivity.class).putExtra("topic", topic).putExtra("pick", true).putExtra("find", topic.equals(ALL))); }
 
-    @Override protected int tab() { return NavBar.BROWSE; }
+    /** The shows they follow, with the search open. */
+    static void mine(Activity a) { a.startActivity(new Intent(a, ShowListActivity.class).putExtra("topic", MINE).putExtra("find", true)); }
+
+    @Override protected int tab() { return MINE.equals(getIntent().getStringExtra("topic")) ? NavBar.LIBRARY : NavBar.BROWSE; }
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -32,14 +35,14 @@ public class ShowListActivity extends Base {
         if (topic == null) topic = ALL;
         Topics.Topic t = Topics.byId(topic);
         final int bar0 = topic.indexOf('|');
-        String name = topic.startsWith(HOST) ? topic.substring(bar0 + 1) : t != null ? t.name : topic.equals(POPULAR) ? "Popular on Ta Shma" : "All shows";
+        String name = topic.startsWith(HOST) ? topic.substring(bar0 + 1) : t != null ? t.name : topic.equals(POPULAR) ? "Popular on Ta Shma" : topic.equals(MINE) ? "Your shows" : "All shows";
         int color = t != null ? t.color : topic.equals(POPULAR) ? Topics.POPULAR : 0xFF3D4453;
 
         LinearLayout page = Ui.vertical(this);
         page.setBackground(Tint.header(color, 0.6f, Ui.dp(this, 230)));
         View sort = Ui.iconButton(this, R.drawable.ic_sort, "Sort", v -> sort());
         page.addView(topBar(name, topic.equals(ALL) ? new View[]{glass(), Ui.iconButton(this, R.drawable.ic_sort, "Jump to a letter", v -> letters())} : new View[]{glass(), sort}), Ui.matchWrap());
-        find = Ui.field(this, "Search " + (topic.equals(ALL) ? "all shows" : "in " + name));
+        find = Ui.field(this, "Search " + (topic.equals(ALL) ? "all shows" : topic.equals(MINE) ? "your shows" : "in " + name));
         findBox = Ui.searchBox(this, find);
         findBox.setVisibility(getIntent().getBooleanExtra("find", false) ? View.VISIBLE : View.GONE);
         page.addView(findBox, Ui.margins(this, Ui.matchWrap(), 16, 2, 16, 6));
@@ -133,11 +136,11 @@ public class ShowListActivity extends Base {
     private int size;
 
     /** A show was followed, or blocked and so no longer here. */
-    private void changed() { if (store.shows().size() != size) fill(); else adapter.rebind(list); }
+    private void changed() { if (store.shows().size() != size || topic.equals(MINE)) fill(); else adapter.rebind(list); }
 
     private void fill() {
         size = store.shows().size();
-        List<Show> l = topic.equals(POPULAR) ? store.popular(200) : topic.equals(ALL) ? store.shows() : topic.startsWith(HOST) ? store.byHost(topic.substring(HOST.length(), topic.indexOf('|'))) : store.inTopic(topic);
+        List<Show> l = topic.equals(POPULAR) ? store.popular(200) : topic.equals(ALL) ? store.shows() : topic.equals(MINE) ? store.myShows() : topic.startsWith(HOST) ? store.byHost(topic.substring(HOST.length(), topic.indexOf('|'))) : store.inTopic(topic);
         if (only != null) { List<Show> some = new ArrayList<>(); for (Show s : l) if (only.matcher(s.title).find()) some.add(s); l = some; }
         String q = find == null ? "" : find.getText().toString().trim();
         if (!q.isEmpty()) l = Search.shows(l, q);

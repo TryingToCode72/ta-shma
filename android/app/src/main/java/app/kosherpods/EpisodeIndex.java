@@ -92,8 +92,6 @@ final class EpisodeIndex {
     /** Goes up when a show's titles were read afresh. */
     static volatile int version;
 
-    interface Test { boolean ok(Episode e); }
-
     private static List<Show> indexed(Context c, Store store) {
         java.io.File[] have = file(c, "x").getParentFile().listFiles();
         java.util.Set<String> names = new java.util.HashSet<>();
@@ -109,29 +107,36 @@ final class EpisodeIndex {
         final Map<Episode, Integer> score = new java.util.IdentityHashMap<>();
         final String q = Search.fold(query);
         final long now = System.currentTimeMillis();
+        final Titles.Found rate = e -> {
+            String t = " " + e.folded() + " ";
+            int n = t.equals(" " + q + " ") ? 8 : t.startsWith(" " + q + " ") ? 6 : t.contains(" " + q + " ") ? 4 : 0;
+            if (store.isMine(e.feedUrl)) n += 3;
+            long days = (now - e.pubMillis) / 86400000L;
+            n += days < 14 ? 3 : days < 90 ? 2 : days < 400 ? 1 : 0;
+            score.put(e, n);
+            hits.add(e);
+        };
+        java.util.Set<String> done = new java.util.HashSet<>();
         for (Show s : indexed(c, store)) {
-            boolean mine = store.isMine(s);
-            for (Episode e : Search.episodes(read(c, s), query, 200)) {
-                String t = " " + e.folded() + " ";
-                int n = t.equals(" " + q + " ") ? 8 : t.startsWith(" " + q + " ") ? 6 : t.contains(" " + q + " ") ? 4 : 0;
-                if (mine) n += 3;
-                long days = (now - e.pubMillis) / 86400000L;
-                n += days < 14 ? 3 : days < 90 ? 2 : days < 400 ? 1 : 0;
-                score.put(e, n);
-                hits.add(e);
-            }
+            done.add(s.key());
+            for (Episode e : Search.episodes(read(c, s), query, 200)) rate.add(e);
         }
+        final String[] words = q.split(" ");
+        if (q.length() > 1) Titles.each(c, store, done, f -> Search.all(f, words), 25, rate);
         Collections.sort(hits, (x, y) -> { int d = score.get(y) - score.get(x); return d != 0 ? d : Long.compare(y.pubMillis, x.pubMillis); });
         return hits.size() > max ? new ArrayList<>(hits.subList(0, max)) : hits;
     }
 
     /** Blocking. Unplayed episodes that pass the test, at most two a show, followed shows first and then the newest. */
-    static List<Episode> pick(Context c, final Store store, Test test, int max) {
-        List<Episode> hits = new ArrayList<>();
+    static List<Episode> pick(Context c, final Store store, Titles.Test test, int max) {
+        final List<Episode> hits = new ArrayList<>();
+        java.util.Set<String> done = new java.util.HashSet<>();
         for (Show s : indexed(c, store)) {
             int n = 0;
-            for (Episode e : read(c, s)) if (n < 2 && test.ok(e) && !store.played(e.audioUrl)) { hits.add(e); n++; }
+            done.add(s.key());
+            for (Episode e : read(c, s)) if (n < 2 && test.ok(e.folded()) && !store.played(e.audioUrl)) { hits.add(e); n++; }
         }
+        Titles.each(c, store, done, test, 2, e -> { if (!store.played(e.audioUrl)) hits.add(e); });
         Collections.sort(hits, (x, y) -> {
             int d = (store.isMine(y.feedUrl) ? 1 : 0) - (store.isMine(x.feedUrl) ? 1 : 0);
             return d != 0 ? d : Long.compare(y.pubMillis, x.pubMillis);

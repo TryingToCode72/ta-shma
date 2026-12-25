@@ -88,7 +88,7 @@ public class QueueActivity extends Base {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         LinearLayout page = Ui.vertical(this);
-        page.addView(topBar("Up Next", clear = Ui.textButton(this, "Clear", v -> clear())), Ui.matchWrap());
+        page.addView(topBar("Up Next", clear = Ui.textButton(this, "Clear", v -> clear()), Ui.iconButton(this, R.drawable.ic_more_vert, "More options", v -> menu())), Ui.matchWrap());
         holder = new FrameLayout(this);
         list = new DragList(this);
         list.setDivider(null);
@@ -171,6 +171,18 @@ public class QueueActivity extends Base {
         Ui.snack(this, "Removed from Up Next", "Undo", () -> { lib.setQueue(before); refresh(); });
     }
 
+    @Override protected void menu() {
+        new Sheet(this).title("Up Next")
+                .row(R.drawable.ic_download, "Download all", () -> Downloads.startAll(this, new ArrayList<>(adapter.items), (n, e) -> { if (isFinishing()) return; refresh(); Ui.toast(this, "Downloading " + Ui.count(n == null ? 0 : n, "episode")); }))
+                .row(R.drawable.ic_downloading, "Always download Up Next", lib.downloadQueue() ? "On" : "Off", false, () -> {
+                    lib.setDownloadQueue(!lib.downloadQueue());
+                    Downloads.queue(this);
+                    Ui.toast(this, lib.downloadQueue() ? "Episodes in Up Next will download by themselves" : "Off");
+                })
+                .row(R.drawable.ic_library_music, "Save as a playlist", () -> Ui.ask(this, "New playlist", "Name", "", "Save", name -> { lib.setPlaylist(lib.newPlaylist(name), new ArrayList<>(adapter.items)); Ui.toast(this, "Saved as " + name); }))
+                .row(R.drawable.ic_delete, "Clear Up Next", this::clear).show();
+    }
+
     private void clear() {
         final List<Episode> before = lib.queue();
         lib.setQueue(new ArrayList<>());
@@ -217,11 +229,6 @@ public class QueueActivity extends Base {
     @Override public void onStateChanged() { refresh(); }
 
     @Override protected void onResume() { super.onResume(); refresh(); }
-
-    @Override protected void menu() {
-        int p = focused();
-        if (p >= 0) more(adapter.items.get(p));
-    }
 
     private int focused() {
         View v = list.getFocusedChild();

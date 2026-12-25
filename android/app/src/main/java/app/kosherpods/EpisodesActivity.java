@@ -466,8 +466,9 @@ public class EpisodesActivity extends Base {
                     for (final int n : new int[]{0, 1, 3, 5, 10}) k.row(0, keep(n), null, n == lib.keepNewest(f), () -> { lib.setKeepNewest(f, n); Feeds.trim(this, f); apply(); });
                     k.show();
                 })
-                .row(R.drawable.ic_notifications, "New episode alerts", !lib.newEpisodeAlerts() ? "Off in Settings" : lib.alertsFor(f) ? "On" : "Off", false, () -> {
+                .row(R.drawable.ic_notifications, "New episode alerts", !lib.newEpisodeAlerts() ? "Off in Settings" : !Ui.canNotify(this) ? "Blocked" : lib.alertsFor(f) ? "On" : "Off", false, () -> {
                     if (!lib.newEpisodeAlerts()) { startActivity(new android.content.Intent(this, SettingsActivity.class)); return; }
+                    if (!Ui.canNotify(this)) { Ui.allowNotify(this); return; }
                     lib.setAlertsFor(f, !lib.alertsFor(f));
                     Ui.toast(this, lib.alertsFor(f) ? "You'll be told about new episodes" : "No alerts for this show");
                 })

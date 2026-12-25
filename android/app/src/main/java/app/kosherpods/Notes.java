@@ -30,6 +30,7 @@ final class Notes {
     /** Blocking. The complete notes of an episode whose copy was shortened. */
     static Episode full(Activity a, Episode e) throws Exception {
         FeedParser.Feed f = FeedParser.cached(a, e.feedUrl);
+        if (f != null) { boolean in = false; for (Episode x : f.episodes) if (x.audioUrl.equals(e.audioUrl)) in = true; if (!in) f = null; }      // newer than the copy here
         if (f == null) f = FeedParser.load(a, e.feedUrl);
         for (Episode x : f.episodes) if (x.audioUrl.equals(e.audioUrl)) {
             e.description = x.description;

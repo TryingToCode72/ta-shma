@@ -170,6 +170,17 @@ final class Downloads {
         }, then);
     }
 
+    /** With that setting on, what is in Up Next is downloaded too. */
+    static void queue(Context c) {
+        final Context app = c.getApplicationContext();
+        if (new Library(app).downloadQueue()) Net.async(() -> {
+            List<Episode> l = new java.util.ArrayList<>();
+            Store store = new Store(app);
+            for (Episode e : new Library(app).queue()) if (l.size() < 20 && store.isAllowed(e.feedUrl) && state(app, e.audioUrl) == NONE) l.add(e);
+            return l;
+        }, (l, x) -> { if (l != null && !l.isEmpty()) startAll(app, l, (n, y) -> { }); });
+    }
+
     static void deleteAll(Context c, List<Episode> l) {
         final Context app = c.getApplicationContext();
         final java.util.Set<String> urls = new java.util.HashSet<>();

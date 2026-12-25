@@ -54,9 +54,11 @@ public class SettingsActivity extends Base {
         head("Downloads and data");
         flag(R.drawable.ic_wifi, "Wi-Fi only", "Don't use mobile data for downloads", lib.wifiOnly(), on -> { lib.setWifiOnly(on); Downloads.requeue(this); });
         flag(R.drawable.ic_signal, "Play on mobile data", "Off: away from Wi-Fi only downloads play", lib.streamMobile(), lib::setStreamMobile);
+        flag(R.drawable.ic_playlist_play, "Download Up Next", "So what comes next plays without a connection", lib.downloadQueue(), on -> { lib.setDownloadQueue(on); Downloads.queue(this); });
         flag(R.drawable.ic_delete, "Delete when played", "Frees up space. Saved episodes stay", lib.deleteWhenPlayed(), lib::setDeleteWhenPlayed);
         head("Shows");
         flag(R.drawable.ic_notifications, "New episode alerts", "For the shows you follow", lib.newEpisodeAlerts(), lib::setNewEpisodeAlerts);
+        if (lib.newEpisodeAlerts() && !Ui.canNotify(this)) value(R.drawable.ic_error, "Alerts are blocked", "This phone doesn't let Ta Shma show them. Choose this to allow it", () -> Ui.allowNotify(this));
         value(R.drawable.ic_schedule, "Check for new episodes", every(lib.checkHours()), () -> {
             Sheet s = new Sheet(this).title("Check for new episodes");
             for (final int h : new int[]{1, 2, 4, 12}) s.row(0, every(h), null, h == lib.checkHours(), () -> { lib.setCheckHours(h); Feeds.schedule(this); fill(); });

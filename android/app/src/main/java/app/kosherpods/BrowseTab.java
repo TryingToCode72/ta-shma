@@ -129,7 +129,7 @@ final class BrowseTab extends MainActivity.Tab {
         r.setPadding(Ui.edge(a), 0, Ui.edge(a), 0);
         r.setMinimumHeight(Ui.touch(a, 48));
         r.addView(Ui.icon(a, R.drawable.ic_search, 22, Ui.SUBTLE));
-        r.addView(Ui.lines(Ui.text(a, "Look for episodes in more shows", 15, Ui.TEXT, Ui.MEDIUM), 2), Ui.margins(a, Ui.weight(1), 14, 0, 0, 0));
+        r.addView(Ui.lines(Ui.text(a, Titles.has(a) ? "Look for older episodes too" : "Look for episodes in more shows", 15, Ui.TEXT, Ui.MEDIUM), 2), Ui.margins(a, Ui.weight(1), 14, 0, 0, 0));
         Ui.asButton(Ui.tap(r, 10, v -> lookFurther()));
         Ui.rowFocus(r);
         return r;
@@ -242,7 +242,7 @@ final class BrowseTab extends MainActivity.Tab {
         if (!recent.isEmpty()) {
             LinearLayout row = Shelf.strip(a, tileBox);
             for (final String q : recent) {
-                View c = Ui.chip(a, q, false, v -> { field.setText(q); field.setSelection(q.length()); });
+                View c = Ui.chip(a, q, false, v -> { look(q); });
                 c.setTag("recent:" + q);
                 c.setOnLongClickListener(v -> { forget(q); return true; });
                 row.addView(c, Ui.margins(a, Ui.wrap(), 6, 2, 2, 8));

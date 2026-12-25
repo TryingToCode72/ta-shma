@@ -17,8 +17,10 @@ final class Library {
     /** Kept apart because they are big or written often, and each file is saved whole. */
     private final SharedPreferences feedStore, stats;
 
+    private final Context app;
+
     Library(Context c) {
-        Context app = c.getApplicationContext();
+        app = c.getApplicationContext();
         p = app.getSharedPreferences("kosherpods_library", Context.MODE_PRIVATE);
         feedStore = app.getSharedPreferences("kosherpods_latest", Context.MODE_PRIVATE);
         stats = app.getSharedPreferences("kosherpods_stats", Context.MODE_PRIVATE);
@@ -257,7 +259,9 @@ final class Library {
             Episode b = e.brief();
             b.heardAt = System.currentTimeMillis();
             h.add(0, b);
-            while (h.size() > 150) h.remove(h.size() - 1);
+            Store store = new Store(app);
+            for (int i = h.size() - 1; i > 0 && h.size() > 150; i--) if (store.played(h.get(i).audioUrl)) h.remove(i);        // unfinished ones stay longest
+            while (h.size() > 250) h.remove(h.size() - 1);
             writeList("history", h);
         }
     }
@@ -476,6 +480,8 @@ final class Library {
     void setNewEpisodeAlerts(boolean b) { p.edit().putBoolean("alerts", b).apply(); }
     int savedSort() { return p.getInt("savedSort", 0); }
     void setSavedSort(int s) { p.edit().putInt("savedSort", s).apply(); }
+    boolean downloadQueue() { return p.getBoolean("dlQueue", false); }
+    void setDownloadQueue(boolean on) { p.edit().putBoolean("dlQueue", on).apply(); }
     boolean downloadSaved() { return p.getBoolean("dlSaved", false); }
     void setDownloadSaved(boolean b) { p.edit().putBoolean("dlSaved", b).apply(); }
     /** After a restore: read everything again. */

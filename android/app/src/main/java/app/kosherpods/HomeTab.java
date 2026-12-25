@@ -60,9 +60,8 @@ final class HomeTab extends MainActivity.Tab {
             if (Rows.isCurrent(e)) Ui.toast(a, "This one is in the player"); else Menus.drop(a, e, a::refresh);
             return true;
         }
-        a.store.setPlayed(url, true);
-        a.refresh();
-        Ui.snack(a, "Marked as played", "Undo", () -> { a.store.setPlayed(url, false); a.refresh(); });
+        Object e = f.getTag(R.id.episode);
+        if (e instanceof Episode) Menus.played(a, (Episode) e, true, a::refresh);
         return true;
     }
 
@@ -269,10 +268,6 @@ final class HomeTab extends MainActivity.Tab {
             String u = it.next().audioUrl;
             if (Ui.compact(a) && u.equals(bar) || kept.contains(u)) it.remove();
         }
-        if (!resume.isEmpty()) {
-            box.addView(Shelf.header(a, "Continue listening", null, null), Shelf.gapAbove(a));
-            plays.addAll(Ui.compact(a) ? Shelf.wide(a, box, resume, changed) : Shelf.episodes(a, box, resume, changed));
-        }
         if (Base.offline) {
             List<Episode> ready = new ArrayList<>();
             for (Episode e : lib.downloads()) if (store.isAllowed(e.feedUrl) && !store.played(e.audioUrl) && ready.size() < 12 && Downloads.state(a, e.audioUrl) == Downloads.DONE) ready.add(e);
@@ -280,6 +275,10 @@ final class HomeTab extends MainActivity.Tab {
                 box.addView(Shelf.header(a, "Ready to play offline", null, v -> EpisodeListActivity.open(a, EpisodeListActivity.DOWNLOADS)), Shelf.gapAbove(a));
                 plays.addAll(Shelf.wide(a, box, ready, changed));
             }
+        }
+        if (!resume.isEmpty()) {
+            box.addView(Shelf.header(a, "Continue listening", null, resume.size() < 3 ? null : v -> EpisodeListActivity.open(a, EpisodeListActivity.STARTED)), Shelf.gapAbove(a));
+            plays.addAll(Ui.compact(a) ? Shelf.wide(a, box, resume, changed) : Shelf.episodes(a, box, resume, changed));
         }
         if (!latest.isEmpty()) {
             box.addView(Shelf.header(a, "New episodes", null, v -> EpisodeListActivity.open(a, EpisodeListActivity.NEW)), Shelf.gapAbove(a));
@@ -347,10 +346,10 @@ final class HomeTab extends MainActivity.Tab {
         aboutFor = now;
         final android.content.Context app = a.getApplicationContext();
         Net.async(() -> {
-            final List<String> names = new ArrayList<>();
-            for (String p : parsha) names.add(p.replaceAll("^Ki | Mos$", ""));
-            if (season != null) names.add(season);
-            return EpisodeIndex.pick(app, new Store(app), e -> { for (String n : names) if (Search.whole(e.folded(), n)) return true; return false; }, 10);
+            final List<String[]> names = new ArrayList<>();
+            for (String p : parsha) names.add(Search.fold(p.replaceAll("^Ki | Mos$", "")).split(" "));
+            if (season != null) names.add(Search.fold(season).split(" "));
+            return EpisodeIndex.pick(app, new Store(app), t -> { for (String[] n : names) if (Search.whole(t, n)) return true; return false; }, 10);
         }, (found, err) -> {
             if (found == null) return;
             about = found;

@@ -11,8 +11,32 @@ final class Menus {
         Library lib = new Library(a);
         final java.util.List<Episode> before = lib.queue();
         final boolean was = lib.inQueue(e.audioUrl);
-        if (was) lib.dequeue(e.audioUrl); else lib.enqueue(e, false);
+        if (was) lib.dequeue(e.audioUrl); else { lib.enqueue(e, false); Downloads.queue(a); }
         Ui.snack(a, was ? "Removed from Up Next" : "Added to Up Next", "Undo", () -> { lib.setQueue(before); if (a instanceof Base) ((Base) a).onDownloads(); });
+    }
+
+    /** Marks one as played, with everything that hearing it to the end would do, or as unplayed. Undo puts it all back. */
+    static void played(final Activity a, final Episode e, final boolean done, final Runnable changed) {
+        final Store store = new Store(a);
+        final Library lib = new Library(a);
+        final PlayerService p = PlayerService.get();
+        final int at = Rows.isCurrent(e) && p.position() > 0 ? p.position() : store.position(e.audioUrl);
+        final java.util.List<Episode> before = lib.queue();
+        final boolean file = done && lib.deleteWhenPlayed() && !lib.isSaved(e.audioUrl) && Downloads.state(a, e.audioUrl) == Downloads.DONE;
+        if (done && Rows.isCurrent(e)) p.markPlayed();
+        else {
+            store.setPlayed(e.audioUrl, done);
+            if (done) lib.dequeue(e.audioUrl);
+            if (file) Downloads.delete(a, e.audioUrl);
+        }
+        changed.run();
+        Ui.snack(a, done ? "Marked as played" : "Marked as unplayed", "Undo", () -> {
+            store.setPlayed(e.audioUrl, !done);
+            if (at > 0 && done) store.setPosition(e.audioUrl, at);
+            if (done && has(before, e) && !Rows.isCurrent(e)) lib.setQueue(before);
+            if (file && Downloads.state(a, e.audioUrl) == Downloads.NONE) Downloads.start(a, e);
+            changed.run();
+        });
     }
 
     static void toggleDownload(final Activity a, final Episode e) {
@@ -53,7 +77,7 @@ final class Menus {
         Sheet s = new Sheet(a).header(e.art(), e.title, e.showTitle);
         // the number keys must mean the same for every episode, so the first place is never left out
         if (Rows.isCurrent(e)) s.row(R.drawable.ic_replay, "Start from the beginning", () -> { PlayerService p = PlayerService.get(); if (p != null) { p.seekTo(0); p.keepGoing(); } });
-        else s.row(R.drawable.ic_playlist_play, "Play next", () -> { lib.enqueue(e, true); Ui.toast(a, "Playing next"); changed.run(); });
+        else s.row(R.drawable.ic_playlist_play, "Play next", () -> { lib.enqueue(e, true); Downloads.queue(a); Ui.toast(a, "Playing next"); changed.run(); });
         s.row(queued ? R.drawable.ic_remove : R.drawable.ic_playlist_add, queued ? "Remove from Up Next" : "Add to Up Next", () -> { toggleQueue(a, e); changed.run(); });
         s.row(saved ? R.drawable.ic_favorite_fill : R.drawable.ic_favorite, saved ? "Remove from Saved" : "Save episode", () -> {
             toggleSaved(a, e);
@@ -62,7 +86,7 @@ final class Menus {
         s.row(dl == Downloads.DONE ? R.drawable.ic_delete : R.drawable.ic_download,
                 dl == Downloads.DONE ? "Delete download" : dl == Downloads.RUNNING || dl == Downloads.QUEUED ? "Cancel download" : "Download",
                 () -> { toggleDownload(a, e); changed.run(); });
-        s.row(R.drawable.ic_check_circle, done ? "Mark as unplayed" : "Mark as played", () -> { store.setPlayed(e.audioUrl, !done); changed.run(); });
+        s.row(R.drawable.ic_check_circle, done ? "Mark as unplayed" : "Mark as played", () -> played(a, e, !done, changed));
         if (a instanceof EpisodesActivity) {
             final java.util.List<Episode> older = ((EpisodesActivity) a).older(e);
             if (!older.isEmpty()) s.row(R.drawable.ic_done_all, "Mark all older ones as played", () -> {

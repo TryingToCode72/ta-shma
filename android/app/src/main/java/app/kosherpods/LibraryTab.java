@@ -132,6 +132,11 @@ final class LibraryTab extends MainActivity.Tab {
         sb.setContentDescription("Sorted by " + SORTS[sort]);
         tools.addView(Ui.asButton(Ui.tap(sb, 20, v -> sort())));
         tools.addView(new View(a), new LinearLayout.LayoutParams(0, 1, 1));
+        if (mine.size() > 5) {
+            View find = Ui.iconButton(a, R.drawable.ic_search, "Search your shows", 44, 22, Ui.TEXT, v -> ShowListActivity.mine(a));
+            find.setTag("find");
+            tools.addView(find);
+        }
         final boolean grid = lib.libraryGrid();
         View look = Ui.iconButton(a, grid ? R.drawable.ic_format_list_bulleted : R.drawable.ic_grid_view, grid ? "Show as list" : "Show as grid", 44, 22, Ui.TEXT,
                 v -> { lib.setLibraryGrid(!grid); refresh(); });
