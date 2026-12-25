@@ -43,6 +43,9 @@ public class PlayerService extends Service {
     /** From a headset's Play button when the app isn't running: carry on with the last episode. */
     static final String ACTION_LAST = "app.kosherpods.LAST";
 
+    /** From the home-screen widget: play or pause, also when the app isn't running. */
+    static final String ACTION_WIDGET = "app.kosherpods.WIDGET";
+
     private static final int NOTIF_ID = 42;
     private static final String CHANNEL = "playback";
 
@@ -175,9 +178,10 @@ public class PlayerService extends Service {
         Episode given = given(intent);
         if (ACTION_QUEUE.equals(action)) {
             if (given != null && store.isAllowed(given.feedUrl)) { lib.enqueue(given, false); android.widget.Toast.makeText(this, "Added to Up Next", android.widget.Toast.LENGTH_SHORT).show(); }
-        } else if (ACTION_PLAY.equals(action) && given != null || ACTION_LAST.equals(action)) {
+        } else if (ACTION_PLAY.equals(action) && given != null || ACTION_LAST.equals(action) || ACTION_WIDGET.equals(action)) {
             // started from outside the app, so Android wants the notification up at once, whatever happens next
             startForeground(NOTIF_ID, buildNotification());
+            if (ACTION_WIDGET.equals(action) && episode != null) { toggle(); return START_NOT_STICKY; }
             if (ACTION_LAST.equals(action) && episode != null) { keepGoing(); return START_NOT_STICKY; }
             Episode e = given != null ? given : last();
             Show s = e == null ? null : store.find(e.feedUrl);
@@ -778,8 +782,12 @@ public class PlayerService extends Service {
         }
     }
 
+    private String onWidget = "";
+
     private void notifyListeners() {
         updateSession();
+        String w = episode == null ? "" : episode.audioUrl + isPlaying();
+        if (!w.equals(onWidget)) { onWidget = w; Widget.update(this); }
         for (Listener l : new ArrayList<>(LISTENERS)) l.onStateChanged();
     }
 

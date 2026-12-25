@@ -152,11 +152,17 @@ final class Rows {
 
     /** "Today · 23 min left" */
     static String meta(Activity a, Store store, Episode e, boolean withDate) {
-        String day = withDate ? Ui.day(a, e.pubMillis) : "";
+        String day = withDate ? when(a, e) : "";
         float f = heard(store, e);
         long d = e.durationMs();
         String len = store.played(e.audioUrl) ? "Played" : f > 0 && d > 0 ? Ui.length((long) (d * (1 - f))) + " left" : Ui.length(d);
         return day.isEmpty() ? len : len.isEmpty() ? day : day + " \u00b7 " + len;
+    }
+
+    /** Date, and season and episode number when the feed has them. */
+    private static String when(Activity a, Episode e) {
+        String n = e.number > 0 ? (e.season > 0 ? "S" + e.season + " E" : "Episode ") + e.number : "", d = Ui.day(a, e.pubMillis);
+        return n.isEmpty() ? d : d.isEmpty() ? n : d + " \u00b7 " + n;
     }
 
     static void playOrOpen(Activity a, Episode e) {
@@ -236,7 +242,7 @@ final class Rows {
             h.about.setText(e.blurb());
             h.about.setVisibility(e.blurb().isEmpty() || small ? View.GONE : View.VISIBLE);
         }
-        if (h.actions != null) h.sub.setText(Ui.day(a, e.pubMillis));
+        if (h.actions != null) h.sub.setText(when(a, e));
         String m = metaOverride != null ? metaOverride : meta(a, store, e, h.actions == null);
         int dl = Downloads.state(a, e.audioUrl);
         if (dl == Downloads.RUNNING || dl == Downloads.QUEUED || dl == Downloads.FAILED) m = Downloads.label(a, e.audioUrl) + (m.isEmpty() ? "" : " \u00b7 " + m);

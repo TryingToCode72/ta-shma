@@ -579,6 +579,20 @@ final class Ui {
         new Sheet(a).title(title).message(msg).action(yes, onYes).show();
     }
 
+    interface Text { void got(String s); }
+
+    /** One line of text: a name for a playlist. */
+    static void ask(final Activity a, String title, String hint, String now, String yes, final Text then) {
+        final EditText in = field(a, hint);
+        in.setText(now);
+        in.setSelection(now.length());
+        in.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        final Runnable ok = () -> { String s = in.getText().toString().trim(); if (!s.isEmpty()) then.got(s); };
+        final Sheet s = new Sheet(a).title(title).view(in).action(yes, ok).focus(in).show();
+        in.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+        in.setOnEditorActionListener((v, id, e) -> { s.dismiss(); ok.run(); return true; });
+    }
+
     /** Runs the action now if no PIN is set, otherwise only after the correct PIN is entered. */
     static void withPin(final Activity a, final Runnable action) {
         final Store store = new Store(a);

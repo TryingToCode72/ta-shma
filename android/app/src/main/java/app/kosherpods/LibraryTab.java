@@ -1,15 +1,11 @@
 package app.kosherpods;
 
-import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
-import android.widget.TextView;
 
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -43,7 +39,7 @@ final class LibraryTab extends MainActivity.Tab {
     @Override void menu() { sort(); }
 
     @Override void refresh() {
-        String now = Store.version + "/" + Library.version + "/" + a.lib.librarySort() + a.lib.libraryGrid() + "/" + a.lib.listening(1)[0] / 60;
+        String now = Store.version + "/" + Store.progressVersion + "/" + Library.version + "/" + a.lib.librarySort() + a.lib.libraryGrid() + "/" + a.lib.listening(1)[0] / 60;
         if (now.equals(shown)) return;
         shown = now;
         final Runnable back = keep(scroll, box, false);
@@ -67,6 +63,13 @@ final class LibraryTab extends MainActivity.Tab {
         return n;
     }
 
+    /** Unplayed ones from the last month. */
+    private int fresh() {
+        int n = 0;
+        for (Episode e : a.lib.latest()) if (a.store.isMine(e.feedUrl) && a.store.isAllowed(e.feedUrl) && !a.store.played(e.audioUrl)) n++;
+        return n;
+    }
+
     private void fill() {
         final Library lib = a.lib;
         final Store store = a.store;
@@ -77,11 +80,12 @@ final class LibraryTab extends MainActivity.Tab {
         head.addView(Ui.iconButton(a, R.drawable.ic_settings, "Settings", v -> a.startActivity(new android.content.Intent(a, SettingsActivity.class))));
         box.addView(head, Ui.matchWrap());
 
-        final int[] icons = {R.drawable.ic_favorite_fill, R.drawable.ic_download_done_fill, R.drawable.ic_playlist_play, R.drawable.ic_history};
-        final int[] colors = {0xFF8E3B5E, 0xFF2B7A5B, QueueActivity.COLOR, 0xFF3F4FA3};
-        final String[] names = {"Saved", "Downloads", "Up Next", "History"};
-        final int[] counts = {allowed(lib.saved()), allowed(lib.downloads()), allowed(lib.queue()), allowed(lib.history())};
-        first = Shelf.grid(a, box, 4, 2, 8, i -> {
+        final int[] icons = {R.drawable.ic_favorite_fill, R.drawable.ic_download_done_fill, R.drawable.ic_playlist_play, R.drawable.ic_podcasts, R.drawable.ic_library_music, R.drawable.ic_history};
+        final int[] colors = {0xFF8E3B5E, 0xFF2B7A5B, QueueActivity.COLOR, 0xFF8A5A00, PlaylistsActivity.COLOR, 0xFF3F4FA3};
+        final String[] names = {"Saved", "Downloads", "Up Next", "New episodes", "Playlists", "History"};
+        final int[] counts = {allowed(lib.saved()), allowed(lib.downloads()), allowed(lib.queue()), fresh(), lib.playlists().size(), allowed(lib.history())};
+        first = Shelf.grid(a, box, 6, 2, 8, i -> {
+            final String n = i == 4 ? Ui.count(counts[i], "playlist") : i == 3 ? counts[i] + " unplayed" : Ui.count(counts[i], "episode");
             LinearLayout c = Ui.horizontal(a);
             c.setBackground(Ui.round(a, Ui.CARD, 10));
             c.setPadding(Ui.dp(a, 10), Ui.dp(a, 9), Ui.dp(a, 10), Ui.dp(a, 9));
@@ -92,12 +96,13 @@ final class LibraryTab extends MainActivity.Tab {
             c.addView(ic);
             LinearLayout t = Ui.vertical(a);
             t.addView(Ui.lines(Ui.text(a, names[i], 14, Ui.TEXT, Ui.BOLD), 1));
-            t.addView(Ui.lines(Ui.text(a, counts[i] == 0 ? "Empty" : Ui.count(counts[i], "episode"), 12, Ui.SUBTLE, Ui.REGULAR), 1), Ui.margins(a, Ui.matchWrap(), 0, 2, 0, 0));
+            t.addView(Ui.lines(Ui.text(a, counts[i] == 0 ? i == 3 ? "All caught up" : i == 4 ? "Make your own" : "Empty" : n, 12, Ui.SUBTLE, Ui.REGULAR), 1), Ui.margins(a, Ui.matchWrap(), 0, 2, 0, 0));
             c.addView(t, Ui.margins(a, Ui.weight(1), 10, 0, 0, 0));
-            c.setContentDescription(names[i] + ", " + Ui.count(counts[i], "episode"));
+            c.setContentDescription(names[i] + ", " + n);
             return Ui.tap(c, 10, v -> {
                 if (i == 2) a.startActivity(new android.content.Intent(a, QueueActivity.class));
-                else EpisodeListActivity.open(a, i == 0 ? EpisodeListActivity.SAVED : i == 1 ? EpisodeListActivity.DOWNLOADS : EpisodeListActivity.HISTORY);
+                else if (i == 4) a.startActivity(new android.content.Intent(a, PlaylistsActivity.class));
+                else EpisodeListActivity.open(a, i == 0 ? EpisodeListActivity.SAVED : i == 1 ? EpisodeListActivity.DOWNLOADS : i == 3 ? EpisodeListActivity.NEW : EpisodeListActivity.HISTORY);
             });
         });
 
@@ -167,37 +172,10 @@ final class LibraryTab extends MainActivity.Tab {
         week();
     }
 
-    /** Bars for the last seven days, like Spotify's weekly listening stats. */
     private void week() {
-        int[] w = a.lib.listeningWeek();
-        int total = 0, max = 1;
-        for (int s : w) { total += s; max = Math.max(max, s); }
-        if (total < 60) return;
-        LinearLayout card = Ui.vertical(a);
-        card.setBackground(Ui.round(a, Ui.CARD, 10));
-        card.setPadding(Ui.dp(a, 16), Ui.dp(a, 14), Ui.dp(a, 16), Ui.dp(a, 12));
-        card.addView(Ui.text(a, "Your week", 13, Ui.SUBTLE, Ui.MEDIUM));
-        card.addView(Ui.text(a, Ui.length(total * 1000L) + " of listening", 20, Ui.TEXT, Ui.BOLD), Ui.margins(a, Ui.wrap(), 0, 4, 0, 10));
-        LinearLayout bars = Ui.horizontal(a);
-        bars.setGravity(Gravity.BOTTOM);
-        Calendar c = Calendar.getInstance();
-        c.add(Calendar.DAY_OF_YEAR, -6);
-        String[] names = {"S", "M", "T", "W", "T", "F", "Sh"};
-        for (int i = 0; i < 7; i++) {
-            LinearLayout col = Ui.vertical(a);
-            col.setGravity(Gravity.CENTER_HORIZONTAL);
-            View b = new View(a);
-            b.setBackground(Ui.round(a, i == 6 ? Ui.ACCENT : 0xFF5A6275, 4));
-            col.addView(b, new LinearLayout.LayoutParams(Ui.dp(a, 18), Ui.dp(a, 4 + 52f * w[i] / max)));
-            TextView d = Ui.text(a, names[c.get(Calendar.DAY_OF_WEEK) - 1], 12, i == 6 ? Ui.TEXT : Ui.SUBTLE, Ui.MEDIUM);
-            col.addView(d, Ui.margins(a, Ui.wrap(), 0, 6, 0, 0));
-            bars.addView(col, Ui.weight(1));
-            c.add(Calendar.DAY_OF_YEAR, 1);
-        }
-        card.addView(bars, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        card.setContentDescription("Your week: " + Ui.length(total * 1000L) + " of listening");
-        card.setFocusable(true);
-        card.setForeground(Ui.focus(a, 10));
+        View card = StatsActivity.week(a, a.lib);
+        if (card == null) return;
+        Ui.asButton(Ui.tap(card, 10, v -> a.startActivity(new android.content.Intent(a, StatsActivity.class))));
         box.addView(card, Ui.margins(a, Ui.matchWrap(), 16, 18, 16, 0));
     }
 }

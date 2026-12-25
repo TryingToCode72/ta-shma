@@ -14,7 +14,7 @@ import java.util.List;
 
 /** Saved, Downloads, History and New episodes. */
 public class EpisodeListActivity extends Base {
-    static final String SAVED = "saved", DOWNLOADS = "downloads", HISTORY = "history", NEW = "new";
+    static final String SAVED = "saved", DOWNLOADS = "downloads", HISTORY = "history", NEW = "new", PLAYLIST = "playlist:";
     private String mode;
     private ListView list;
     private Rows.Adapter<Object> adapter;
@@ -25,16 +25,32 @@ public class EpisodeListActivity extends Base {
 
     static void open(Activity a, String mode) { a.startActivity(new Intent(a, EpisodeListActivity.class).putExtra("mode", mode)); }
 
+    /** Playing from a playlist or the saved list carries on down the list. */
+    private void playFrom(Episode e) {
+        int i = episodes.indexOf(e);
+        if (Rows.isCurrent(e) || playlist() == null || i < 0) { Rows.playOrOpen(this, e); return; }
+        List<Episode> rest = episodes.subList(i + 1, Math.min(episodes.size(), i + 31));
+        final List<Episode> before = lib.queue();
+        for (int k = rest.size() - 1; k >= 0; k--) lib.enqueue(rest.get(k), true);
+        Rows.play(this, e);
+        if (!rest.isEmpty()) Ui.snack(this, Ui.count(rest.size(), "episode") + " follow in Up Next", "Undo", () -> lib.setQueue(before));
+    }
+
     @Override protected int tab() { return NavBar.LIBRARY; }
 
     private boolean is(String m) { return m.equals(mode); }
+
+    private String playlist() { return mode.startsWith(PLAYLIST) ? mode.substring(PLAYLIST.length()) : null; }
+
+    private boolean everything;          // New episodes: played ones too
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         mode = getIntent().getStringExtra("mode");
         if (mode == null) mode = DOWNLOADS;
-        String name = is(SAVED) ? "Saved" : is(HISTORY) ? "History" : is(NEW) ? "New episodes" : "Downloads";
-        int color = is(SAVED) ? 0xFF8E3B5E : is(HISTORY) ? 0xFF3F4FA3 : is(NEW) ? 0xFF8A5A00 : 0xFF2B7A5B;
+        if (playlist() != null && lib.playlistName(playlist()) == null) { finish(); return; }
+        String name = playlist() != null ? lib.playlistName(playlist()) : is(SAVED) ? "Saved" : is(HISTORY) ? "History" : is(NEW) ? "New episodes" : "Downloads";
+        int color = playlist() != null ? PlaylistsActivity.COLOR : is(SAVED) ? 0xFF8E3B5E : is(HISTORY) ? 0xFF3F4FA3 : is(NEW) ? 0xFF8A5A00 : 0xFF2B7A5B;
         LinearLayout page = Ui.vertical(this);
         page.setBackground(Tint.header(color, 0.6f, Ui.dp(this, 230)));
         page.addView(topBar(name, Ui.iconButton(this, R.drawable.ic_more_vert, "More options", v -> menu())), Ui.matchWrap());
@@ -44,11 +60,24 @@ public class EpisodeListActivity extends Base {
         tools.addView(count, Ui.weight(1));
         tools.addView(playAll = Ui.primary(this, "Play all", v -> playAll()));
         page.addView(tools, Ui.matchWrap());
+        if (is(NEW)) {
+            LinearLayout strip = Shelf.strip(this, page);
+            final TextView[] c = new TextView[2];
+            for (int i = 0; i < 2; i++) {
+                final int n = i;
+                c[i] = Ui.chip(this, i == 0 ? "Unplayed" : "All", i == 0, v -> { everything = n == 1; Ui.setChip(c[0], n == 0); Ui.setChip(c[1], n == 1); refresh(); });
+                strip.addView(c[i], Ui.margins(this, Ui.wrap(), i == 0 ? 6 : 8, 0, 0, 4));
+            }
+        }
         holder = new FrameLayout(this);
         list = Rows.list(this);
         adapter = new Rows.Adapter<Object>() {
             @Override View row(View convert, Object o, int pos) {
-                if (o instanceof Episode) return Rows.episode(EpisodeListActivity.this, convert, (Episode) o, true, null, () -> refresh());
+                if (o instanceof Episode) {
+                    View v = Rows.episode(EpisodeListActivity.this, convert, (Episode) o, true, null, () -> refresh());
+                    v.setOnClickListener(x -> playFrom((Episode) o));
+                    return v;
+                }
                 TextView t = Ui.section(EpisodeListActivity.this, (String) o);          // a day in History
                 t.setPadding(Ui.edge(EpisodeListActivity.this), Ui.dp(EpisodeListActivity.this, pos == 0 ? 2 : 16), 0, Ui.dp(EpisodeListActivity.this, 4));
                 return t;
@@ -67,14 +96,16 @@ public class EpisodeListActivity extends Base {
     private View playAll;
 
     private List<Episode> load() {
-        List<Episode> in = is(SAVED) ? lib.saved() : is(HISTORY) ? lib.history() : is(NEW) ? lib.latest() : lib.downloads(), out = new ArrayList<>();
+        List<Episode> in = is(SAVED) ? lib.saved() : is(HISTORY) ? lib.history() : playlist() != null ? lib.playlist(playlist()) : is(NEW) ? lib.latest() : lib.downloads(), out = new ArrayList<>();
         for (Episode e : in) {
             if (!store.isAllowed(e.feedUrl)) continue;
-            if (is(NEW) && !store.isMine(e.feedUrl)) continue;
+            if (is(NEW) && (!store.isMine(e.feedUrl) || !everything && store.played(e.audioUrl))) continue;
             // drop records whose file and download are both gone
             if (is(DOWNLOADS) && Downloads.state(this, e.audioUrl) == Downloads.NONE) { lib.removeDownload(e.audioUrl); continue; }
             out.add(e);
         }
+        if (is(SAVED) && lib.savedSort() == 1) java.util.Collections.sort(out, (x, y) -> Long.compare(y.pubMillis, x.pubMillis));
+        if (is(SAVED) && lib.savedSort() == 2) java.util.Collections.sort(out, (x, y) -> x.showTitle.compareToIgnoreCase(y.showTitle));
         return out;
     }
 
@@ -84,8 +115,9 @@ public class EpisodeListActivity extends Base {
         List<Object> rows = new ArrayList<>();
         String day = null;
         for (Episode e : l) {
-            if (is(HISTORY)) {
-                String d = e.heardAt > 0 ? Ui.day(this, e.heardAt) : "Earlier";
+            if (is(HISTORY) || is(NEW)) {
+                long at = is(NEW) ? e.pubMillis : e.heardAt;
+                String d = at > 0 ? Ui.day(this, at) : "Earlier";
                 if (!d.equals(day)) rows.add(day = d);
             }
             rows.add(e);
@@ -101,8 +133,8 @@ public class EpisodeListActivity extends Base {
         if (l.isEmpty()) {
             boolean dl = is(DOWNLOADS);
             empty = Ui.message(this, is(SAVED) ? R.drawable.ic_favorite : is(HISTORY) ? R.drawable.ic_history : dl ? R.drawable.ic_download : R.drawable.ic_podcasts,
-                    is(SAVED) ? "Nothing saved yet" : is(HISTORY) ? "Nothing played yet" : dl ? "No downloads yet" : "Nothing new",
-                    is(SAVED) ? "Tap the heart while an episode plays to keep it here." : is(HISTORY) ? "Episodes you play are listed here."
+                    playlist() != null ? "This playlist is empty" : is(SAVED) ? "Nothing saved yet" : is(HISTORY) ? "Nothing played yet" : dl ? "No downloads yet" : "All caught up",
+                    playlist() != null ? "Choose \u201cAdd to playlist\u201d on any episode." : is(SAVED) ? "Tap the heart while an episode plays to keep it here." : is(HISTORY) ? "Episodes you play are listed here."
                             : dl ? "Downloaded episodes play without internet. Choose Download on any episode." : "New episodes from the shows you follow appear here.",
                     "Find something to play", v -> goTab(NavBar.BROWSE, false));
             holder.addView(empty);
@@ -121,6 +153,20 @@ public class EpisodeListActivity extends Base {
     }
 
     @Override protected void menu() {
+        final String pl = playlist();
+        if (pl != null) {
+            final View v = list.getFocusedChild();
+            final int p = v == null ? -1 : list.getPositionForView(v);
+            Sheet s = new Sheet(this).title(lib.playlistName(pl));
+            if (p >= 0 && p < episodes.size()) {                                       // for the highlighted episode
+                if (p > 0) s.row(R.drawable.ic_keyboard_arrow_up, "Move this episode up", () -> move(p, p - 1));
+                if (p < episodes.size() - 1) s.row(R.drawable.ic_keyboard_arrow_down, "Move this episode down", () -> move(p, p + 1));
+                s.row(R.drawable.ic_remove, "Take this episode out", () -> takeOut(episodes.get(p)));
+            }
+            s.row(R.drawable.ic_download, "Download all", () -> { for (Episode e : episodes) Downloads.start(this, e); refresh(); })
+                    .row(R.drawable.ic_more_horiz, "Rename or delete", () -> PlaylistsActivity.options(this, new String[]{pl, lib.playlistName(pl)}, () -> { if (lib.playlistName(pl) == null) finish(); else recreate(); })).show();
+            return;
+        }
         Sheet s = new Sheet(this).title(is(SAVED) ? "Saved" : is(HISTORY) ? "History" : is(NEW) ? "New episodes" : "Downloads");
         if (is(NEW)) s.row(R.drawable.ic_sync, "Check for new episodes", () -> { Ui.toast(this, "Checking your shows\u2026"); Feeds.refresh(this, this::refresh); })
                 .row(R.drawable.ic_done_all, "Mark all as played", () -> {
@@ -131,15 +177,43 @@ public class EpisodeListActivity extends Base {
         else if (is(HISTORY)) s.row(R.drawable.ic_delete, "Clear history", () -> Ui.confirm(this, "Clear history?", "Your place in each episode is kept.", "Clear", () -> { lib.clearHistory(); refresh(); }));
         else if (is(DOWNLOADS)) s.row(R.drawable.ic_delete, "Delete all downloads", () -> Ui.confirm(this, "Delete all downloads?", "Every downloaded episode will be removed from this phone.", "Delete",
                 () -> { for (Episode e : new ArrayList<>(episodes)) Downloads.delete(this, e.audioUrl); refresh(); }));
-        else s.row(R.drawable.ic_download, "Download all", () -> { for (Episode e : episodes) Downloads.start(this, e); refresh(); });
+        else {
+            final String[] sorts = {"Recently saved", "Newest episode", "By show"};
+            s.row(R.drawable.ic_sort, "Sort", sorts[lib.savedSort()], false, () -> {
+                Sheet k = new Sheet(this).title("Sort saved episodes");
+                for (int i = 0; i < 3; i++) { final int n = i; k.row(0, sorts[i], null, lib.savedSort() == i, () -> { lib.setSavedSort(n); refresh(); }); }
+                k.show();
+            });
+            s.row(R.drawable.ic_download, "Download all", () -> { for (Episode e : episodes) Downloads.start(this, e); refresh(); });
+            s.row(R.drawable.ic_downloading, "Download when I save", lib.downloadSaved() ? "On" : "Off", false, () -> { lib.setDownloadSaved(!lib.downloadSaved()); Ui.toast(this, lib.downloadSaved() ? "Saved episodes will download by themselves" : "Off"); });
+        }
         s.show();
     }
 
-    @Override public void onStateChanged() { refresh(); }
+    private void move(int from, int to) {
+        final String pl = playlist();
+        List<Episode> l = new ArrayList<>(episodes);
+        l.add(to, l.remove(from));
+        for (Episode e : lib.playlist(pl)) if (!store.isAllowed(e.feedUrl)) l.add(e);
+        lib.setPlaylist(pl, l);
+        refresh();
+        list.post(() -> { View v = list.getChildAt(to - list.getFirstVisiblePosition()); if (v != null) v.requestFocus(); });
+    }
 
-    @Override protected void onResume() { super.onResume(); refresh(); }
+    private void takeOut(Episode e) {
+        final String pl = playlist();
+        final List<Episode> before = lib.playlist(pl), l = lib.playlist(pl);
+        for (int i = l.size() - 1; i >= 0; i--) if (l.get(i).audioUrl.equals(e.audioUrl)) l.remove(i);
+        lib.setPlaylist(pl, l);
+        refresh();
+        Ui.snack(this, "Taken out of the playlist", "Undo", () -> { lib.setPlaylist(pl, before); refresh(); });
+    }
 
-    @Override protected void onDownloads() { refresh(); }
+    @Override public void onStateChanged() { if (adapter != null) refresh(); }
+
+    @Override protected void onResume() { super.onResume(); if (adapter != null) refresh(); }
+
+    @Override protected void onDownloads() { if (adapter != null) refresh(); }
 
     private static String size(long b) { return b >= 1L << 30 ? String.format(java.util.Locale.US, "%.1f GB", b / (double) (1L << 30)) : (b >> 20) + " MB"; }
 
@@ -147,9 +221,14 @@ public class EpisodeListActivity extends Base {
     @Override public boolean onKeyDown(int code, android.view.KeyEvent ev) {
         View v = code == android.view.KeyEvent.KEYCODE_7 ? list.getFocusedChild() : null;
         int p = v == null ? -1 : list.getPositionForView(v);
-        if (p >= 0 && p < adapter.items.size() && adapter.items.get(p) instanceof Episode && !is(NEW)) {
+        if (p >= 0 && p < adapter.items.size() && adapter.items.get(p) instanceof Episode) {
             final Episode e = (Episode) adapter.items.get(p);
-            if (is(DOWNLOADS)) Menus.toggleDownload(this, e);
+            if (playlist() != null) takeOut(e);
+            else if (is(NEW)) {
+                final boolean was = store.played(e.audioUrl);
+                store.setPlayed(e.audioUrl, !was);
+                Ui.snack(this, was ? "Marked as unplayed" : "Marked as played", "Undo", () -> { store.setPlayed(e.audioUrl, was); refresh(); });
+            } else if (is(DOWNLOADS)) Menus.toggleDownload(this, e);
             else if (is(SAVED)) { lib.setSaved(e, false); Ui.snack(this, "Removed from Saved", "Undo", () -> { lib.setSaved(e, true); refresh(); }); }
             else { final List<Episode> before = lib.history(); lib.removeHistory(e.audioUrl); Ui.snack(this, "Removed from history", "Undo", () -> { lib.setHistory(before); refresh(); }); }
             refresh();

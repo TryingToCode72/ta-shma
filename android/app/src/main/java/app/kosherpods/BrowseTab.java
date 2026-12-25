@@ -28,7 +28,11 @@ final class BrowseTab extends MainActivity.Tab {
     private final Rows.Adapter<Object> adapter = new Rows.Adapter<Object>() {
         @Override View row(View convert, Object o, int pos) {
             if (o instanceof Show) return Rows.show(a, convert, (Show) o, null, v -> { remember(); Rows.open(a, (Show) o); }, () -> search());
-            if (o instanceof Episode) return Rows.episode(a, convert, (Episode) o, true, null, () -> search());
+            if (o instanceof Episode) {
+                View v = Rows.episode(a, convert, (Episode) o, true, null, () -> search());
+                v.setOnClickListener(x -> { remember(); Rows.playOrOpen(a, (Episode) o); });
+                return v;
+            }
             String t = (String) o;
             return Shelf.header(a, t, null, t.startsWith(MORE) ? v -> { allEpisodes = true; remember(); search(); } : null);
         }
@@ -157,6 +161,21 @@ final class BrowseTab extends MainActivity.Tab {
         }
     }
 
+    private void forget(final String q) {
+        a.lib.removeSearch(q);
+        fillTiles();
+        if (!field.isInTouchMode()) tileBox.requestFocus(View.FOCUS_DOWN);
+        Ui.snack(a, "Removed \u201c" + q + "\u201d", "Undo", () -> { a.lib.addSearch(q); fillTiles(); });
+    }
+
+    /** 7 takes the highlighted recent search away. */
+    @Override boolean key(int code) {
+        View f = tileBox.findFocus();
+        if (code != android.view.KeyEvent.KEYCODE_7 || f == null || !(f.getTag() instanceof String) || !((String) f.getTag()).startsWith("recent:")) return false;
+        forget(((String) f.getTag()).substring(7));
+        return true;
+    }
+
     private void fillTiles() {
         String now = Store.version + "/" + a.lib.searches();
         if (now.equals(shown)) return;
@@ -165,7 +184,12 @@ final class BrowseTab extends MainActivity.Tab {
         List<String> recent = a.lib.searches();
         if (!recent.isEmpty()) {
             LinearLayout row = Shelf.strip(a, tileBox);
-            for (final String q : recent) row.addView(Ui.chip(a, q, false, v -> { field.setText(q); field.setSelection(q.length()); }), Ui.margins(a, Ui.wrap(), 6, 2, 2, 8));
+            for (final String q : recent) {
+                View c = Ui.chip(a, q, false, v -> { field.setText(q); field.setSelection(q.length()); });
+                c.setTag("recent:" + q);
+                c.setOnLongClickListener(v -> { forget(q); return true; });
+                row.addView(c, Ui.margins(a, Ui.wrap(), 6, 2, 2, 8));
+            }
             row.addView(Ui.iconButton(a, R.drawable.ic_delete, "Clear recent searches", 40, 20, Ui.SUBTLE, v -> { a.lib.clearSearches(); fillTiles(); }));
         }
         final List<Object[]> cells = new ArrayList<>();

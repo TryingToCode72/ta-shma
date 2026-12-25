@@ -104,12 +104,84 @@ final class Library {
     /** Drops a blocked show's episodes from Up Next and Saved. */
     void forget(String key) {
         synchronized (Library.class) {
-            for (String list : new String[]{"queue", "saved"}) {
+            List<String> lists = new ArrayList<>(java.util.Arrays.asList("queue", "saved"));
+            for (String[] l : playlists()) lists.add("pl:" + l[0]);
+            for (String list : lists) {
                 List<Episode> l = readList(list);
                 boolean gone = false;
                 for (int i = l.size() - 1; i >= 0; i--) if (Store.key(l.get(i).feedUrl).equals(key)) { l.remove(i); gone = true; }
                 if (gone) writeList(list, l);
             }
+        }
+    }
+
+    // ---- playlists ----
+    /** {id, name} of each, oldest first. */
+    List<String[]> playlists() {
+        List<String[]> out = new ArrayList<>();
+        try {
+            JSONArray a = new JSONArray(p.getString("playlists", "[]"));
+            for (int i = 0; i < a.length(); i++) out.add(new String[]{a.getJSONObject(i).getString("id"), a.getJSONObject(i).getString("n")});
+        } catch (Exception ignored) {
+        }
+        return out;
+    }
+
+    private void setPlaylists(List<String[]> l) {
+        JSONArray a = new JSONArray();
+        try {
+            for (String[] x : l) a.put(new JSONObject().put("id", x[0]).put("n", x[1]));
+        } catch (org.json.JSONException ignored) {
+        }
+        p.edit().putString("playlists", a.toString()).apply();
+        version++;
+    }
+
+    String playlistName(String id) {
+        for (String[] l : playlists()) if (l[0].equals(id)) return l[1];
+        return null;
+    }
+
+    String newPlaylist(String name) {
+        List<String[]> l = playlists();
+        String id = Long.toString(System.currentTimeMillis(), 36) + "-" + l.size();
+        l.add(new String[]{id, name});
+        setPlaylists(l);
+        return id;
+    }
+
+    void renamePlaylist(String id, String name) {
+        List<String[]> l = playlists();
+        for (String[] x : l) if (x[0].equals(id)) x[1] = name;
+        setPlaylists(l);
+    }
+
+    void deletePlaylist(String id) {
+        List<String[]> l = playlists();
+        for (int i = l.size() - 1; i >= 0; i--) if (l.get(i)[0].equals(id)) l.remove(i);
+        setPlaylists(l);
+        writeList("pl:" + id, new ArrayList<Episode>());
+    }
+
+    /** Puts a deleted playlist back. */
+    void restorePlaylist(String[] what, List<Episode> eps) {
+        List<String[]> l = playlists();
+        l.add(what);
+        setPlaylists(l);
+        writeList("pl:" + what[0], eps);
+    }
+
+    List<Episode> playlist(String id) { return readList("pl:" + id); }
+    void setPlaylist(String id, List<Episode> l) { synchronized (Library.class) { writeList("pl:" + id, l); } }
+
+    /** False if it was there already. */
+    boolean addToPlaylist(String id, Episode e) {
+        synchronized (Library.class) {
+            List<Episode> l = playlist(id);
+            if (has(l, e.audioUrl)) return false;
+            l.add(e.brief());
+            writeList("pl:" + id, l);
+            return true;
         }
     }
 
@@ -225,6 +297,12 @@ final class Library {
         p.edit().putString("searches", new JSONArray(s).toString()).apply();
     }
 
+    void removeSearch(String q) {
+        List<String> s = searches();
+        s.remove(q);
+        p.edit().putString("searches", new JSONArray(s).toString()).apply();
+    }
+
     void clearSearches() { p.edit().remove("searches").apply(); }
 
     // ---- downloads (metadata; files handled by Downloads) ----
@@ -288,13 +366,21 @@ final class Library {
 
     boolean newEpisodeAlerts() { return p.getBoolean("alerts", true); }
     void setNewEpisodeAlerts(boolean b) { p.edit().putBoolean("alerts", b).apply(); }
+    int savedSort() { return p.getInt("savedSort", 0); }
+    void setSavedSort(int s) { p.edit().putInt("savedSort", s).apply(); }
+    boolean downloadSaved() { return p.getBoolean("dlSaved", false); }
+    void setDownloadSaved(boolean b) { p.edit().putBoolean("dlSaved", b).apply(); }
+    /** After a restore: read everything again. */
+    static void reload() { synchronized (CACHE) { CACHE.clear(); } version++; }
     boolean libraryGrid() { return p.getBoolean("libGrid", false); }
     void setLibraryGrid(boolean b) { p.edit().putBoolean("libGrid", b).apply(); }
     int librarySort() { return p.getInt("libSort", 0); }
     void setLibrarySort(int s) { p.edit().putInt("libSort", s).apply(); }
 
     // ---- per-show settings ----
-    boolean oldestFirst(String feed) { return p.getBoolean(k(feed, "oldest"), false); }
+    boolean oldestFirst(String feed) { return p.getBoolean(k(feed, "oldest"), p.getBoolean(k(feed, "serial"), false)); }
+    /** The feed says its episodes belong in order, so it starts oldest first until the listener chooses. */
+    void setSerial(String feed, boolean b) { if (p.getBoolean(k(feed, "serial"), false) != b) p.edit().putBoolean(k(feed, "serial"), b).apply(); }
     void setOldestFirst(String feed, boolean b) { p.edit().putBoolean(k(feed, "oldest"), b).apply(); }
     private String k(String feed, String what) { return "show:" + Store.key(feed) + ":" + what; }
     /** 0 means "use the default speed". */

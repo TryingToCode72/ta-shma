@@ -36,6 +36,9 @@ public class MainActivity extends Base {
 
         boolean back() { return false; }
 
+        /** A number key this tab has its own use for. */
+        boolean key(int code) { return false; }
+
         /** Where keypad focus starts. */
         View firstFocus() { return view; }
 
@@ -75,6 +78,7 @@ public class MainActivity extends Base {
         frame(host, true, true);
         select(b != null ? b.getInt("tab") : getIntent().getIntExtra("tab", NavBar.HOME));
         if (getIntent().getBooleanExtra("search", false)) ((BrowseTab) tabs[NavBar.BROWSE]).focusSearch();
+        if (b == null) go(getIntent());
         try { Feeds.schedule(this); } catch (RuntimeException ignored) { }
     }
 
@@ -82,7 +86,18 @@ public class MainActivity extends Base {
 
     @Override protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
+        go(i);
         if (i.hasExtra("tab")) goTab(i.getIntExtra("tab", 0), i.getBooleanExtra("search", false));
+    }
+
+    /** Launcher shortcuts. */
+    private void go(Intent i) {
+        String to = i.getStringExtra("go");
+        if (to == null) return;
+        if (to.equals("search")) goTab(NavBar.BROWSE, true);
+        else if (to.equals("new")) EpisodeListActivity.open(this, EpisodeListActivity.NEW);
+        else if (to.equals("downloads")) EpisodeListActivity.open(this, EpisodeListActivity.DOWNLOADS);
+        else if (to.equals("resume")) { if (PlayerService.get() == null || !PlayerService.get().isPlaying()) mini.toggle(); mini.open(); }
     }
 
     @Override protected int tab() { return NavBar.HOME; }
@@ -170,6 +185,11 @@ public class MainActivity extends Base {
         if (tabs[current].back()) return;
         if (current != NavBar.HOME) { select(NavBar.HOME); return; }
         super.onBackPressed();
+    }
+
+    @Override public boolean onKeyDown(int code, android.view.KeyEvent e) {
+        if (!(getCurrentFocus() instanceof android.widget.EditText) && tabs[current].key(code)) return true;
+        return super.onKeyDown(code, e);
     }
 
     @Override protected void updateList() { sync(true); }

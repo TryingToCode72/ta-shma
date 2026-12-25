@@ -37,6 +37,8 @@ swipe_up; shot 47-episode-notes
 # what the keypad ring does: up a scrolled page, on a page just opened, and after OK in Continue listening
 open_ EpisodesActivity "Behind the Bima" "" 8; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP; sleep 1; shot 48-show-back-up
 key KEYCODE_MENU; key KEYCODE_BACK; tap_text "Search this show" 2; typ rabbi; sleep 1; shot 49-show-search
+open_ PlaylistsActivity "" "" 4; shot 54-playlists; tap_text "Erev Shabbos"; shot 55-playlist
+open_ StatsActivity "" "" 4; shot 56-stats
 open_ QueueActivity "" "" 5; shot 50-queue
 open_ EpisodeListActivity "" "mode=downloads" 5; shot 51-downloads
 open_ EpisodeListActivity "" "mode=new" 5; shot 52-new-episodes

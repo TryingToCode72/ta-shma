@@ -18,6 +18,8 @@ public class Episode {
     public String showImage = "";
     /** Web page and chapter file, when the feed gives them. */
     String link = "", chaptersUrl = "";
+    /** From the feed; 0 when it gives none. */
+    int season, number;
     /** When it was last played (history only). */
     long heardAt;
     /** The notes were shortened to save space; Notes.full() finds the rest. */

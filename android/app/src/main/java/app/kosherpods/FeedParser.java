@@ -25,6 +25,7 @@ final class FeedParser {
         String description = "", link = "";
         final List<Episode> episodes = new ArrayList<>();
         boolean fromCache;
+        boolean serial;          // meant to be heard in order
     }
 
     private static final String ITUNES = "http://www.itunes.com/dtds/podcast-1.0.dtd";
@@ -97,7 +98,7 @@ final class FeedParser {
                     String text = null;
                     if ("title".equals(name) || "pubDate".equals(name) || "author".equals(name)
                             || "duration".equals(name) || "description".equals(name)
-                            || "summary".equals(name) || "url".equals(name) || "encoded".equals(name) || "link".equals(name)) {
+                            || "summary".equals(name) || "url".equals(name) || "encoded".equals(name) || "link".equals(name) || "season".equals(name) || "episode".equals(name) || "type".equals(name)) {
                         text = safeText(p);
                     }
                     if (text != null) {
@@ -105,6 +106,8 @@ final class FeedParser {
                         if (ep != null) {
                             if ("title".equals(name) && (ns == null || ns.isEmpty())) ep.title = text;
                             else if ("link".equals(name) && text.startsWith("http")) ep.link = text;
+                            else if ("season".equals(name)) ep.season = number(text);
+                            else if ("episode".equals(name)) ep.number = number(text);
                             else if ("pubDate".equals(name)) { ep.pubDate = text; ep.pubMillis = parseDate(text); }
                             else if ("duration".equals(name)) ep.duration = formatDuration(text);
                             else if (("description".equals(name) || "summary".equals(name) || "encoded".equals(name))
@@ -113,6 +116,7 @@ final class FeedParser {
                             if ("url".equals(name) && feed.imageUrl.isEmpty()) feed.imageUrl = text;
                         } else {
                             if ("title".equals(name) && feed.title.isEmpty()) feed.title = text;
+                            else if ("type".equals(name)) feed.serial = text.equalsIgnoreCase("serial");
                             else if ("link".equals(name) && text.startsWith("http") && feed.link.isEmpty()) feed.link = text;
                             else if ("author".equals(name) && ITUNES.equals(ns)) feed.author = text;
                             else if (("description".equals(name) || "summary".equals(name)) && feed.description.isEmpty())
@@ -139,6 +143,8 @@ final class FeedParser {
         });
         return feed;
     }
+
+    private static int number(String s) { try { return Math.max(0, Integer.parseInt(s)); } catch (NumberFormatException e) { return 0; } }
 
     private static String safeText(XmlPullParser p) {
         try {

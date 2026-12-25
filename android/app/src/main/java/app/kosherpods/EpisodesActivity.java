@@ -21,7 +21,8 @@ public class EpisodesActivity extends Base {
     private Show show;
     private final List<Episode> all = new ArrayList<>();
     private String about = "";
-    private int filter;
+    private int filter, season;
+    private TextView seasonChip;
     private String query = "";
     private ListView list;
     private Rows.Adapter<Episode> adapter;
@@ -165,6 +166,9 @@ public class EpisodesActivity extends Base {
             chips[i] = Ui.chip(this, FILTERS[i], i == filter, v -> { filter = n; for (int j = 0; j < chips.length; j++) Ui.setChip(chips[j], j == n); apply(); });
             strip.addView(chips[i], Ui.margins(this, Ui.wrap(), i == 0 ? 6 : 8, 6, 0, 6));
         }
+        seasonChip = Ui.chip(this, "All seasons", false, v -> seasons());
+        seasonChip.setVisibility(View.GONE);
+        strip.addView(seasonChip, Ui.margins(this, Ui.wrap(), 8, 6, 0, 6));
         ImageView sort = Ui.iconButton(this, R.drawable.ic_sort, "Sort episodes", 44, 22, Ui.TEXT, v -> sort());
         tools.addView(sort, Ui.margins(this, (LinearLayout.LayoutParams) sort.getLayoutParams(), 0, 0, 6, 0));
         state = Ui.vertical(this);
@@ -221,9 +225,19 @@ public class EpisodesActivity extends Base {
             boolean ok = filter == 0 || filter == 1 && !store.played(e.audioUrl)
                     || filter == 2 && !store.played(e.audioUrl) && store.position(e.audioUrl) > 0
                     || filter == 3 && Downloads.state(this, e.audioUrl) == Downloads.DONE;
-            if (ok) out.add(e);
+            if (ok && (season == 0 || e.season == season)) out.add(e);
         }
-        if (!query.isEmpty()) out = Search.episodes(out, query, 500);
+        if (!query.isEmpty()) {
+            final List<Episode> in = out;
+            final String q = query;
+            out = Search.episodes(in, q, 500);
+            if (q.equals(noted)) { for (Episode e : inNotes) if (!out.contains(e) && in.contains(e)) out.add(e); }
+            else {
+                noted = q;
+                inNotes = new ArrayList<>();
+                Net.async(() -> Search.notes(in, q, 100), (l, e) -> { if (l != null && !l.isEmpty() && q.equals(noted) && !isFinishing()) { inNotes = l; apply(); } });
+            }
+        }
         boolean same = out.size() == adapter.items.size();
         for (int i = 0; same && i < out.size(); i++) same = out.get(i) == adapter.items.get(i);
         if (same) adapter.rebind(list); else adapter.set(out);
@@ -235,6 +249,51 @@ public class EpisodesActivity extends Base {
     }
 
     private final Runnable search = this::apply;
+    /** Search words last looked for in the notes, and where they were found. */
+    private String noted = "";
+    private List<Episode> inNotes = new ArrayList<>();
+
+    /** The episodes that follow this one, in the order shown. */
+    List<Episode> after(Episode e) {
+        int i = adapter.items.indexOf(e);
+        return i < 0 ? new ArrayList<>() : new ArrayList<>(adapter.items.subList(i + 1, Math.min(adapter.items.size(), i + 31)));
+    }
+
+    private java.util.TreeSet<Integer> allSeasons() {
+        java.util.TreeSet<Integer> s = new java.util.TreeSet<>();
+        for (Episode e : all) if (e.season > 0) s.add(e.season);
+        return s;
+    }
+
+    private void seasons() {
+        Sheet s = new Sheet(this).title("Season").row(0, "All seasons", null, season == 0, () -> pickSeason(0));
+        for (final int n : allSeasons()) s.row(0, "Season " + n, null, season == n, () -> pickSeason(n));
+        s.show();
+    }
+
+    private void pickSeason(int n) {
+        season = n;
+        seasonChip.setText(n == 0 ? "All seasons" : "Season " + n);
+        Ui.setChip(seasonChip, n > 0);
+        apply();
+    }
+
+    /** Long shows: go to a year without paging through everything. */
+    private void years() {
+        java.util.LinkedHashMap<Integer, Integer> at = new java.util.LinkedHashMap<>();
+        java.util.Calendar c = java.util.Calendar.getInstance();
+        for (int i = 0; i < adapter.items.size(); i++) if (adapter.items.get(i).pubMillis > 0) {
+            c.setTimeInMillis(adapter.items.get(i).pubMillis);
+            if (!at.containsKey(c.get(java.util.Calendar.YEAR))) at.put(c.get(java.util.Calendar.YEAR), i);
+        }
+        Sheet s = new Sheet(this).title("Jump to");
+        for (final java.util.Map.Entry<Integer, Integer> e : at.entrySet()) s.row(0, String.valueOf(e.getKey()), () -> {
+            final int row = e.getValue() + list.getHeaderViewsCount();
+            list.setSelection(row);
+            list.post(() -> { View v = list.getChildAt(row - list.getFirstVisiblePosition()); if (v != null) v.requestFocus(); });
+        });
+        s.show();
+    }
 
     private void openFind() {
         findBox.setVisibility(View.VISIBLE);
@@ -314,6 +373,7 @@ public class EpisodesActivity extends Base {
         new Sheet(this).header(show.imageUrl, show.name(), Rows.host(show))
                 .row(R.drawable.ic_search, "Search this show", Ui.keypad(this) ? "\u2217 key" : null, false, this::openFind)
                 .row(R.drawable.ic_sort, "Sort episodes", lib.oldestFirst(f) ? "Oldest first" : "Newest first", false, this::sort)
+                .row(R.drawable.ic_schedule, "Jump to a year", this::years)
                 .row(R.drawable.ic_download, "Auto-download new episodes", lib.autoDownload(f) ? "On" : "Off", false, () -> {
                     boolean on = !lib.autoDownload(f);
                     lib.setAutoDownload(f, on);
@@ -399,7 +459,7 @@ public class EpisodesActivity extends Base {
         if (more.getChildCount() > 0 || show.topics.isEmpty()) return;
         final String t = show.topics.get(0);
         List<Show> l = new ArrayList<>();
-        for (Show s : store.inTopic(t)) if (s != show && !store.isMine(s) && !s.imageUrl.isEmpty() && l.size() < 12) l.add(s);
+        l.addAll(store.like(show, 12));
         if (l.size() < 3 || Topics.byId(t) == null) return;
         more.addView(Shelf.header(this, "More like this", Topics.byId(t).name, v -> ShowListActivity.open(this, t)), Shelf.gapAbove(this));
         Shelf.shows(this, more, l, null);
@@ -416,6 +476,8 @@ public class EpisodesActivity extends Base {
         all.clear();
         for (Episode ep : f.episodes) all.add(ep.withShow(show));
         state.removeAllViews();
+        lib.setSerial(show.feedUrl, f.serial);
+        seasonChip.setVisibility(allSeasons().size() > 1 ? View.VISIBLE : View.GONE);
         moreLikeThis();
         apply();
         focusPlay();

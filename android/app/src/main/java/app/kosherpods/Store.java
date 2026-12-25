@@ -191,6 +191,30 @@ public class Store {
         return out;
     }
 
+    /** Shows most like this one: shared topics count most, then the same host and language, then how well known. */
+    List<Show> like(Show to, int max) {
+        final java.util.Map<Show, Integer> score = new HashMap<>();
+        boolean he = hebrew(to.title);
+        String host = Search.fold(to.author);
+        for (Show s : shows()) {
+            if (s == to || s.key().equals(to.key()) || isMine(s) || s.imageUrl.isEmpty()) continue;
+            int n = 0;
+            for (String t : s.topics) if (to.topics.contains(t)) n += 10;
+            if (host.length() > 3 && Search.fold(s.author).equals(host)) n += 12;
+            if (n == 0) continue;
+            if (hebrew(s.title) == he) n += 6;
+            score.put(s, n * 1000 - Math.min(s.rank, 9999) / 4);
+        }
+        List<Show> out = new ArrayList<>(score.keySet());
+        Collections.sort(out, (a, b) -> score.get(b) - score.get(a));
+        return out.size() > max ? new ArrayList<>(out.subList(0, max)) : out;
+    }
+
+    private static boolean hebrew(String s) { for (int i = 0; i < s.length(); i++) if (s.charAt(i) >= 0x5d0 && s.charAt(i) <= 0x5ea) return true; return false; }
+
+    /** After a restore: read everything again. */
+    static void reload() { changed(); progressVersion++; }
+
     List<Show> popular(int max) {
         List<Show> out = new ArrayList<>();
         for (Show s : shows()) if (s.rank < 9999) out.add(s);

@@ -58,6 +58,9 @@ public class SettingsActivity extends Base {
             s.show();
         });
         flag(R.drawable.ic_visibility_off, "Hide played episodes", "Show pages open on Unplayed", lib.hidePlayed(), lib::setHidePlayed);
+        head("Moving to another phone");
+        value(R.drawable.ic_download, "Save a backup file", "Follows, places, playlists and settings", () -> pickFile(true));
+        value(R.drawable.ic_replay, "Restore from a file", "Adds what the backup holds to this phone", () -> Ui.withPin(this, () -> pickFile(false)));
         head("Allowed list");
         long t = store.lastSync();
         value(R.drawable.ic_sync, "Update list now", t == 0 ? "Never updated" : store.shows().size() + " shows \u00b7 " + android.text.format.DateUtils.getRelativeTimeSpanString(t), this::sync);
@@ -78,6 +81,29 @@ public class SettingsActivity extends Base {
         v.setPadding(Ui.edge(this), Ui.dp(this, 24), 0, 0);
         box.addView(v);
         scroll.post(() -> { scroll.scrollTo(0, y); View n = box.getChildAt(focus); if (n != null && !n.isInTouchMode()) n.requestFocus(); });
+    }
+
+    private void pickFile(boolean save) {
+        Intent i = new Intent(save ? Intent.ACTION_CREATE_DOCUMENT : Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(save ? "application/json" : "*/*");
+        if (save) i.putExtra(Intent.EXTRA_TITLE, "ta-shma-backup.json");
+        try { startActivityForResult(i, save ? 1 : 2); } catch (android.content.ActivityNotFoundException e) { Ui.toast(this, "This phone has no file picker"); }
+    }
+
+    @Override protected void onActivityResult(final int what, int result, Intent d) {
+        super.onActivityResult(what, result, d);
+        if (result != RESULT_OK || d == null || d.getData() == null) return;
+        final android.net.Uri u = d.getData();
+        Net.async(() -> {
+            if (what == 1) {
+                try (java.io.OutputStream o = getContentResolver().openOutputStream(u)) { o.write(Backup.save(this)); }
+                return 0;
+            }
+            try (java.io.InputStream in = getContentResolver().openInputStream(u)) { return Backup.restore(this, Net.readAll(in)); }
+        }, (n, e) -> {
+            if (isFinishing()) return;
+            Ui.toast(this, e != null ? what == 1 ? "Couldn't save the file" : "That file isn't a Ta Shma backup" : what == 1 ? "Backup saved" : "Restored. Following " + Ui.count(n, "show"));
+            fill();
+        });
     }
 
     private static String every(int h) { return h == 1 ? "Every hour" : "Every " + h + " hours"; }

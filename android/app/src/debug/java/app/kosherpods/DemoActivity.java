@@ -81,11 +81,16 @@ public class DemoActivity extends Activity {
             }
         }
         lib.setQueue(q);
+        for (String[] pl : lib.playlists()) lib.deletePlaylist(pl[0]);
+        String shabbos = lib.newPlaylist("Erev Shabbos"), drive = lib.newPlaylist("Long drives");
+        for (int i = 0; i < q.size(); i++) { if (i < 5) lib.addToPlaylist(shabbos, q.get(i)); if (i % 2 == 0) lib.addToPlaylist(drive, q.get(i)); }
         Feeds.check(this);
         android.content.SharedPreferences.Editor p = getSharedPreferences("kosherpods_library", MODE_PRIVATE).edit();
         int[] minutes = {42, 75, 18, 0, 96, 55, 31};
         for (int i = 0; i < 7; i++) p.putInt("listen:" + new java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.US)
                 .format(new java.util.Date(System.currentTimeMillis() - (6 - i) * 86400000L)), minutes[i] * 60);
+        int heard = 9200;
+        for (Show s : new Store(this).myShows()) if (heard > 900) { lib.addListening(0, s.feedUrl); getSharedPreferences("kosherpods_stats", MODE_PRIVATE).edit().putInt("show:" + new java.text.SimpleDateFormat("yyyyMM", java.util.Locale.US).format(new java.util.Date()) + ":" + s.key(), heard).commit(); heard = heard * 2 / 3; }
         p.commit();
         if (Ui.compact(this)) getSharedPreferences("kosherpods_ui", MODE_PRIVATE).edit().putBoolean("keypad", true).commit();       // as after the first key press on an F21
     }

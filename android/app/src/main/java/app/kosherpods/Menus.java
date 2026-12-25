@@ -38,6 +38,7 @@ final class Menus {
         s.row(queued ? R.drawable.ic_remove : R.drawable.ic_playlist_add, queued ? "Remove from Up Next" : "Add to Up Next", () -> { toggleQueue(a, e); changed.run(); });
         s.row(saved ? R.drawable.ic_favorite_fill : R.drawable.ic_favorite, saved ? "Remove from Saved" : "Save episode", () -> {
             lib.setSaved(e, !saved);
+            if (!saved && lib.downloadSaved()) Downloads.start(a, e);
             Ui.toast(a, saved ? "Removed from Saved" : "Saved to your library");
             changed.run();
         });
@@ -45,6 +46,25 @@ final class Menus {
                 dl == Downloads.DONE ? "Delete download" : dl == Downloads.RUNNING || dl == Downloads.QUEUED ? "Cancel download" : "Download",
                 () -> { toggleDownload(a, e); changed.run(); });
         s.row(R.drawable.ic_check_circle, done ? "Mark as unplayed" : "Mark as played", () -> { store.setPlayed(e.audioUrl, !done); changed.run(); });
+        s.row(R.drawable.ic_library_music, "Add to playlist\u2026", () -> playlist(a, e, changed));
+        if (a instanceof EpisodesActivity) {
+            final java.util.List<Episode> rest = ((EpisodesActivity) a).after(e);
+            if (!rest.isEmpty()) {
+                s.row(R.drawable.ic_format_list_bulleted, "Play from here on", () -> {
+                    final java.util.List<Episode> before = lib.queue();
+                    for (int i = Math.min(30, rest.size()) - 1; i >= 0; i--) lib.enqueue(rest.get(i), true);
+                    Rows.play(a, e);
+                    Ui.snack(a, Ui.count(Math.min(30, rest.size()), "episode") + " follow in Up Next", "Undo", () -> lib.setQueue(before));
+                });
+                s.row(R.drawable.ic_playlist_add, "Queue this and the next " + Math.min(5, rest.size()), () -> {
+                    final java.util.List<Episode> before = lib.queue();
+                    lib.enqueue(e, false);
+                    for (int i = 0; i < Math.min(5, rest.size()); i++) lib.enqueue(rest.get(i), false);
+                    changed.run();
+                    Ui.snack(a, "Added to Up Next", "Undo", () -> { lib.setQueue(before); changed.run(); });
+                });
+            }
+        }
         if (!(a instanceof EpisodeActivity)) s.row(R.drawable.ic_description, "Episode details", () -> EpisodeActivity.open(a, e));
         if (!(a instanceof EpisodesActivity)) s.row(R.drawable.ic_podcasts, "Go to show", () -> { Show sh = store.find(e.feedUrl); if (sh != null) Rows.open(a, sh); });
         if (has(lib.history(), e)) s.row(R.drawable.ic_history, "Remove from history", () -> {
@@ -54,6 +74,22 @@ final class Menus {
             Ui.snack(a, "Removed from history", "Undo", () -> { lib.setHistory(before); changed.run(); });
         });
         s.row(R.drawable.ic_share, "Share", () -> share(a, e, 0));
+        s.show();
+    }
+
+    /** Pick a playlist, or start one. */
+    static void playlist(final Activity a, final Episode e, final Runnable changed) {
+        final Library lib = new Library(a);
+        Sheet s = new Sheet(a).title("Add to playlist");
+        for (final String[] l : lib.playlists()) s.row(R.drawable.ic_library_music, l[1], lib.playlist(l[0]).size() + "  ", false, () -> {
+            Ui.toast(a, lib.addToPlaylist(l[0], e) ? "Added to " + l[1] : "Already in " + l[1]);
+            changed.run();
+        });
+        s.row(R.drawable.ic_add, "New playlist", () -> Ui.ask(a, "New playlist", "Name", "", "Create", name -> {
+            lib.addToPlaylist(lib.newPlaylist(name), e);
+            Ui.toast(a, "Added to " + name);
+            changed.run();
+        }));
         s.show();
     }
 

@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Ta Shma</string>
+    <string name="widget_back">Skip back</string>
+    <string name="widget_play">Play or pause</string>
+    <string name="widget_ahead">Skip ahead</string>
+    <string name="go_resume">Resume</string>
+    <string name="go_new">New episodes</string>
+    <string name="go_downloads">Downloads</string>
+    <string name="go_search">Search</string>
 </resources>

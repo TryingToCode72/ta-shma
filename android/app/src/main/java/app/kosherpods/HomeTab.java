@@ -222,7 +222,7 @@ final class HomeTab extends MainActivity.Tab {
             if (made >= 2) break;
             for (final String t : s.topics) {
                 if (!usedTopics.add(t)) continue;
-                List<Show> like = pick(store.inTopic(t), used, 12);
+                List<Show> like = pick(made == 0 ? store.like(s, 30) : store.inTopic(t), used, 12);
                 if (like.size() < 4) continue;
                 final Topics.Topic topic = Topics.byId(t);
                 box.addView(Shelf.header(a, made == 0 ? "More like " + s.name() : topic.name, made == 0 ? topic.name : "Because you follow " + s.name(),
