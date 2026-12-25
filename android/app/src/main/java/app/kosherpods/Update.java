@@ -50,7 +50,7 @@ public final class Update extends BroadcastReceiver {
 
     /** An update is being fetched or handed to Android. */
     static volatile boolean busy;
-    private static boolean wasPlaying;
+    private static boolean wasPlaying, looking;
 
     private static SharedPreferences prefs(Context c) { return c.getSharedPreferences("kosherpods_update", Context.MODE_PRIVATE); }
 
@@ -103,9 +103,11 @@ public final class Update extends BroadcastReceiver {
 
     /** Looks if it is time to. */
     static void look(Context c, final Runnable then) {
+        if (looking) return;
         if (!due(c)) { then.run(); return; }
+        looking = true;
         final Context app = c.getApplicationContext();
-        Net.async(() -> check(app), (r, e) -> then.run());
+        Net.async(() -> check(app), (r, e) -> { looking = false; then.run(); });
     }
 
     /** Offers each new version by itself only once. */

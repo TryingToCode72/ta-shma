@@ -40,7 +40,7 @@ is "offer shown" "$(grep -c 'Update to' "$OUT/2-offer.xml")" 1
 tap "Update"; sleep 6; shot 3-android-asks
 tap "Settings"; sleep 3; shot 4-allow
 tap "Allow from this source"; sleep 2; shot 5-allowed
-[ "$(ver)" = 200 ] || { adb shell input keyevent KEYCODE_BACK; sleep 3; shot 6-confirm; tap "Update" "Install"; }
+tap "Update"
 wait_ver 200; sleep 4; is "first update installed" "$(ver)" 200
 is "data kept" "$(born)" "$BORN"
 adb shell cmd statusbar expand-notifications; sleep 3; shot 7-updated; adb shell cmd statusbar collapse
