@@ -30,7 +30,7 @@ public class DemoActivity extends Activity {
                 String t = in.getStringExtra("show");
                 if (t != null) { Show s = byTitle(t); if (s != null) out.putExtra("feed", s.feedUrl); }
                 String ex = in.getStringExtra("extra");
-                if (ex != null) for (String kv : ex.split(";")) { int q = kv.indexOf('='); out.putExtra(kv.substring(0, q), kv.substring(q + 1)); }
+                if (ex != null) for (String kv : ex.split(";")) { int q = kv.indexOf('='); String v = kv.substring(q + 1); if (v.equals("true")) out.putExtra(kv.substring(0, q), true); else out.putExtra(kv.substring(0, q), v); }
                 return out;
             }
         }, new Net.Callback<Intent>() {
@@ -72,6 +72,7 @@ public class DemoActivity extends Activity {
                     store.setPlayed(f.episodes.get(3).audioUrl, true);
                     lib.addHistory(f.episodes.get(3).withShow(s));
                     if (k < 6) lib.addHistory(f.episodes.get(1));
+                    if (k == 6) lib.setNextUp(s.feedUrl, f.episodes.get(2).withShow(s));
                     if (k % 2 == 0) lib.setSaved(f.episodes.get(2).withShow(s), true);
                     if (k == 1 || k == 3) { lib.setWifiOnly(false); Downloads.start(this, f.episodes.get(k == 1 ? 1 : 0).withShow(s)); }
                 }

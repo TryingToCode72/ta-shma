@@ -264,6 +264,24 @@ final class Library {
         }
     }
 
+    /** For shows that go in order: what comes after the episode just finished. One a show, newest first. */
+    List<Episode> nextUp() { synchronized (Library.class) { return readList("nextup"); } }
+
+    void setNextUp(String feed, Episode eOrNull) {
+        synchronized (Library.class) {
+            List<Episode> l = nextUp();
+            boolean any = false;
+            for (int i = l.size() - 1; i >= 0; i--) if (Store.key(l.get(i).feedUrl).equals(Store.key(feed))) { l.remove(i); any = true; }
+            if (eOrNull != null) {
+                Episode b = eOrNull.brief();
+                b.heardAt = System.currentTimeMillis();
+                l.add(0, b);
+                while (l.size() > 10) l.remove(l.size() - 1);
+            }
+            if (any || eOrNull != null) writeList("nextup", l);
+        }
+    }
+
     List<Episode> saved() { synchronized (Library.class) { return readList("saved"); } }
 
     boolean isSaved(String audioUrl) { synchronized (Library.class) { return has(saved(), audioUrl); } }
@@ -437,6 +455,8 @@ final class Library {
     void setWelcomed() { p.edit().putBoolean("welcomed", true).apply(); }
     boolean wifiOnly() { return p.getBoolean("wifiOnly", true); }
     void setWifiOnly(boolean b) { p.edit().putBoolean("wifiOnly", b).apply(); }
+    boolean streamMobile() { return p.getBoolean("streamMobile", true); }
+    void setStreamMobile(boolean b) { p.edit().putBoolean("streamMobile", b).apply(); }
     boolean hidePlayed() { return p.getBoolean("hidePlayed", false); }
     void setHidePlayed(boolean b) { p.edit().putBoolean("hidePlayed", b).apply(); }
     boolean deleteWhenPlayed() { return p.getBoolean("autoDelete", true); }

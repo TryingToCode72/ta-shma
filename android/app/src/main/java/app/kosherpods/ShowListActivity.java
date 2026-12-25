@@ -22,7 +22,7 @@ public class ShowListActivity extends Base {
     static void open(Activity a, String topic) { a.startActivity(new Intent(a, ShowListActivity.class).putExtra("topic", topic)); }
 
     /** From the welcome page: a tap or OK follows instead of opening. */
-    static void pick(Activity a, String topic) { a.startActivity(new Intent(a, ShowListActivity.class).putExtra("topic", topic).putExtra("pick", true)); }
+    static void pick(Activity a, String topic) { a.startActivity(new Intent(a, ShowListActivity.class).putExtra("topic", topic).putExtra("pick", true).putExtra("find", topic.equals(ALL))); }
 
     @Override protected int tab() { return NavBar.BROWSE; }
 
@@ -38,7 +38,40 @@ public class ShowListActivity extends Base {
         LinearLayout page = Ui.vertical(this);
         page.setBackground(Tint.header(color, 0.6f, Ui.dp(this, 230)));
         View sort = Ui.iconButton(this, R.drawable.ic_sort, "Sort", v -> sort());
-        page.addView(topBar(name, topic.equals(ALL) ? new View[]{Ui.iconButton(this, R.drawable.ic_sort, "Jump to a letter", v -> letters())} : new View[]{sort}), Ui.matchWrap());
+        page.addView(topBar(name, topic.equals(ALL) ? new View[]{glass(), Ui.iconButton(this, R.drawable.ic_sort, "Jump to a letter", v -> letters())} : new View[]{glass(), sort}), Ui.matchWrap());
+        find = Ui.field(this, "Search " + (topic.equals(ALL) ? "all shows" : "in " + name));
+        findBox = Ui.searchBox(this, find);
+        findBox.setVisibility(getIntent().getBooleanExtra("find", false) ? View.VISIBLE : View.GONE);
+        page.addView(findBox, Ui.margins(this, Ui.matchWrap(), 16, 2, 16, 6));
+        find.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence x, int a, int c, int d) { }
+            @Override public void onTextChanged(CharSequence x, int a, int c, int d) { }
+            @Override public void afterTextChanged(android.text.Editable x) { find.removeCallbacks(refill); find.postDelayed(refill, 150); }
+        });
+        find.setOnEditorActionListener((v, id, e) -> { keyboard(false); list.requestFocus(); return true; });
+        find.setOnKeyListener((v, code, e) -> {
+            if (code != android.view.KeyEvent.KEYCODE_DPAD_DOWN || e.getAction() != android.view.KeyEvent.ACTION_DOWN) return false;
+            keyboard(false);
+            return list.requestFocus();
+        });
+        if (t != null) {
+            final List<Object[]> in = Topics.within(topic, store.inTopic(topic));
+            if (in.size() > 1) {
+                in.add(0, new Object[]{"All", null});
+                LinearLayout strip = Shelf.strip(this, page);
+                final android.widget.TextView[] chips = new android.widget.TextView[in.size()];
+                for (int i = 0; i < chips.length; i++) {
+                    final int n = i;
+                    chips[i] = Ui.chip(this, (String) in.get(i)[0], i == 0, v -> {
+                        only = (java.util.regex.Pattern) in.get(n)[1];
+                        for (int j = 0; j < chips.length; j++) Ui.setChip(chips[j], j == n);
+                        fill();
+                        list.setSelection(0);
+                    });
+                    strip.addView(chips[i], Ui.margins(this, Ui.wrap(), i == 0 ? 6 : 8, 0, 0, 4));
+                }
+            }
+        }
         list = Rows.list(this);
         list.setFastScrollEnabled(topic.equals(ALL));
         final boolean pick = getIntent().getBooleanExtra("pick", false);
@@ -59,6 +92,39 @@ public class ShowListActivity extends Base {
         page.addView(list, Ui.fill());
         frame(page, true, !Ui.compact(this));
         fill();
+        if (findBox.getVisibility() == View.VISIBLE) openFind(); else list.requestFocus();
+    }
+
+    private android.widget.EditText find;
+    private View findBox;
+    private java.util.regex.Pattern only;
+    private final Runnable refill = this::fill;
+
+    private View glass() { return Ui.iconButton(this, R.drawable.ic_search, "Search in this list", v -> openFind()); }
+
+    private void keyboard(boolean on) {
+        android.view.inputmethod.InputMethodManager im = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        if (on) im.showSoftInput(find, 0); else im.hideSoftInputFromWindow(find.getWindowToken(), 0);
+    }
+
+    private void openFind() {
+        findBox.setVisibility(View.VISIBLE);
+        find.requestFocus();
+        find.postDelayed(() -> keyboard(true), 120);
+    }
+
+    /** The search key looks in this list. */
+    @Override public boolean onKeyDown(int code, android.view.KeyEvent e) {
+        if (code == android.view.KeyEvent.KEYCODE_STAR && !(getCurrentFocus() instanceof android.widget.EditText)) { openFind(); return true; }
+        return super.onKeyDown(code, e);
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override public void onBackPressed() {
+        if (findBox.getVisibility() != View.VISIBLE || getIntent().getBooleanExtra("find", false) && find.length() == 0) { super.onBackPressed(); return; }
+        find.setText("");
+        if (!getIntent().getBooleanExtra("find", false)) findBox.setVisibility(View.GONE);
+        fill();
         list.requestFocus();
     }
 
@@ -70,7 +136,10 @@ public class ShowListActivity extends Base {
     private void fill() {
         size = store.shows().size();
         List<Show> l = topic.equals(POPULAR) ? store.popular(200) : topic.equals(ALL) ? store.shows() : topic.startsWith(HOST) ? store.byHost(topic.substring(HOST.length(), topic.indexOf('|'))) : store.inTopic(topic);
-        if (az) { l = new ArrayList<>(l); Collections.sort(l, (x, y) -> x.title.compareToIgnoreCase(y.title)); }
+        if (only != null) { List<Show> some = new ArrayList<>(); for (Show s : l) if (only.matcher(s.title).find()) some.add(s); l = some; }
+        String q = find == null ? "" : find.getText().toString().trim();
+        if (!q.isEmpty()) l = Search.shows(l, q);
+        else if (az) { l = new ArrayList<>(l); Collections.sort(l, (x, y) -> x.title.compareToIgnoreCase(y.title)); }
         adapter.set(l);
     }
 

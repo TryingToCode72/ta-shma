@@ -38,6 +38,7 @@ final class EpisodeIndex {
         }
         Net.writeFile(file(c, feedUrl), a.toString().getBytes(StandardCharsets.UTF_8));
         synchronized (MEM) { MEM.remove(Store.key(feedUrl)); }
+        version++;
     }
 
     /** Publishers change hosts, and with them the address of every episode. Its id in the feed stays the same: carry the listener's place over. */
@@ -81,14 +82,53 @@ final class EpisodeIndex {
         return out;
     }
 
-    /** Blocking. Matches in allowed shows only, newest first. */
-    static List<Episode> find(Context c, Store store, String query, int max) {
-        List<Episode> hits = new ArrayList<>();
+    /** Goes up when a show's titles were read afresh. */
+    static volatile int version;
+
+    interface Test { boolean ok(Episode e); }
+
+    private static List<Show> indexed(Context c, Store store) {
         java.io.File[] have = file(c, "x").getParentFile().listFiles();
         java.util.Set<String> names = new java.util.HashSet<>();
         if (have != null) for (File f : have) names.add(f.getName());
-        for (Show s : store.shows()) if (names.contains(s.fileName())) hits.addAll(Search.episodes(read(c, s), query, 200));
-        Collections.sort(hits, (x, y) -> Long.compare(y.pubMillis, x.pubMillis));
+        List<Show> out = new ArrayList<>();
+        for (Show s : store.shows()) if (names.contains(s.fileName())) out.add(s);
+        return out;
+    }
+
+    /** Blocking. Matches in allowed shows only: closest titles first, then followed shows, then the newest. */
+    static List<Episode> find(Context c, Store store, String query, int max) {
+        final List<Episode> hits = new ArrayList<>();
+        final Map<Episode, Integer> score = new java.util.IdentityHashMap<>();
+        final String q = Search.fold(query);
+        final long now = System.currentTimeMillis();
+        for (Show s : indexed(c, store)) {
+            boolean mine = store.isMine(s);
+            for (Episode e : Search.episodes(read(c, s), query, 200)) {
+                String t = " " + e.folded() + " ";
+                int n = t.equals(" " + q + " ") ? 8 : t.startsWith(" " + q + " ") ? 6 : t.contains(" " + q + " ") ? 4 : 0;
+                if (mine) n += 3;
+                long days = (now - e.pubMillis) / 86400000L;
+                n += days < 14 ? 3 : days < 90 ? 2 : days < 400 ? 1 : 0;
+                score.put(e, n);
+                hits.add(e);
+            }
+        }
+        Collections.sort(hits, (x, y) -> { int d = score.get(y) - score.get(x); return d != 0 ? d : Long.compare(y.pubMillis, x.pubMillis); });
+        return hits.size() > max ? new ArrayList<>(hits.subList(0, max)) : hits;
+    }
+
+    /** Blocking. Unplayed episodes that pass the test, at most two a show, followed shows first and then the newest. */
+    static List<Episode> pick(Context c, final Store store, Test test, int max) {
+        List<Episode> hits = new ArrayList<>();
+        for (Show s : indexed(c, store)) {
+            int n = 0;
+            for (Episode e : read(c, s)) if (n < 2 && test.ok(e) && !store.played(e.audioUrl)) { hits.add(e); n++; }
+        }
+        Collections.sort(hits, (x, y) -> {
+            int d = (store.isMine(y.feedUrl) ? 1 : 0) - (store.isMine(x.feedUrl) ? 1 : 0);
+            return d != 0 ? d : Long.compare(y.pubMillis, x.pubMillis);
+        });
         return hits.size() > max ? new ArrayList<>(hits.subList(0, max)) : hits;
     }
 }

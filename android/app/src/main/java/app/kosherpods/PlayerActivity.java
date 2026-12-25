@@ -472,6 +472,8 @@ public class PlayerActivity extends Base {
             if (v == null || !v.requestFocus(View.FOCUS_DOWN)) play.requestFocus();
         });
         below.removeAllViews();
+        marks.clear();
+        marked = -1;
         List<Episode> next = new ArrayList<>();
         for (Episode x : q) if (store.isAllowed(x.feedUrl) && next.size() < 3) next.add(x);
         below.addView(Shelf.header(this, "Up Next", null, v -> startActivity(new Intent(this, QueueActivity.class))));
@@ -493,14 +495,13 @@ public class PlayerActivity extends Base {
         }
         if (ch > 0) {
             below.addView(Shelf.header(this, "Chapters", null, v -> chapters()), Shelf.gapAbove(this));
-            for (int i = 0; i < Math.min(5, ch); i++) {
+            int from = Math.max(0, Math.min(s.currentChapter() - 1, ch - 5));               // around the one playing
+            marksFrom = from;
+            for (int i = from; i < Math.min(from + 5, ch); i++) {
                 final PlayerService.Chapter c = s.chapters().get(i);
-                LinearLayout r = Ui.horizontal(this);
-                r.setMinimumHeight(Ui.dp(this, 44));
-                r.setPadding(Ui.edge(this), Ui.dp(this, 6), Ui.edge(this), Ui.dp(this, 6));
-                r.addView(Ui.lines(Ui.text(this, c.title, 15, Ui.TEXT, Ui.MEDIUM), 2), Ui.weight(1));
-                r.addView(Ui.text(this, Ui.time(c.startMs), 13, Ui.SUBTLE, Ui.REGULAR), Ui.margins(this, Ui.wrap(), 12, 0, 0, 0));
-                below.addView(Ui.tap(r, 8, v -> { PlayerService p = PlayerService.get(); if (p != null) p.seekTo((int) c.startMs); }));
+                LinearLayout r = chapterRow(this, c, v -> { PlayerService p = PlayerService.get(); if (p != null) p.seekTo((int) c.startMs); });
+                marks.add((TextView) r.getChildAt(0));
+                below.addView(r);
             }
         }
         if (!e.description.isEmpty()) {
@@ -513,6 +514,20 @@ public class PlayerActivity extends Base {
             Notes.fill(this, n, e);
             below.addView(n, Ui.matchWrap());
         }
+    }
+
+    private final List<TextView> marks = new ArrayList<>();
+    private int marksFrom, marked = -1;
+
+    static LinearLayout chapterRow(Activity a, PlayerService.Chapter c, View.OnClickListener l) {
+        LinearLayout r = Ui.horizontal(a);
+        r.setMinimumHeight(Ui.touch(a, 44));
+        r.setPadding(Ui.edge(a), Ui.dp(a, 6), Ui.edge(a), Ui.dp(a, 6));
+        r.addView(Ui.lines(Ui.text(a, c.title, 15, Ui.TEXT, Ui.MEDIUM), 2), Ui.weight(1));
+        r.addView(Ui.text(a, Ui.time(c.startMs), 13, Ui.SUBTLE, Ui.REGULAR), Ui.margins(a, Ui.wrap(), 12, 0, 0, 0));
+        Ui.asButton(Ui.tap(r, 10, l));
+        Ui.rowFocus(r);
+        return r;
     }
 
     private void progress() {
@@ -532,6 +547,7 @@ public class PlayerActivity extends Base {
             remaining.setText("");
         }
         int c = s == null ? -1 : s.currentChapter();
+        if (c != marked) { marked = c; for (int i = 0; i < marks.size(); i++) marks.get(i).setTextColor(i + marksFrom == c ? Ui.ACCENT : Ui.TEXT); }
         chapter.setVisibility(c >= 0 && !small ? View.VISIBLE : View.GONE);
         if (c >= 0) chapter.setText(s.chapters().get(c).title);
         if (small) { String l = !said.isEmpty() ? said : c >= 0 ? s.chapters().get(c).title : e.showTitle; if (!l.contentEquals(showName.getText())) showName.setText(l); }     // no room for both

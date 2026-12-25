@@ -28,6 +28,7 @@ public class SettingsActivity extends Base {
         scroll.addView(box);
         page.addView(scroll, Ui.fill());
         frame(page, true, !Ui.compact(this));
+        if (b == null && getIntent().getBooleanExtra("restore", false)) Ui.withPin(this, () -> pickFile(false));
     }
 
     @Override protected int tab() { return NavBar.LIBRARY; }
@@ -52,8 +53,9 @@ public class SettingsActivity extends Base {
         flag(R.drawable.ic_skip_next_fill, "Next button skips ahead", "On a headset or in the car. Off: goes to the next episode", lib.nextButtonSkips(), lib::setNextButtonSkips);
         flag(R.drawable.ic_graphic_eq, "Trim silence", "Shorten long pauses", lib.trimSilence(), on -> { PlayerService s = PlayerService.get(); if (s != null) s.setTrimSilence(on); else lib.setTrimSilence(on); });
         flag(R.drawable.ic_volume_up, "Volume boost", "Make quiet recordings louder", lib.boost(), on -> { PlayerService s = PlayerService.get(); if (s != null) s.setBoost(on); else lib.setBoost(on); });
-        head("Downloads");
+        head("Downloads and data");
         flag(R.drawable.ic_wifi, "Wi-Fi only", "Don't use mobile data for downloads", lib.wifiOnly(), on -> { lib.setWifiOnly(on); Downloads.requeue(this); });
+        flag(R.drawable.ic_podcasts, "Play on mobile data", "Off: away from Wi-Fi only downloads play", lib.streamMobile(), lib::setStreamMobile);
         flag(R.drawable.ic_delete, "Delete when played", "Frees up space. Saved episodes stay", lib.deleteWhenPlayed(), lib::setDeleteWhenPlayed);
         head("Shows");
         flag(R.drawable.ic_notifications, "New episode alerts", "For the shows you follow", lib.newEpisodeAlerts(), lib::setNewEpisodeAlerts);
@@ -73,7 +75,7 @@ public class SettingsActivity extends Base {
         value(R.drawable.ic_lock, "PIN lock", store.hasPin() ? "On" : "Off", () -> startActivity(new Intent(this, PinActivity.class)));
         if (Ui.keypad(this)) {
             head("Keypad");
-            TextView k = Ui.text(this, "1 Home  \u00b7  2 Browse  \u00b7  3 Library\n5 play or pause  \u00b7  0 open player  \u00b7  9 Up Next\n\u2217 search  \u00b7  # update list  \u00b7  Menu options\n4 / 6 page up or down (in Up Next: move an episode)\n7 remove from a list  \u00b7  8 undo\nHold OK for more about a show or episode\n\nIn the player: 4 / 6 skip, hold for chapters\n1 / 3 two minutes  \u00b7  2 or 0 speed  \u00b7  7 sleep timer\n8 volume boost  \u00b7  \u2217 trim silence  \u00b7  # chapters", 14, Ui.SUBTLE, Ui.REGULAR);
+            TextView k = Ui.text(this, "1 Home  \u00b7  2 Browse  \u00b7  3 Library\n5 play or pause  \u00b7  0 open player  \u00b7  9 Up Next\n\u2217 search  \u00b7  # update list  \u00b7  Menu options\n4 / 6 page up or down, hold for top or end\n(in Up Next they move an episode)\n7 remove from a list  \u00b7  8 undo\nHold 9 to add an episode to Up Next\nMenu or \u25b8 for more about a show or episode\n\nIn the player: 4 / 6 skip, hold for chapters\n1 / 3 two minutes  \u00b7  2 speed  \u00b7  0 close  \u00b7  7 sleep timer\n8 volume boost  \u00b7  \u2217 trim silence  \u00b7  # chapters", 14, Ui.SUBTLE, Ui.REGULAR);
             k.setLineSpacing(0, 1.35f);
             k.setPadding(Ui.edge(this), 0, Ui.edge(this), 0);
             k.setFocusable(true);

@@ -227,7 +227,7 @@ public class EpisodesActivity extends Base {
             play.setContentDescription("Try again");
             return;
         }
-        final String label = e == null ? "Play" : Rows.isPlaying(e) ? "Pause" : (store.position(e.audioUrl) > 0 ? "Resume" : lib.oldestFirst(show.feedUrl) ? "Play next" : "Play latest");
+        final String label = e == null ? "Play" : Rows.isPlaying(e) ? "Pause" : (store.position(e.audioUrl) > 0 ? "Resume" : lib.oldestFirst(show.feedUrl) || e == following() ? "Play next" : "Play latest");
         long left = e != null && label.equals("Resume") && e.durationMs() > 0 ? (long) (e.durationMs() * (1 - Rows.heard(store, e))) : 0;
         String all = label + (left > 60000 ? " \u00b7 " + Ui.length(left) + " left" : "");
         int room = play.getWidth() - play.getPaddingLeft() - play.getPaddingRight() - Ui.dp(this, 28);
@@ -243,6 +243,8 @@ public class EpisodesActivity extends Base {
             if (!Store.key(h.feedUrl).equals(show.key())) continue;
             if (!store.played(h.audioUrl) && store.position(h.audioUrl) > 0) for (Episode e : all) if (e.audioUrl.equals(h.audioUrl)) return e;
         }
+        Episode on = following();
+        if (on != null) return on;
         List<Episode> in = ordered();
         for (Episode e : in) if (!store.played(e.audioUrl)) return e;
         return in.isEmpty() ? null : in.get(0);
@@ -299,6 +301,27 @@ public class EpisodesActivity extends Base {
         int i = adapter.items.indexOf(e);
         return i < 0 ? new ArrayList<>() : new ArrayList<>(adapter.items.subList(i + 1, Math.min(adapter.items.size(), i + 31)));
     }
+
+    /** Everything that came out before this one. */
+    List<Episode> older(Episode e) {
+        int i = all.indexOf(e);
+        return i < 0 ? new ArrayList<>() : new ArrayList<>(all.subList(i + 1, all.size()));
+    }
+
+    /** In a show that goes in order: the one after the last finished, if they have got anywhere. */
+    private Episode following() {
+        if (!series) return null;
+        for (Episode h : lib.history()) {
+            if (!Store.key(h.feedUrl).equals(show.key()) || !store.played(h.audioUrl)) continue;
+            for (int i = 0; i < all.size(); i++) if (all.get(i).audioUrl.equals(h.audioUrl)) {
+                for (int j = i - 1; j >= 0; j--) if (!store.played(all.get(j).audioUrl)) return all.get(j);
+                return null;
+            }
+        }
+        return null;
+    }
+
+    private boolean series;
 
     private java.util.TreeSet<Integer> allSeasons() {
         java.util.TreeSet<Integer> s = new java.util.TreeSet<>();
@@ -551,6 +574,7 @@ public class EpisodesActivity extends Base {
         ImageLoader.load(this, show.imageUrl, show.name(), art, art.getLayoutParams().width, (c, b) -> tint(c));
         all.clear();
         for (Episode ep : f.episodes) all.add(ep.withShow(show));
+        series = Series.inOrder(all);
         state.removeAllViews();
         noted = "";                                  // the episodes are new objects: look through their notes again
         lib.setSerial(show.feedUrl, f.serial);

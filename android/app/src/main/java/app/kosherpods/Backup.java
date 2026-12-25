@@ -21,7 +21,7 @@ final class Backup {
 
     private static boolean keep(String file, String key) {
         if (file.equals("kosherpods")) return key.equals("mine");
-        if (file.equals("kosherpods_library")) return !key.startsWith("dl:") && !key.equals("downloads") && !key.equals("latest") && !key.equals("feedCheck") && !key.equals("ahead");
+        if (file.equals("kosherpods_library")) return !key.startsWith("dl:") && !key.equals("downloads") && !key.equals("latest") && !key.equals("feedCheck") && !key.equals("ahead") && !key.equals("nextup");
         return true;
     }
 
@@ -65,7 +65,7 @@ final class Backup {
         }
         if (k.startsWith("listen:") || java.util.Arrays.asList("skipBack", "skipFwd", "libSort", "savedSort", "checkHours").contains(k)) return "i";
         if (k.equals("speed")) return "f";
-        return java.util.Arrays.asList("trimSilence", "boost", "autoNext", "keepPlaying", "welcomed", "wifiOnly", "hidePlayed", "autoDelete", "alerts", "libGrid", "dlSaved", "nextSkips").contains(k) ? "b" : null;
+        return java.util.Arrays.asList("trimSilence", "boost", "autoNext", "keepPlaying", "welcomed", "wifiOnly", "hidePlayed", "autoDelete", "alerts", "libGrid", "dlSaved", "nextSkips", "streamMobile").contains(k) ? "b" : null;
     }
 
     /** Numbers the app could have written itself. */

@@ -128,6 +128,9 @@ final class Downloads {
         for (Episode e : new Library(c).downloads()) if (!store.isAllowed(e.feedUrl)) delete(c, e.audioUrl);
     }
 
+    /** May audio be played over the network now? Not on mobile data when that is switched off. */
+    static boolean canStream(Context c) { return online(c) && (new Library(c).streamMobile() || onWifi(c)); }
+
     static boolean onWifi(Context c) {
         ConnectivityManager cm = (ConnectivityManager) c.getSystemService(Context.CONNECTIVITY_SERVICE);
         if (cm == null) return false;

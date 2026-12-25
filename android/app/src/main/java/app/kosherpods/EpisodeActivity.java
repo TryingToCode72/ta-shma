@@ -10,6 +10,8 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import java.util.List;
+
 /** One episode: artwork, buttons and the complete notes. */
 public class EpisodeActivity extends Base {
     private static Episode passed;
@@ -76,6 +78,7 @@ public class EpisodeActivity extends Base {
         buttons.addView(save);
         head.addView(buttons, Ui.margins(this, Ui.matchWrap(), small ? 14 : 16, 12, small ? 6 : 8, 12));
         box.addView(head, Ui.matchWrap());
+        box.addView(marks = Ui.vertical(this), Ui.matchWrap());
         notes = Ui.vertical(this);
         box.addView(notes, Ui.matchWrap());
         page.addView(sc, Ui.fill());
@@ -89,7 +92,37 @@ public class EpisodeActivity extends Base {
         play.post(() -> play.requestFocus());
     }
 
+    private LinearLayout marks;
+
+    /** Chapters, so a part can be chosen before anything plays. */
+    private void fillChapters() {
+        final String file = e.chaptersUrl, words = e.description;
+        Net.async(() -> { List<PlayerService.Chapter> l = PlayerService.notesChapters(words); return l.isEmpty() && !file.isEmpty() ? PlayerService.fileChapters(file) : l; }, (l, err) -> {
+            if (l == null || l.isEmpty() || isDestroyed() || marks.getChildCount() > 0) return;
+            marks.addView(Shelf.header(this, "Chapters", null, null));
+            chapters(l, Math.min(l.size(), l.size() <= 7 ? 7 : 5));
+            marks.addView(Shelf.header(this, "Notes", null, null), Shelf.gapAbove(this));
+        });
+    }
+
+    private void chapters(final List<PlayerService.Chapter> l, int n) {
+        for (int i = 0; i < n; i++) {
+            final PlayerService.Chapter c = l.get(i);
+            marks.addView(PlayerActivity.chapterRow(this, c, v -> Notes.jump(this, e, c.startMs)));
+        }
+        if (n == l.size()) return;
+        TextView all = Ui.textButton(this, "All " + l.size() + " chapters", v -> {
+            marks.removeViews(1, marks.getChildCount() - 1);
+            chapters(l, l.size());
+            marks.addView(Shelf.header(this, "Notes", null, null), Shelf.gapAbove(this));
+            View next = marks.getChildAt(n + 1);
+            if (!next.isInTouchMode()) next.requestFocus();
+        });
+        marks.addView(all, Ui.wrap());
+    }
+
     private void fillNotes() {
+        fillChapters();
         Notes.fill(this, notes, e);
         if (notes.getChildCount() > 0) return;
         TextView t = Ui.text(this, "This episode has no notes.", 15, Ui.SUBTLE, Ui.REGULAR);

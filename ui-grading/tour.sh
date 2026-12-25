@@ -22,6 +22,7 @@ key KEYCODE_STAR; typ chanuka; sleep 2; shot 22-search
 key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; shot 23-search-focus
 open_ ShowListActivity "" "topic=halacha" 6; shot 24-topic
 open_ ShowListActivity "" "topic=hebrew" 6; shot 25-topic-hebrew
+open_ ShowListActivity "" "topic=all;pick=true;find=true" 5; typ rabbi; sleep 1; shot 26-first-run-search
 home 2; swipe_up; key KEYCODE_3; sleep 4; shot 30-library
 swipe_up; shot 31-library-scrolled
 home 2; key KEYCODE_3; sleep 2; tap_text "Show as grid" 3; shot 32-library-grid; tap_text "Show as list" 1
@@ -54,6 +55,8 @@ sh_ settings put system font_scale 1.3; home 6; shot 80-bigtext-home
 open_ EpisodesActivity "Behind the Bima" "" 7; shot 81-bigtext-show
 play 0 6; shot 82-bigtext-player
 sh_ settings put system font_scale 1.8; home 6; shot 83-hugetext-home
+open_ EpisodesActivity "Behind the Bima" "" 7; shot 84-hugetext-show
+play 0 6; shot 85-hugetext-player
 sh_ settings put system font_scale 1.0
 sh_ cmd connectivity airplane-mode enable; sleep 2
 open_ EpisodesActivity "Halacha Headlines" "" 5; shot 90-offline-saved

@@ -26,6 +26,8 @@ public class Episode {
     int season, number;
     /** When it was last played (history only). */
     long heardAt;
+    /** Comes after one just finished, in a show that goes in order. */
+    transient boolean next;
     /** The notes were shortened to save space; Notes.full() finds the rest. */
     boolean cut;
 

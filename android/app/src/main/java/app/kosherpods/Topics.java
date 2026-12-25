@@ -43,6 +43,32 @@ final class Topics {
 
     private static void add(String id, String name, int color, String re) { ALL.add(new Topic(id, name, color, re)); }
 
+    /** Narrower choices inside a topic, by what the show is called. */
+    private static final String[][] WITHIN = {
+            {"daf", "Daf Yomi", "\\bdaf\\b|\u05d3\u05e3"}, {"daf", "Amud Yomi", "\\bamud"}, {"daf", "Yerushalmi", "yerushalmi"}, {"daf", "In depth", "iyun|depth|chabur|lomdus"},
+            {"halacha", "Mishna Berura", "berura"}, {"halacha", "Kitzur", "kitzur"}, {"halacha", "Shabbos", "shabb"}, {"halacha", "Kashrus", "kashr|kosher"}, {"halacha", "Business", "business|choshen|money"},
+            {"parsha", "Chassidus", "chass?id|sfas|likk?ut|sich|noam|kedushas"}, {"parsha", "Rashi", "rashi"}, {"parsha", "Ramban", "ramban"}, {"parsha", "Kids", "\\bkids?\\b|child"},
+            {"mussar", "Mesillas Yesharim", "mesil|yesharim"}, {"mussar", "Bitachon", "bitac?h?on|bitochon"}, {"mussar", "Emunah", "emun"}, {"mussar", "Chovos Halevavos", "chov"},
+            {"chassidus", "Tanya", "tanya|\u05ea\u05e0\u05d9\u05d0"}, {"chassidus", "Breslov", "breslo?e?v|nachman|moharan"}, {"chassidus", "Sichos", "sicha|sichos"}, {"chassidus", "Maamarim", "maamar|ma'amar"},
+            {"mishna", "Rambam", "rambam|maimon|\u05e8\u05de\u05d1"}, {"mishna", "Mishna Yomis", "yomi"}, {"mishna", "Pirkei Avos", "avos|avot|ethics"},
+            {"tanach", "Nach Yomi", "\\bnach\\b"}, {"tanach", "Tehillim", "teh?ill?im|psalm"}, {"tanach", "Navi", "navi|neviim|prophet"},
+            {"yomtov", "Shabbos", "shabb"}, {"yomtov", "Pesach", "pesach|hagg?ad"}, {"yomtov", "Purim", "purim|megil"}, {"yomtov", "Chanukah", "chanuk"}, {"yomtov", "Elul", "elul|teshuv|rosh hash|kippur"},
+            {"*", "Daily", "daily|\\byomi|hayom|every day"}, {"*", "Short", "minute|\\bmins?\\b|quick|short|brief"}, {"*", "\u05e2\u05d1\u05e8\u05d9\u05ea", "[\u05d0-\u05ea]"},
+    };
+
+    /** The ones that leave a fair choice of these shows, as name and pattern. */
+    static List<Object[]> within(String id, List<Show> in) {
+        List<Object[]> out = new ArrayList<>();
+        for (String[] w : WITHIN) {
+            if (!w[0].equals(id) && !w[0].equals("*") || id.equals("hebrew") && w[1].equals("\u05e2\u05d1\u05e8\u05d9\u05ea")) continue;
+            Pattern p = Pattern.compile(w[2], Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+            int n = 0;
+            for (Show s : in) if (p.matcher(s.title).find()) n++;
+            if (n >= 3 && n < in.size() * 9 / 10) out.add(new Object[]{w[1], p});
+        }
+        return out;
+    }
+
     static Topic byId(String id) {
         for (Topic t : ALL) if (t.id.equals(id)) return t;
         return null;

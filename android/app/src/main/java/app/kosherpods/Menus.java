@@ -63,6 +63,14 @@ final class Menus {
                 dl == Downloads.DONE ? "Delete download" : dl == Downloads.RUNNING || dl == Downloads.QUEUED ? "Cancel download" : "Download",
                 () -> { toggleDownload(a, e); changed.run(); });
         s.row(R.drawable.ic_check_circle, done ? "Mark as unplayed" : "Mark as played", () -> { store.setPlayed(e.audioUrl, !done); changed.run(); });
+        if (a instanceof EpisodesActivity) {
+            final java.util.List<Episode> older = ((EpisodesActivity) a).older(e);
+            if (!older.isEmpty()) s.row(R.drawable.ic_done_all, "Mark all older ones as played", () -> {
+                final java.util.List<Episode> marked = store.setAllPlayed(older, true);
+                changed.run();
+                Ui.snack(a, Ui.count(marked.size(), "episode") + " marked as played", "Undo", () -> { store.setAllPlayed(marked, false); changed.run(); });
+            });
+        }
         if (Downloads.waitsForWifi(a, e.audioUrl)) s.row(R.drawable.ic_download, "Download now on mobile data", () -> { Downloads.now(a, e); Ui.toast(a, "Downloading"); changed.run(); });
         s.row(R.drawable.ic_library_music, "Add to playlist\u2026", () -> playlist(a, e, changed));
         if (a instanceof EpisodesActivity) {
@@ -125,11 +133,11 @@ final class Menus {
         return false;
     }
 
-    /** Shares the episode's web page if it has one, else the audio. fromMs adds "from 28:43". */
+    /** Shares the episode's web page if it has one, else the audio. fromMs links to that moment of the audio. */
     static void share(final Activity a, final Episode e, final long fromMs) {
         Net.async(() -> e.link.isEmpty() && e.cut ? Notes.full(a, e) : e, (x, err) -> {
             if (a.isFinishing()) return;
-            share(a, e.title + " \u2013 " + e.showTitle + (fromMs > 0 ? " (from " + Ui.time(fromMs) + ")" : ""), e.link.isEmpty() ? e.audioUrl : e.link);
+            share(a, e.title + " \u2013 " + e.showTitle + (fromMs > 0 ? " (from " + Ui.time(fromMs) + ")" : ""), fromMs > 0 ? e.audioUrl.replaceFirst("#.*", "") + "#t=" + fromMs / 1000 : e.link.isEmpty() ? e.audioUrl : e.link);        // browsers start the audio there
         });
     }
 

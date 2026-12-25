@@ -236,6 +236,7 @@ final class Rows {
     private static String meta(Store store, Episode e, String day) {
         float f = heard(store, e);
         long d = e.durationMs();
+        if (e.next && f == 0) day = "Next";
         String len = store.played(e.audioUrl) ? "Played" : f > 0 && d > 0 ? Ui.length((long) (d * (1 - f))) + " left" : Ui.length(d);
         return day.isEmpty() ? len : len.isEmpty() ? day : day + " \u00b7 " + len;
     }
@@ -258,6 +259,12 @@ final class Rows {
             new Sheet(a).title("You're offline").message("This episode isn't downloaded.")
                     .row(R.drawable.ic_download_done_fill, "See what's downloaded", () -> EpisodeListActivity.open(a, EpisodeListActivity.DOWNLOADS))
                     .row(R.drawable.ic_schedule, "Play it when the connection is back", () -> PlayerService.play(a, s, e)).show();
+            return;
+        }
+        if (Downloads.online(a) && !Downloads.canStream(a) && Downloads.local(a, e.audioUrl) == null) {
+            new Sheet(a).title("You're on mobile data").message("Playing over mobile data is switched off in Settings.")
+                    .row(R.drawable.ic_play_arrow_fill, "Play this one anyway", () -> PlayerService.play(a, s, e))
+                    .row(R.drawable.ic_download_done_fill, "See what's downloaded", () -> EpisodeListActivity.open(a, EpisodeListActivity.DOWNLOADS)).show();
             return;
         }
         PlayerService.play(a, s, e);

@@ -99,6 +99,7 @@ public class PlayerService extends Service {
     private boolean local;           // playing a downloaded file
     private long waitingSince;       // connection lost: when we began waiting for it, 0 = not waiting
     private List<Episode> later = new ArrayList<>();      // what follows in the same show
+    private boolean inOrder;         // later holds the ones that come after, not the ones before
     private String error;
     private boolean byItself;        // this episode was started by the one before it ending
     private int misses;              // episodes in a row that wouldn't play
@@ -249,7 +250,7 @@ public class PlayerService extends Service {
 
     private Episode playable(List<Episode> l) {
         if (l.isEmpty()) return null;
-        if (!Downloads.online(this)) for (Episode e : l) if (Downloads.local(this, e.audioUrl) != null) return e;
+        if (!Downloads.canStream(this)) for (Episode e : l) if (Downloads.local(this, e.audioUrl) != null) return e;
         return l.get(0);
     }
 
@@ -294,6 +295,7 @@ public class PlayerService extends Service {
         error = null;
         speed = lib.speedFor(s.feedUrl);
         lib.addHistory(e);
+        lib.setNextUp(e.feedUrl, null);
         lib.dequeue(e.audioUrl);
         loadArtwork(e);
         startForeground(NOTIF_ID, buildNotification());
@@ -402,16 +404,18 @@ public class PlayerService extends Service {
     /** Reads the show's saved feed in the background: full notes, chapters, and what comes after this episode. */
     private void lookUp(final Show s, final Episode e) {
         final Context app = getApplicationContext();
-        final boolean oldest = lib.oldestFirst(s.feedUrl);
+        final boolean chosen = lib.oldestFirst(s.feedUrl);
         new Thread(() -> {
             Episode full = null;
-            boolean read = false;
+            boolean read = false, order = false;
             final List<Episode> next = new ArrayList<>();
             List<Chapter> marks = new ArrayList<>();
             try {
                 FeedParser.Feed f = FeedParser.cached(app, s.feedUrl);
                 if (f == null) f = FeedParser.load(app, s.feedUrl);
                 read = !f.episodes.isEmpty();
+                boolean oldest = chosen || Series.inOrder(f.episodes);
+                order = oldest;
                 int at = -1;
                 for (int i = 0; i < f.episodes.size(); i++) if (f.episodes.get(i).audioUrl.equals(e.audioUrl)) at = i;
                 if (at >= 0) {
@@ -424,12 +428,14 @@ public class PlayerService extends Service {
             }
             final String refuse = !e.restored || full != null ? null : read ? "That episode isn't in the show's feed" : "Connect to the internet once to play this episode";
             final Episode found = full;
+            final boolean goesOn = order;
             final List<Chapter> ch = marks;
             handler.post(() -> {
                 if (episode != e) return;
                 if (refuse != null) { stopPlayback(); Ui.toast(this, refuse); return; }      // came from a backup file, which anyone can edit
                 if (e.restored) { e.restored = false; if (mp != null) mp.prepare(); }
                 later = next;
+                inOrder = goesOn;
                 if (found != null && found.description.length() > e.description.length()) { e.description = found.description; e.cut = false; }
                 if (found != null && e.link.isEmpty()) e.link = found.link;
                 if (!readId3 && ch.size() > chapters.size()) { chapters.clear(); chapters.addAll(ch); }
@@ -439,7 +445,7 @@ public class PlayerService extends Service {
     }
 
     /** The podcast namespace's chapter file. */
-    private static List<Chapter> fileChapters(String url) throws Exception {
+    static List<Chapter> fileChapters(String url) throws Exception {
         List<Chapter> out = new ArrayList<>();
         org.json.JSONArray a = new org.json.JSONObject(new String(Net.get(url), "UTF-8")).getJSONArray("chapters");
         for (int i = 0; i < a.length(); i++) {
@@ -588,6 +594,9 @@ public class PlayerService extends Service {
         handler.removeCallbacks(saver);
         if (lib.deleteWhenPlayed() && !lib.isSaved(done.audioUrl) && Downloads.state(this, done.audioUrl) == Downloads.DONE) Downloads.delete(this, done.audioUrl);
         lib.dequeue(done.audioUrl);
+        Episode on = null;
+        if (inOrder) for (Episode x : later) if (on == null && !store.played(x.audioUrl)) on = x;
+        lib.setNextUp(done.feedUrl, on);
         countListening();
         if (sleepAtEnd) {
             sleepAtEnd = false;
@@ -613,7 +622,7 @@ public class PlayerService extends Service {
         notifyListeners();
     }
 
-    private boolean ready(Episode e) { return Downloads.online(this) || Downloads.local(this, e.audioUrl) != null; }
+    private boolean ready(Episode e) { return Downloads.canStream(this) || Downloads.local(this, e.audioUrl) != null; }
 
     /** Once a second: sleep timer and outro skipping. */
     private void tick() {

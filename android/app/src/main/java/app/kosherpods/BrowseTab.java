@@ -98,6 +98,16 @@ final class BrowseTab extends MainActivity.Tab {
 
     @Override View firstFocus() { return tiles.getVisibility() == View.VISIBLE ? tileBox : results; }
 
+    /** Search for this, as if it had been typed. */
+    void look(String q) {
+        field.setText(q);
+        field.setSelection(q.length());
+        field.removeCallbacks(search);
+        search();
+        keyboard(false);
+        results.requestFocus();
+    }
+
     void focusSearch() {
         field.requestFocus();
         field.selectAll();
@@ -140,9 +150,11 @@ final class BrowseTab extends MainActivity.Tab {
             Store st = new Store(app);
             java.util.LinkedHashSet<Show> in = new java.util.LinkedHashSet<>(Search.shows(st.shows(), q));
             for (String w : q.split(" ")) if (w.length() > 2) in.addAll(Search.shows(st.shows(), w));
-            in.addAll(st.popular(40));
+            in.addAll(st.popular(150));
             java.util.concurrent.ExecutorService pool = java.util.concurrent.Executors.newFixedThreadPool(4);
-            int n = 0;
+            int n = 0, left = 0;
+            for (final Show s : in) if (!EpisodeIndex.has(app, s)) left++;
+            final boolean all = left <= 15;
             for (final Show s : in) if (n < 15 && !EpisodeIndex.has(app, s)) { n++; pool.execute(() -> { try { FeedParser.load(app, s.feedUrl); } catch (Throwable ignored) { } }); }
             pool.shutdown();
             try { pool.awaitTermination(40, java.util.concurrent.TimeUnit.SECONDS); } catch (InterruptedException ignored) { }
@@ -151,6 +163,7 @@ final class BrowseTab extends MainActivity.Tab {
                 if (a.isFinishing() || !q.equals(field.getText().toString().trim())) return;
                 int more = l.size() - found.size();
                 found = l;
+                if (!all) looked = "";                // there are others to look in after these
                 search();
                 Ui.toast(a, more > 0 ? Ui.count(more, "more episode") + " found" : "Nothing more found");
             });

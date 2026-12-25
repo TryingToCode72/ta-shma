@@ -34,6 +34,7 @@ final class Notes {
         for (Episode x : f.episodes) if (x.audioUrl.equals(e.audioUrl)) {
             e.description = x.description;
             e.link = x.link;
+            e.chaptersUrl = x.chaptersUrl;
             e.cut = false;
             break;
         }

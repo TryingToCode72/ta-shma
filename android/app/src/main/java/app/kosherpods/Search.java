@@ -254,6 +254,13 @@ final class Search {
         return out;
     }
 
+    /** Every word of the phrase as a word of its own, in either alphabet: Bo, but not book. */
+    static boolean whole(String folded, String phrase) {
+        java.util.Set<String> have = new java.util.HashSet<>(java.util.Arrays.asList(folded.split(" ")));
+        for (String w : fold(phrase).split(" ")) if (!have.contains(w) && !have.contains(String.valueOf(OTHER_WAY.get(w)))) return false;
+        return true;
+    }
+
     /** Episodes whose notes, rather than titles, have every word. Slow: not for the main thread. */
     static List<Episode> notes(List<Episode> all, String query, int max) {
         String[] words = query.trim().toLowerCase(Locale.ROOT).split("\\s+");

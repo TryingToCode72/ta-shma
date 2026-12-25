@@ -95,7 +95,15 @@ final class HomeTab extends MainActivity.Tab {
             if (store.isAllowed(e.feedUrl) && !store.played(e.audioUrl) && (store.position(e.audioUrl) > 0 || Rows.isCurrent(e))) out.add(e);
             if (out.size() >= max) break;
         }
-        return out;
+        // in shows that go in order, the one after the last finished takes its place
+        for (Episode e : lib.nextUp()) {
+            if (dropped.contains(e.audioUrl) || !store.isAllowed(e.feedUrl) || store.played(e.audioUrl) || store.position(e.audioUrl) > 0 || Rows.isCurrent(e)) continue;
+            int at = 0;
+            while (at < out.size() && out.get(at).heardAt > e.heardAt) at++;
+            e.next = true;
+            if (at < max) out.add(at, e);
+        }
+        return out.size() > max ? new ArrayList<>(out.subList(0, max)) : out;
     }
 
     @Override void refresh() {
@@ -103,7 +111,7 @@ final class HomeTab extends MainActivity.Tab {
         playing = p != null && p.episode() != null ? p.episode().audioUrl : "";
         // while picking shows on the first run the page stays put: following one only changes its tick
         String now = picking() ? "picking" + a.store.shows().size() + loading()
-                : Store.version + "/" + Store.progressVersion + "/" + Library.version + "/" + loading() + "/" + places() + Base.offline + a.feeding + "/" + greeting() + "/" + playing;
+                : Store.version + "/" + Store.progressVersion + "/" + Library.version + "/" + loading() + "/" + places() + Base.offline + a.feeding + Luach.today() + about.size() + "/" + greeting() + "/" + playing;
         if (now.equals(shown)) { badges(); done(); return; }
         shown = now;
         final Runnable back = keep(scroll, box, a.getCurrentFocus() == null || !settled);
@@ -253,6 +261,8 @@ final class HomeTab extends MainActivity.Tab {
             box.addView(Rows.skeleton(a, Ui.compact(a) ? 1 : 3, true));
         }
 
+        today(changed);
+
         // suggestions from the topics of the shows listened to most recently
         Set<String> usedTopics = new HashSet<>();
         Set<Show> used = new HashSet<>(mine);
@@ -276,6 +286,55 @@ final class HomeTab extends MainActivity.Tab {
             box.addView(Shelf.header(a, "Popular on Ta Shma", null, v -> ShowListActivity.open(a, ShowListActivity.POPULAR)), Shelf.gapAbove(a));
             Shelf.shows(a, box, top, changed);
         }
+    }
+
+    /** Episodes about this week's parsha or the Yom Tov coming up, from the feeds read so far. */
+    private static List<Episode> about = new ArrayList<>();
+    private static String aboutFor = "";
+
+    /** Today's daf, the parsha and the season: each looks for shiurim about it. */
+    private void today(Runnable changed) {
+        final long day = Luach.today();
+        final String daf = Luach.daf(day), season = Luach.season(day);
+        final String[] parsha = Luach.parsha(day, Luach.israel());
+        final String week = android.text.TextUtils.join("\u2013", parsha);
+        box.addView(Shelf.header(a, "Learn today", null, null), Shelf.gapAbove(a));
+        LinearLayout row = Shelf.strip(a, box);
+        chip(row, "Daf: " + daf, Topics.byId("daf").color, daf);
+        if (parsha.length > 0) chip(row, week, Topics.byId("parsha").color, (parsha[0].length() < 5 ? "parsha " : "") + parsha[0].replaceAll("^Ki | Mos$", ""));
+        if (season != null) chip(row, season, Topics.byId("yomtov").color, season.replace("Tisha B'Av", "Tisha"));
+
+        List<Episode> l = new ArrayList<>();
+        for (Episode e : about) if (a.store.isAllowed(e.feedUrl) && !a.store.played(e.audioUrl)) l.add(e);
+        if (l.size() >= 2) {
+            box.addView(Shelf.header(a, season != null ? week.isEmpty() ? season : week + " & " + season : "Parshas " + week, null, null), Shelf.gapAbove(a));
+            plays.addAll(Shelf.wide(a, box, l, changed));
+        }
+        final String now = day + "/" + EpisodeIndex.version;
+        if (now.equals(aboutFor)) return;
+        aboutFor = now;
+        final android.content.Context app = a.getApplicationContext();
+        Net.async(() -> {
+            final List<String> names = new ArrayList<>();
+            for (String p : parsha) names.add(p.replaceAll("^Ki | Mos$", ""));
+            if (season != null) names.add(season);
+            return EpisodeIndex.pick(app, new Store(app), e -> { for (String n : names) if (Search.whole(e.folded(), n)) return true; return false; }, 10);
+        }, (found, err) -> {
+            if (found == null) return;
+            about = found;
+            if (!a.isFinishing() && !picking) a.refresh();
+        });
+    }
+
+    private void chip(LinearLayout row, String words, int color, final String query) {
+        android.widget.TextView c = Ui.chip(a, words, false, v -> a.look(query));
+        android.graphics.drawable.GradientDrawable g = Ui.round(a, color, 18);
+        int in = Ui.dp(a, Ui.compact(a) ? 5 : 6), l = c.getPaddingLeft();
+        c.setBackground(new android.graphics.drawable.InsetDrawable(g, 0, in, 0, in));
+        c.setPadding(l, 0, l, 0);
+        c.setForeground(new android.graphics.drawable.InsetDrawable(Ui.focusOver(a, 18), 0, in, 0, in));
+        c.setContentDescription(words + ", find episodes");
+        row.addView(c, Ui.margins(a, Ui.wrap(), row.getChildCount() == 0 ? 6 : 8, 0, 0, 0));
     }
 
     private static Episode resume0(Store store, Library lib) {
@@ -307,6 +366,8 @@ final class HomeTab extends MainActivity.Tab {
         a.checkFeeds();
     }
 
+    private View restore;
+
     /** First run: pick shows to follow. */
     private void welcome(final Runnable changed) {
         android.widget.TextView t = Ui.text(a, "Choose a few shows to follow. Their new episodes will show up here." + (Ui.compact(a) && Ui.keypad(a) ? " OK follows a show, Menu finishes." : ""), 15, Ui.SUBTLE, Ui.REGULAR);
@@ -316,9 +377,11 @@ final class HomeTab extends MainActivity.Tab {
         doneButton = Ui.primary(a, "Done", v -> welcomed());
         box.addView(doneButton, Ui.margins(a, Ui.matchWrap(), Ui.compact(a) ? 14 : 16, 4, Ui.compact(a) ? 14 : 16, 8));
         done();
+        restore = Ui.textButton(a, "I have a backup file from another phone", v -> a.startActivity(new Intent(a, SettingsActivity.class).putExtra("restore", true)));
         LinearLayout chips = Shelf.strip(a, box);
-        for (int i = 0; i < 9; i++) {
-            final Topics.Topic tp = Topics.ALL.get(i);
+        chips.addView(Ui.chip(a, "Search all shows", true, v -> ShowListActivity.pick(a, ShowListActivity.ALL)), Ui.margins(a, Ui.wrap(), 6, 4, 2, 8));
+        for (final Topics.Topic tp : Topics.ALL) {
+            if (a.store.inTopic(tp.id).isEmpty()) continue;
             chips.addView(Ui.chip(a, tp.name, false, v -> ShowListActivity.pick(a, tp.id)), Ui.margins(a, Ui.wrap(), 6, 4, 2, 8));
         }
         box.addView(Shelf.header(a, "Popular on Ta Shma", null, v -> ShowListActivity.pick(a, ShowListActivity.POPULAR)));
@@ -328,5 +391,6 @@ final class HomeTab extends MainActivity.Tab {
             box.addView(r[0]);
             if (first == null || first.getParent() == null) first = r[0];
         }
+        box.addView(restore, Ui.margins(a, Ui.matchWrap(), 8, 8, 8, 0));
     }
 }

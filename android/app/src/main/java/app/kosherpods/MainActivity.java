@@ -153,6 +153,13 @@ public class MainActivity extends Base {
         if (search) ((BrowseTab) tabs[NavBar.BROWSE]).focusSearch();
     }
 
+    /** Opens Browse on what this finds. */
+    void look(String q) {
+        searching = true;
+        select(NavBar.BROWSE);
+        ((BrowseTab) tabs[NavBar.BROWSE]).look(q);
+    }
+
     private boolean searching;
 
     private void select(int tab) {
