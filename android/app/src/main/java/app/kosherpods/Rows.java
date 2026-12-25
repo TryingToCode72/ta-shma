@@ -360,6 +360,7 @@ final class Rows {
         if (m.isEmpty()) m = Ui.day(a, e.pubMillis);
         int dl = Downloads.state(a, e.audioUrl);
         if (dl == Downloads.RUNNING || dl == Downloads.QUEUED || dl == Downloads.FAILED) m = Downloads.label(a, e.audioUrl) + (m.isEmpty() ? "" : " \u00b7 " + m);
+        else if (Base.offline && dl != Downloads.DONE && small && metaOverride == null && !now) { m = meta(store, e, Ui.day(a, e.pubMillis)); m = "Not downloaded" + (m.isEmpty() ? "" : " \u00b7 " + m); }
         else if (Base.offline && dl != Downloads.DONE) m = "Not downloaded" + (m.isEmpty() ? "" : " \u00b7 " + m);
         if (now) m = (isPlaying(e) ? "Playing" : "Paused") + (m.isEmpty() ? "" : " \u00b7 " + m);
         h.meta.setText(m);

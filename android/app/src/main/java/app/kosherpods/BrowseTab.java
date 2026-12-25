@@ -145,6 +145,7 @@ final class BrowseTab extends MainActivity.Tab {
         final android.content.Context app = a.getApplicationContext();
         further.execute(() -> {
             Store st = new Store(app);
+            Titles.now(app);
             java.util.LinkedHashSet<Show> in = new java.util.LinkedHashSet<>(Search.shows(st.shows(), q));
             for (String w : q.split(" ")) if (w.length() > 2) in.addAll(Search.shows(st.shows(), w));
             in.addAll(st.popular(150));
@@ -195,13 +196,14 @@ final class BrowseTab extends MainActivity.Tab {
         final int max = allEpisodes ? 100 : 5;
         List<Episode> eps = found.size() > max ? found.subList(0, max) : found;
         if (!shows.isEmpty()) out.add("Shows");
-        out.addAll(eps.isEmpty() || shows.size() <= 6 ? shows : shows.subList(0, 6));
+        final int top = Ui.compact(a) ? 3 : 6;
+        out.addAll(eps.isEmpty() || shows.size() <= top ? shows : shows.subList(0, top));
         if (!eps.isEmpty()) {
             out.add("Episodes");
             out.addAll(eps);
             if (found.size() > max) out.add(MORE + found.size() + " episodes");
         }
-        if (!eps.isEmpty() && shows.size() > 6) { out.add("More shows"); out.addAll(shows.subList(6, shows.size())); }
+        if (!eps.isEmpty() && shows.size() > top) { out.add("More shows"); out.addAll(shows.subList(top, shows.size())); }
         if (q.length() > 2 && !q.equals(looked) && !Base.offline) out.add(LOOK);
         boolean first = !q.equals(drawn) || !results.hasFocus() && results.getFirstVisiblePosition() == 0 && results.getChildCount() > 0 && results.getChildAt(0).getTop() >= 0;      // a heading may have come in above
         drawn = q;

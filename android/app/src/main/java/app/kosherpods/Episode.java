@@ -28,6 +28,8 @@ public class Episode {
     long heardAt;
     /** Comes after one just finished, in a show that goes in order. */
     transient boolean next;
+    /** Downloaded by itself, so it may be tidied away by itself too. */
+    boolean auto;
     /** The notes were shortened to save space; Notes.full() finds the rest. */
     boolean cut;
 
@@ -47,6 +49,7 @@ public class Episode {
             if (!link.isEmpty()) o.put("l", link);
             if (!chaptersUrl.isEmpty()) o.put("c", chaptersUrl);
             if (restored) o.put("r", true);
+            if (auto) o.put("au", true);
             if (heardAt > 0) o.put("h", heardAt);
             if (cut || description.length() > 4000) o.put("x", true);
         } catch (JSONException ignored) {
@@ -69,6 +72,7 @@ public class Episode {
         e.chaptersUrl = o.optString("c");
         e.heardAt = o.optLong("h");
         e.restored = o.optBoolean("r");
+        e.auto = o.optBoolean("au");
         e.cut = o.optBoolean("x") || e.description.length() == 400;      // 5.0 previews had no mark
         return e;
     }

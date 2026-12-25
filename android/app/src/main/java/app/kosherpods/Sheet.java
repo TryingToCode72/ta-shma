@@ -234,6 +234,10 @@ final class Sheet {
                 if (v != null && e.getRepeatCount() == 0) v.performClick();
                 return true;
             }
+            if ((code == KeyEvent.KEYCODE_DPAD_UP || code == KeyEvent.KEYCODE_DPAD_DOWN) && e.getRepeatCount() == 0 && rows.size() > 5) {          // round from one end to the other
+                View f = d.getCurrentFocus(), next = f == null ? null : f.focusSearch(code == KeyEvent.KEYCODE_DPAD_UP ? View.FOCUS_UP : View.FOCUS_DOWN);
+                if (f != null && (next == null || next == f)) { rows.get(code == KeyEvent.KEYCODE_DPAD_UP ? rows.size() - 1 : 0).requestFocus(); return true; }
+            }
             int n = code - KeyEvent.KEYCODE_1;
             if (n >= 0 && n < 9 && e.getRepeatCount() > 0) return true;       // still held from the screen before
             if (n >= 0 && n < 9 && n < rows.size()) { rows.get(n).performClick(); return true; }

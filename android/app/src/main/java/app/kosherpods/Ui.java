@@ -120,7 +120,7 @@ final class Ui {
     /** Amber ring for the D-pad focus, plus a touch ripple. Goes in the foreground of anything clickable. */
     static Drawable focus(Context c, float radiusDp) {
         GradientDrawable ring = new GradientDrawable();
-        ring.setColor(0x14FFB020);
+        ring.setColor(0);                                  // a tint would lie over the artwork too
         ring.setStroke(Math.max(3, dp(c, 2.5f)), ACCENT);
         ring.setCornerRadius(dp(c, radiusDp));
         StateListDrawable sl = new StateListDrawable();
@@ -268,6 +268,13 @@ final class Ui {
         e.setForeground(focus(c, 10));
         e.setTextSize(TypedValue.COMPLEX_UNIT_SP, size(c, 16));
         e.setPadding(dp(c, 14), dp(c, 12), dp(c, 14), dp(c, 12));
+        e.setMinHeight(touch(c, 44));
+        if (android.os.Build.VERSION.SDK_INT >= 29) {                    // thin enough not to cover the first letter
+            GradientDrawable cur = new GradientDrawable();
+            cur.setColor(ACCENT);
+            cur.setSize(Math.max(2, dp(c, 1.5f)), dp(c, 20));
+            e.setTextCursorDrawable(cur);
+        }
         return e;
     }
 
@@ -625,17 +632,13 @@ final class Ui {
         return true;
     }
 
-    /** The arrow keys moved on: a message that covers the highlighted row has been seen by now. */
+    /** The arrow keys moved on: a message must not cover the highlighted row. */
     static void uncover(Activity a) {
         View bar = a.findViewById(android.R.id.content).findViewWithTag("snack"), f = a.getCurrentFocus();
         if (bar == null || f == null) return;
-        Object n = bar.getTag(R.id.episode);
-        int moves = n instanceof Integer ? (Integer) n + 1 : 1;
-        bar.setTag(R.id.episode, moves);
         android.graphics.Rect x = new android.graphics.Rect(), y = new android.graphics.Rect();
-        if (moves < 2 || !bar.getGlobalVisibleRect(x) || !f.getGlobalVisibleRect(y) || !android.graphics.Rect.intersects(x, y)) return;
-        ((ViewGroup) bar.getParent()).removeView(bar);
-        if (undoFor == bar) { undoFor = null; undo = null; }
+        if (!bar.getGlobalVisibleRect(x) || !f.getGlobalVisibleRect(y) || !android.graphics.Rect.intersects(x, y)) return;
+        bar.setVisibility(View.INVISIBLE);                 // 8 still undoes until its time is up
     }
 
     /** Message bar above the mini player, with an optional action such as Undo. */
@@ -668,12 +671,14 @@ final class Ui {
         int m = dp(a, 10);
         int below = a instanceof Base ? ((Base) a).bottomBarHeight() : 0;
         lp.setMargins(m, m, m, m + below);
+        final boolean over = a instanceof PlayerActivity && compact(a);          // there the buttons are at the bottom: over the artwork instead
+        if (over) { lp.gravity = Gravity.TOP; lp.setMargins(m, ((PlayerActivity) a).clock() + dp(a, 6), m, 0); }
         content.addView(bar, lp);
         bar.setAlpha(0f);
         bar.setTranslationY(dp(a, 12));
         bar.animate().alpha(1f).translationY(0).setDuration(160).start();
         bar.announceForAccessibility(s);
-        int stay = action == null ? 2600 : keypad(a) ? 8000 : 5000;
+        int stay = action == null ? 2600 : over ? 4000 : keypad(a) ? 8000 : 5000;
         if (android.os.Build.VERSION.SDK_INT >= 29) stay = ((android.view.accessibility.AccessibilityManager) a.getSystemService(Context.ACCESSIBILITY_SERVICE))
                 .getRecommendedTimeoutMillis(stay, 4 /* text */ | (action == null ? 0 : 1 /* controls */));
         bar.postDelayed(hide, stay);

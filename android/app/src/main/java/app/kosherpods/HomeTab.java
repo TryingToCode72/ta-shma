@@ -132,7 +132,7 @@ final class HomeTab extends MainActivity.Tab {
         playing = p != null && p.episode() != null ? p.episode().audioUrl : "";
         // while picking shows on the first run the page stays put: following one only changes its tick
         String now = picking() ? "picking" + a.store.shows().size() + loading()
-                : Store.version + "/" + Store.progressVersion + "/" + Library.version + "/" + loading() + "/" + places() + Base.offline + a.feeding + Luach.today() + "/" + aboutVersion + "/" + greeting() + "/" + playing;
+                : Store.version + "/" + Store.progressVersion + "/" + Library.version + "/" + loading() + "/" + places() + Base.offline + a.feeding + Luach.today() + "/" + aboutVersion + "/" + EpisodeIndex.version + "/" + greeting() + "/" + playing;
         if (now.equals(shown)) { badges(); done(); return; }
         shown = now;
         if (bar == null) bar = inBar();
@@ -187,11 +187,10 @@ final class HomeTab extends MainActivity.Tab {
     private void done() {
         if (doneButton == null) return;
         int n = a.store.myShows().size();
-        doneButton.setText(n == 0 ? "Done" : "Done \u00b7 " + n + " followed");
-        doneButton.setAlpha(n == 0 ? 0.5f : 1f);                   // always there, so the rows don't move when the first is chosen
-        doneButton.setFocusable(n > 0);
-        doneButton.setEnabled(n > 0);
-        skip.setVisibility(n == 0 ? View.VISIBLE : View.INVISIBLE);
+        doneButton.setText(Ui.withIcon(doneButton, R.drawable.ic_check, "Done \u00b7 " + n));
+        doneButton.setContentDescription("Done, " + n + " followed");
+        doneButton.setVisibility(n == 0 ? View.GONE : View.VISIBLE);
+        skip.setVisibility(n == 0 ? View.VISIBLE : View.GONE);
     }
 
     private boolean settled;       // the first real screenful has been drawn
@@ -222,7 +221,10 @@ final class HomeTab extends MainActivity.Tab {
         head.setPadding(Ui.edge(a), Ui.dp(a, Ui.compact(a) ? 2 : 8), Ui.dp(a, 6), Ui.compact(a) ? 0 : Ui.dp(a, 4));
         head.addView(Ui.lines(Ui.heading(a, picking ? "Welcome" : greeting()), 1), Ui.weight(1));
         doneButton = null;
-        if (picking) head.addView(skip = Ui.textButton(a, "Skip", v -> welcomed()));
+        if (picking) {                                         // one place for both, so the shows never move
+            head.addView(skip = Ui.textButton(a, "Skip", v -> welcomed()));
+            head.addView(doneButton = Ui.smallPrimary(a, R.drawable.ic_check, "Done", v -> welcomed()));
+        }
         else head.addView(Ui.iconButton(a, R.drawable.ic_history, "Listening history", v -> EpisodeListActivity.open(a, EpisodeListActivity.HISTORY)));
         head.addView(Ui.iconButton(a, R.drawable.ic_settings, "Settings", v -> menu()));
         box.addView(head, Ui.matchWrap());
@@ -349,7 +351,16 @@ final class HomeTab extends MainActivity.Tab {
             final List<String[]> names = new ArrayList<>();
             for (String p : parsha) names.add(Search.fold(p.replaceAll("^Ki | Mos$", "")).split(" "));
             if (season != null) names.add(Search.fold(season).split(" "));
-            return EpisodeIndex.pick(app, new Store(app), t -> { for (String[] n : names) if (Search.whole(t, n)) return true; return false; }, 10);
+            final Store st = new Store(app);
+            List<Episode> out = new ArrayList<>();
+            java.util.Map<String, Integer> from = new java.util.HashMap<>();              // a few voices, not one show's whole shelf
+            for (Episode e : EpisodeIndex.pick(app, st, t -> { for (String[] n : names) if (Search.whole(t, n)) return true; return false; }, 60)) {
+                Integer n = from.get(Store.key(e.feedUrl));
+                if (n != null && n >= (st.isMine(e.feedUrl) ? 2 : 1) || out.size() == 10) continue;
+                from.put(Store.key(e.feedUrl), n == null ? 1 : n + 1);
+                out.add(e);
+            }
+            return out;
         }, (found, err) -> {
             if (found == null) return;
             about = found;
@@ -395,12 +406,10 @@ final class HomeTab extends MainActivity.Tab {
 
     /** First run: pick shows to follow. */
     private void welcome(final Runnable changed) {
-        android.widget.TextView t = Ui.text(a, "Choose a few shows to follow. Their new episodes will show up here." + (Ui.compact(a) && Ui.keypad(a) ? " OK follows a show, Menu finishes." : ""), 15, Ui.SUBTLE, Ui.REGULAR);
+        android.widget.TextView t = Ui.text(a, Ui.compact(a) && Ui.keypad(a) ? "Choose shows to follow with OK. Menu finishes." : "Choose a few shows to follow. Their new episodes will show up here.", 15, Ui.SUBTLE, Ui.REGULAR);
         t.setLineSpacing(0, 1.2f);
         t.setPadding(Ui.edge(a), 0, Ui.edge(a), Ui.dp(a, 6));
         box.addView(t);
-        doneButton = Ui.primary(a, "Done", v -> welcomed());
-        box.addView(doneButton, Ui.margins(a, Ui.matchWrap(), Ui.compact(a) ? 14 : 16, 4, Ui.compact(a) ? 14 : 16, 8));
         done();
         restore = Ui.textButton(a, "I have a backup file from another phone", v -> a.startActivity(new Intent(a, SettingsActivity.class).putExtra("restore", true)));
         LinearLayout chips = Shelf.strip(a, box);

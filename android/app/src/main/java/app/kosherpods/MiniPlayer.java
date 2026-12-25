@@ -60,6 +60,7 @@ final class MiniPlayer implements PlayerService.Listener {
         Ui.asButton(card);
         LinearLayout row = Ui.horizontal(a);
         row.setPadding(Ui.dp(a, 8), 0, small ? 0 : Ui.dp(a, 4), 0);
+        row.setMinimumHeight(Ui.touch(a, 44));
         int air = small ? 5 : 8;
         art = Ui.art(a, small ? 34 : 42, 6);
         row.addView(art, Ui.margins(a, (LinearLayout.LayoutParams) art.getLayoutParams(), 0, air, 0, air));

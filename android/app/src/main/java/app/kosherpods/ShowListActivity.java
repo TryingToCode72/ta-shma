@@ -68,10 +68,12 @@ public class ShowListActivity extends Base {
                     chips[i] = Ui.chip(this, (String) in.get(i)[0], i == 0, v -> {
                         only = (java.util.regex.Pattern) in.get(n)[1];
                         for (int j = 0; j < chips.length; j++) Ui.setChip(chips[j], j == n);
+                        chosen = chips[n];
                         fill();
                         list.setSelection(0);
                     });
                     strip.addView(chips[i], Ui.margins(this, Ui.wrap(), i == 0 ? 6 : 8, 0, 0, 4));
+                    if (i == 0) chosen = chips[0];
                 }
             }
         }
@@ -98,6 +100,15 @@ public class ShowListActivity extends Base {
         frame(page, true, !Ui.compact(this));
         fill();
         if (findBox.getVisibility() == View.VISIBLE) openFind(); else list.requestFocus();
+    }
+
+    private View chosen;               // the filter in use
+
+    /** Up from the first show goes to the filter in use, not to whichever is nearest. */
+    @Override public boolean dispatchKeyEvent(android.view.KeyEvent e) {
+        if (e.getKeyCode() == android.view.KeyEvent.KEYCODE_DPAD_UP && e.getAction() == android.view.KeyEvent.ACTION_DOWN && chosen != null && list.getFocusedChild() != null
+                && list.getPositionForView(list.getFocusedChild()) == 0 && chosen.requestFocus()) return true;
+        return super.dispatchKeyEvent(e);
     }
 
     private android.widget.EditText find;

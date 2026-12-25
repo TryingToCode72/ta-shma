@@ -53,7 +53,8 @@ public class SettingsActivity extends Base {
         flag(R.drawable.ic_volume_up, "Volume boost", "Make quiet recordings louder", lib.boost(), on -> { PlayerService s = PlayerService.get(); if (s != null) s.setBoost(on); else lib.setBoost(on); });
         head("Downloads and data");
         flag(R.drawable.ic_wifi, "Wi-Fi only", "Don't use mobile data for downloads", lib.wifiOnly(), on -> { lib.setWifiOnly(on); Downloads.requeue(this); });
-        flag(R.drawable.ic_signal, "Play on mobile data", "Off: away from Wi-Fi only downloads play", lib.streamMobile(), lib::setStreamMobile);
+        flag(R.drawable.ic_signal, "Play on mobile data", "Off: away from Wi-Fi only downloads play", lib.streamMobile(), on -> { lib.setStreamMobile(on); PlayerService.mobileChanged(); });
+        flag(R.drawable.ic_downloading, "Download new episodes", "From every show you follow. The newest 3 of each are kept", lib.autoDownloadAll(), lib::setAutoDownloadAll);
         flag(R.drawable.ic_playlist_play, "Download Up Next", "So what comes next plays without a connection", lib.downloadQueue(), on -> { lib.setDownloadQueue(on); Downloads.queue(this); });
         flag(R.drawable.ic_delete, "Delete when played", "Frees up space. Saved episodes stay", lib.deleteWhenPlayed(), lib::setDeleteWhenPlayed);
         head("Shows");

@@ -274,6 +274,9 @@ public class PlayerActivity extends Base {
     /** Used for its "resume the last episode" logic; never shown here. */
     private MiniPlayer mini() { if (hidden == null) hidden = new MiniPlayer(this); return hidden; }
 
+    /** Height of the clock and signs above the page. */
+    int clock() { return top; }
+
     @Override protected void topInset(int px) { top = px; scroll.setPadding(0, px, 0, 0); }
 
     private void addWeighted(LinearLayout row, View v) {
@@ -349,10 +352,10 @@ public class PlayerActivity extends Base {
         Episode e = episode();
         final Show show = e == null ? null : store.find(e.feedUrl);
         if (show == null) return;
-        Pickers.speed(this, "Speed for " + show.name(), lib.speedFor(show.feedUrl), false, v -> {
+        Pickers.speed(this, "Speed for " + show.name(), lib.speedFor(show.feedUrl), lib.showSpeed(show.feedUrl) > 0, v -> {
             lib.setShowSpeed(show.feedUrl, v);
             PlayerService s = PlayerService.get();
-            if (s != null && s.show() != null && s.show().key().equals(show.key())) s.setSpeed(v); else onStateChanged();
+            if (s != null && s.show() != null && s.show().key().equals(show.key())) s.setSpeed(lib.speedFor(show.feedUrl)); else onStateChanged();
         });
     }
 
@@ -444,7 +447,7 @@ public class PlayerActivity extends Base {
         if (android.os.Build.VERSION.SDK_INT >= 30) play.setStateDescription(loading ? "Loading" : null);
         play.setImageAlpha(loading ? 110 : 255);
         if (s != null && s.waiting()) from.setText("Waiting for connection\u2026");
-        if (s != null && s.error() != null) from.setText(s.error().equals(PlayerService.MOBILE_OFF) ? PlayerService.MOBILE_OFF : "Couldn't play. Check your connection and try again");
+        if (s != null && s.error() != null) from.setText(s.trouble());
         said = small && s != null && (s.waiting() || s.error() != null) ? from.getText().toString() : "";
         showName.setTextColor(s != null && s.error() != null && small ? Ui.RED : 0xFFD5D9E2);
         from.setTextColor(s != null && s.error() != null ? Ui.RED : Ui.TEXT);

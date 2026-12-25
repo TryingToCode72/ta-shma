@@ -73,17 +73,39 @@ public class PlayerService extends Service {
     boolean blocked() { return episode != null && !local && !episode.audioUrl.equals(anyway) && Downloads.online(this) && !Downloads.canStream(this); }
 
     /** What went wrong, for the screen; null when nothing did. */
-    String trouble() { return error == null || error.equals(MOBILE_OFF) ? error : "Couldn't play"; }
+    String trouble() { return error; }
+
+    /** Mobile data was switched off for playing: that goes for what plays now too. */
+    static void mobileChanged() {
+        PlayerService s = instance;
+        if (s == null || !s.blocked() || s.mp == null || !s.prepared && !s.preparing) return;
+        s.savePosition();
+        s.prepared = false;
+        s.handler.removeCallbacks(s.saver);
+        s.mp.stop();
+        s.mobileOff();
+    }
+
+    /** "Mark as played" was taken back, or it was marked unplayed, while it is loaded. */
+    void unmark(int at) {
+        finished = false;
+        outroDone = false;
+        if (mp != null && prepared) mp.seekTo(Math.max(0, at));
+        notifyListeners();
+    }
 
     /** The audio of what is loaded moved to another address: go on under the new one. */
     static void renamed(java.util.Map<String, String> to) {
         PlayerService s = instance;
         String n = s == null || s.episode == null ? null : to.get(s.episode.audioUrl);
         if (n == null) return;
-        s.savePosition();
-        int at = s.store.position(s.episode.audioUrl);
+        // the store has carried its place over already; only what plays now knows better
+        boolean live = s.prepared && s.mp != null && !s.finished;
         s.episode.audioUrl = n;
-        if (!s.finished) s.store.setPosition(n, at);
+        if (live) s.savePosition();
+        for (Episode e : s.later) if (to.containsKey(e.audioUrl)) e.audioUrl = to.get(e.audioUrl);
+        if (to.containsKey(anyway)) anyway = n;
+        if (to.containsKey(patient)) patient = n;
         s.notifyListeners();
     }
 
@@ -207,7 +229,7 @@ public class PlayerService extends Service {
             ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).cancel(intent.getIntExtra("clear", 0));
         Episode given = given(intent);
         if (ACTION_QUEUE.equals(action)) {
-            if (given != null && store.isAllowed(given.feedUrl)) { lib.enqueue(given, false); android.widget.Toast.makeText(this, "Added to Up Next", android.widget.Toast.LENGTH_SHORT).show(); }
+            if (given != null && store.isAllowed(given.feedUrl)) { lib.enqueue(given, false); Downloads.queue(this); android.widget.Toast.makeText(this, "Added to Up Next", android.widget.Toast.LENGTH_SHORT).show(); }
         } else if (ACTION_PLAY.equals(action) && given != null || ACTION_LAST.equals(action) || ACTION_WIDGET.equals(action)) {
             // started from outside the app, so Android wants the notification up at once, whatever happens next
             startForeground(NOTIF_ID, buildNotification());
@@ -381,7 +403,8 @@ public class PlayerService extends Service {
                 prepared = false;
                 handler.removeCallbacks(saver);
                 if (local && Downloads.local(PlayerService.this, episode.audioUrl) == null) { start(show, episode); return; }      // its file was deleted meanwhile: stream it
-                if (local && !network && Downloads.canStream(PlayerService.this)) {       // the file is damaged
+                boolean unreadable = ex.errorCode / 1000 == 3 || ex.errorCode == 2000 || ex.errorCode == 2005 || ex.errorCode == 2008;            // not a decoder or the speaker giving up
+                if (local && unreadable && Downloads.canStream(PlayerService.this)) {       // the file is damaged
                     Downloads.delete(PlayerService.this, episode.audioUrl);
                     start(show, episode);                         // from the internet, then
                     return;
@@ -405,7 +428,7 @@ public class PlayerService extends Service {
                 } else {
                     waitingSince = 0;
                     stayAwake(false);
-                    error = "Could not play this episode (" + ex.getErrorCodeName() + ")";
+                    error = network || !Downloads.online(PlayerService.this) ? "Couldn't play. Check your connection and try again" : "This episode can't be played. Its file may have been removed";
                 }
                 updateNotification();
                 notifyListeners();
@@ -424,7 +447,7 @@ public class PlayerService extends Service {
             if (blocked()) { mobileOff(); return; }
             if (!e.restored) mp.prepare();           // one from a backup file waits until it is found in the feed
         } catch (Exception ex) {
-            error = "Could not open this episode: " + ex.getMessage();
+            error = "This episode can't be played";
             preparing = false;
         }
         notifyListeners();
@@ -905,6 +928,7 @@ public class PlayerService extends Service {
         if (mp != null) {
             try { mp.release(); } catch (Exception ignored) { }
             mp = null;
+            Downloads.settleSoon(this);
         }
         prepared = false;
         preparing = false;

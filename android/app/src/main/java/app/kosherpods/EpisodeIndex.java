@@ -107,7 +107,9 @@ final class EpisodeIndex {
         final Map<Episode, Integer> score = new java.util.IdentityHashMap<>();
         final String q = Search.fold(query);
         final long now = System.currentTimeMillis();
+        final java.util.Set<String> once = new java.util.HashSet<>();
         final Titles.Found rate = e -> {
+            if (!once.add(e.audioUrl)) return;
             String t = " " + e.folded() + " ";
             int n = t.equals(" " + q + " ") ? 8 : t.startsWith(" " + q + " ") ? 6 : t.contains(" " + q + " ") ? 4 : 0;
             if (store.isMine(e.feedUrl)) n += 3;
@@ -118,7 +120,7 @@ final class EpisodeIndex {
         };
         java.util.Set<String> done = new java.util.HashSet<>();
         for (Show s : indexed(c, store)) {
-            done.add(s.key());
+            if (fresh(c, store, s)) done.add(s.key());
             for (Episode e : Search.episodes(read(c, s), query, 200)) rate.add(e);
         }
         final String[] words = q.split(" ");
@@ -133,14 +135,19 @@ final class EpisodeIndex {
         java.util.Set<String> done = new java.util.HashSet<>();
         for (Show s : indexed(c, store)) {
             int n = 0;
-            done.add(s.key());
+            if (fresh(c, store, s)) done.add(s.key());
             for (Episode e : read(c, s)) if (n < 2 && test.ok(e.folded()) && !store.played(e.audioUrl)) { hits.add(e); n++; }
         }
-        Titles.each(c, store, done, test, 2, e -> { if (!store.played(e.audioUrl)) hits.add(e); });
+        Titles.each(c, store, done, test, 1, e -> { if (!store.played(e.audioUrl)) hits.add(e); });
+        java.util.Set<String> once = new java.util.HashSet<>();            // the same shiur given again a year later
         Collections.sort(hits, (x, y) -> {
             int d = (store.isMine(y.feedUrl) ? 1 : 0) - (store.isMine(x.feedUrl) ? 1 : 0);
             return d != 0 ? d : Long.compare(y.pubMillis, x.pubMillis);
         });
+        for (java.util.Iterator<Episode> it = hits.iterator(); it.hasNext(); ) { Episode e = it.next(); if (!once.add(Store.key(e.feedUrl) + "/" + e.folded())) it.remove(); }
         return hits.size() > max ? new ArrayList<>(hits.subList(0, max)) : hits;
     }
+
+    /** Followed shows are read every few hours; the titles of one that was only opened once may be older than the shared file. */
+    private static boolean fresh(Context c, Store store, Show s) { return store.isMine(s) || file(c, s.feedUrl).lastModified() > Titles.written(c); }
 }

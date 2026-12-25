@@ -57,14 +57,15 @@ public class EpisodeActivity extends Base {
         if (android.os.Build.VERSION.SDK_INT >= 28) title.setAccessibilityHeading(true);
         t.addView(title);
         TextView by = Ui.lines(Ui.text(this, show.name(), 14, 0xFFE4E7ED, Ui.MEDIUM), 1);
-        by.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        by.setGravity(android.view.Gravity.TOP);
+        by.setPadding(0, Ui.dp(this, 5), 0, 0);
         by.setMinHeight(Ui.touch(this, 44));
         Ui.asButton(Ui.tap(by, 6, v -> Rows.open(this, show)));
         t.addView(by, Ui.wrap());
         row.addView(t, Ui.margins(this, Ui.weight(1), 14, 0, 0, 0));
         head.addView(row, Ui.margins(this, Ui.matchWrap(), small ? 14 : 16, 0, small ? 14 : 16, 0));
         meta = Ui.text(this, "", 13, 0xFFD5D9E2, Ui.REGULAR);
-        head.addView(meta, Ui.margins(this, Ui.matchWrap(), small ? 14 : 16, 10, small ? 14 : 16, 0));
+        head.addView(meta, Ui.margins(this, Ui.matchWrap(), small ? 14 : 16, small ? 0 : 4, small ? 14 : 16, 0));
         bar = new Ui.Bar(this);
         head.addView(bar, Ui.margins(this, new LinearLayout.LayoutParams(-1, Ui.dp(this, 3)), small ? 14 : 16, 8, small ? 14 : 16, 0));
 
@@ -133,6 +134,7 @@ public class EpisodeActivity extends Base {
 
     private void update() {
         boolean cur = Rows.isPlaying(e), queued = lib.inQueue(e.audioUrl), saved = lib.isSaved(e.audioUrl);
+        play.setContentDescription(cur ? "Pause" : store.position(e.audioUrl) > 0 && !store.played(e.audioUrl) ? "Resume" : "Play");
         play.setText(Ui.withIcon(play, cur ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, cur ? "Pause" : store.position(e.audioUrl) > 0 && !store.played(e.audioUrl) ? "Resume" : "Play"));
         int dl = Downloads.state(this, e.audioUrl);
         boolean busy = dl == Downloads.RUNNING || dl == Downloads.QUEUED;

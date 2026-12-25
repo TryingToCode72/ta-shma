@@ -39,13 +39,22 @@ final class Titles {
     static void refresh(Context c) {
         final Context app = c.getApplicationContext();
         long gone = System.currentTimeMillis() - marks(app).getLong("titles_at", 0);
-        if (gone >= 0 && gone < EVERY_MS && has(app) || !Downloads.online(app) || !Downloads.onWifi(app) || !busy.compareAndSet(false, true)) return;
+        boolean old = gone < 0 || gone > 7 * EVERY_MS || !has(app);           // someone who is never on Wi-Fi gets it now and then: it is under 2 MB
+        if (gone >= 0 && gone < EVERY_MS && has(app) || !Downloads.online(app) || !Downloads.onWifi(app) && !(old && Downloads.canStream(app)) || !busy.compareAndSet(false, true)) return;
         Thread t = new Thread(() -> {
             try { load(app); } catch (Throwable ignored) { } finally { busy.set(false); }
         }, "titles");
         t.setPriority(Thread.MIN_PRIORITY);
         t.start();
     }
+
+    /** Blocking, for someone who asked to look further. */
+    static void now(Context c) {
+        if (has(c) || !busy.compareAndSet(false, true)) return;
+        try { load(c.getApplicationContext()); } catch (Exception ignored) { } finally { busy.set(false); }
+    }
+
+    static long written(Context c) { return file(c).lastModified(); }
 
     private static void load(Context c) throws IOException {
         SharedPreferences p = marks(c);

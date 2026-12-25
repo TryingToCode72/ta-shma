@@ -26,6 +26,7 @@ final class Menus {
         if (done && Rows.isCurrent(e)) p.markPlayed();
         else {
             store.setPlayed(e.audioUrl, done);
+            if (!done && Rows.isCurrent(e)) p.unmark(0);
             if (done) lib.dequeue(e.audioUrl);
             if (file) Downloads.delete(a, e.audioUrl);
         }
@@ -33,6 +34,7 @@ final class Menus {
         Ui.snack(a, done ? "Marked as played" : "Marked as unplayed", "Undo", () -> {
             store.setPlayed(e.audioUrl, !done);
             if (at > 0 && done) store.setPosition(e.audioUrl, at);
+            if (done && Rows.isCurrent(e)) PlayerService.get().unmark(at);
             if (done && has(before, e) && !Rows.isCurrent(e)) lib.setQueue(before);
             if (file && Downloads.state(a, e.audioUrl) == Downloads.NONE) Downloads.start(a, e);
             changed.run();
@@ -111,6 +113,7 @@ final class Menus {
                     java.util.List<Episode> six = new java.util.ArrayList<>(rest.subList(0, Math.min(5, rest.size())));
                     six.add(0, e);
                     lib.enqueueAll(six, false);
+                    Downloads.queue(a);
                     changed.run();
                     Ui.snack(a, "Added to Up Next", "Undo", () -> { lib.setQueue(before); changed.run(); });
                 });

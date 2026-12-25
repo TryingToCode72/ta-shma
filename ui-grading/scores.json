@@ -52,5 +52,14 @@
   "hands": 7.9,
   "sturdiness": 7.4,
   "overall": 8.3
+ },
+ {
+  "round": 6,
+  "build": "5.0, search over all shows, study tiles (b141ed8)",
+  "look": 7.7,
+  "features": 9.5,
+  "hands": 7.2,
+  "sturdiness": 7.3,
+  "overall": 8.0
  }
 ]

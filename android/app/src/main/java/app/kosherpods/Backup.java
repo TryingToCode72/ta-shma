@@ -65,7 +65,7 @@ final class Backup {
         }
         if (k.startsWith("listen:") || java.util.Arrays.asList("skipBack", "skipFwd", "libSort", "savedSort", "checkHours").contains(k)) return "i";
         if (k.equals("speed")) return "f";
-        return java.util.Arrays.asList("trimSilence", "boost", "autoNext", "keepPlaying", "welcomed", "wifiOnly", "hidePlayed", "autoDelete", "alerts", "libGrid", "dlSaved", "nextSkips", "streamMobile").contains(k) ? "b" : null;
+        return java.util.Arrays.asList("trimSilence", "boost", "autoNext", "keepPlaying", "welcomed", "wifiOnly", "hidePlayed", "autoDelete", "alerts", "libGrid", "dlSaved", "nextSkips", "streamMobile", "dlQueue", "autodlAll").contains(k) ? "b" : null;
     }
 
     /** Numbers the app could have written itself. */

@@ -44,7 +44,10 @@ public class EpisodesActivity extends Base {
 
     @Override protected boolean saysOffline() { return all.isEmpty() && tried && !loading; }
 
-    @Override protected View home() { return adapter == null ? null : list.getFirstVisiblePosition() == 0 && header.getTop() + play.getHeight() > 0 && play.isShown() ? play : firstIn(list); }
+    @Override protected View home() {
+        if (adapter != null && atTop) { atTop = false; toTop(play); return null; }
+        return adapter == null ? null : list.getFirstVisiblePosition() == 0 && header.getTop() + play.getHeight() > 0 && play.isShown() ? play : firstIn(list);
+    }
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -92,9 +95,11 @@ public class EpisodesActivity extends Base {
                 backdrop.setTranslationY(first > 0 || header.getHeight() == 0 ? (first > 0 ? -backdrop.getHeight() : 0) : header.getTop() - list.getPaddingTop());
                 float gone = first > 0 || findBox.getVisibility() == View.VISIBLE ? 1f : header.getHeight() == 0 ? 0f : Math.min(1f, Math.max(0f, (list.getPaddingTop() - header.getTop() - title.getTop()) / (float) Ui.dp(EpisodesActivity.this, 50)));
                 barShown = gone;
+                if (list.isInTouchMode()) atTop = first == 0 && gone < 0.5f;
                 barTint.setAlpha((int) (255 * gone));
                 barTitle.setAlpha(gone);
-                barFade.setAlpha(list.isInTouchMode() ? gone : 0f);         // not over the row the keypad has just chosen
+                View on = list.isInTouchMode() ? null : list.getFocusedChild();
+                barFade.setAlpha(on != null && on.getTop() < list.getPaddingTop() + barFade.getHeight() ? 0f : gone);         // not over the row the keypad has just chosen
             }
         });
         frame(stack, true, !Ui.compact(this));
@@ -183,7 +188,7 @@ public class EpisodesActivity extends Base {
         for (int i = 0; i < FILTERS.length; i++) {
             final int n = i;
             chips[i] = Ui.chip(this, (small ? BRIEF : FILTERS)[i], i == filter, v -> { filter = n; for (int j = 0; j < chips.length; j++) Ui.setChip(chips[j], j == n); if (small) downloaded(chips[3], n == 3); apply(); });
-            chips[i].setContentDescription(FILTERS[i]);
+            chips[i].setContentDescription(small && i > 0 && i < 3 ? BRIEF[i] + ", " + FILTERS[i].toLowerCase(java.util.Locale.ROOT) + " episodes" : FILTERS[i]);
             if (small && i == 3) {                              // its own words would run off the small screen
                 downloaded(chips[i], i == filter);
             }
@@ -219,7 +224,7 @@ public class EpisodesActivity extends Base {
         boolean mine = store.isMine(show);
         follow.setText(mine ? "Following" : "Follow");
         follow.setBackground(Ui.round(this, 0x33FFFFFF, 24));
-        follow.setContentDescription((mine ? "Unfollow " : "Follow ") + show.name());
+        follow.setContentDescription(mine ? "Following " + show.name() + ", press to unfollow" : "Follow " + show.name());
         if (!show.name().contentEquals(title.getText())) { title.setMaxLines(2); title.setText(show.name()); Ui.fit(title, Ui.compact(this) ? 22 : 24, Ui.compact(this) ? 17 : 20, 3); }
         String by = Rows.host(show);
         author.setText(by);
@@ -375,9 +380,20 @@ public class EpisodesActivity extends Base {
         blurb.setVisibility(View.GONE);
         for (View v : top3) v.setVisibility(View.GONE);
         list.setSelection(0);
+        header.post(() -> toTop(find));
         find.requestFocus();
         find.postDelayed(() -> ((android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(find, 0), 100);
     }
+
+    /** The very top, header and all: a list by itself goes only to the first thing that can be chosen. */
+    private void toTop(final View focus) {
+        list.setSelectionFromTop(1, header.getHeight());
+        list.post(() -> { if (!list.isInTouchMode() || focus == find) focus.requestFocus(); });
+    }
+
+    private boolean atTop;           // the header was on the screen when it was last touched
+
+    @Override protected void top() { toTop(findBox.getVisibility() == View.VISIBLE ? find : play); }
 
     private void hideKeyboard() { ((android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(find.getWindowToken(), 0); }
 
@@ -402,14 +418,20 @@ public class EpisodesActivity extends Base {
             if (to != null && to != f) {
                 if (down && to.getParent() != null && isChip(to)) to = chips[filter];
                 to.requestFocus();
-                to.requestRectangleOnScreen(new android.graphics.Rect(0, -Ui.dp(this, 8), to.getWidth(), to.getHeight()), true);
+                to.requestRectangleOnScreen(new android.graphics.Rect(0, -list.getPaddingTop() - Ui.dp(this, 8), to.getWidth(), to.getHeight()), true);
                 return true;
             }
-            return down && toFirstRow();
+            if (down) return toFirstRow();
+            (follow2.getVisibility() == View.VISIBLE ? follow2 : bar.getChildAt(0)).requestFocus();         // the list would go round to its first row
+            return true;
+        }
+        if (down && bar.hasFocus() && list.getFirstVisiblePosition() == 0) {
+            if (findBox.getVisibility() == View.VISIBLE) return find.requestFocus();
+            if (play.isShown()) return play.requestFocus();
         }
         if (down || f == null || list.getFirstVisiblePosition() > 0 || f != list.getChildAt(1)) return false;
         chips[filter].requestFocus();
-        chips[filter].requestRectangleOnScreen(new android.graphics.Rect(0, -Ui.dp(this, 8), 1, chips[filter].getHeight()), true);
+        chips[filter].requestRectangleOnScreen(new android.graphics.Rect(0, -list.getPaddingTop() - Ui.dp(this, 8), 1, chips[filter].getHeight()), true);
         return true;
     }
 
@@ -463,7 +485,14 @@ public class EpisodesActivity extends Base {
                 })
                 .row(R.drawable.ic_inventory_2, "Keep downloads", keep(lib.keepNewest(f)), false, () -> {
                     Sheet k = new Sheet(this).title("Keep downloads");
-                    for (final int n : new int[]{0, 1, 3, 5, 10}) k.row(0, keep(n), null, n == lib.keepNewest(f), () -> { lib.setKeepNewest(f, n); Feeds.trim(this, f); apply(); });
+                    for (final int n : new int[]{0, 1, 3, 5, 10}) k.row(0, keep(n), null, n == lib.keepNewest(f), () -> {
+                        final int was = lib.keepNewest(f);
+                        lib.setKeepNewest(f, n);
+                        final int gone = Feeds.extra(this, f, true).size();
+                        if (gone == 0) return;
+                        lib.setKeepNewest(f, was);
+                        Ui.confirm(this, "Delete " + Ui.count(gone, "download") + "?", "Older downloads of this show will be removed. Saved episodes stay.", "Delete", () -> { lib.setKeepNewest(f, n); Feeds.trim(this, f, true); apply(); });
+                    });
                     k.show();
                 })
                 .row(R.drawable.ic_notifications, "New episode alerts", !lib.newEpisodeAlerts() ? "Off in Settings" : !Ui.canNotify(this) ? "Blocked" : lib.alertsFor(f) ? "On" : "Off", false, () -> {
@@ -519,9 +548,9 @@ public class EpisodesActivity extends Base {
 
     /** Auto-download: fetch the newest unplayed episode if it isn't downloaded yet. */
     private void newest() {
-        if (!lib.autoDownload(show.feedUrl) || all.isEmpty()) return;
+        if (!lib.autoDownload(show.feedUrl) || !store.isMine(show) || all.isEmpty()) return;
         Episode e = all.get(0);
-        if (!store.played(e.audioUrl) && Downloads.state(this, e.audioUrl) == Downloads.NONE) Downloads.start(this, e);
+        if (!store.played(e.audioUrl) && Downloads.state(this, e.audioUrl) == Downloads.NONE) { e.auto = true; Downloads.start(this, e); }
     }
 
     /** Gets the titles ready for searching while still in the background. */
@@ -620,8 +649,8 @@ public class EpisodesActivity extends Base {
             follow2.setVisibility(View.VISIBLE);
             for (View v : top3) v.setVisibility(View.VISIBLE);
             updateHeader();
-            list.setSelection(0);
-            play.requestFocus();
+            hideKeyboard();
+            header.post(() -> toTop(play));
             return;
         }
         super.onBackPressed();

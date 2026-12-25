@@ -238,7 +238,7 @@ abstract class Base extends Activity implements PlayerService.Listener {
             final android.widget.ListView l = (android.widget.ListView) v;
             l.setSelection(down ? l.getCount() - 1 : 0);
             l.post(() -> {
-                if (!down) { focusHome(); return; }
+                if (!down) { top(); return; }
                 for (int i = l.getChildCount() - 1; i >= 0; i--) if (l.getChildAt(i).requestFocus()) return;
             });
             return true;
@@ -251,6 +251,9 @@ abstract class Base extends Activity implements PlayerService.Listener {
         if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) if (end(((ViewGroup) v).getChildAt(i), down)) return true;
         return false;
     }
+
+    /** After going to the top of a list. */
+    protected void top() { focusHome(); }
 
     /** The episode of the highlighted row or card. */
     private Episode chosen() {

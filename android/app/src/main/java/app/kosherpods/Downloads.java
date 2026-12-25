@@ -230,7 +230,8 @@ final class Downloads {
     static void requeue(Context c) {
         final Context app = c.getApplicationContext();
         Net.async(() -> {
-            for (Episode e : new Library(app).downloads()) if (state(app, e.audioUrl) == QUEUED) { drop(app, e.audioUrl); begin(app, e, false); }
+            for (Episode e : new Library(app).downloads()) if (state(app, e.audioUrl) == QUEUED
+                    || state(app, e.audioUrl) == RUNNING && new Library(app).wifiOnly() && !onWifi(app)) { drop(app, e.audioUrl); begin(app, e, false); }
             return 0;
         }, (n, x) -> { });
     }
@@ -242,12 +243,25 @@ final class Downloads {
         String busy = s == null || s.episode() == null ? "" : s.episode().audioUrl;
         for (java.util.Map.Entry<String, String> m : to.entrySet()) {
             String was = m.getKey();
-            if (was.equals(busy) || !lib.isDownload(was) || state(c, was) != DONE) continue;
+            lib.setMoving(was, null);
+            if (!lib.isDownload(was)) continue;
+            if (was.equals(busy) || m.getValue().equals(busy) || state(c, was) != DONE) { lib.setMoving(was, m.getValue()); continue; }        // later, then
             if (!kept(c, was).renameTo(kept(c, m.getValue()))) continue;
             FINISHED.remove(was);
             SIZES.remove(was);
             lib.renameDownload(was, m.getValue());
         }
+    }
+
+    /** Finishes the moves that had to wait. */
+    static void settle(Context c) {
+        java.util.Map<String, String> m = new Library(c).moving();
+        if (!m.isEmpty()) renamed(c, m);
+    }
+
+    static void settleSoon(Context c) {
+        final Context app = c.getApplicationContext();
+        Net.MAIN.postDelayed(() -> Net.async(() -> { settle(app); return 0; }, (n, x) -> { }), 3000);
     }
 
     /** Files that no entry owns any more, left by an app that was stopped halfway. */
@@ -279,6 +293,7 @@ final class Downloads {
         for (File f : new File[]{file(c, audioUrl), kept(c, audioUrl)}) if (f.exists()) f.delete();
         FINISHED.remove(audioUrl);
         SIZES.remove(audioUrl);
+        lib.setTries(audioUrl, 0);
         changed();
         lib.setDownloadId(audioUrl, -1);
     }

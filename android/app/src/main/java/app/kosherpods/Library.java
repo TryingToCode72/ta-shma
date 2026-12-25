@@ -101,6 +101,7 @@ final class Library {
     void dequeue(String audioUrl) {
         synchronized (Library.class) {
             List<Episode> q = queue();
+            if (!has(q, audioUrl)) return;
             for (int i = q.size() - 1; i >= 0; i--) if (q.get(i).audioUrl.equals(audioUrl)) q.remove(i);
             setQueue(q);
         }
@@ -131,8 +132,22 @@ final class Library {
                 for (Episode e : l) { String n = to.get(e.audioUrl); if (n != null) { e.audioUrl = n; any = true; } }
                 if (any) writeList(k, l);
             }
+            for (String was : dropped()) if (to.containsKey(was)) { setDropped(was, false); setDropped(to.get(was), true); }
         }
     }
+
+    /** Downloads that couldn't be renamed at once, because they were playing or still coming in: old address to new. */
+    java.util.Map<String, String> moving() {
+        java.util.Map<String, String> m = new java.util.HashMap<>();
+        for (java.util.Map.Entry<String, ?> e : p.getAll().entrySet()) if (e.getKey().startsWith("mv:") && e.getValue() instanceof String) m.put(e.getKey().substring(3), (String) e.getValue());
+        return m;
+    }
+
+    void setMoving(String was, String isOrNull) { if (isOrNull == null) p.edit().remove("mv:" + was).apply(); else p.edit().putString("mv:" + was, isOrNull).apply(); }
+
+    /** How often a failed download was tried again. */
+    int tries(String audioUrl) { return p.getInt("try:" + audioUrl, 0); }
+    void setTries(String audioUrl, int n) { if (n == 0) p.edit().remove("try:" + audioUrl).apply(); else p.edit().putInt("try:" + audioUrl, n).apply(); }
 
     /** One finished download goes by another address now. */
     void renameDownload(String was, String is) {
@@ -504,10 +519,13 @@ final class Library {
     void setIntroSec(String feed, int s) { p.edit().putInt(k(feed, "intro"), s).apply(); }
     int outroSec(String feed) { return p.getInt(k(feed, "outro"), 0); }
     void setOutroSec(String feed, int s) { p.edit().putInt(k(feed, "outro"), s).apply(); }
-    boolean autoDownload(String feed) { return p.getBoolean(k(feed, "autodl"), false); }
+    boolean autoDownload(String feed) { return p.getBoolean(k(feed, "autodl"), autoDownloadAll()); }
+    /** For every followed show that has no choice of its own. */
+    boolean autoDownloadAll() { return p.getBoolean("autodlAll", false); }
+    void setAutoDownloadAll(boolean on) { p.edit().putBoolean("autodlAll", on).apply(); }
     void setAutoDownload(String feed, boolean b) { p.edit().putBoolean(k(feed, "autodl"), b).apply(); }
     /** Newest downloads to keep for a show, 0 = all. */
-    int keepNewest(String feed) { return p.getInt(k(feed, "keep"), 0); }
+    int keepNewest(String feed) { return p.getInt(k(feed, "keep"), autoDownloadAll() ? 3 : 0); }
     void setKeepNewest(String feed, int n) { p.edit().putInt(k(feed, "keep"), n).apply(); }
     /** Put new episodes in Up Next by themselves: 0 no, 1 first, 2 last. */
     int autoQueue(String feed) { return p.getInt(k(feed, "autoq"), 0); }

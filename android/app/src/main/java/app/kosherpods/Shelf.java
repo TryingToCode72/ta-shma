@@ -17,7 +17,8 @@ final class Shelf {
     /** Section title; with an action it becomes a button with an arrow. */
     static View header(Activity a, String title, String sub, View.OnClickListener seeAll) {
         LinearLayout h = Ui.horizontal(a);
-        h.setPadding(Ui.edge(a), Ui.dp(a, 6), Ui.dp(a, 10), Ui.dp(a, 6));
+        int air = Ui.dp(a, Ui.compact(a) ? 3 : 6);
+        h.setPadding(Ui.edge(a), air, Ui.dp(a, 10), air);
         LinearLayout t = Ui.vertical(a);
         if (sub != null) t.addView(Ui.lines(Ui.text(a, sub, 12, Ui.SUBTLE, Ui.REGULAR), 1), Ui.margins(a, Ui.matchWrap(), 0, 0, 0, 3));
         t.addView(Ui.section(a, title));
@@ -205,10 +206,10 @@ final class Shelf {
     }
 
     private static ImageView badge(Activity a, Episode e, float size) {
-        ImageView play = Ui.icon(a, Rows.isPlaying(e) ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, size, Ui.TEXT);
+        ImageView play = Ui.icon(a, Rows.isPlaying(e) ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, size, Ui.BG);
         int p = Ui.dp(a, 5);
         play.setPadding(p, p, p, p);
-        play.setBackground(Ui.round(a, 0xD90B0D12, size / 2));
+        play.setBackground(Ui.round(a, Ui.TEXT, size / 2));
         play.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(a, size), Ui.dp(a, size)));
         return play;
     }
@@ -232,7 +233,7 @@ final class Shelf {
                 row.addView(col, new LinearLayout.LayoutParams(Math.min(Ui.dp(a, 380), screen * (eps.size() <= per ? 94 : 84) / 100), ViewGroup.LayoutParams.WRAP_CONTENT));
             }
             LinearLayout c = Ui.horizontal(a);
-            c.setPadding(Ui.dp(a, 6), Ui.dp(a, small ? 3 : 6), Ui.dp(a, 6), Ui.dp(a, small ? 3 : 6));
+            c.setPadding(Ui.dp(a, 6), Ui.dp(a, 6), Ui.dp(a, 6), Ui.dp(a, 6));
             ImageView art = Ui.art(a, 60, 6);
             ImageLoader.load(a, e.art(), e.showTitle, art, Ui.dp(a, 60));
             c.addView(art);
@@ -251,8 +252,6 @@ final class Shelf {
             }
             c.addView(t, Ui.margins(a, Ui.weight(1), 12, 0, 10, 0));
             ImageView play = badge(a, e, 32);
-            play.setBackground(Ui.round(a, Ui.TEXT, 16));
-            play.setImageTintList(android.content.res.ColorStateList.valueOf(Ui.BG));
             play.setTag(e);
             if (gone(a, e)) play.setAlpha(0.45f);
             badges.add(play);
@@ -312,7 +311,7 @@ final class Shelf {
     static View tiles(final Activity a, LinearLayout into, List<Object[]> l) {
         final boolean small = Ui.compact(a);
         LinearLayout g = Ui.vertical(a);
-        g.setPadding(Ui.edge(a) - Ui.dp(a, 4), 0, Ui.edge(a) - Ui.dp(a, 4), 0);
+        g.setPadding(Ui.edge(a) - Ui.dp(a, 4), Ui.dp(a, small ? 6 : 10), Ui.edge(a) - Ui.dp(a, 4), 0);
         int cols = small || a.getResources().getConfiguration().fontScale > 1.3f ? 2 : 3;
         for (int i = 0; i < l.size(); i += cols) {
             LinearLayout r = new GridRow(a);

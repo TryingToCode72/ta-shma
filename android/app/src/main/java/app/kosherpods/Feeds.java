@@ -60,7 +60,11 @@ public class Feeds extends JobService {
     static List<Episode> check(final Context c) throws Exception {
         final Store store = new Store(c);
         final Library lib = new Library(c);
-        for (Episode e : lib.downloads()) Downloads.state(c, e.audioUrl);          // takes finished files over from the system
+        Downloads.settle(c);
+        for (Episode e : lib.downloads()) {
+            int n = Downloads.state(c, e.audioUrl) == Downloads.FAILED ? lib.tries(e.audioUrl) : 9;          // asking also takes finished files over from the system
+            if (n < 3 && Downloads.start(c, e)) lib.setTries(e.audioUrl, n + 1);
+        }
         Downloads.tidy(c);
         List<Episode> old = lib.latest();
         // first run after an update: what the list already shows isn't new
@@ -111,21 +115,31 @@ public class Feeds extends JobService {
             int where = lib.autoQueue(e.feedUrl);
             if (where > 0 && !lib.inQueue(e.audioUrl)) lib.enqueue(e.brief(), where == 1);
         }
+        Downloads.queue(c);
         Set<String> trimmed = new HashSet<>();
-        for (Episode e : out) if (lib.autoDownload(e.feedUrl) && Downloads.start(c, e)) trimmed.add(e.feedUrl);
-        for (String f : trimmed) trim(c, f);
+        for (Episode e : out) if (lib.autoDownload(e.feedUrl) && Downloads.state(c, e.audioUrl) == Downloads.NONE) {
+            e.auto = true;
+            if (Downloads.start(c, e)) trimmed.add(e.feedUrl);
+        }
+        for (String f : trimmed) trim(c, f, false);
         return out;
     }
 
     /** Keeps only the newest downloads of a show, if a limit is set. Saved episodes always stay. */
-    static void trim(Context c, String feed) {
+    static void trim(Context c, String feed, boolean all) {
+        for (Episode e : extra(c, feed, all)) Downloads.delete(c, e.audioUrl);
+    }
+
+    /** What that would delete. all: also the ones they chose to download themselves. */
+    static List<Episode> extra(Context c, String feed, boolean all) {
         Library lib = new Library(c);
         int keep = lib.keepNewest(feed);
-        if (keep <= 0) return;
-        List<Episode> mine = new ArrayList<>();
-        for (Episode e : lib.downloads()) if (Store.key(e.feedUrl).equals(Store.key(feed)) && !lib.isSaved(e.audioUrl)) mine.add(e);
+        List<Episode> mine = new ArrayList<>(), out = new ArrayList<>();
+        if (keep <= 0) return out;
+        for (Episode e : lib.downloads()) if (Store.key(e.feedUrl).equals(Store.key(feed)) && !lib.isSaved(e.audioUrl) && (all || e.auto)) mine.add(e);
         Collections.sort(mine, (a, b) -> Long.compare(b.pubMillis, a.pubMillis));
-        for (int i = keep; i < mine.size(); i++) if (!Rows.isCurrent(mine.get(i))) Downloads.delete(c, mine.get(i).audioUrl);
+        for (int i = keep; i < mine.size(); i++) if (!Rows.isCurrent(mine.get(i))) out.add(mine.get(i));
+        return out;
     }
 
     // ---- background check every few hours ----
