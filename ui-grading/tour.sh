@@ -26,6 +26,8 @@ open_ ShowListActivity "" "topic=all;pick=true;find=true" 5; typ rabbi; sleep 1;
 home 2; swipe_up; key KEYCODE_3; sleep 4; shot 30-library
 swipe_up; shot 31-library-scrolled
 home 2; key KEYCODE_3; sleep 2; tap_text "Show as grid" 3; shot 32-library-grid; tap_text "Show as list" 1
+open_ ShowListActivity "" "topic=mine;find=true" 4; shot 33-library-search
+open_ EpisodeListActivity "" "mode=started" 4; shot 34-unfinished
 fi
 if [ "${PART:-b}" = b ]; then
 play 0 6
@@ -41,7 +43,7 @@ open_ EpisodesActivity "Behind the Bima" "" 8; key KEYCODE_DPAD_DOWN KEYCODE_DPA
 key KEYCODE_MENU; key KEYCODE_BACK; tap_text "Search this show" 2; typ rabbi; sleep 1; shot 49-show-search
 open_ PlaylistsActivity "" "" 4; shot 54-playlists; tap_text "Erev Shabbos"; shot 55-playlist
 open_ StatsActivity "" "" 4; shot 56-stats
-open_ QueueActivity "" "" 5; shot 50-queue
+open_ QueueActivity "" "" 5; shot 50-queue; tap_text "More options" 2; shot 58-queue-menu; key KEYCODE_BACK
 open_ EpisodeListActivity "" "mode=downloads" 5; shot 51-downloads
 open_ EpisodeListActivity "" "mode=new" 5; shot 52-new-episodes
 open_ EpisodeListActivity "" "mode=history" 5; shot 53-history
