@@ -1,0 +1,33 @@
+12-25 18:18:20.175  1752  1752 F libc    : Fatal signal 6 (SIGABRT), code -6 (SI_TKILL) in tid 1752 (surfaceflinger), pid 1752 (surfaceflinger)
+12-25 18:18:20.192  1859  1859 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-25 18:18:20.192  1859  1859 F DEBUG   : Build fingerprint: 'Android/sdk_phone_x86_64/generic_x86_64:9/PSR1.180720.012/4923214:userdebug/test-keys'
+12-25 18:18:20.192  1859  1859 F DEBUG   : Revision: '0'
+12-25 18:18:20.192  1859  1859 F DEBUG   : ABI: 'x86_64'
+12-25 18:18:20.192  1859  1859 F DEBUG   : pid: 1752, tid: 1752, name: surfaceflinger  >>> /system/bin/surfaceflinger <<<
+12-25 18:18:20.192  1859  1859 F DEBUG   : signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+12-25 18:18:20.192  1859  1859 F DEBUG   : Abort message: 'Status.cpp:149] Failed HIDL return status not checked: Status(EX_TRANSACTION_FAILED): 'DEAD_OBJECT: ''
+12-25 18:18:20.192  1859  1859 F DEBUG   :     rax 0000000000000000  rbx 00000000000006d8  rcx 000070985bea7b98  rdx 0000000000000006
+12-25 18:18:20.192  1859  1859 F DEBUG   :     r8  000070985b8bc068  r9  000070985b8bc068  r10 000070985b8bc068  r11 0000000000000246
+12-25 18:18:20.192  1859  1859 F DEBUG   :     r12 00007ffe45413688  r13 0000000000000000  r14 00000000000006d8  r15 00007ffe454135a8
+12-25 18:18:20.192  1859  1859 F DEBUG   :     rdi 00000000000006d8  rsi 00000000000006d8
+12-25 18:18:20.192  1859  1859 F DEBUG   :     rbp 0000000000000000  rsp 00007ffe45413598  rip 000070985bea7b98
+12-25 18:18:20.198  1859  1859 F DEBUG   : 
+12-25 18:18:20.198  1859  1859 F DEBUG   : backtrace:
+12-25 18:18:20.198  1859  1859 F DEBUG   :     #00 pc 0000000000026b98  /system/lib64/libc.so (syscall+24)
+12-25 18:18:20.198  1859  1859 F DEBUG   :     #01 pc 0000000000029775  /system/lib64/libc.so (abort+101)
+12-25 18:18:20.198  1859  1859 F DEBUG   :     #02 pc 000000000000809a  /system/lib64/libbase.so (android::base::DefaultAborter(char const*)+10)
+12-25 18:18:20.198  1859  1859 F DEBUG   :     #03 pc 0000000000008cdc  /system/lib64/libbase.so (android::base::LogMessage::~LogMessage()+716)
+12-25 18:18:20.198  1859  1859 F DEBUG   :     #04 pc 000000000001cce8  /system/lib64/libhidlbase.so (android::hardware::details::return_status::~return_status()+264)
+12-25 18:18:20.198  1859  1859 F DEBUG   :     #05 pc 000000000006dd7c  /system/lib64/libsurfaceflinger.so (android::Hwc2::impl::Composer::getActiveConfig(unsigned long, unsigned int*)+124)
+12-25 18:18:20.198  1859  1859 F DEBUG   :     #06 pc 00000000000789f4  /system/lib64/libsurfaceflinger.so (HWC2::Display::getActiveConfig(std::__1::shared_ptr<HWC2::Display::Config const>*) const+52)
+12-25 18:18:20.198  1859  1859 F DEBUG   :     #07 pc 000000000007fde1  /system/lib64/libsurfaceflinger.so (android::HWComposer::getActiveConfig(int) const+113)
+12-25 18:18:20.198  1859  1859 F DEBUG   :     #08 pc 00000000000b1836  /system/lib64/libsurfaceflinger.so (android::SurfaceFlinger::resyncToHardwareVsync(bool)+86)
+12-25 18:18:20.198  1859  1859 F DEBUG   :     #09 pc 00000000000b1f06  /system/lib64/libsurfaceflinger.so (android::SurfaceFlinger::setPowerModeInternal(android::sp<android::DisplayDevice> const&, int, bool)+406)
+12-25 18:18:20.198  1859  1859 F DEBUG   :     #10 pc 00000000000c1a03  /system/lib64/libsurfaceflinger.so (_ZZN7android14SurfaceFlinger18initializeDisplaysEvEN24MessageScreenInitialized7handlerEv$1fb1ada6cbd8647ea2f46838c696d723+387)
+12-25 18:18:20.198  1859  1859 F DEBUG   :     #11 pc 00000000000a120c  /system/lib64/libsurfaceflinger.so (android::MessageBase::handleMessage(android::Message const&)+12)
+12-25 18:18:20.198  1859  1859 F DEBUG   :     #12 pc 0000000000013dea  /system/lib64/libutils.so (android::Looper::pollInner(int)+378)
+12-25 18:18:20.198  1859  1859 F DEBUG   :     #13 pc 0000000000013bc9  /system/lib64/libutils.so (android::Looper::pollOnce(int, int*, int*, void**)+41)
+12-25 18:18:20.198  1859  1859 F DEBUG   :     #14 pc 00000000000a1619  /system/lib64/libsurfaceflinger.so (android::impl::MessageQueue::waitMessage()+89)
+12-25 18:18:20.198  1859  1859 F DEBUG   :     #15 pc 00000000000b17db  /system/lib64/libsurfaceflinger.so (android::SurfaceFlinger::run()+27)
+12-25 18:18:20.199  1859  1859 F DEBUG   :     #16 pc 00000000000031ad  /system/bin/surfaceflinger (main+989)
+12-25 18:18:20.199  1859  1859 F DEBUG   :     #17 pc 00000000000c278c  /system/lib64/libc.so (__libc_init+92)
