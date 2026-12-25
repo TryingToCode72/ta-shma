@@ -1,0 +1,21 @@
+ACTIVITY MANAGER SERVICES (dumpsys activity services)
+  User 0 active services:
+  * ServiceRecord{b98ab73 u0 app.kosherpods/.PlayerService}
+    intent={act=app.kosherpods.LAST cmp=app.kosherpods/.PlayerService}
+    packageName=app.kosherpods
+    processName=app.kosherpods
+    baseDir=/data/app/~~Qp-77RPFILN2fiSpw8yt-Q==/app.kosherpods-F2Pxvsc0T2iGGxXPO78xDg==/base.apk
+    dataDir=/data/user/0/app.kosherpods
+    app=ProcessRecord{f19258a 2759:app.kosherpods/u0a141}
+    mAllowWhileInUsePermissionInFgsReason=TEMP_ALLOWED_WHILE_IN_USE
+    allowUiJobScheduling=true
+    recentCallingPackage=app.kosherpods
+    recentCallingUid=10141
+    allowStartForeground=TEMP_ALLOWED_WHILE_IN_USE
+    startForegroundCount=1
+    infoAllowStartForeground=[callingPackage: app.kosherpods; callingUid: 10141; uidState: IMPF; uidBFSL: n/a; intent: Intent { act=app.kosherpods.LAST cmp=app.kosherpods/.PlayerService }; code:TEMP_ALLOWED_WHILE_IN_USE; tempAllowListReason:<MediaSessionRecord:prepare,reasonCode:MEDIA_SESSION_CALLBACK,duration:10000,callingUid:1000>; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+    isForeground=true foregroundId=42 types=00000002 foregroundNoti=Notification(channel=playback shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x2062 color=0xffffb020 category=transport actions=4 vis=PUBLIC)
+    createTime=-9s892ms startingBgTimeout=--
+    lastActivity=-9s891ms restartTime=-9s891ms createdFromFg=true
+    startRequested=true delayedStop=false stopIfKilled=true callStart=true lastStartId=1
+ startCommandResult=2

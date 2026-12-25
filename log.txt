@@ -1,0 +1,22 @@
+12-25 17:59:06.828   349   349 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-25 17:59:06.833   349   349 I AndroidRuntime: Using default boot image
+12-25 17:59:06.834   349   349 I AndroidRuntime: Leaving lock profiling enabled
+12-25 17:59:14.741   870   870 D MediaResumeListener: loaded resume components for 0: []
+12-25 17:59:14.828   995   995 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 17:59:15.767   534   940 I MediaSessionStack: addSession to bottom of stack | record: com.android.bluetooth/BluetoothMediaBrowserService (userId=0)
+12-25 17:59:15.793   534   863 I MediaSessionStack: addSession to bottom of stack | record: com.android.bluetooth/BluetoothMediaBrowserService (userId=0)
+12-25 17:59:16.780   534   944 I MediaSessionStack: addSession to bottom of stack | record: com.android.bluetooth/BluetoothMediaBrowserService (userId=0)
+12-25 17:59:16.832   534   939 I MediaSessionStack: addSession to bottom of stack | record: com.android.bluetooth/BluetoothMediaBrowserService (userId=0)
+12-25 17:59:17.266  1586  1586 I MediaBrowserService: No root for client com.android.bluetooth from service android.service.media.MediaBrowserService$ServiceBinder$1
+12-25 17:59:33.433   870   870 D MediaResumeListener: Checking for service component for app.kosherpods
+12-25 17:59:33.433   870   924 D MediaResumeListener: Testing if we can connect to ComponentInfo{app.kosherpods/app.kosherpods.BrowseService}
+12-25 17:59:33.565   870   924 D ResumeMediaBrowser: Service connected for ComponentInfo{app.kosherpods/app.kosherpods.BrowseService}
+12-25 17:59:33.565   870   924 D MediaResumeListener: Connected to ComponentInfo{app.kosherpods/app.kosherpods.BrowseService}
+12-25 17:59:34.313   870   924 D MediaResumeListener: Can get resumable media for 0 from ComponentInfo{app.kosherpods/app.kosherpods.BrowseService}
+12-25 17:59:57.850  2727  2727 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 17:59:57.852  2727  2727 I AndroidRuntime: Using default boot image
+12-25 17:59:57.852  2727  2727 I AndroidRuntime: Leaving lock profiling enabled
+12-25 17:59:57.920  2727  2727 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 17:59:59.846  2727  2727 D AndroidRuntime: Shutting down VM
+12-25 18:00:00.795   534   563 I ActivityManager: Start proc 2759:app.kosherpods/u0a141 for service {app.kosherpods/app.kosherpods.BrowseService}
+12-25 18:00:01.316   870   870 D ResumeMediaBrowser: Connected for restart true
