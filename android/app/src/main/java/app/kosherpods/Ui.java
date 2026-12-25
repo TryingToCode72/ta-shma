@@ -513,10 +513,23 @@ final class Ui {
         return true;
     }
 
+    private static final java.util.regex.Pattern HEBREW = java.util.regex.Pattern.compile("[\\u0590-\\u05ff](?:[\\u0590-\\u05ff\\s\\d.,'\"\\u2013-]*[\\u0590-\\u05ff\\d'\"])?");
+
+    /** Hebrew inside an English title keeps its own order, with the numbers that belong to it. */
+    static String mixed(String s) {
+        int en = -1, he = -1;
+        for (int i = 0; i < s.length() && (en < 0 || he < 0); i++) {
+            char c = s.charAt(i);
+            if (he < 0 && c >= 0x5d0 && c <= 0x5ea) he = i;
+            else if (en < 0 && (c >= 'A' && c <= 'Z' || c >= 'a' && c <= 'z')) en = i;
+        }
+        return he < 0 || en < 0 || he < en ? s : HEBREW.matcher(s).replaceAll("\u202b$0\u202c");
+    }
+
     /** Keeps a very short last word ("14") from standing on a line of its own. */
     static String tied(String s) {
         int i = s.lastIndexOf(' ');
-        for (int j = 0; j < s.length(); j++) if (s.charAt(j) >= 0x590 && s.charAt(j) < 0x600) return s;        // numbers and Hebrew change places around such a space
+        for (int j = 0; j < s.length(); j++) if (s.charAt(j) >= 0x590 && s.charAt(j) < 0x600) return mixed(s);        // numbers and Hebrew change places around such a space
         return i > 0 && s.length() - i <= 4 ? s.substring(0, i) + "\u00a0" + s.substring(i + 1) : s;
     }
 

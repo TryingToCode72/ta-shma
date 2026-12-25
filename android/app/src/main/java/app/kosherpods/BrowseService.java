@@ -34,18 +34,29 @@ public class BrowseService extends MediaBrowserService {
 
     @Override public void onCreate() {
         super.onCreate();
+        open = this;
         setSessionToken(PlayerService.session(this).getSessionToken());
     }
 
-    @Override public void onDestroy() { work.shutdown(); super.onDestroy(); }
+    @Override public void onDestroy() { open = null; work.shutdown(); super.onDestroy(); }
 
     @Override public BrowserRoot onGetRoot(String who, int uid, Bundle hints) {
         if (!trusted(who, uid)) return null;
         boolean recent = hints != null && hints.getBoolean(BrowserRoot.EXTRA_RECENT);
-        if (recent && last(new Store(this), new Library(this)) == null) return null;           // nothing to carry on with
+        if (recent && new Library(this).history().isEmpty() && new Library(this).queue().isEmpty()) return null;           // nothing to carry on with
         Bundle b = new Bundle();
         b.putBoolean(BrowserRoot.EXTRA_RECENT, recent);
         return new BrowserRoot(recent ? RECENT : ROOT, b);
+    }
+
+    private static volatile BrowseService open;
+
+    /** What a car's screen shows may be out of date. */
+    static void changed() {
+        Net.MAIN.post(() -> {
+            BrowseService s = open;
+            if (s != null) for (String l : new String[]{ROOT, GOING, NEW, QUEUE, DOWNLOADS, SHOWS}) s.notifyChildrenChanged(l);
+        });
     }
 
     /** Android itself and its car app. Other apps have no business knowing what someone listens to. */
@@ -143,21 +154,29 @@ public class BrowseService extends MediaBrowserService {
 
     static void play(Context c, String id) {
         Episode e = id == null || !id.startsWith(EPISODE) ? null : KNOWN.get(id.substring(EPISODE.length()));
+        asked++;
+        if (e == null && id != null) {                          // the car still shows a list from before the app was restarted
+            Library lib = new Library(c);
+            for (List<Episode> l : java.util.Arrays.asList(lib.queue(), lib.latest(), lib.history(), lib.downloads(), lib.nextUp())) for (Episode x : l) if (e == null && id.equals(EPISODE + x.audioUrl)) e = x;
+        }
         if (e != null && new Store(c).isAllowed(e.feedUrl)) start(c, e); else if (id == null) start(c, null);
     }
 
     /** "Play Halacha Headlines": the newest episode of the best match, their own shows first. */
+    private static int asked;
+
     static void search(final Context c, final String words) {
+        final int mine = ++asked;
         if (words == null || words.trim().isEmpty()) { start(c, null); return; }
         final Context app = c.getApplicationContext();
         Net.async(() -> {
             Store store = new Store(app);
             List<Show> l = Search.shows(store.myShows(), words);
             if (l.isEmpty()) l = Search.shows(store.shows(), words);
-            if (l.isEmpty()) return null;
+            if (l.isEmpty()) { List<Episode> hit = EpisodeIndex.find(app, store, words, 1); return hit.isEmpty() ? null : hit.get(0); }
             List<Episode> in = FeedParser.load(app, l.get(0).feedUrl).episodes;
             return in.isEmpty() ? null : in.get(0).withShow(l.get(0));
-        }, (e, x) -> { if (e != null) start(app, e); });
+        }, (e, x) -> { if (e != null && mine == asked) start(app, e); });
     }
 
     /** null: carry on with the last one. */

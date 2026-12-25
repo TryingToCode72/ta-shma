@@ -111,6 +111,7 @@ public class Feeds extends JobService {
         Set<String> once = new HashSet<>();
         for (int i = 0; i < all.size(); ) if (!once.add(Store.key(all.get(i).feedUrl)) && i >= MAX) all.remove(i); else i++;     // each show keeps its newest
         lib.setLatest(all);
+        BrowseService.changed();
         if (!ok.isEmpty()) lib.setLastFeedCheck(System.currentTimeMillis());
         List<Episode> out = new ArrayList<>(fresh);
         Collections.sort(out, (a, b) -> Long.compare(b.pubMillis, a.pubMillis));
@@ -188,6 +189,7 @@ public class Feeds extends JobService {
 
     /** Takes back what was announced about shows that have been taken off the list or blocked. */
     static void takeBack(Context c) {
+        BrowseService.changed();
         NotificationManager nm = (NotificationManager) c.getSystemService(NOTIFICATION_SERVICE);
         Store store = new Store(c);
         try {

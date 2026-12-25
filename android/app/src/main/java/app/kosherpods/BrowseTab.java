@@ -285,7 +285,9 @@ final class BrowseTab extends MainActivity.Tab {
 
     @Override void tick() { if (results.getVisibility() == View.VISIBLE) adapter.rebind(results); }
 
-    @Override void scrollToTop() { tiles.smoothScrollTo(0, 0); results.setSelection(0); }
+    @Override void scrollToTop() {
+        if (tiles.isInTouchMode() && field.getText().length() == 0 && tiles.getScrollY() == 0) { focusSearch(); return; }        // pressed again: they want to search
+        tiles.smoothScrollTo(0, 0); results.setSelection(0); }
 
     @Override void menu() { focusSearch(); }
 

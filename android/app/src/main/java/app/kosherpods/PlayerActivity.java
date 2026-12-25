@@ -191,9 +191,9 @@ public class PlayerActivity extends Base {
         Ui.asButton(Ui.tap(speed, 24, v -> speed()));
         controls.addView(speed, new LinearLayout.LayoutParams(0, Ui.touch(this, 48), 1));
         addWeighted(controls, skipButton(false));
-        play = Ui.iconButton(this, R.drawable.ic_play_arrow_fill, "Play", small ? 58 : 72, small ? 36 : 44, Ui.ON_ACCENT, v -> mini().toggle());
-        play.setBackground(Ui.round(this, Ui.ACCENT, 36));
-        play.setForeground(Ui.focusOn(this, 36));
+        play = Ui.iconButton(this, R.drawable.ic_play_arrow_fill, "Play", Ui.tiny(this) ? 82 : small ? 58 : 72, Ui.tiny(this) ? 46 : small ? 36 : 44, Ui.ON_ACCENT, v -> mini().toggle());
+        play.setBackground(Ui.round(this, Ui.ACCENT, 44));
+        play.setForeground(Ui.focusOn(this, 44));
         controls.addView(play);
         addWeighted(controls, skipButton(true));
         sleepBox = Ui.vertical(this);
@@ -214,7 +214,27 @@ public class PlayerActivity extends Base {
         below.setPadding(small ? 0 : Ui.dp(this, 8), 0, small ? 0 : Ui.dp(this, 8), Ui.dp(this, 24));
         all.addView(below, Ui.matchWrap());
 
-        frame(scroll, false, false);
+        // once the page is scrolled: what is playing, and the way out
+        FrameLayout page = new FrameLayout(this);
+        page.addView(scroll, new FrameLayout.LayoutParams(-1, -1));
+        pin = Ui.horizontal(this);
+        pin.setPadding(Ui.dp(this, 4), 0, Ui.dp(this, 4), 0);
+        pin.addView(quiet(Ui.iconButton(this, R.drawable.ic_keyboard_arrow_down, "Close player", box, 28, Ui.TEXT, v -> finish())));
+        pinTitle = Ui.lines(Ui.text(this, "", 15, Ui.TEXT, Ui.BOLD), 1);
+        Ui.cap(pinTitle, 1.3f);
+        pin.addView(pinTitle, Ui.margins(this, Ui.weight(1), 4, 0, 4, 0));
+        pinPlay = Ui.iconButton(this, R.drawable.ic_play_arrow_fill, "Play", box, 28, Ui.TEXT, v -> mini().toggle());
+        pin.addView(quiet(pinPlay));
+        pin.setClickable(true);
+        pin.setVisibility(View.GONE);
+        page.addView(pin, new FrameLayout.LayoutParams(-1, -2));
+        scroll.getViewTreeObserver().addOnScrollChangedListener(() -> {
+            boolean on = first.getHeight() > 0 && scroll.getScrollY() > names.getTop() + names.getHeight() / 2;
+            if (on == (pin.getVisibility() == View.VISIBLE)) return;
+            pin.setVisibility(on ? View.VISIBLE : View.GONE);
+            scroll.setFadingEdgeLength(on ? Ui.touch(this, 52) : Ui.dp(this, small ? 10 : 16));           // keeps the row the keypad chooses clear of the bar
+        });
+        frame(page, false, false);
         final int peek = (int) (Ui.dp(this, small ? 34 : 74) * Math.max(1f, getResources().getConfiguration().fontScale));
         scroll.addOnLayoutChangeListener((v, l, tt, r, bb, ol, ot, or, ob) -> {
             int want = bb - tt - scroll.getPaddingTop() - peek;
@@ -250,6 +270,13 @@ public class PlayerActivity extends Base {
         });
         onStateChanged();
     }
+
+    private LinearLayout pin;
+    private TextView pinTitle;
+    private ImageView pinPlay;
+
+    /** For the thumb only: the keypad has 0 and 5 for these. */
+    private static ImageView quiet(ImageView v) { v.setFocusable(false); return v; }
 
     private int trim;
     private boolean keyed;
@@ -290,7 +317,7 @@ public class PlayerActivity extends Base {
     /** Height of the clock and signs above the page. */
     int clock() { return top; }
 
-    @Override protected void topInset(int px) { top = px; scroll.setPadding(0, px, 0, 0); }
+    @Override protected void topInset(int px) { top = px; scroll.setPadding(0, px, 0, 0); pin.setPadding(pin.getPaddingLeft(), px, pin.getPaddingRight(), 0); pin.setBackgroundColor(Ui.mix(Ui.BG, color, 0.5f)); }
 
     private void addWeighted(LinearLayout row, View v) {
         FrameLayout f = new FrameLayout(this);
@@ -448,17 +475,21 @@ public class PlayerActivity extends Base {
             shownEpisode = e.audioUrl;
             title.setText(e.title);
             title.setMaxLines(2);
-            Ui.fit(title, small ? 19 : 22, small ? 16 : 18, getResources().getConfiguration().fontScale >= 1.5f ? 5 : 3);
+            float big = getResources().getConfiguration().fontScale, less = small && big > 1.4f ? 1.4f / big : 1f;            // so that all of it fits
+            Ui.fit(title, (small ? 19 : 22) * less, (small ? 16 : 18) * less, big >= 1.3f ? 5 : 3);
+            pinTitle.setText(e.title);
             showName.setText(e.showTitle);
             ImageLoader.load(this, e.art(), e.showTitle, art, 720, (c, b) -> {
                 color = c;
                 scroll.setBackground(Tint.wash(c, 0.95f));
+                pin.setBackgroundColor(Ui.mix(Ui.BG, c, 0.5f));
             });
             scroll.scrollTo(0, 0);
         }
         from.setText(Downloads.state(this, e.audioUrl) == Downloads.DONE ? "Playing from downloads" : "Now playing");
         boolean playing = s != null && s.isPlaying(), loading = s != null && s.isPreparing();
         Ui.setIcon(play, playing || loading ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, Ui.ON_ACCENT, playing || loading ? "Pause" : "Play");
+        Ui.setIcon(pinPlay, playing || loading ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, Ui.TEXT, playing || loading ? "Pause" : "Play");
         if (android.os.Build.VERSION.SDK_INT >= 30) play.setStateDescription(loading ? "Loading" : null);
         play.setImageAlpha(loading ? 110 : 255);
         if (s != null && s.waiting()) from.setText("Waiting for connection\u2026");
@@ -561,6 +592,7 @@ public class PlayerActivity extends Base {
             if (seek.getMax() != (int) d) { seek.setMax((int) d); seek.setKeyProgressIncrement(15000); }      // setMax resets the step
             seek.setProgress((int) p);
             if (android.os.Build.VERSION.SDK_INT >= 30) seek.setStateDescription(Ui.length(p) + " of " + Ui.length(d));
+            else { String at = "Position in episode, " + Ui.length(p) + " of " + Ui.length(d); if (!at.contentEquals(seek.getContentDescription())) seek.setContentDescription(at); }
             elapsed.setText(Ui.time(p));
             remaining.setText("-" + Ui.time(d - p));
         } else if (!dragging) {
@@ -586,6 +618,7 @@ public class PlayerActivity extends Base {
         onStateChanged();
         handler.removeCallbacks(ticker);
         handler.post(ticker);
+        if (small && Ui.keypad(this)) handler.postDelayed(() -> { if (hasWindowFocus() && episode() != null) Ui.tip(this, "playerkeys", "2 changes the speed, 7 sets the sleep timer", 3); }, 1800);
         // re-check shortly in case the service was just being created
         handler.postDelayed(this::onStateChanged, 300);
     }

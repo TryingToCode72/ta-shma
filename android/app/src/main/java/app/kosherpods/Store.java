@@ -125,22 +125,28 @@ public class Store {
         for (Show s : now) if (!old.containsKey(s.key()) && byName.put(name(s), s) != null) twice.add(name(s));
         Map<String, String> to = new HashMap<>();
         Set<String> gone = new HashSet<>();
+        Set<String> mine = set(KEY_MINE), hidden = set(KEY_HIDDEN), barred = new HashSet<>();
         for (Show s : was) if (!fresh.containsKey(s.key())) {
+            if (hidden.contains(s.key())) barred.add(name(s));
             if (!gone.add(name(s))) twice.add(name(s));                      // two of that name left: no telling which is which
             Show n = byName.get(name(s));
             if (n != null) to.put(s.key(), n.key());
         }
         for (Show s : was) if (to.containsKey(s.key()) && twice.contains(name(s))) to.remove(s.key());
-        if (to.isEmpty()) return;
-        Set<String> mine = set(KEY_MINE), hidden = set(KEY_HIDDEN);
+        for (Show s : now) if (!old.containsKey(s.key()) && barred.contains(name(s))) hidden.add(s.key());           // a blocked show doesn't come back under a new address
+        if (to.isEmpty() && barred.isEmpty()) return;
         SharedPreferences.Editor ed = prefs.edit();
         for (Map.Entry<String, String> m : to.entrySet()) {
             if (mine.remove(m.getKey())) mine.add(m.getValue());
-            if (hidden.contains(m.getKey())) hidden.add(m.getValue());
             ed.putString("moved:" + m.getKey(), m.getValue()).remove("moved:" + m.getValue());
         }
         ed.putStringSet(KEY_MINE, mine).putStringSet(KEY_HIDDEN, hidden).apply();
-        new Library(app).moved(to);
+        Map<String, Show> there = new HashMap<>();
+        for (Map.Entry<String, String> m : to.entrySet()) {
+            there.put(m.getKey(), fresh.get(m.getValue()));
+            EpisodeIndex.moved(app, m.getKey(), m.getValue());
+        }
+        new Library(app).moved(to, there);
     }
 
     private static String name(Show s) { return s.foldedTitle() + "/" + s.foldedAuthor(); }
@@ -405,7 +411,7 @@ public class Store {
             int ms = position(m.getKey());
             if (ms > 0 && position(m.getValue()) == 0) e.putInt("p:" + m.getValue(), ms);
             if (played(m.getKey())) e.putBoolean("done:" + m.getValue(), true);
-            e.remove("p:" + m.getKey()).remove("done:" + m.getKey());
+            e.remove("p:" + m.getKey()).remove("done:" + m.getKey()).remove("at:" + m.getKey());
         }
         e.apply();
         progressVersion++;
@@ -442,7 +448,10 @@ public class Store {
 
     private void clearPlace(String audioUrl) { if (audioUrl.equals(place.getString("u", ""))) place.edit().clear().apply(); }
 
-    public void setPosition(String audioUrl, int ms) { clearPlace(audioUrl); progress.edit().putInt("p:" + audioUrl, ms).apply(); }
+    public void setPosition(String audioUrl, int ms) { clearPlace(audioUrl); progress.edit().putInt("p:" + audioUrl, ms).putLong("at:" + audioUrl, System.currentTimeMillis()).apply(); }
+
+    /** When they last stopped listening to it, or 0. */
+    long leftAt(String audioUrl) { return progress.getLong("at:" + audioUrl, 0); }
 
     public boolean played(String audioUrl) { return progress.getBoolean("done:" + audioUrl, false); }
 

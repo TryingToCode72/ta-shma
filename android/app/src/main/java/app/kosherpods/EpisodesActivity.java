@@ -146,9 +146,12 @@ public class EpisodesActivity extends Base {
         row.addView(art);
         LinearLayout t = Ui.vertical(this);
         title = Ui.lines(Ui.text(this, show.name(), small ? 22 : 24, Ui.TEXT, Ui.BOLD), 2);
-        Ui.fit(title, small ? 22 : 24, small ? 17 : 20, 3);
+        // very large words must leave room for an episode
+        float big = getResources().getConfiguration().fontScale, less = small && big > 1.3f ? 1.3f / big : 1f;
+        Ui.fit(title, (small ? 22 : 24) * less, (small ? 17 : 20) * less, 3);
         author = Ui.lines(Ui.text(this, "", 14, 0xFFE4E7ED, Ui.MEDIUM), 1);
         facts = Ui.lines(Ui.text(this, "", 13, 0xFFD0D4DD, Ui.REGULAR), 1);
+        if (small) { Ui.cap(author, 1.3f); Ui.cap(facts, 1.3f); }
         t.addView(title);
         t.addView(author, Ui.margins(this, Ui.matchWrap(), 0, 6, 0, 0));
         t.addView(facts, Ui.margins(this, Ui.matchWrap(), 0, 4, 0, 0));
@@ -159,7 +162,7 @@ public class EpisodesActivity extends Base {
         LinearLayout buttons = Ui.horizontal(this);
         play = Ui.primary(this, "Play", v -> playBest());
         follow = Ui.button(this, "Follow", v -> Rows.toggleFollow(this, show, () -> { updateHeader(); }));
-        if (small) Ui.cap(follow, 1.3f);
+        if (small) { Ui.cap(follow, 1.3f); Ui.cap(play, 1.3f); }
         buttons.addView(play, Ui.weight(1));
         buttons.addView(follow, Ui.margins(this, Ui.wrap(), 8, 0, 0, 0));
         header.addView(buttons, Ui.margins(this, Ui.matchWrap(), small ? 14 : 16, small ? 9 : 16, small ? 14 : 16, 0));
@@ -197,7 +200,7 @@ public class EpisodesActivity extends Base {
             if (!small) chips[i].setPadding(air, 0, air, 0);
             if (Ui.tiny(this)) {                                // all four beside the sort button
                 chips[i].setMinWidth(Ui.touch(this, 36));
-                chips[i].setPadding(Ui.touch(this, 6), 0, Ui.touch(this, 6), 0);
+                if (i != 3) chips[i].setPadding(Ui.touch(this, 6), 0, Ui.touch(this, 6), 0);
             }
             strip.addView(chips[i], Ui.margins(this, Ui.wrap(), Ui.tiny(this) ? 4 : 6, 6, 0, 6));
         }
@@ -219,7 +222,7 @@ public class EpisodesActivity extends Base {
         d.setTint(on ? Ui.BG : Ui.TEXT);
         t.setText("");
         t.setCompoundDrawablesRelative(d, null, null, null);
-        int side = Math.max(0, (Ui.touch(this, 44) - size) / 2);
+        int side = Math.max(0, (Ui.touch(this, Ui.tiny(this) ? 36 : 44) - size) / 2);
         t.setPadding(side, 0, side, 0);
     }
 
@@ -236,7 +239,7 @@ public class EpisodesActivity extends Base {
         author.setVisibility(by.isEmpty() ? View.GONE : View.VISIBLE);
         String f = all.isEmpty() ? "" : Ui.count(all.size(), "episode") + (all.get(0).pubMillis > 0 ? " \u00b7 " + Ui.day(this, all.get(0).pubMillis) : "");
         facts.setText(f);
-        facts.setVisibility(f.isEmpty() ? View.GONE : View.VISIBLE);
+        facts.setVisibility(f.isEmpty() || Ui.compact(this) && getResources().getConfiguration().fontScale >= 1.5f ? View.GONE : View.VISIBLE);
         blurb.setText(about);
         blurb.setVisibility(Ui.compact(this) || about.isEmpty() || findBox.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
         Episode e = best();
@@ -390,6 +393,7 @@ public class EpisodesActivity extends Base {
         for (View v : top3) v.setVisibility(View.GONE);
         list.setSelection(0);
         header.post(() -> toTop(find));
+        find.postDelayed(() -> { if (findBox.getVisibility() == View.VISIBLE && find.getText().length() == 0) toTop(find); }, 500);       // the keyboard has taken its room by then
         find.requestFocus();
         find.postDelayed(() -> ((android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(find, 0), 100);
     }

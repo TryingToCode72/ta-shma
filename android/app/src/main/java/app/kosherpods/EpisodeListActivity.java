@@ -33,7 +33,7 @@ public class EpisodeListActivity extends Base {
         final List<Episode> before = lib.queue();
         lib.enqueueAll(rest, true);
         Rows.play(this, e);
-        if (!rest.isEmpty()) Ui.snack(this, Ui.count(rest.size(), "episode") + " follow in Up Next", "Undo", () -> lib.setQueue(before));
+        if (!rest.isEmpty()) Ui.snack(this, Ui.count(rest.size(), "episode") + " follow in Up Next", "Undo", lib.undoer(before));
     }
 
     @Override protected int tab() { return NavBar.LIBRARY; }
@@ -162,7 +162,7 @@ public class EpisodeListActivity extends Base {
         final List<Episode> before = lib.queue();
         lib.enqueueAll(l.subList(1, l.size()), true);
         Rows.play(this, l.get(0));
-        if (l.size() > 1) Ui.snack(this, Ui.count(l.size() - 1, "episode") + " added to Up Next", "Undo", () -> lib.setQueue(before));
+        if (l.size() > 1) Ui.snack(this, Ui.count(l.size() - 1, "episode") + " added to Up Next", "Undo", lib.undoer(before));
     }
 
     @Override protected void menu() {

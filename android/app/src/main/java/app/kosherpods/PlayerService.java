@@ -375,8 +375,8 @@ public class PlayerService extends Service {
         later = new ArrayList<>();
         error = null;
         speed = lib.speedFor(s.feedUrl);
-        lastHeard = 0;
-        for (Episode h : lib.history()) if (h.audioUrl.equals(e.audioUrl)) lastHeard = h.heardAt;
+        lastHeard = store.leftAt(e.audioUrl);
+        if (lastHeard == 0) for (Episode h : lib.history()) if (h.audioUrl.equals(e.audioUrl)) lastHeard = h.heardAt;
         lib.addHistory(e);
         lib.setNextUp(e.feedUrl, null);
         lib.dequeue(e.audioUrl);
@@ -427,6 +427,20 @@ public class PlayerService extends Service {
                 } else {
                     notifyListeners();
                 }
+            }
+            /** Headphones pulled out, or another app took the sound for good: the player has paused itself. */
+            @Override public void onPlayWhenReadyChanged(boolean on, int why) {
+                if (on || why != Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_BECOMING_NOISY && why != Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_FOCUS_LOSS) return;
+                pausedAt = System.currentTimeMillis();
+                wantPlay = false;
+                stayAwake(false);
+                savePosition();
+                countListening();
+                handler.removeCallbacks(saver);
+                handler.removeCallbacks(idle);
+                if (Build.VERSION.SDK_INT < 31) handler.postDelayed(idle, 10 * 60_000L);
+                updateNotification();
+                notifyListeners();
             }
             @Override public void onIsPlayingChanged(boolean playing) {
                 updateNotification();
@@ -1032,7 +1046,7 @@ public class PlayerService extends Service {
                     .putString(android.media.MediaMetadata.METADATA_KEY_ARTIST, show != null ? show.title : "")
                     .putBitmap(android.media.MediaMetadata.METADATA_KEY_ALBUM_ART, artwork)
                     .putLong(android.media.MediaMetadata.METADATA_KEY_DURATION, duration()).build());
-        }
+        } else session.setMetadata(null);
     }
 
     private String onWidget = "";
@@ -1040,7 +1054,7 @@ public class PlayerService extends Service {
     private void notifyListeners() {
         updateSession();
         String w = episode == null ? "" : episode.audioUrl + isPlaying();
-        if (!w.equals(onWidget)) { onWidget = w; Widget.update(this); }
+        if (!w.equals(onWidget)) { onWidget = w; Widget.update(this); BrowseService.changed(); }
         for (Listener l : new ArrayList<>(LISTENERS)) l.onStateChanged();
     }
 

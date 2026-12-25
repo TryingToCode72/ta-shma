@@ -35,12 +35,40 @@ public class QueueActivity extends Base {
         private int handle() { return Ui.touch(getContext(), 48) + Ui.dp(getContext(), 6); }        // the column of the handles, with the margin beside it
 
         @Override public boolean onInterceptTouchEvent(MotionEvent e) {
-            if (e.getActionMasked() == MotionEvent.ACTION_DOWN && e.getX() > getWidth() - handle()) {
-                int p = pointToPosition((int) e.getX(), (int) e.getY()) - getHeaderViewsCount();
-                if (p >= 0 && p < adapter.items.size()) { from = p; lift(); return true; }
+            switch (e.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    removeCallbacks(grab);
+                    downY = e.getY();
+                    at = e.getX() > getWidth() - handle() ? pointToPosition((int) e.getX(), (int) e.getY()) - getHeaderViewsCount() : -1;
+                    if (at >= 0 && at < adapter.items.size()) postDelayed(grab, 140);
+                    break;
+                case MotionEvent.ACTION_MOVE:
+                    if (from >= 0) return true;
+                    if (Math.abs(e.getY() - downY) > android.view.ViewConfiguration.get(getContext()).getScaledTouchSlop()) removeCallbacks(grab);       // scrolling with the thumb at the edge
+                    break;
+                case MotionEvent.ACTION_UP:
+                case MotionEvent.ACTION_CANCEL:
+                    removeCallbacks(grab);
+                    if (from >= 0) { from = -1; drop(); return true; }              // picked up and put down again
+                    break;
+                default: break;
             }
             return super.onInterceptTouchEvent(e);
         }
+
+        private float downY;
+        private int at = -1;
+        /** A moment's hold picks the row up. */
+        private final Runnable grab = () -> {
+            if (at < 0 || at >= adapter.items.size()) return;
+            from = at;
+            was = lib.queue();
+            View v = getChildAt(from + getHeaderViewsCount() - getFirstVisiblePosition());
+            if (v != null) { v.cancelLongPress(); v.setPressed(false); }
+            performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
+            lift();
+        };
+        private List<Episode> was;
 
         private void lift() {
             drop();
@@ -75,8 +103,11 @@ public class QueueActivity extends Base {
                     List<Episode> live = lib.queue(), out = new ArrayList<>();
                     for (Episode x : adapter.items) for (Episode y : live) if (y.audioUrl.equals(x.audioUrl)) out.add(y);
                     for (Episode y : live) if (!out.contains(y)) out.add(y);
-                    lib.setQueue(out);
+                    boolean same = out.size() == live.size();
+                    for (int i = 0; same && i < out.size(); i++) same = out.get(i).audioUrl.equals(live.get(i).audioUrl);
+                    if (!same) lib.setQueue(out);
                     refresh();
+                    if (!same) moved(was);
                     return true;
                 default: return true;
             }
@@ -159,16 +190,31 @@ public class QueueActivity extends Base {
 
     private void move(int from, int to) {
         if (to < 0 || to >= adapter.items.size()) return;
+        List<Episode> before = lib.queue();
         lib.move(adapter.items.get(from).audioUrl, adapter.items.get(to).audioUrl, to > from);
         refresh();
         list.announceForAccessibility("Moved to " + (to + 1) + " of " + adapter.items.size());
+        moved(before);
+    }
+
+    private List<Episode> start;
+    private long movedAt;
+
+    /** Several moves one after the other are undone together. */
+    private void moved(List<Episode> before) {
+        long now = android.os.SystemClock.uptimeMillis();
+        if (start == null || now - movedAt > 5000) start = before;
+        movedAt = now;
+        final Runnable back = lib.undoer(start);
+        Ui.snack(this, "Moved", "Undo", () -> { start = null; back.run(); refresh(); });
     }
 
     private void remove(final Episode e) {
         final List<Episode> before = lib.queue();
         lib.dequeue(e.audioUrl);
         refresh();
-        Ui.snack(this, "Removed from Up Next", "Undo", () -> { lib.setQueue(before); refresh(); });
+        final Runnable back = lib.undoer(before);
+        Ui.snack(this, "Removed from Up Next", "Undo", () -> { back.run(); refresh(); });
     }
 
     @Override protected void menu() {
@@ -187,7 +233,8 @@ public class QueueActivity extends Base {
         final List<Episode> before = lib.queue();
         lib.setQueue(new ArrayList<>());
         refresh();
-        Ui.snack(this, "Up Next cleared", "Undo", () -> { lib.setQueue(before); refresh(); });
+        final Runnable back = lib.undoer(before);
+        Ui.snack(this, "Up Next cleared", "Undo", () -> { back.run(); refresh(); });
     }
 
     private void refresh() {

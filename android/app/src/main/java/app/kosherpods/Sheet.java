@@ -221,11 +221,11 @@ final class Sheet {
      * Giving the focus away for a moment and taking it again puts that right.
      */
     private void listen(final int tries) {
-        if (!d.isShowing() || box.hasWindowFocus() || tries == 0 || a.isFinishing()) return;
+        if (android.os.Build.VERSION.SDK_INT > 28 || !d.isShowing() || box.hasWindowFocus() || tries == 0 || a.isFinishing() || a.isDestroyed() || !box.isAttachedToWindow()) return;
         android.util.Log.i("TaShma", "Sheet without focus, asking again");
         final Window w = d.getWindow();
         w.addFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
-        box.postDelayed(() -> { if (d.isShowing()) { w.clearFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE); box.postDelayed(() -> listen(tries - 1), 600); } }, 60);
+        box.postDelayed(() -> { if (d.isShowing() && !a.isDestroyed() && box.isAttachedToWindow()) { w.clearFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE); box.postDelayed(() -> listen(tries - 1), 600); } }, 60);
     }
 
     void dismiss() { d.dismiss(); }

@@ -12,7 +12,8 @@ final class Menus {
         final java.util.List<Episode> before = lib.queue();
         final boolean was = lib.inQueue(e.audioUrl);
         if (was) lib.dequeue(e.audioUrl); else { lib.enqueue(e, false); Downloads.queue(a); }
-        Ui.snack(a, was ? "Removed from Up Next" : "Added to Up Next", "Undo", () -> { lib.setQueue(before); if (a instanceof Base) ((Base) a).onDownloads(); });
+        final Runnable back = lib.undoer(before);
+        Ui.snack(a, was ? "Removed from Up Next" : "Added to Up Next", "Undo", () -> { back.run(); if (a instanceof Base) ((Base) a).onDownloads(); });
     }
 
     /** Marks one as played, with everything that hearing it to the end would do, or as unplayed. Undo puts it all back. */
@@ -107,7 +108,7 @@ final class Menus {
                     final java.util.List<Episode> before = lib.queue();
                     lib.enqueueAll(rest.subList(0, Math.min(30, rest.size())), true);
                     Rows.play(a, e);
-                    Ui.snack(a, Ui.count(Math.min(30, rest.size()), "episode") + " follow in Up Next", "Undo", () -> lib.setQueue(before));
+                    Ui.snack(a, Ui.count(Math.min(30, rest.size()), "episode") + " follow in Up Next", "Undo", lib.undoer(before));
                 });
                 s.row(R.drawable.ic_playlist_add, "Queue this and the next " + Math.min(5, rest.size()), () -> {
                     final java.util.List<Episode> before = lib.queue();
@@ -116,7 +117,8 @@ final class Menus {
                     lib.enqueueAll(six, false);
                     Downloads.queue(a);
                     changed.run();
-                    Ui.snack(a, "Added to Up Next", "Undo", () -> { lib.setQueue(before); changed.run(); });
+                    final Runnable back = lib.undoer(before);
+                    Ui.snack(a, "Added to Up Next", "Undo", () -> { back.run(); changed.run(); });
                 });
             }
         }
@@ -214,6 +216,7 @@ final class Menus {
             Store store = new Store(a);
             store.remove(s.feedUrl);
             Feeds.takeBack(a);
+            BrowseService.changed();
             PlayerService ps = PlayerService.get();
             if (ps != null && ps.show() != null && !store.isAllowed(ps.show().feedUrl)) ps.stopPlayback();
             changed.run();

@@ -49,7 +49,7 @@ public class SettingsActivity extends Base {
         flag(R.drawable.ic_playlist_play, "Autoplay Up Next", "Start the next queued episode by itself", lib.autoPlayNext(), lib::setAutoPlayNext);
         flag(R.drawable.ic_podcasts, "Keep playing the show", "When Up Next is empty, go on to the show's next episode", lib.keepPlaying(), lib::setKeepPlaying);
         flag(R.drawable.ic_skip_next_fill, "Next button skips ahead", "On a headset or in the car. Off: goes to the next episode", lib.nextButtonSkips(), lib::setNextButtonSkips);
-        flag(R.drawable.ic_replay, "Step back after a break", "Resume a few seconds earlier, to pick up the thread", lib.stepBack(), lib::setStepBack);
+        flag(R.drawable.ic_history, "Step back after a break", "Resume a few seconds earlier, to pick up the thread", lib.stepBack(), lib::setStepBack);
         flag(R.drawable.ic_graphic_eq, "Trim silence", "Shorten long pauses", lib.trimSilence(), on -> { PlayerService s = PlayerService.get(); if (s != null) s.setTrimSilence(on); else lib.setTrimSilence(on); });
         flag(R.drawable.ic_volume_up, "Volume boost", "Make quiet recordings louder", lib.boost(), on -> { PlayerService s = PlayerService.get(); if (s != null) s.setBoost(on); else lib.setBoost(on); });
         head("Downloads and data");
@@ -70,7 +70,7 @@ public class SettingsActivity extends Base {
         head("Moving to another phone");
         value(R.drawable.ic_upload, "Save a backup file", "Follows, places, playlists and settings", () -> pickFile(true));
         value(R.drawable.ic_restore, "Restore from a file", "Adds to what is on this phone. Settings are replaced", () -> Ui.withPin(this, () -> pickFile(false)));
-        value(R.drawable.ic_podcasts, "Import from Pocket Casts", "Shows, places, Up Next and playlists", () -> startActivity(new Intent(this, ImportActivity.class)));
+        value(R.drawable.ic_inventory_2, "Import from Pocket Casts", "Shows, places, Up Next and playlists", () -> startActivity(new Intent(this, ImportActivity.class)));
         head("Allowed list");
         long t = store.lastSync();
         value(R.drawable.ic_sync, "Update list now", t == 0 ? "Never updated" : store.shows().size() + " shows \u00b7 " + android.text.format.DateUtils.getRelativeTimeSpanString(t), this::sync);

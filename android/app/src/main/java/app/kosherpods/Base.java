@@ -9,6 +9,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -72,7 +73,7 @@ abstract class Base extends Activity implements PlayerService.Listener {
             strip = Ui.text(this, "You're offline  \u00b7  See downloads", 13, Ui.TEXT, Ui.MEDIUM);
             Ui.centered(strip);
             strip.setBackground(Ui.round(this, Ui.CARD_HI, 10));
-            strip.setMinHeight(Ui.touch(this, Ui.compact(this) ? 40 : 44));
+            strip.setMinHeight(Ui.touch(this, Ui.compact(this) ? 30 : 44));
             Ui.asButton(Ui.tap(strip, 10, v -> EpisodeListActivity.open(this, EpisodeListActivity.DOWNLOADS)));
             strip.setVisibility(offline ? View.VISIBLE : View.GONE);
             bars.addView(strip, Ui.margins(this, Ui.matchWrap(), 8, 2, 8, 2));
@@ -151,10 +152,14 @@ abstract class Base extends Activity implements PlayerService.Listener {
     /** Back arrow, title and room for buttons on the right. */
     protected LinearLayout topBar(String title, View... buttons) {
         LinearLayout bar = Ui.horizontal(this);
-        bar.setPadding(Ui.dp(this, 4), Ui.dp(this, 2), Ui.dp(this, 4), Ui.dp(this, 2));
-        bar.addView(Ui.iconButton(this, R.drawable.ic_arrow_back, "Back", v -> finish()));
-        TextView t = Ui.lines(Ui.text(this, title, Ui.tiny(this) ? 16 : Ui.compact(this) ? 18 : 20, Ui.TEXT, Ui.BOLD), 1);
-        if (Ui.tiny(this)) Ui.fit(t, 16, 14);
+        ImageView back = Ui.iconButton(this, R.drawable.ic_arrow_back, "Back", v -> finish());
+        int in = Ui.edge(this) - back.getPaddingLeft();             // the arrow stands on the margin of the page, whatever the size of its button
+        bar.setPadding(Math.max(0, in), Ui.dp(this, 2), Math.max(0, in), Ui.dp(this, 2));
+        bar.addView(back);
+        if (in < 0) { ((LinearLayout.LayoutParams) back.getLayoutParams()).leftMargin = in; bar.setClipToPadding(false); }
+        TextView t = Ui.lines(Ui.text(this, title, Ui.tiny(this) ? 16 : Ui.compact(this) ? 18 : 20, Ui.TEXT, Ui.BOLD), Ui.tiny(this) ? 2 : 1);
+        if (Ui.tiny(this)) t.setMaxLines(1);
+        if (Ui.tiny(this)) { Ui.cap(t, 1.3f); Ui.fit(t, 16, 14, 2); }
         if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
         bar.addView(t, Ui.margins(this, Ui.weight(1), 6, 0, 6, 0));
         for (View v : buttons) bar.addView(v);

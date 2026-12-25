@@ -68,6 +68,21 @@ final class Library {
 
     List<Episode> queue() { synchronized (Library.class) { return readList("queue"); } }
 
+    /** What puts Up Next back as it was before the change just made, leaving alone what happens to it from now on. */
+    Runnable undoer(final List<Episode> before) {
+        final List<Episode> after = queue();
+        return () -> {
+            synchronized (Library.class) {
+                List<Episode> now = queue(), out = new ArrayList<>();
+                PlayerService s = PlayerService.get();
+                String playing = s == null || s.episode() == null ? "" : s.episode().audioUrl;
+                for (Episode e : before) if (has(now, e.audioUrl) || !has(after, e.audioUrl) && !e.audioUrl.equals(playing)) out.add(e);
+                for (Episode e : now) if (!has(before, e.audioUrl) && !has(after, e.audioUrl)) out.add(e);          // came in since
+                setQueue(out);
+            }
+        };
+    }
+
     void setQueue(List<Episode> q) { synchronized (Library.class) { writeList("queue", q); } }
 
     boolean inQueue(String audioUrl) {
@@ -555,7 +570,30 @@ final class Library {
     void setSerial(String feed, boolean b) { if (p.getBoolean(k(feed, "serial"), false) != b) p.edit().putBoolean(k(feed, "serial"), b).apply(); }
     void setOldestFirst(String feed, boolean b) { p.edit().putBoolean(k(feed, "oldest"), b).apply(); }
     /** Per-show settings of shows whose feed got another address, old key to new. */
-    void moved(java.util.Map<String, String> to) {
+    void moved(java.util.Map<String, String> to, java.util.Map<String, Show> there) {
+        synchronized (Library.class) {
+            List<String> lists = new ArrayList<>(java.util.Arrays.asList("queue", "saved", "history", "downloads", "nextup", "latest", "untold"));
+            for (String[] l : playlists()) lists.add("pl:" + l[0]);
+            for (String key : lists) {
+                List<Episode> l = readList(key);
+                boolean any = false;
+                for (int i = 0; i < l.size(); i++) {
+                    Show s = there.get(Store.key(l.get(i).feedUrl));
+                    if (s == null) continue;
+                    Episode e = Episode.fromJson(l.get(i).toJson());          // others may be reading the one in the list
+                    e.feedUrl = s.feedUrl;
+                    l.set(i, e);
+                    any = true;
+                }
+                if (any) writeList(key, l);
+            }
+            for (String key : new String[]{"pinned", "notFor"}) {
+                java.util.Set<String> in = new java.util.HashSet<>(set(key));
+                boolean any = false;
+                for (java.util.Map.Entry<String, String> m : to.entrySet()) if (in.remove(m.getKey())) { in.add(m.getValue()); any = true; }
+                if (any) p.edit().putStringSet(key, in).apply();
+            }
+        }
         android.content.SharedPreferences.Editor ed = p.edit();
         for (java.util.Map.Entry<String, ?> x : p.getAll().entrySet()) {
             if (!x.getKey().startsWith("show:")) continue;

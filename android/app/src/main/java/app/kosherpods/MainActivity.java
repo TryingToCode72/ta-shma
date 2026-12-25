@@ -185,6 +185,7 @@ public class MainActivity extends Base {
         t.arrive();
         t.refresh();
         nav.select(tab);
+        showStrip();
         if (!fromNav && !t.view.isInTouchMode()) t.view.post(() -> {
             // hiding the old tab makes Android focus whatever comes first (the search box), so choose again
             if (!searching && current == tab) t.firstFocus().requestFocus(View.FOCUS_DOWN);
@@ -193,7 +194,7 @@ public class MainActivity extends Base {
     }
 
     void refresh() {
-        if (current >= 0) tabs[current].refresh();
+        if (current >= 0) { tabs[current].refresh(); showStrip(); }
         if (mini != null) mini.onStateChanged();
         if (new Library(this).lastFeedCheck() == 0) checkFeeds();       // just followed a show: fetch its episodes
     }
@@ -239,6 +240,8 @@ public class MainActivity extends Base {
         if (!offline && (store.shows().isEmpty() || Sync.due(this))) sync(false);
         if (!offline && !store.shows().isEmpty()) Titles.refresh(this, this::titled);
     }
+
+    @Override protected boolean saysOffline() { return current == NavBar.HOME && ((HomeTab) tabs[NavBar.HOME]).saysOffline; }
 
     private void titled() { if (!isFinishing() && begun) refresh(); }
 

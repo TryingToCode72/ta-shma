@@ -94,9 +94,9 @@ final class MiniPlayer implements PlayerService.Listener {
         }
         toggle = Ui.iconButton(a, R.drawable.ic_play_arrow_fill, "Play", box, 28, Ui.TEXT, v -> toggle());
         if (small) {                                                         // as tall as the bar, so it is easy to hit
-            int side = Ui.dp(a, 13);
+            int side = (Math.max(Ui.dp(a, 54), Ui.touch(a, 48)) - Ui.dp(a, 28)) / 2;
             toggle.setPadding(side, 0, side, 0);
-            row.addView(toggle, new LinearLayout.LayoutParams(Ui.dp(a, 54), ViewGroup.LayoutParams.MATCH_PARENT));
+            row.addView(toggle, new LinearLayout.LayoutParams(Math.max(Ui.dp(a, 54), Ui.touch(a, 48)), ViewGroup.LayoutParams.MATCH_PARENT));
         } else row.addView(toggle);
         card.addView(row, Ui.matchWrap());
         bar = new Ui.Bar(a);
@@ -127,6 +127,7 @@ final class MiniPlayer implements PlayerService.Listener {
     }
 
     void toggle() {
+        if (Ui.compact(a) && !Ui.keypad(a) && a instanceof Base && !(a instanceof PlayerActivity)) Ui.tip(a, "miniswipe", "Swipe this bar sideways to skip", 2);
         PlayerService s = PlayerService.get();
         if (s != null && s.episode() != null) { Rows.toggle(a); return; }
         Episode e = last(a);

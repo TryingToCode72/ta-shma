@@ -309,6 +309,7 @@ final class Rows {
             h.sub = Ui.lines(Ui.text(a, "", 12, Ui.SUBTLE, Ui.REGULAR), 1);
             h.title = Ui.lines(Ui.text(a, "", withShow ? 15 : 16, Ui.TEXT, Ui.MEDIUM), 2);
             h.about = Ui.lines(Ui.text(a, "", 13, Ui.SUBTLE, Ui.REGULAR), small ? 1 : 2);
+            if (small && a.getResources().getConfiguration().fontScale >= 1.5f) h.title.setMaxLines(3);
             h.meta = Ui.lines(Ui.text(a, "", 13, Ui.SUBTLE, Ui.REGULAR), 1);
             h.bar = new Ui.Bar(a);
             h.bar.fill = Ui.HEARD;
@@ -346,7 +347,7 @@ final class Rows {
             row.setTag(h);
         }
         boolean done = store.played(e.audioUrl), now = isCurrent(e);
-        h.title.setText(e.title);
+        h.title.setText(Ui.mixed(e.title));
         h.title.setTextColor(now ? Ui.ACCENT : done ? Ui.SUBTLE : Ui.TEXT);
         if (withShow) {
             ImageLoader.load(a, e.art(), e.showTitle, h.art, Ui.dp(a, 56));

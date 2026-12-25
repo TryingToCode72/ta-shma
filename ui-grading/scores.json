@@ -89,5 +89,14 @@
     "sturdiness": 7.5,
     "overall": 8.0,
     "note": "first round that counts the 2.45 inch Atom; the lowest device counts"
+  },
+  {
+    "round": 10,
+    "build": "5.0, round 9 fixes, resume card (eefb424b)",
+    "look": 7.7,
+    "features": 9.7,
+    "hands": 7.5,
+    "sturdiness": 7.3,
+    "overall": 8.1
   }
 ]

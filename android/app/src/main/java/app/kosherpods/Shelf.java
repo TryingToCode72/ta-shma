@@ -19,13 +19,13 @@ final class Shelf {
         LinearLayout h = Ui.horizontal(a);
         int air = Ui.dp(a, Ui.compact(a) ? 3 : 6);
         h.setPadding(Ui.edge(a), air, Ui.dp(a, 10), air);
+        h.setMinimumHeight(Ui.touch(a, Ui.compact(a) ? 44 : 48));             // the same with and without the arrow
         LinearLayout t = Ui.vertical(a);
         if (sub != null) t.addView(Ui.lines(Ui.text(a, sub, 12, Ui.SUBTLE, Ui.REGULAR), 1), Ui.margins(a, Ui.matchWrap(), 0, 0, 0, 3));
         t.addView(Ui.section(a, title));
         h.addView(t, Ui.weight(1));
         if (seeAll != null) {
             h.addView(Ui.icon(a, R.drawable.ic_chevron_right, 24, Ui.SUBTLE));
-            h.setMinimumHeight(Ui.touch(a, Ui.compact(a) ? 44 : 48));
             Ui.asButton(Ui.tap(h, 8, seeAll)).setContentDescription(title + ", see all");
             Ui.rowFocus(h);
         }
@@ -177,10 +177,11 @@ final class Shelf {
             bar.set(heard);
             bar.setVisibility(heard > 0.004f ? View.VISIBLE : View.INVISIBLE);       // always takes its place, so titles line up
             if (progress) c.addView(bar, Ui.margins(a, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 3)), 0, 7, 0, 0));
-            c.addView(Ui.lines(Ui.text(a, e.title, 14, Rows.isCurrent(e) ? Ui.ACCENT : Ui.TEXT, Ui.MEDIUM), 2), Ui.margins(a, Ui.matchWrap(), 0, 7, 0, 0));
+            c.addView(Ui.lines(Ui.text(a, e.showTitle, 12, Ui.SUBTLE, Ui.REGULAR), 1), Ui.margins(a, Ui.matchWrap(), 0, 7, 0, 0));
+            c.addView(Ui.lines(Ui.text(a, e.title, 14, Rows.isCurrent(e) ? Ui.ACCENT : Ui.TEXT, Ui.MEDIUM), 2), Ui.margins(a, Ui.matchWrap(), 0, 2, 0, 0));
             String m = Rows.meta(a, store, e, false);
             if (gone(a, e)) { f.setAlpha(0.45f); m = "Not downloaded"; }
-            c.addView(Ui.lines(Ui.text(a, m.isEmpty() ? e.showTitle : m, 12, Ui.SUBTLE, Ui.REGULAR), 1), Ui.margins(a, Ui.matchWrap(), 0, 3, 0, 0));
+            c.addView(Ui.lines(Ui.text(a, m, 12, Ui.SUBTLE, Ui.REGULAR), 1), Ui.margins(a, Ui.matchWrap(), 0, 3, 0, 0));
             c.setTag("ep:" + e.audioUrl);
             c.setTag(R.id.episode, e);
             c.setOnLongClickListener(v -> { Menus.episode(a, e, changed); return true; });
@@ -351,9 +352,9 @@ final class Shelf {
         int h = Ui.dp(a, small ? 74 : 98);
         f.setMinimumHeight(h);
         if (small && name.length() > 14 && a.getResources().getConfiguration().fontScale < 1.1f) name = name.replace(" & ", " &\u00a0");
-        ImageView art = Ui.art(a, small ? 46 : 66, 5);
+        ImageView art = Ui.art(a, small ? 40 : 66, 5);
         ImageLoader.load(a, image, imageName, art, Ui.dp(a, 66));
-        int s = Ui.dp(a, small ? 46 : 66);
+        int s = Ui.dp(a, small ? 40 : 66);
         FrameLayout.LayoutParams al = new FrameLayout.LayoutParams(s, s, Gravity.BOTTOM | Gravity.END);
         al.setMargins(0, 0, -s / 6, -s / 10);
         art.setRotation(22);

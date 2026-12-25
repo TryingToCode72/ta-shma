@@ -268,7 +268,7 @@ final class HomeTab extends MainActivity.Tab {
             if (s != null && store.isMine(s) && !quick.contains(s)) quick.add(s);
         }
         for (Show s : mine) if (!quick.contains(s)) quick.add(s);
-        int cols = Ui.tiny(a) || Ui.compact(a) && a.getResources().getConfiguration().fontScale >= 1.5f ? 1 : 2, max = Ui.tiny(a) ? 3 : Ui.compact(a) ? 4 : 6;
+        int cols = Ui.tiny(a) || Ui.compact(a) && a.getResources().getConfiguration().fontScale >= 1.5f ? 1 : 2, max = Ui.compact(a) && a.getResources().getConfiguration().fontScale >= 1.5f ? 2 : Ui.tiny(a) ? 3 : Ui.compact(a) ? 4 : 6;
         first = Shelf.grid(a, box, Math.min(max, quick.size()), cols, 8, i -> Shelf.shortcut(a, quick.get(i), fresh.contains(quick.get(i).key()), changed));
 
         List<Episode> resume = unfinished(store, lib, 10);
@@ -277,11 +277,13 @@ final class HomeTab extends MainActivity.Tab {
             String u = it.next().audioUrl;
             if (Ui.compact(a) && u.equals(bar) || kept.contains(u)) it.remove();
         }
+        saysOffline = false;
         if (Base.offline) {
             List<Episode> ready = new ArrayList<>();
             for (Episode e : lib.downloads()) if (store.isAllowed(e.feedUrl) && !store.played(e.audioUrl) && ready.size() < 12 && Downloads.state(a, e.audioUrl) == Downloads.DONE) ready.add(e);
             if (!ready.isEmpty()) {
-                box.addView(Shelf.header(a, "Ready to play offline", null, v -> EpisodeListActivity.open(a, EpisodeListActivity.DOWNLOADS)), Shelf.gapAbove(a));
+                saysOffline = Ui.compact(a);              // no room to say it twice
+                box.addView(Shelf.header(a, saysOffline ? "Offline: ready to play" : "Ready to play offline", null, v -> EpisodeListActivity.open(a, EpisodeListActivity.DOWNLOADS)), Shelf.gapAbove(a));
                 plays.addAll(Shelf.wide(a, box, ready, changed));
             }
         }
@@ -324,6 +326,8 @@ final class HomeTab extends MainActivity.Tab {
             Shelf.shows(a, box, top, changed);
         }
     }
+
+    boolean saysOffline;
 
     /** Episodes about this week's parsha or the Yom Tov coming up, from the feeds read so far. */
     private static List<Episode> about = new ArrayList<>();

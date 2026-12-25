@@ -22,6 +22,13 @@ final class EpisodeIndex {
 
     private static File file(Context c, String feedUrl) { return Net.cacheFile(c, "index", Store.key(feedUrl)); }
 
+    /** A show's feed has another address now. What is known of its episodes stays, to recognise them by. */
+    static void moved(Context c, String fromKey, String toKey) {
+        File from = file(c, fromKey), to = file(c, toKey);
+        if (from.exists() && !to.exists() && !from.renameTo(to)) return;
+        synchronized (MEM) { MEM.remove(fromKey); MEM.remove(toKey); }
+    }
+
     static boolean has(Context c, Show s) { return file(c, s.feedUrl).exists(); }
 
     static void write(Context c, String feedUrl, List<Episode> eps) {
