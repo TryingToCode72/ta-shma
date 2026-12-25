@@ -1,7 +1,7 @@
 name: Update test
 
 # Lets a signed copy of the app update itself on an emulator, from a local copy of the releases page.
-# Uses throwaway keys and publishes nothing. Pictures land on the ota-shots branch.
+# Uses throwaway keys and publishes nothing. Pictures land on the ota-shots-<Android version> branches.
 on:
   push:
     branches: ['ota-**']
@@ -19,6 +19,10 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [34, 28]          # the Qin F21 and the Unihertz Atom
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -49,7 +53,7 @@ jobs:
       - name: Update over the air
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           target: default
           arch: x86_64
           cores: 4
@@ -60,8 +64,8 @@ jobs:
         run: |
           test -d shots || exit 0
           cd shots
-          git init -q -b ota-shots
+          git init -q -b ota-shots-${{ matrix.api }}
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -qm "Update test ${{ github.sha }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ota-shots
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ota-shots-${{ matrix.api }}
