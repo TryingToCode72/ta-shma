@@ -50,7 +50,7 @@ final class Pickers {
         step.addView(plus);
         box.addView(step, Ui.matchWrap());
         final Sheet s = new Sheet(a).title(title);
-        final int per = Ui.compact(a) && Ui.keypad(a) ? 3 : 6;
+        final int per = Ui.compact(a) ? 3 : 6;
         LinearLayout row = null;
         for (int i = 0; i < common.length; i++) {
             if (i % per == 0) box.addView(row = Ui.horizontal(a), Ui.margins(a, Ui.matchWrap(), 0, i == 0 ? 10 : 0, 0, 0));

@@ -22,6 +22,8 @@ abstract class Base extends Activity implements PlayerService.Listener {
     private View content;
     /** No connection at all. Screens redraw when it changes. */
     static boolean offline;
+    /** One of our screens is in front. */
+    static boolean front;
     private TextView strip;
     private android.net.ConnectivityManager.NetworkCallback net;
 
@@ -65,6 +67,7 @@ abstract class Base extends Activity implements PlayerService.Listener {
             box.addView(fade, new android.widget.FrameLayout.LayoutParams(-1, Ui.dp(this, Ui.compact(this) ? 10 : 24), android.view.Gravity.BOTTOM));
         }
         root.addView(box, Ui.fill());
+        final LinearLayout bars = Ui.vertical(this);
         if (withMini) {
             strip = Ui.text(this, "You're offline  \u00b7  See downloads", 13, Ui.TEXT, Ui.MEDIUM);
             Ui.centered(strip);
@@ -72,18 +75,22 @@ abstract class Base extends Activity implements PlayerService.Listener {
             strip.setMinHeight(Ui.touch(this, Ui.compact(this) ? 40 : 44));
             Ui.asButton(Ui.tap(strip, 10, v -> EpisodeListActivity.open(this, EpisodeListActivity.DOWNLOADS)));
             strip.setVisibility(offline ? View.VISIBLE : View.GONE);
-            root.addView(strip, Ui.margins(this, Ui.matchWrap(), 8, 2, 8, 2));
+            bars.addView(strip, Ui.margins(this, Ui.matchWrap(), 8, 2, 8, 2));
             mini = new MiniPlayer(this);
-            root.addView(mini.view, Ui.matchWrap());
+            bars.addView(mini.view, Ui.matchWrap());
         }
         if (withNav) {
             if (tab() >= 0) lit = tab();
             nav = new NavBar(this, tab() >= 0 ? tab() : lit);
-            root.addView(nav, Ui.matchWrap());
+            bars.addView(nav, Ui.matchWrap());
         }
+        root.addView(bars, Ui.matchWrap());
         if (withMini && !withNav) mini.view.setPadding(mini.view.getPaddingLeft(), mini.view.getPaddingTop(), mini.view.getPaddingRight(), Ui.dp(this, Ui.compact(this) ? 6 : 8));
         root.setOnApplyWindowInsetsListener((v, in) -> {
             topInset(in.getSystemWindowInsetTop());
+            // while something is typed on a small screen, what is found needs the room more than the player and the tabs do
+            boolean typing = Ui.compact(this) && in.getSystemWindowInsetBottom() > getResources().getDisplayMetrics().heightPixels / 5;
+            if ((bars.getVisibility() == View.GONE) != typing) bars.setVisibility(typing ? View.GONE : View.VISIBLE);
             v.setPadding(in.getSystemWindowInsetLeft(), 0, in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
             return in.consumeSystemWindowInsets();
         });
@@ -147,6 +154,7 @@ abstract class Base extends Activity implements PlayerService.Listener {
         bar.setPadding(Ui.dp(this, 4), Ui.dp(this, 2), Ui.dp(this, 4), Ui.dp(this, 2));
         bar.addView(Ui.iconButton(this, R.drawable.ic_arrow_back, "Back", v -> finish()));
         TextView t = Ui.lines(Ui.text(this, title, Ui.tiny(this) ? 16 : Ui.compact(this) ? 18 : 20, Ui.TEXT, Ui.BOLD), 1);
+        if (Ui.tiny(this)) Ui.fit(t, 16, 14);
         if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
         bar.addView(t, Ui.margins(this, Ui.weight(1), 6, 0, 6, 0));
         for (View v : buttons) bar.addView(v);
@@ -179,6 +187,7 @@ abstract class Base extends Activity implements PlayerService.Listener {
 
     @Override protected void onResume() {
         super.onResume();
+        front = true;
         attach();
         PlayerService.addListener(this);
         checkOnline();
@@ -193,6 +202,7 @@ abstract class Base extends Activity implements PlayerService.Listener {
     }
 
     @Override protected void onPause() {
+        front = false;
         if (net != null) try { ((android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE)).unregisterNetworkCallback(net); } catch (RuntimeException ignored) { }
         net = null;
         if (root != null) root.removeCallbacks(watch);

@@ -64,7 +64,16 @@ public class PlayerActivity extends Base {
             setBackground(null);
             setSplitTrack(false);
             int pad = Ui.dp(c, 8);
-            setPadding(pad, Ui.dp(c, 10), pad, Ui.dp(c, 10));
+            int up = Math.max(Ui.dp(c, 10), (Ui.touch(c, Ui.compact(c) ? 40 : 48) - (getThumb() == null ? 0 : getThumb().getIntrinsicHeight())) / 2);        // the line is thin, what can be touched isn't
+            setPadding(pad, up, pad, up);
+        }
+
+        /** TalkBack's swipe up and down: half a minute, not a twentieth of a long shiur. */
+        @Override public boolean performAccessibilityAction(int action, Bundle b) {
+            PlayerService s = PlayerService.get();
+            if (s == null || s.duration() <= 0 || action != android.view.accessibility.AccessibilityNodeInfo.ACTION_SCROLL_FORWARD && action != android.view.accessibility.AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD) return super.performAccessibilityAction(action, b);
+            s.seekTo((int) Math.max(0, Math.min(s.duration() - 1000, s.position() + (action == android.view.accessibility.AccessibilityNodeInfo.ACTION_SCROLL_FORWARD ? 30_000 : -30_000))));
+            return true;
         }
 
         @Override protected synchronized void onDraw(Canvas c) {
@@ -439,7 +448,7 @@ public class PlayerActivity extends Base {
             shownEpisode = e.audioUrl;
             title.setText(e.title);
             title.setMaxLines(2);
-            Ui.fit(title, small ? 19 : 22, small ? 16 : 18, 3);
+            Ui.fit(title, small ? 19 : 22, small ? 16 : 18, getResources().getConfiguration().fontScale >= 1.5f ? 5 : 3);
             showName.setText(e.showTitle);
             ImageLoader.load(this, e.art(), e.showTitle, art, 720, (c, b) -> {
                 color = c;
@@ -471,7 +480,12 @@ public class PlayerActivity extends Base {
         List<Episode> q = lib.queue();
         int ch = s == null ? 0 : s.chapters().size();
         Episode after = s == null ? null : s.nextInShow();
-        String now = e.audioUrl + "/" + Library.version + "/" + ch + "/" + e.description.length() + "/" + (after == null ? "" : after.audioUrl);
+        List<Episode> next = new ArrayList<>();
+        for (Episode x : q) if (store.isAllowed(x.feedUrl) && next.size() < 3) next.add(x);
+        StringBuilder is = new StringBuilder(e.audioUrl).append('/').append(ch).append('/').append(e.description.length());
+        if (next.isEmpty() && after != null) is.append('/').append(after.audioUrl).append(Downloads.state(this, after.audioUrl));
+        for (Episode x : next) is.append('/').append(x.audioUrl).append(Downloads.state(this, x.audioUrl)).append(store.played(x.audioUrl));
+        String now = is.toString();                 // only what is shown here: the notes can be long
         if (now.equals(shownBelow)) return;
         shownBelow = now;
         final View had = below.getFocusedChild();
@@ -483,8 +497,6 @@ public class PlayerActivity extends Base {
         below.removeAllViews();
         marks.clear();
         marked = -1;
-        List<Episode> next = new ArrayList<>();
-        for (Episode x : q) if (store.isAllowed(x.feedUrl) && next.size() < 3) next.add(x);
         below.addView(Shelf.header(this, "Up Next", null, v -> startActivity(new Intent(this, QueueActivity.class))));
         if (next.isEmpty() && after != null) {
             TextView t = Ui.text(this, "Next from this show", 13, Ui.SUBTLE, Ui.REGULAR);

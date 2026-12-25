@@ -174,7 +174,7 @@ public class Feeds extends JobService {
                 List<Episode> tell = new ArrayList<>(fresh);
                 Set<String> once = new HashSet<>();
                 for (Episode e : fresh) once.add(e.audioUrl);
-                for (Episode e : lib.untold()) if (once.add(e.audioUrl) && store.isMine(e.feedUrl) && !store.played(e.audioUrl) && store.position(e.audioUrl) <= 0 && e.pubMillis > System.currentTimeMillis() - 3 * 86_400_000L) tell.add(e);
+                for (Episode e : lib.untold()) if (once.add(e.audioUrl) && store.isMine(e.feedUrl) && store.isAllowed(e.feedUrl) && !store.played(e.audioUrl) && store.position(e.audioUrl) <= 0 && e.pubMillis > System.currentTimeMillis() - 3 * 86_400_000L) tell.add(e);
                 lib.setUntold(new ArrayList<Episode>());
                 if (lib.newEpisodeAlerts()) notifyNew(tell);
             } catch (Throwable ignored) {
@@ -186,12 +186,26 @@ public class Feeds extends JobService {
 
     @Override public boolean onStopJob(JobParameters p) { return true; }
 
+    /** Takes back what was announced about shows that have been taken off the list or blocked. */
+    static void takeBack(Context c) {
+        NotificationManager nm = (NotificationManager) c.getSystemService(NOTIFICATION_SERVICE);
+        Store store = new Store(c);
+        try {
+            for (android.service.notification.StatusBarNotification n : nm.getActiveNotifications()) {
+                String feed = n.getNotification().extras.getString("feed");
+                if (feed != null && !store.isAllowed(feed)) nm.cancel(n.getId());
+            }
+        } catch (RuntimeException ignored) {            // some phones refuse
+        }
+    }
+
     /** One notification per show, with its artwork and buttons to play or queue the newest episode. */
     @SuppressWarnings("deprecation")
     private void notifyNew(List<Episode> fresh) {
         Library lib = new Library(this);
         java.util.LinkedHashMap<String, List<Episode>> byShow = new java.util.LinkedHashMap<>();
-        for (Episode e : fresh) if (lib.alertsFor(e.feedUrl)) {
+        Store store = new Store(this);
+        for (Episode e : fresh) if (lib.alertsFor(e.feedUrl) && store.isAllowed(e.feedUrl)) {
             String k = Store.key(e.feedUrl);
             if (!byShow.containsKey(k)) byShow.put(k, new ArrayList<Episode>());
             byShow.get(k).add(e);
@@ -220,6 +234,9 @@ public class Feeds extends JobService {
                     .setAutoCancel(true).setColor(Ui.ACCENT).setGroup("new")
                     .setContentIntent(PendingIntent.getActivity(this, id, new Intent(this, EpisodesActivity.class).putExtra("feed", e.feedUrl).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), flags));
             try { b.setLargeIcon(ImageLoader.fetch(this, e.art(), 240)); } catch (Throwable ignored) { }
+            android.os.Bundle of = new android.os.Bundle();
+            of.putString("feed", e.feedUrl);
+            b.addExtras(of);
             String json = e.brief().toJson().toString();
             Intent play = new Intent(this, PlayerService.class).setAction(PlayerService.ACTION_PLAY).putExtra("episode", json).putExtra("clear", id);
             Intent queue = new Intent(this, PlayerService.class).setAction(PlayerService.ACTION_QUEUE).putExtra("episode", json).putExtra("clear", id);

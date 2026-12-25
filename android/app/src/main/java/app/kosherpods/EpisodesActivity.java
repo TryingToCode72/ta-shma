@@ -195,7 +195,11 @@ public class EpisodesActivity extends Base {
             }
             int air = Ui.dp(this, 11);
             if (!small) chips[i].setPadding(air, 0, air, 0);
-            strip.addView(chips[i], Ui.margins(this, Ui.wrap(), 6, 6, 0, 6));
+            if (Ui.tiny(this)) {                                // all four beside the sort button
+                chips[i].setMinWidth(Ui.touch(this, 36));
+                chips[i].setPadding(Ui.touch(this, 6), 0, Ui.touch(this, 6), 0);
+            }
+            strip.addView(chips[i], Ui.margins(this, Ui.wrap(), Ui.tiny(this) ? 4 : 6, 6, 0, 6));
         }
         seasonChip = Ui.chip(this, "All seasons", false, v -> seasons());
         seasonChip.setVisibility(View.GONE);
@@ -278,6 +282,8 @@ public class EpisodesActivity extends Base {
         return l;
     }
 
+    private boolean swiped;
+
     private void apply() {
         List<Episode> out = new ArrayList<>();
         for (Episode e : ordered()) {
@@ -300,6 +306,7 @@ public class EpisodesActivity extends Base {
         boolean same = out.size() == adapter.items.size();
         for (int i = 0; same && i < out.size(); i++) same = out.get(i) == adapter.items.get(i);
         if (same) adapter.rebind(list); else adapter.set(out);
+        if (out.size() > 2 && !Ui.keypad(this) && !swiped) { swiped = true; list.postDelayed(() -> { if (hasWindowFocus()) Ui.tip(this, "swipe", "Swipe an episode to the right to add it to Up Next", 2); }, 2500); }
         list.setFocusable(!out.isEmpty());          // with only the header in it, it would take the highlight and show none
         updateHeader();
         if (loading || all.isEmpty()) return;

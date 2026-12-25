@@ -167,7 +167,7 @@ public final class Update extends BroadcastReceiver {
             }
             PlayerService p = PlayerService.get();
             wasPlaying = p != null && p.isPlaying();
-            if (wasPlaying) p.pause();                  // also keeps the place
+            if (wasPlaying && (Base.front || Build.VERSION.SDK_INT >= 31)) p.pause();                  // also keeps the place
             prefs(app).edit().putInt("installing", r.code).commit();        // the app may be stopped at any moment from here on
             try (PackageInstaller.Session s = app.getPackageManager().getPackageInstaller().openSession(session)) {
                 Intent i = new Intent(app, Update.class).setAction(STATUS);
@@ -223,6 +223,13 @@ public final class Update extends BroadcastReceiver {
             case PackageInstaller.STATUS_PENDING_USER_ACTION:       // Android asks; the first time also to allow Ta Shma to install
                 busy = false;
                 Intent ask = i.getParcelableExtra(Intent.EXTRA_INTENT);
+                if (!Base.front && Build.VERSION.SDK_INT >= 29) {       // Android lets nothing open by itself while another app is in front
+                    notify(c, READY, "The update is ready", "Choose this to install it", ask);
+                    PlayerService p = PlayerService.get();
+                    if (wasPlaying && p != null && !p.isPlaying()) p.keepGoing();
+                    wasPlaying = false;
+                    return;
+                }
                 try { c.startActivity(ask.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (RuntimeException e) { failed(c, "This phone doesn't let apps install updates"); }
                 return;
             case PackageInstaller.STATUS_SUCCESS: busy = false; return;

@@ -213,6 +213,7 @@ final class Menus {
         Ui.withPin(a, () -> Ui.confirm(a, "Block this show?", "\u201c" + s.name() + "\u201d will no longer be allowed on this phone.", "Block", () -> {
             Store store = new Store(a);
             store.remove(s.feedUrl);
+            Feeds.takeBack(a);
             PlayerService ps = PlayerService.get();
             if (ps != null && ps.show() != null && !store.isAllowed(ps.show().feedUrl)) ps.stopPlayback();
             changed.run();

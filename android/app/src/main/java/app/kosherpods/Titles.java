@@ -25,7 +25,7 @@ import java.util.zip.GZIPOutputStream;
  * EpisodeIndex knows more about the shows that were opened; this covers all the others.
  */
 final class Titles {
-    private static final long EVERY_MS = 2L * 24 * 60 * 60 * 1000;
+    private static final long EVERY_MS = 24L * 60 * 60 * 1000;
     private static final java.util.concurrent.atomic.AtomicBoolean busy = new java.util.concurrent.atomic.AtomicBoolean();
 
     /** The download with each title made ready for searching in front, so that a search needn't do it 30,000 times. */
@@ -42,7 +42,7 @@ final class Titles {
     static void refresh(Context c, final Runnable then) {
         final Context app = c.getApplicationContext();
         long gone = System.currentTimeMillis() - marks(app).getLong("titles_at", 0);
-        boolean old = gone < 0 || gone > 7 * EVERY_MS || !has(app);           // someone who is never on Wi-Fi gets it now and then: it is under 2 MB
+        boolean old = gone < 0 || gone > 14 * EVERY_MS || !has(app);           // someone who is never on Wi-Fi gets it now and then: it is under 2 MB
         if (gone >= 0 && gone < EVERY_MS && has(app) || !Downloads.online(app) || !Downloads.onWifi(app) && !(old && Downloads.canStream(app)) || !busy.compareAndSet(false, true)) return;
         Thread t = new Thread(() -> {
             int was = EpisodeIndex.version;

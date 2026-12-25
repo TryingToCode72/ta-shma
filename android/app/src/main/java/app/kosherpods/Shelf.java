@@ -275,7 +275,7 @@ final class Shelf {
         for (int i = 0; i < count; i += cols) {
             LinearLayout r = new GridRow(a);
             for (int j = 0; j < cols; j++) {
-                LinearLayout.LayoutParams lp = Ui.margins(a, Ui.weight(1), gap / 2, gap / 2, gap / 2, gap / 2);
+                LinearLayout.LayoutParams lp = Ui.margins(a, new LinearLayout.LayoutParams(0, -1, 1), gap / 2, gap / 2, gap / 2, gap / 2);       // as high as the highest in its line
                 r.addView(i + j < count ? cell.make(i + j) : new View(a), lp);
             }
             g.addView(r, Ui.matchWrap());

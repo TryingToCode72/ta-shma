@@ -7,12 +7,12 @@ adb install -r -g android/app/build/outputs/apk/debug/app-debug.apk
 s am start -W -n $P/.DemoActivity --es cmd seed; for i in $(seq 120); do adb logcat -d -s TaShmaDemo:* | grep -q "done seed" && break; sleep 1; done
 snap() { adb exec-out screencap -p > $O/$1.png; s dumpsys window windows > $O/$1-window.txt; s dumpsys input > $O/$1-input.txt; }
 s am start -W --activity-clear-task -n $P/.DemoActivity --es cmd open --es screen EpisodesActivity --es show "'18Forty Podcast'"; sleep 9
-s input keyevent KEYCODE_MENU; sleep 3; snap 1-menu
-s dumpsys gfxinfo $P | sed -n 1,30p > $O/gfx1.txt; sleep 5; s dumpsys gfxinfo $P | sed -n 1,30p > $O/gfx2.txt
-PID=$(s pidof $P | tr -d '\r'); s run-as $P kill -3 $PID; sleep 1; s "cat /data/anr/* 2>/dev/null" | head -80 > $O/trace.txt
-s input keyevent KEYCODE_DPAD_DOWN; sleep 1; snap 2-down
-s input keyevent KEYCODE_BACK; sleep 2; snap 3-back
-adb logcat -d | tail -400 > $O/log.txt
-# the same with another app's dialog, to tell the app from the emulator
-s am force-stop $P; s am start -W -a android.settings.DATE_SETTINGS; sleep 3
-s am start -W -a android.settings.SOUND_SETTINGS; sleep 3; s input keyevent KEYCODE_DPAD_DOWN; sleep 1; snap 4-settings
+adb logcat -c
+for n in $(seq 1 16); do
+  s input keyevent KEYCODE_MENU; sleep 3
+  s dumpsys window windows | grep -m1 mCurrentFocus | sed "s/^/$n open  /" >> $O/loop.txt
+  s input keyevent KEYCODE_BACK; sleep 1.2
+  s dumpsys window windows | grep -m1 mCurrentFocus | sed "s/^/$n back  /" >> $O/loop.txt
+done
+adb logcat -d | grep -E "Sheet without focus|no window focus" > $O/log.txt
+adb exec-out screencap -p > $O/end.png

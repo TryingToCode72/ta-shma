@@ -498,6 +498,13 @@ final class Library {
     void setSkipFwdSec(int s) { p.edit().putInt("skipFwd", s).apply(); }
     float defaultSpeed() { return p.getFloat("speed", 1f); }
     void setDefaultSpeed(float s) { p.edit().putFloat("speed", s).apply(); }
+    boolean stepBack() { return p.getBoolean("stepBack", true); }
+    void setStepBack(boolean b) { p.edit().putBoolean("stepBack", b).apply(); }
+
+    /** Where an import from Pocket Casts got to: which file it was, and the shows that came over. */
+    java.util.Set<String> imported(int file) { return p.getInt("importFile", 0) == file ? new java.util.HashSet<>(p.getStringSet("importDone", new java.util.HashSet<String>())) : new java.util.HashSet<String>(); }
+    void setImported(int file, java.util.Set<String> shows) { p.edit().putInt("importFile", file).putStringSet("importDone", shows).apply(); }
+
     boolean trimSilence() { return p.getBoolean("trimSilence", false); }
     void setTrimSilence(boolean b) { p.edit().putBoolean("trimSilence", b).apply(); }
     boolean boost() { return p.getBoolean("boost", false); }
@@ -547,6 +554,26 @@ final class Library {
     /** The feed says its episodes belong in order, so it starts oldest first until the listener chooses. */
     void setSerial(String feed, boolean b) { if (p.getBoolean(k(feed, "serial"), false) != b) p.edit().putBoolean(k(feed, "serial"), b).apply(); }
     void setOldestFirst(String feed, boolean b) { p.edit().putBoolean(k(feed, "oldest"), b).apply(); }
+    /** Per-show settings of shows whose feed got another address, old key to new. */
+    void moved(java.util.Map<String, String> to) {
+        android.content.SharedPreferences.Editor ed = p.edit();
+        for (java.util.Map.Entry<String, ?> x : p.getAll().entrySet()) {
+            if (!x.getKey().startsWith("show:")) continue;
+            int end = x.getKey().lastIndexOf(':');
+            String n = end <= 5 ? null : to.get(x.getKey().substring(5, end));
+            if (n == null) continue;
+            String k = "show:" + n + x.getKey().substring(end);
+            if (p.contains(k)) continue;
+            Object v = x.getValue();
+            if (v instanceof Float) ed.putFloat(k, (Float) v);
+            else if (v instanceof Integer) ed.putInt(k, (Integer) v);
+            else if (v instanceof Boolean) ed.putBoolean(k, (Boolean) v);
+            else if (v instanceof Long) ed.putLong(k, (Long) v);
+            else if (v instanceof String) ed.putString(k, (String) v);
+        }
+        ed.apply();
+    }
+
     private String k(String feed, String what) { return "show:" + Store.key(feed) + ":" + what; }
     /** 0 means "use the default speed". */
     float showSpeed(String feed) { return p.getFloat(k(feed, "speed"), 0f); }

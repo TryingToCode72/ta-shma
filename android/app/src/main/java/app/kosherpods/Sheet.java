@@ -174,7 +174,7 @@ final class Sheet {
     /** value is small text on the right; on draws the row in amber with a tick. */
     Sheet row(int icon, String label, String value, boolean on, final Runnable r) {
         LinearLayout l = Ui.horizontal(a);
-        l.setMinimumHeight(Ui.dp(a, 50));
+        l.setMinimumHeight(Math.max(Ui.dp(a, 50), Ui.touch(a, 44)));
         l.setPadding(Ui.dp(a, 20), Ui.dp(a, 6), Ui.dp(a, 20), Ui.dp(a, 6));
         if (icon != 0) {
             ImageView i = Ui.icon(a, icon, 22, on ? Ui.ACCENT : Ui.TEXT);
@@ -216,6 +216,18 @@ final class Sheet {
 
     private void start() { if (!first.isFocused() && !first.isInTouchMode()) first.requestFocus(); }
 
+    /**
+     * On Android 9 a window now and then isn't told that it has the focus, and then hears no key at all, not even Back.
+     * Giving the focus away for a moment and taking it again puts that right.
+     */
+    private void listen(final int tries) {
+        if (!d.isShowing() || box.hasWindowFocus() || tries == 0 || a.isFinishing()) return;
+        android.util.Log.i("TaShma", "Sheet without focus, asking again");
+        final Window w = d.getWindow();
+        w.addFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
+        box.postDelayed(() -> { if (d.isShowing()) { w.clearFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE); box.postDelayed(() -> listen(tries - 1), 600); } }, 60);
+    }
+
     void dismiss() { d.dismiss(); }
 
     Sheet onClose(Runnable r) { d.setOnDismissListener(x -> r.run()); return this; }
@@ -251,6 +263,7 @@ final class Sheet {
         w.setDimAmount(0.6f);
         w.setNavigationBarColor(0xFF1A1F2A);
         d.show();
+        box.postDelayed(() -> listen(3), 600);
         if (first != null) {
             first.requestFocus();
             // Android picks a view of its own when the window gets the focus, so choose again after that

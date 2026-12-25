@@ -349,6 +349,8 @@ public class PlayerService extends Service {
         later = new ArrayList<>();
         error = null;
         speed = lib.speedFor(s.feedUrl);
+        lastHeard = 0;
+        for (Episode h : lib.history()) if (h.audioUrl.equals(e.audioUrl)) lastHeard = h.heardAt;
         lib.addHistory(e);
         lib.setNextUp(e.feedUrl, null);
         lib.dequeue(e.audioUrl);
@@ -386,8 +388,9 @@ public class PlayerService extends Service {
                     int intro = lib.introSec(show.feedUrl) * 1000;
                     int outro = lib.outroSec(show.feedUrl) * 1000;
                     stayAwake(false);
-                    if (pos > 0 && (d <= 0 || pos < d - 5000 - outro)) mp.seekTo(pos);
+                    if (pos > 0 && (d <= 0 || pos < d - 5000 - outro)) mp.seekTo(Math.max(0, pos - stepBack(lastHeard)));
                     else if (intro > 0 && (d <= 0 || intro < d)) mp.seekTo(intro);
+                    lastHeard = pausedAt = 0;             // once: this comes again after every lost connection
                     setupBoost();
                     waitingSince = 0;
                     error = null;
@@ -630,6 +633,14 @@ public class PlayerService extends Service {
         return out.size() < 3 ? new ArrayList<Chapter>() : out;
     }
 
+    private long lastHeard, pausedAt;
+
+    /** After a break it starts a little earlier, to pick up the thread: milliseconds, by how long ago it was. */
+    private int stepBack(long since) {
+        long gone = since <= 0 || !lib.stepBack() ? 0 : System.currentTimeMillis() - since;
+        return gone > 24 * 3_600_000L ? 20_000 : gone > 3_600_000L ? 10_000 : gone > 5 * 60_000L ? 3_000 : 0;
+    }
+
     void resume() {
         if (mp == null || !prepared) { keepGoing(); return; }
         if (!store.isAllowed(show.feedUrl)) { stopPlayback(); return; }
@@ -641,6 +652,8 @@ public class PlayerService extends Service {
             mp.seekTo(0);
             outroDone = false;
         }
+        else if (pausedAt > 0 && !preparing) { int back = stepBack(pausedAt); if (back > 0) mp.seekTo(Math.max(0, mp.getCurrentPosition() - back)); }
+        pausedAt = 0;
         finished = false;
         mp.play();
         store.setPlayed(episode.audioUrl, false);
@@ -652,6 +665,7 @@ public class PlayerService extends Service {
     }
 
     void pause() {
+        pausedAt = System.currentTimeMillis();
         wantPlay = false;
         waitingSince = 0;
         stayAwake(false);
@@ -692,6 +706,7 @@ public class PlayerService extends Service {
     }
 
     void seekTo(int ms) {
+        lastHeard = pausedAt = 0;                         // they chose the place themselves
         if (mp != null && prepared) {
             long d = mp.getDuration();
             if (d > 2000 && !mp.getPlayWhenReady()) ms = (int) Math.min(ms, d - 1000);      // while paused, reaching the end must not finish it and start the next one
