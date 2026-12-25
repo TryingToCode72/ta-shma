@@ -1,0 +1,24 @@
+12-25 20:13:08.171  1752  1752 F libc    : Fatal signal 6 (SIGABRT), code -6 (SI_TKILL) in tid 1752 (surfaceflinger), pid 1752 (surfaceflinger)
+12-25 20:13:08.201  1793  1793 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-25 20:13:08.201  1793  1793 F DEBUG   : Build fingerprint: 'Android/sdk_phone_x86_64/generic_x86_64:9/PSR1.180720.012/4923214:userdebug/test-keys'
+12-25 20:13:08.201  1793  1793 F DEBUG   : Revision: '0'
+12-25 20:13:08.202  1793  1793 F DEBUG   : ABI: 'x86_64'
+12-25 20:13:08.202  1793  1793 F DEBUG   : pid: 1752, tid: 1752, name: surfaceflinger  >>> /system/bin/surfaceflinger <<<
+12-25 20:13:08.202  1793  1793 F DEBUG   : signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr --------
+12-25 20:13:08.202  1793  1793 F DEBUG   : Abort message: 'Status.cpp:149] Failed HIDL return status not checked: Status(EX_TRANSACTION_FAILED): 'DEAD_OBJECT: ''
+12-25 20:13:08.202  1793  1793 F DEBUG   :     rax 0000000000000000  rbx 00000000000006d8  rcx 00007611ee726b98  rdx 0000000000000006
+12-25 20:13:08.202  1793  1793 F DEBUG   :     r8  00007611ee577068  r9  00007611ee577068  r10 00007611ee577068  r11 0000000000000246
+12-25 20:13:08.202  1793  1793 F DEBUG   :     r12 00007fffc846bd78  r13 00007611ed84d300  r14 00000000000006d8  r15 00007fffc846bc98
+12-25 20:13:08.202  1793  1793 F DEBUG   :     rdi 00000000000006d8  rsi 00000000000006d8
+12-25 20:13:08.202  1793  1793 F DEBUG   :     rbp 0000000000000002  rsp 00007fffc846bc88  rip 00007611ee726b98
+12-25 20:13:08.208  1793  1793 F DEBUG   : 
+12-25 20:13:08.208  1793  1793 F DEBUG   : backtrace:
+12-25 20:13:08.208  1793  1793 F DEBUG   :     #00 pc 0000000000026b98  /system/lib64/libc.so (syscall+24)
+12-25 20:13:08.208  1793  1793 F DEBUG   :     #01 pc 0000000000029775  /system/lib64/libc.so (abort+101)
+12-25 20:13:08.208  1793  1793 F DEBUG   :     #02 pc 000000000000809a  /system/lib64/libbase.so (android::base::DefaultAborter(char const*)+10)
+12-25 20:13:08.208  1793  1793 F DEBUG   :     #03 pc 0000000000008cdc  /system/lib64/libbase.so (android::base::LogMessage::~LogMessage()+716)
+12-25 20:13:08.208  1793  1793 F DEBUG   :     #04 pc 000000000001cce8  /system/lib64/libhidlbase.so (android::hardware::details::return_status::~return_status()+264)
+12-25 20:13:08.208  1793  1793 F DEBUG   :     #05 pc 000000000006c863  /system/lib64/libsurfaceflinger.so (android::Hwc2::impl::Composer::Composer(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&)+579)
+12-25 20:13:08.208  1793  1793 F DEBUG   :     #06 pc 00000000000aebdf  /system/lib64/libsurfaceflinger.so (android::SurfaceFlinger::init()+1087)
+12-25 20:13:08.208  1793  1793 F DEBUG   :     #07 pc 0000000000002f21  /system/bin/surfaceflinger (main+337)
+12-25 20:13:08.208  1793  1793 F DEBUG   :     #08 pc 00000000000c278c  /system/lib64/libc.so (__libc_init+92)
