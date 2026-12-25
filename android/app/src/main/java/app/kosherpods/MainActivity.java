@@ -126,6 +126,7 @@ public class MainActivity extends Base {
         if (to.equals("search")) goTab(NavBar.BROWSE, true);
         else if (to.equals("new")) EpisodeListActivity.open(this, EpisodeListActivity.NEW);
         else if (to.equals("downloads")) EpisodeListActivity.open(this, EpisodeListActivity.DOWNLOADS);
+        else if (to.equals("update")) { Update.Release r = Update.ready(this); if (r != null) Update.offer(this, r); }
         else if (to.equals("resume")) {
             PlayerService s = PlayerService.get();
             if (s != null && s.episode() != null) s.keepGoing(); else startService(new Intent(this, PlayerService.class).setAction(PlayerService.ACTION_LAST));
@@ -250,6 +251,7 @@ public class MainActivity extends Base {
         if (Sync.due(this)) sync(false);
         else checkFeeds();
         if (!store.myShows().isEmpty()) Titles.refresh(this);
+        Update.look(this, () -> { if (showing) Update.offerOnce(this); });
     }
 
     @Override protected void menu() {

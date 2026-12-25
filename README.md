@@ -17,6 +17,10 @@ GitHub Actions builds the app on every change under `android/` (workflow "Build 
 publishes `TaShma.apk` as the latest Release:
 https://github.com/TryingToCode72/ta-shma/releases/latest/download/TaShma.apk
 
+Phones update themselves: the app looks at the latest Release twice a day and offers a newer one. Each Release
+carries `update.json` (version, checksum, and the text of `android/whats-new.txt`), so edit that file before a release.
+`.github/workflows/update-test.yml` tries real updates on an emulator.
+
 One-time setup: add the repo secret `KEYSTORE_B64` (the app's signing key, base64) under
 Settings → Secrets and variables → Actions. Without the same key, a new build won't install over
 the app already on the phone.

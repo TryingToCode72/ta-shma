@@ -74,6 +74,12 @@ public class SettingsActivity extends Base {
         value(R.drawable.ic_sync, "Update list now", t == 0 ? "Never updated" : store.shows().size() + " shows \u00b7 " + android.text.format.DateUtils.getRelativeTimeSpanString(t), this::sync);
         value(R.drawable.ic_add_circle, "Add a show", null, () -> Ui.withPin(this, () -> AddShowActivity.open(this)));
         value(R.drawable.ic_lock, "PIN lock", store.hasPin() ? "On" : "Off", () -> startActivity(new Intent(this, PinActivity.class)));
+        head("App updates");
+        final Update.Release up = Update.ready(this);
+        long seen = Update.lastCheck(this);
+        if (up != null) value(R.drawable.ic_download, "Update to " + up.name, Update.busy ? "Installing\u2026" : up.megabytes() + " \u00b7 You have " + Update.installed(this), () -> Update.offer(this, up));
+        else value(R.drawable.ic_download, "Check for app update", seen == 0 ? "You have " + Update.installed(this) : "You have the newest \u00b7 Checked " + android.text.format.DateUtils.getRelativeTimeSpanString(seen), this::checkApp);
+        flag(R.drawable.ic_notifications, "Tell me about updates", "Looks for a new version twice a day", Update.alerts(this), on -> Update.setAlerts(this, on));
         if (Ui.keypad(this)) {
             head("Keypad");
             TextView k = Ui.text(this, "1 Home  \u00b7  2 Browse  \u00b7  3 Library\n5 play or pause  \u00b7  0 open player  \u00b7  9 Up Next\n\u2217 search  \u00b7  # update list  \u00b7  Menu options\n4 / 6 page up or down, hold for top or end\n(in Up Next they move an episode)\n7 remove from a list  \u00b7  8 undo\nHold 9 to add an episode to Up Next\nMenu or \u25b8 for more about a show or episode\n\nIn the player: 4 / 6 skip, hold for chapters\n1 / 3 two minutes  \u00b7  2 speed  \u00b7  0 close  \u00b7  7 sleep timer\n8 volume boost  \u00b7  \u2217 trim silence  \u00b7  # chapters", 14, Ui.SUBTLE, Ui.REGULAR);
@@ -83,9 +89,7 @@ public class SettingsActivity extends Base {
             k.setForeground(Ui.focus(this, 8));
             box.addView(k);
         }
-        String ver = "";
-        try { ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) { }
-        TextView v = Ui.text(this, "Ta Shma " + ver, 12, Ui.SUBTLE, Ui.REGULAR);
+        TextView v = Ui.text(this, "Ta Shma " + Update.installed(this), 12, Ui.SUBTLE, Ui.REGULAR);
         v.setPadding(Ui.edge(this), Ui.dp(this, 24), 0, 0);
         box.addView(v);
         scroll.post(() -> { scroll.scrollTo(0, y); View n = box.getChildAt(focus); if (n != null && !n.isInTouchMode()) n.requestFocus(); });
@@ -166,6 +170,16 @@ public class SettingsActivity extends Base {
     }
 
     private void sync() { updateList(); }
+
+    private void checkApp() {
+        Ui.toast(this, "Looking for a new version\u2026");
+        Net.async(() -> Update.check(this), (r, e) -> {
+            if (isFinishing()) return;
+            fill();
+            if (r != null) Update.offer(this, r);
+            else Ui.toast(this, e != null ? "Couldn't check. Try again when you're online." : "You have the newest version");
+        });
+    }
 
     @Override protected void updateList() {
         Ui.toast(this, "Checking for new shows\u2026");

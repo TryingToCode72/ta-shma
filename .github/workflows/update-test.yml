@@ -1,0 +1,67 @@
+name: Update test
+
+# Lets a signed copy of the app update itself on an emulator, from a local copy of the releases page.
+# Uses throwaway keys and publishes nothing. Pictures land on the ota-shots branch.
+on:
+  push:
+    branches: ['ota-**']
+    paths: ['android/**', 'scripts/test-update.sh', 'scripts/update_json.py', '.github/workflows/update-test.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.11.1' }
+      - name: Build an old copy, two updates, and one signed with another key
+        working-directory: android
+        env:
+          KEYSTORE_PASSWORD: throwaway
+        run: |
+          sed -i 's#https://github.com/TryingToCode72/ta-shma/releases#http://10.0.2.2:8000/releases#' app/src/main/java/app/kosherpods/Config.java
+          grep -q 10.0.2.2 app/src/main/java/app/kosherpods/Config.java
+          for k in good other; do keytool -genkeypair -keystore $RUNNER_TEMP/$k.jks -alias kp -storepass throwaway -keypass throwaway -keyalg RSA -validity 99 -dname CN=$k; done
+          T=../update-test; mkdir -p $T
+          make() { # make <key> <n> <code>
+            KEYSTORE_FILE=$RUNNER_TEMP/$1.jks VERSION_CODE=$3 VERSION_SUFFIX=" build $2" gradle -q assembleRelease
+            mkdir -p $T/$2; cp app/build/outputs/apk/release/app-release.apk $T/$2/TaShma.apk
+            python3 ../scripts/update_json.py app/build/outputs/apk/release/output-metadata.json $T/$2/TaShma.apk build-$2 whats-new.txt > $T/$2/update.json; }
+          make good 0 100; mv $T/0/TaShma.apk $T/old.apk
+          make good 1 200; make good 2 300; make other 3 400
+          cat $T/*/update.json
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Update over the air
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: default
+          arch: x86_64
+          cores: 4
+          ram-size: 4096M
+          script: bash scripts/test-update.sh "$PWD/update-test" "$PWD/shots"
+      - name: Store pictures
+        if: always()
+        run: |
+          test -d shots || exit 0
+          cd shots
+          git init -q -b ota-shots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Update test ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ota-shots

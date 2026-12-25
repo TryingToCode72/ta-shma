@@ -1,0 +1,4 @@
+• A new look, with Home, Browse and Library
+• Search the newest episodes of every allowed show
+• Browse by topic
+• The app now updates itself

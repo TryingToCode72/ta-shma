@@ -34,11 +34,14 @@ jobs:
       - name: Build
         working-directory: android
         env:
-          VERSION_CODE: ${{ github.run_number }}
+          VERSION_SUFFIX: ' build ${{ github.run_number }}'
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
-          VERSION_CODE=$((VERSION_CODE + 10)) gradle --no-daemon assembleRelease
+          # steps of ten leave room for test copies between two releases (test-apk.yml)
+          VERSION_CODE=$((${{ github.run_number }} * 10 + 100)) gradle --no-daemon assembleRelease
           cp app/build/outputs/apk/release/app-release*.apk ../TaShma.apk
+          python3 ../scripts/update_json.py app/build/outputs/apk/release/output-metadata.json ../TaShma.apk build-${{ github.run_number }} whats-new.txt > ../update.json
+          cat ../update.json
       - name: Require signing key
         if: env.KEYSTORE_FILE == ''
         run: |
@@ -54,4 +57,6 @@ jobs:
           tag_name: build-${{ github.run_number }}
           name: Ta Shma build ${{ github.run_number }}
           make_latest: true
-          files: TaShma.apk
+          files: |
+            TaShma.apk
+            update.json

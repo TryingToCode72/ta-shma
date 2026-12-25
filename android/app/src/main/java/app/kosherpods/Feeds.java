@@ -159,6 +159,7 @@ public class Feeds extends JobService {
                 if (Sync.due(this)) try { Sync.run(this); } catch (Exception ignored) { }
                 Net.MAIN.post(PlayerService::dropIfNotAllowed);
                 Titles.refresh(this);
+                Update.checkInBackground(this);
                 List<Episode> fresh = check(this);
                 if (new Library(this).newEpisodeAlerts()) notifyNew(fresh);
             } catch (Throwable ignored) {

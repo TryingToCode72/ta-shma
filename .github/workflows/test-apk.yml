@@ -40,7 +40,7 @@ jobs:
           test -n "$KEYSTORE_B64"
           echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"
           LAST=$(git ls-remote --tags origin 'build-*' | sed 's/.*build-//' | sort -n | tail -1)
-          KEYSTORE_FILE="$RUNNER_TEMP/release.keystore" VERSION_CODE=$((LAST + 11)) gradle --no-daemon assembleRelease
+          KEYSTORE_FILE="$RUNNER_TEMP/release.keystore" VERSION_CODE=$((LAST * 10 + 105)) VERSION_SUFFIX=' test' gradle --no-daemon assembleRelease
           rm "$RUNNER_TEMP/release.keystore"
           mkdir ../test
           cp app/build/outputs/apk/release/app-release.apk ../test/TaShma-test.apk
