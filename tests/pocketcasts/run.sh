@@ -15,7 +15,7 @@ fresh() {
 share() { adb shell am start -W -n $M/.ImportActivity --activity-clear-task -a android.intent.action.SEND -t application/zip --eu android.intent.extra.STREAM content://$M.demo/$1 >/dev/null; }
 check() { # check <label> <expect>
   adb shell am force-stop $M; rm -rf /tmp/prefs; mkdir -p /tmp/prefs
-  for f in kosherpods kosherpods_progress kosherpods_library; do adb exec-out run-as $M cat shared_prefs/$f.xml > /tmp/prefs/$f.xml 2>/dev/null; [ -s /tmp/prefs/$f.xml ] || rm -f /tmp/prefs/$f.xml; done
+  for f in kosherpods kosherpods_progress kosherpods_library; do adb exec-out run-as $M cat shared_prefs/$f.xml > /tmp/prefs/$f.xml 2>/dev/null; grep -q "<map" /tmp/prefs/$f.xml || rm -f /tmp/prefs/$f.xml; done
   echo "== $1"; python3 "$HERE/check.py" "$IN/$2" /tmp/prefs || FAIL=1; }
 
 adb shell settings put secure show_ime_with_hard_keyboard 0
