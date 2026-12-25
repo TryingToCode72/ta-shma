@@ -5,7 +5,7 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    strategy: { fail-fast: false, matrix: { api: [28, 27], policy: ['none', 'immersive'], exclude: [{ api: 27, policy: none }] } }
+    strategy: { fail-fast: false, matrix: { api: [30, 34], policy: [card] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4

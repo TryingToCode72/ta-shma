@@ -263,7 +263,7 @@ final class Sheet {
         w.setDimAmount(0.6f);
         w.setNavigationBarColor(0xFF1A1F2A);
         d.show();
-        box.postDelayed(() -> listen(3), 600);
+        box.postDelayed(() -> listen(3), 300);
         if (first != null) {
             first.requestFocus();
             // Android picks a view of its own when the window gets the focus, so choose again after that

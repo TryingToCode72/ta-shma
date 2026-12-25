@@ -77,6 +77,13 @@
         </receiver>
         <activity android:name=".EpisodeActivity" android:exported="false" />
         <service android:name=".PlayerService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
+        <!-- open to Android and its car app; it checks who asks -->
+        <service android:name=".BrowseService" android:exported="true">
+            <intent-filter>
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+        </service>
+        <meta-data android:name="com.google.android.gms.car.application" android:resource="@xml/automotive_app_desc" />
         <service android:name=".Feeds" android:exported="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />
     </application>
