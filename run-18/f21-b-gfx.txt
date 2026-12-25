@@ -1,0 +1,30 @@
+Applications Graphics Acceleration Info:
+Uptime: 366252 Realtime: 366252
+
+** Graphics info for pid 2460 [app.kosherpods] **
+
+Stats since: 31026689086ns
+Total frames rendered: 958
+Janky frames: 586 (61.17%)
+Janky frames (legacy): 306 (31.94%)
+50th percentile: 16ms
+90th percentile: 48ms
+95th percentile: 117ms
+99th percentile: 350ms
+Number Missed Vsync: 91
+Number High input latency: 478
+Number Slow UI thread: 159
+Number Slow bitmap uploads: 1
+Number Slow issue draw commands: 505
+Number Frame deadline missed: 586
+Number Frame deadline missed (legacy): 195
+HISTOGRAM: 5ms=43 6ms=7 7ms=11 8ms=6 9ms=3 10ms=6 11ms=0 12ms=0 13ms=10 14ms=19 15ms=42 16ms=436 17ms=25 18ms=8 19ms=16 20ms=9 21ms=12 22ms=12 23ms=17 24ms=13 25ms=11 26ms=9 27ms=6 28ms=7 29ms=5 30ms=8 31ms=9 32ms=62 34ms=16 36ms=2 38ms=4 40ms=0 42ms=2 44ms=2 46ms=4 48ms=25 53ms=5 57ms=3 61ms=3 65ms=14 69ms=1 73ms=0 77ms=2 81ms=5 85ms=2 89ms=0 93ms=1 97ms=1 101ms=4 105ms=0 109ms=2 113ms=0 117ms=1 121ms=2 125ms=3 129ms=1 133ms=3 150ms=13 200ms=7 250ms=2 300ms=6 350ms=3 400ms=2 450ms=0 500ms=1 550ms=0 600ms=2 650ms=0 700ms=1 750ms=0 800ms=0 850ms=0 900ms=1 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+50th gpu percentile: 15ms
+90th gpu percentile: 21ms
+95th gpu percentile: 4950ms
+99th gpu percentile: 4950ms
+GPU HISTOGRAM: 1ms=15 2ms=13 3ms=19 4ms=18 5ms=27 6ms=14 7ms=15 8ms=11 9ms=22 10ms=24 11ms=36 12ms=41 13ms=74 14ms=97 15ms=94 16ms=232 17ms=13 18ms=26 19ms=27 20ms=32 21ms=15 22ms=11 23ms=12 24ms=15 25ms=6 4950ms=49
+
+Pipeline=Skia (OpenGL)
+Memory policy:
+  Max surface area: 2073600
