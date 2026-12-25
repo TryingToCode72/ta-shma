@@ -187,7 +187,7 @@ public class EpisodesActivity extends Base {
             @Override public void onTextChanged(CharSequence s, int a, int b, int c) { query = s.toString().trim(); find.removeCallbacks(search); find.postDelayed(search, 180); }
             @Override public void afterTextChanged(android.text.Editable e) { }
         });
-        header.addView(findBox, Ui.margins(this, Ui.matchWrap(), 16, 6, 16, 4));
+        header.addView(findBox, Ui.margins(this, Ui.matchWrap(), 16, Ui.tiny(this) ? 18 : 6, 16, 4));          // there the title bar reaches further down
 
         tools = Ui.horizontal(this);          // the sort button stays put at the right while the chips scroll
         header.addView(tools, Ui.matchWrap());
