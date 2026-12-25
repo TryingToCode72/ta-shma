@@ -101,7 +101,7 @@ public class QueueActivity extends Base {
         LinearLayout h = Ui.vertical(this);
         nowBox = Ui.vertical(this);
         h.addView(nowBox, Ui.matchWrap());
-        count = Ui.text(this, "", 13, Ui.SUBTLE, Ui.MEDIUM);
+        count = Ui.lines(Ui.text(this, "", 13, 0xFFD5D9E2, Ui.MEDIUM), 1);
         count.setPadding(Ui.edge(this), Ui.dp(this, 12), Ui.edge(this), Ui.dp(this, 6));
         h.addView(count);
         list.addHeaderView(h, null, false);
@@ -159,6 +159,8 @@ public class QueueActivity extends Base {
                 .row(R.drawable.ic_more_horiz, "More", () -> Menus.episode(this, e, this::refresh)).show();
     }
 
+    private boolean tipped;
+
     private List<Episode> all() { return new ArrayList<>(adapter.items); }
 
     private void move(int from, int to) {
@@ -191,8 +193,8 @@ public class QueueActivity extends Base {
         if (same) adapter.rebind(list); else adapter.set(l);
         long total = 0;
         for (Episode e : l) total += Math.max(0, e.durationMs() - store.position(e.audioUrl));
-        count.setText(l.isEmpty() ? "" : "Next: " + Ui.count(l.size(), "episode") + (total > 0 ? " \u00b7 " + Ui.length(total) : "")
-                + (Ui.compact(this) && Ui.keypad(this) ? "\n4 / 6 move  \u00b7  7 remove" : ""));
+        count.setText(l.isEmpty() ? "" : "Next \u00b7 " + Ui.count(l.size(), "episode") + (total > 0 ? " \u00b7 " + Ui.length(total) : ""));
+        if (l.size() > 1 && Ui.keypad(this) && !list.isInTouchMode() && !tipped) { tipped = true; list.postDelayed(() -> Ui.tip(this, "queue", "4 and 6 move an episode, 7 takes it out", 3), 600); }
         clear.setVisibility(l.isEmpty() ? View.GONE : View.VISIBLE);
 
         PlayerService p = PlayerService.get();
@@ -201,7 +203,7 @@ public class QueueActivity extends Base {
         if (!key.equals(shownNow)) {
             shownNow = key;
             nowBox.removeAllViews();
-            if (now != null) {
+            if (now != null && !Ui.compact(this)) {              // on the small screen the bar at the bottom says it
                 TextView t = Ui.text(this, "Now playing", 13, Ui.SUBTLE, Ui.MEDIUM);
                 t.setPadding(Ui.edge(this), Ui.dp(this, 4), Ui.edge(this), Ui.dp(this, 2));
                 nowBox.addView(t);
@@ -213,7 +215,7 @@ public class QueueActivity extends Base {
             empty = Ui.message(this, R.drawable.ic_queue_music, "Nothing up next", "Choose \u201cAdd to Up Next\u201d on any episode and it will play after this one.",
                     "Find episodes", v -> goTab(NavBar.HOME, false));
             FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-1, -2);
-            lp.topMargin = now == null ? 0 : Ui.dp(this, 100);
+            lp.topMargin = now == null || Ui.compact(this) ? 0 : Ui.dp(this, 100);
             holder.addView(empty, lp);
         }
     }

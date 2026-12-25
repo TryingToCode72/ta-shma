@@ -226,7 +226,7 @@ final class Ui {
 
     /** A field with a magnifier and, once there is text in it, a button to clear it. */
     static FrameLayout searchBox(Context c, EditText e) {
-        int side = dp(c, 44), v = dp(c, compact(c) ? 10 : 13), box = dp(c, compact(c) ? 42 : 48);
+        int side = dp(c, 44), v = dp(c, compact(c) ? 10 : 13), box = touch(c, compact(c) ? 42 : 48);
         e.setPadding(side, v, side, v);
         e.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
         e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
@@ -361,15 +361,53 @@ final class Ui {
     }
 
     /** Focus ring that shows up on amber buttons. */
-    static Drawable focusOn(Context c, float radiusDp) {
-        GradientDrawable ring = new GradientDrawable();
+    static Drawable focusOn(Context c, float radiusDp) { return twoRings(c, 0xFFFFFFFF, radiusDp); }
+
+    /** The amber ring for anything that is filled with a colour of its own. */
+    static Drawable focusOver(Context c, float radiusDp) { return twoRings(c, ACCENT, radiusDp); }
+
+    /** A dark line inside the ring keeps it apart from whatever is underneath. */
+    private static Drawable twoRings(Context c, int color, float radiusDp) {
+        int w = Math.max(3, dp(c, 2.5f)), in = Math.max(2, dp(c, 2));
+        GradientDrawable ring = new GradientDrawable(), dark = new GradientDrawable();
         ring.setColor(0);
-        ring.setStroke(Math.max(3, dp(c, 3)), 0xFFFFFFFF);
+        ring.setStroke(w, color);
         ring.setCornerRadius(dp(c, radiusDp));
+        dark.setColor(0);
+        dark.setStroke(in, BG);
+        dark.setCornerRadius(Math.max(0, dp(c, radiusDp) - w));
+        LayerDrawable both = new LayerDrawable(new Drawable[]{ring, dark});
+        both.setLayerInset(1, w, w, w, w);
         StateListDrawable sl = new StateListDrawable();
-        sl.addState(new int[]{android.R.attr.state_focused}, ring);
+        sl.addState(new int[]{android.R.attr.state_focused}, both);
         sl.addState(new int[]{}, new ColorDrawable(0));
-        return new LayerDrawable(new Drawable[]{sl, new RippleDrawable(ColorStateList.valueOf(0x33000000), null, round(c, 0xFFFFFFFF, radiusDp))});
+        return new LayerDrawable(new Drawable[]{sl, new RippleDrawable(new ColorStateList(new int[][]{{android.R.attr.state_pressed}, {android.R.attr.state_focused}, {}},
+                new int[]{0x33000000, 0, 0x33000000}), null, round(c, 0xFFFFFFFF, radiusDp))});
+    }
+
+    /** The number key that does the same as this row or tab. */
+    static TextView keycap(Context c, String key) {
+        TextView t = text(c, key, 11, SUBTLE, MEDIUM);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_PX, dp(c, 11));
+        centered(t);
+        GradientDrawable g = round(c, 0, 4);
+        g.setStroke(Math.max(1, dp(c, 1)), 0x59FFFFFF);
+        t.setBackground(g);
+        t.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        t.setLayoutParams(new LinearLayout.LayoutParams(dp(c, 18), dp(c, 18)));
+        return t;
+    }
+
+    /** Smallest size of something to touch: real dp, which doesn't shrink with the screen. */
+    static int touch(Context c, float v) { return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, c.getResources().getDisplayMetrics())); }
+
+    /** A hint shown the first few times it could help. */
+    static void tip(Activity a, String key, String words, int times) {
+        android.content.SharedPreferences p = a.getSharedPreferences("kosherpods_ui", 0);
+        int n = p.getInt("tip:" + key, 0);
+        if (n >= times) return;
+        p.edit().putInt("tip:" + key, n + 1).apply();
+        toast(a, words);
     }
 
     /** Filter chip: filled when chosen. */
@@ -389,7 +427,7 @@ final class Ui {
         int l = t.getPaddingLeft(), r = t.getPaddingRight();
         t.setBackground(new android.graphics.drawable.InsetDrawable(round(c, on ? TEXT : 0x24FFFFFF, 18), 0, in, 0, in));
         t.setPadding(l, 0, r, 0);              // an inset background brings padding of its own
-        t.setForeground(new android.graphics.drawable.InsetDrawable(focus(c, 18), 0, in, 0, in));
+        t.setForeground(new android.graphics.drawable.InsetDrawable(on ? focusOver(c, 18) : focus(c, 18), 0, in, 0, in));
         t.setTextColor(on ? BG : TEXT);
         t.setSelected(on);
     }
@@ -570,6 +608,12 @@ final class Ui {
         b.setTimeInMillis(t);
         if (now - t < 6 * DateUtils.DAY_IN_MILLIS) return new java.text.SimpleDateFormat("EEEE", Locale.US).format(b.getTime());
         return new java.text.SimpleDateFormat(a.get(java.util.Calendar.YEAR) == b.get(java.util.Calendar.YEAR) ? "MMM d" : "MMM d, yyyy", Locale.US).format(b.getTime());
+    }
+
+    /** "4h 47m", where there is little room. */
+    static String brief(long ms) {
+        long m = Math.round(ms / 60000.0);
+        return m < 60 ? m + " min" : (m / 60) + "h" + (m % 60 == 0 ? "" : " " + (m % 60) + "m");
     }
 
     static String count(int n, String one) { return String.format(Locale.US, "%,d %s%s", n, one, n == 1 ? "" : "s"); }

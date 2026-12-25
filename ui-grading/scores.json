@@ -1,5 +1,6 @@
 [
   {"round": 0, "build": "4.2 (before)", "look": 4.1, "features": 3.4, "hands": 4.2, "sturdiness": 5.1, "overall": 4.2},
   {"round": 1, "build": "5.0, first rebuild (c9ae54d)", "look": 6.6, "features": 8.6, "hands": 6.6, "sturdiness": 5.7, "overall": 6.9},
-  {"round": 2, "build": "5.0, focus and layout pass (7fce602)", "look": 7.8, "features": 8.1, "hands": 6.5, "sturdiness": 6.6, "overall": 7.3}
+  {"round": 2, "build": "5.0, focus and layout pass (7fce602)", "look": 7.8, "features": 8.1, "hands": 6.5, "sturdiness": 6.6, "overall": 7.3},
+  {"round": 3, "build": "5.0, playlists, seasons, stats, widget (fd3ef47)", "look": 7.3, "features": 8.9, "hands": 7.5, "sturdiness": 6.8, "overall": 7.7}
 ]

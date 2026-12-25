@@ -113,6 +113,7 @@ public class PlayerActivity extends Base {
         bar.addView(Ui.iconButton(this, R.drawable.ic_keyboard_arrow_down, "Close player", box, 28, Ui.TEXT, v -> finish()));
         from = Ui.lines(Ui.text(this, "", 13, Ui.TEXT, Ui.MEDIUM), 1);
         Ui.centered(from);
+        from.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         bar.addView(from, Ui.weight(1));
         bar.addView(Ui.iconButton(this, R.drawable.ic_more_vert, "More options", box, 24, Ui.TEXT, v -> menu()));
         first.addView(bar, Ui.matchWrap());
@@ -131,7 +132,8 @@ public class PlayerActivity extends Base {
         t.addView(title);
         showName = Ui.lines(Ui.text(this, "", small ? 13 : 15, 0xFFD5D9E2, Ui.REGULAR), 1);
         Ui.tap(showName, 6, v -> openShow());
-        showName.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 4));
+        showName.setGravity(Gravity.CENTER_VERTICAL);
+        showName.setMinHeight(Ui.touch(this, small ? 30 : 44));
         t.addView(showName, Ui.wrap());
         names.addView(t, Ui.weight(1));
         heart = Ui.iconButton(this, R.drawable.ic_favorite, "Save episode", box, 25, Ui.TEXT, v -> toggleSaved());
@@ -140,9 +142,11 @@ public class PlayerActivity extends Base {
 
         chapter = Ui.lines(Ui.text(this, "", 13, Ui.TEXT, Ui.MEDIUM), 1);
         chapter.setPadding(Ui.dp(this, 10), Ui.dp(this, 5), Ui.dp(this, 10), Ui.dp(this, 5));
-        chapter.setBackground(Ui.round(this, 0x26FFFFFF, 14));
+        chapter.setBackground(Ui.round(this, 0x26FFFFFF, 20));
+        chapter.setGravity(Gravity.CENTER_VERTICAL);
+        chapter.setMinHeight(Ui.touch(this, 40));
         chapter.setVisibility(View.GONE);
-        Ui.tap(chapter, 14, v -> chapters());
+        Ui.tap(chapter, 20, v -> chapters());
         first.addView(chapter, Ui.margins(this, Ui.wrap(), side, 4, side, 0));
 
         seek = new Line(this);
@@ -196,7 +200,7 @@ public class PlayerActivity extends Base {
             int want = bb - tt - scroll.getPaddingTop() - peek;
             ViewGroup.LayoutParams lp = first.getLayoutParams();
             // on tall phones the artwork would float in a gap: give that room to Up Next instead
-            int spare = sq.getHeight() - sq.getWidth() - Ui.dp(this, 40);
+            int spare = sq.getHeight() - sq.getWidth() - Ui.dp(this, 16);
             if (trim == 0 && spare > 0 && want > 0 && lp.height == want && first.getHeight() == want) trim = spare;
             want -= trim;
             if (want <= 0 || lp.height == want) return;
@@ -213,9 +217,12 @@ public class PlayerActivity extends Base {
                 if (!user) return;
                 elapsed.setText(Ui.time(p));
                 remaining.setText("-" + Ui.time(sb.getMax() - p));
-                if (!dragging) seekTo(p);   // keypad left/right
+                if (dragging && !keyed) return;
+                dragging = keyed = true;            // keypad left/right: go there once the key is let go
+                handler.removeCallbacks(keySeek);
+                handler.postDelayed(keySeek, 350);
             }
-            @Override public void onStartTrackingTouch(SeekBar sb) { dragging = true; }
+            @Override public void onStartTrackingTouch(SeekBar sb) { handler.removeCallbacks(keySeek); keyed = false; dragging = true; }
             @Override public void onStopTrackingTouch(SeekBar sb) {
                 dragging = false;
                 seekTo(sb.getProgress());
@@ -225,6 +232,37 @@ public class PlayerActivity extends Base {
     }
 
     private int trim;
+    private boolean keyed;
+    private final Runnable keySeek = () -> { dragging = keyed = false; seekTo(seek.getProgress()); };
+    private int held, heldFrom;                 // 1 / 3 held down: how far to go, and from where
+    private final long opened = android.os.SystemClock.uptimeMillis();
+
+    @Override protected View home() { return scroll.getScrollY() < Ui.dp(this, 40) ? play : firstIn(scroll); }
+
+    @Override protected boolean repeats(int code) { return super.repeats(code) || code == KeyEvent.KEYCODE_1 || code == KeyEvent.KEYCODE_3; }
+
+    /** Two minutes, and half a minute more for every moment the key stays down. Shown on the bar, done on release. */
+    private void hold(int dir, int repeat) {
+        if (repeat > 0 && held == 0) return;                                        // held since the screen before
+        if (repeat == 0) heldFrom = seek.getProgress();
+        held += dir * (repeat == 0 ? 120_000 : 30_000);
+        dragging = true;
+        int p = Math.max(0, Math.min(seek.getMax(), heldFrom + held));
+        seek.setProgress(p);
+        elapsed.setText(Ui.time(p));
+        remaining.setText("-" + Ui.time(seek.getMax() - p));
+    }
+
+    private void release() {
+        if (held == 0) return;
+        boolean far = Math.abs(held) >= 300_000;
+        final int from = heldFrom;
+        held = 0;
+        dragging = false;
+        seekTo(seek.getProgress());
+        if (far) Ui.snack(this, "Moved to " + Ui.time(seek.getProgress()), "Go back", () -> seekTo(from));
+    }
+
     private MiniPlayer hidden;
 
     /** Used for its "resume the last episode" logic; never shown here. */
@@ -351,16 +389,18 @@ public class PlayerActivity extends Base {
         int dl = Downloads.state(this, e.audioUrl);
         m.row(dl == Downloads.DONE ? R.drawable.ic_delete : R.drawable.ic_download, dl == Downloads.DONE ? "Delete download" : dl == Downloads.NONE || dl == Downloads.FAILED ? "Download" : "Cancel download", () -> Menus.toggleDownload(this, e));
         m.row(R.drawable.ic_podcasts, "Go to show", this::openShow);
-        m.row(R.drawable.ic_share, "Share", () -> Menus.share(this, e, 0));
         final long at = s != null && s.duration() > 0 ? s.position() : 0;
-        if (at > 60000) m.row(R.drawable.ic_share, "Share from " + Ui.time(at), () -> Menus.share(this, e, at));
+        m.row(R.drawable.ic_share, "Share", () -> {
+            if (at <= 60000) { Menus.share(this, e, 0); return; }
+            new Sheet(this).title("Share episode").row(R.drawable.ic_replay, "From the start", () -> Menus.share(this, e, 0)).row(R.drawable.ic_schedule, "From " + Ui.time(at), () -> Menus.share(this, e, at)).show();
+        });
         if (Ui.keypad(this)) m.row(R.drawable.ic_keyboard, "Keypad shortcuts", this::keys);
         if (s != null) m.row(R.drawable.ic_stop_fill, "Stop and close", () -> { s.stopPlayback(); finish(); });
         m.show();
     }
 
     private void keys() {
-        new Sheet(this).title("Keypad shortcuts").message("5  Play or pause\n4 / 6  Skip back / ahead\nHold 4 / 6  Previous / next chapter\n1 / 3  Back / ahead 2 minutes\n2  Speed\n0  Next common speed\n7  Sleep timer\n8  Volume boost\n9  Up Next\n\u2217  Trim silence\n#  Chapters\nMenu  More options").show();
+        new Sheet(this).title("Keypad shortcuts").message("5  Play or pause\n4 / 6  Skip back / ahead\nHold 4 / 6  Previous / next chapter\n1 / 3  Back / ahead 2 minutes, hold for more\n2  Speed\n0  Next common speed\n7  Sleep timer\n8  Volume boost\n9  Up Next\n\u2217  Trim silence\n#  Chapters\nMenu  More options").show();
     }
 
     private void toggleTrim() {
@@ -505,24 +545,46 @@ public class PlayerActivity extends Base {
     }
 
     @Override protected void onPause() {
+        if (keyed) keySeek.run();
+        release();
         handler.removeCallbacksAndMessages(null);
         super.onPause();
     }
 
-    // swipe down on the first screen closes the player
+    // pulled down on the first screen, the player follows the finger and closes
     private float downY, downX;
-    private boolean fromTop;
+    private boolean fromTop, pulling;
 
     @Override public boolean dispatchTouchEvent(MotionEvent e) {
-        if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
-            downY = e.getY();
-            downX = e.getX();
-            int[] at = new int[2];
-            seek.getLocationOnScreen(at);
-            fromTop = scroll.getScrollY() == 0 && e.getRawY() < at[1];
-        } else if (e.getActionMasked() == MotionEvent.ACTION_UP && fromTop) {
-            float dy = e.getY() - downY;
-            if (dy > Ui.dp(this, 110) && dy > 2 * Math.abs(e.getX() - downX)) { finish(); return true; }
+        float dy = e.getRawY() - downY;
+        switch (e.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN: {
+                downY = e.getRawY();
+                downX = e.getRawX();
+                pulling = false;
+                int[] at = new int[2];
+                seek.getLocationOnScreen(at);
+                fromTop = scroll.getScrollY() == 0 && e.getRawY() < at[1];
+                break;
+            }
+            case MotionEvent.ACTION_MOVE:
+                if (!pulling && fromTop && dy > Ui.dp(this, 14) && dy > 2 * Math.abs(e.getRawX() - downX)) {
+                    pulling = true;
+                    MotionEvent c = MotionEvent.obtain(e);
+                    c.setAction(MotionEvent.ACTION_CANCEL);       // whatever was touched is not pressed any more
+                    super.dispatchTouchEvent(c);
+                    c.recycle();
+                }
+                if (pulling) { root.setTranslationY(Math.max(0, dy)); return true; }
+                break;
+            case MotionEvent.ACTION_UP:
+            case MotionEvent.ACTION_CANCEL:
+                if (!pulling) break;
+                pulling = false;
+                if (e.getActionMasked() == MotionEvent.ACTION_UP && dy > Ui.dp(this, 110)) finish();
+                else root.animate().translationY(0).setDuration(160).start();
+                return true;
+            default: break;
         }
         return super.dispatchTouchEvent(e);
     }
@@ -534,14 +596,14 @@ public class PlayerActivity extends Base {
         if (code == KeyEvent.KEYCODE_9) { startActivity(new Intent(this, QueueActivity.class)); return true; }
         if (code == KeyEvent.KEYCODE_MENU) { menu(); return true; }
         if (code == KeyEvent.KEYCODE_4 || code == KeyEvent.KEYCODE_6) { if (e.getRepeatCount() == 0) e.startTracking(); return true; }   // acts on release; held = chapter
-        if (code == KeyEvent.KEYCODE_1) { skip(-120); return true; }
-        if (code == KeyEvent.KEYCODE_3) { skip(120); return true; }
+        if (code == KeyEvent.KEYCODE_1) { if (seek.getMax() > 1000) hold(-1, e.getRepeatCount()); else skip(-120); return true; }
+        if (code == KeyEvent.KEYCODE_3) { if (seek.getMax() > 1000) hold(1, e.getRepeatCount()); else skip(120); return true; }
         if (code == KeyEvent.KEYCODE_2) { speed(); return true; }
         if (code == KeyEvent.KEYCODE_7) { sleep(); return true; }
         if (s != null) {
             switch (code) {
                 case KeyEvent.KEYCODE_8: s.setBoost(!s.boost()); Ui.toast(this, s.boost() ? "Volume boost on" : "Volume boost off"); return true;
-                case KeyEvent.KEYCODE_0: Ui.toast(this, "Speed " + Pickers.speed(s.cycleSpeed())); onStateChanged(); return true;
+                case KeyEvent.KEYCODE_0: if (android.os.SystemClock.uptimeMillis() - opened < 700) return true; Ui.toast(this, "Speed " + Pickers.speed(s.cycleSpeed())); onStateChanged(); return true;
                 case KeyEvent.KEYCODE_STAR: toggleTrim(); return true;
                 case KeyEvent.KEYCODE_POUND: chapters(); return true;
                 default: break;
@@ -557,6 +619,7 @@ public class PlayerActivity extends Base {
     }
 
     @Override public boolean onKeyUp(int code, KeyEvent e) {
+        if (code == KeyEvent.KEYCODE_1 || code == KeyEvent.KEYCODE_3) { release(); return true; }
         if (code == KeyEvent.KEYCODE_4 || code == KeyEvent.KEYCODE_6) {
             if (e.isTracking() && !e.isCanceled()) skip(code == KeyEvent.KEYCODE_6 ? lib.skipFwdSec() : -lib.skipBackSec());
             return true;

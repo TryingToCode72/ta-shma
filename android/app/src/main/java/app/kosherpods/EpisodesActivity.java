@@ -31,6 +31,7 @@ public class EpisodesActivity extends Base {
     private LinearLayout page, header, bar, state;
     private final android.graphics.drawable.ColorDrawable barTint = new android.graphics.drawable.ColorDrawable(Ui.BG);
     private float barShown;
+    private View barFade;
     private ImageView follow2;
     private ImageView art;
     private TextView title, author, facts, blurb, barTitle, follow, play;
@@ -40,7 +41,7 @@ public class EpisodesActivity extends Base {
     private int color = Ui.CARD_HI, top;
     private boolean loading;
 
-    @Override protected int tab() { return -1; }
+    @Override protected View home() { return adapter == null ? null : list.getFirstVisiblePosition() == 0 && header.getTop() + play.getHeight() > 0 && play.isShown() ? play : firstIn(list); }
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -68,6 +69,11 @@ public class EpisodesActivity extends Base {
 
         // collapsing bar: the show's name fades in once the header scrolls away
         FrameLayout barBox = new FrameLayout(this);
+        LinearLayout barAll = Ui.vertical(this);
+        barFade = new View(this);                  // rows dissolve under the bar instead of meeting an edge
+        barFade.setAlpha(0f);
+        barAll.addView(barBox, Ui.matchWrap());
+        barAll.addView(barFade, new LinearLayout.LayoutParams(-1, Ui.dp(this, 10)));
         barBox.setBackground(barTint);
         barTint.setAlpha(0);
         follow2 = Ui.iconButton(this, R.drawable.ic_search, "Search this show", v -> openFind());
@@ -75,7 +81,7 @@ public class EpisodesActivity extends Base {
         barTitle = (TextView) bar.getChildAt(1);
         barTitle.setAlpha(0f);
         barBox.addView(bar, new FrameLayout.LayoutParams(-1, -2));
-        stack.addView(barBox, new FrameLayout.LayoutParams(-1, -2));
+        stack.addView(barAll, new FrameLayout.LayoutParams(-1, -2));
         list.setOnScrollListener(new AbsListView.OnScrollListener() {
             @Override public void onScrollStateChanged(AbsListView v, int s) { }
             @Override public void onScroll(AbsListView v, int first, int visible, int total) {
@@ -84,6 +90,7 @@ public class EpisodesActivity extends Base {
                 barShown = gone;
                 barTint.setAlpha((int) (255 * gone));
                 barTitle.setAlpha(gone);
+                barFade.setAlpha(gone);
             }
         });
         frame(stack, true, !Ui.compact(this));
@@ -111,7 +118,9 @@ public class EpisodesActivity extends Base {
     private void tint(int c) {
         color = c;
         backdrop.setBackground(Tint.wash(c, 0.85f));
-        barTint.setColor(Ui.mix(Ui.BG, c, 0.7f));
+        int in = Ui.mix(Ui.BG, c, 0.5f);
+        barTint.setColor(in);
+        barFade.setBackground(new android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM, new int[]{in, in & 0xFFFFFF}));
         barTint.setAlpha((int) (255 * barShown));
     }
 
@@ -143,7 +152,9 @@ public class EpisodesActivity extends Base {
 
         blurb = Ui.lines(Ui.text(this, "", 14, 0xFFD5D9E2, Ui.REGULAR), small ? 1 : 3);
         blurb.setPadding(Ui.edge(this), Ui.dp(this, small ? 6 : 8), Ui.edge(this), Ui.dp(this, small ? 6 : 8));
-        Ui.tap(blurb, 8, v -> new Sheet(this).header(show.imageUrl, show.name(), show.author).message(about).show());
+        if (small) play.setTextSize(Ui.size(this, 15));
+        play.setPadding(Ui.dp(this, 12), 0, Ui.dp(this, 12), 0);
+        Ui.tap(blurb, 8, v -> about());
         header.addView(blurb, Ui.margins(this, Ui.matchWrap(), 0, 6, 0, 0));
 
         find = Ui.field(this, "Search this show");
@@ -159,8 +170,7 @@ public class EpisodesActivity extends Base {
 
         LinearLayout tools = Ui.horizontal(this);          // the sort button stays put at the right while the chips scroll
         header.addView(tools, Ui.matchWrap());
-        LinearLayout strip = Shelf.strip(this, tools);
-        ((View) strip.getParent()).setLayoutParams(Ui.weight(1));
+        LinearLayout strip = Shelf.stripBeside(this, tools);
         for (int i = 0; i < FILTERS.length; i++) {
             final int n = i;
             chips[i] = Ui.chip(this, FILTERS[i], i == filter, v -> { filter = n; for (int j = 0; j < chips.length; j++) Ui.setChip(chips[j], j == n); apply(); });
@@ -176,6 +186,8 @@ public class EpisodesActivity extends Base {
         return header;
     }
 
+    private void about() { new Sheet(this).header(show.imageUrl, show.name(), show.author).message(about).show(); }
+
     private void updateHeader() {
         boolean mine = store.isMine(show);
         follow.setText(mine ? "Following" : "Follow");
@@ -188,10 +200,11 @@ public class EpisodesActivity extends Base {
         facts.setText(f);
         facts.setVisibility(f.isEmpty() ? View.GONE : View.VISIBLE);
         blurb.setText(about);
-        blurb.setVisibility(about.isEmpty() || findBox.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
+        blurb.setVisibility(Ui.compact(this) || about.isEmpty() || findBox.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
         Episode e = best();
         final String label = e == null ? "Play" : Rows.isPlaying(e) ? "Pause" : (store.position(e.audioUrl) > 0 ? "Resume" : lib.oldestFirst(show.feedUrl) ? "Play next" : "Play latest");
-        play.setText(Ui.withIcon(play, label.equals("Pause") ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, label));
+        long left = e != null && label.equals("Resume") && e.durationMs() > 0 ? (long) (e.durationMs() * (1 - Rows.heard(store, e))) : 0;
+        play.setText(Ui.withIcon(play, label.equals("Pause") ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, label + (left > 60000 ? " \u00b7 " + Ui.brief(left) + " left" : "")));
         play.setContentDescription(e == null ? "Play" : label + ": " + e.title);
     }
 
@@ -370,10 +383,11 @@ public class EpisodesActivity extends Base {
         final String f = show.feedUrl;
         final int[] secs = {0, 5, 10, 15, 20, 30, 45, 60, 90, 120, 180};
         float sp = lib.showSpeed(f);
-        new Sheet(this).header(show.imageUrl, show.name(), Rows.host(show))
-                .row(R.drawable.ic_search, "Search this show", Ui.keypad(this) ? "\u2217 key" : null, false, this::openFind)
-                .row(R.drawable.ic_sort, "Sort episodes", lib.oldestFirst(f) ? "Oldest first" : "Newest first", false, this::sort)
-                .row(R.drawable.ic_schedule, "Jump to a year", this::years)
+        Sheet m = new Sheet(this).header(show.imageUrl, show.name(), Rows.host(show));
+        m.row(R.drawable.ic_search, "Search this show", this::openFind);
+        if (!about.isEmpty()) m.row(R.drawable.ic_info, "About this show", this::about);
+        m.row(R.drawable.ic_sort, "Sort episodes", lib.oldestFirst(f) ? "Oldest first" : "Newest first", false, this::sort)
+                .row(R.drawable.ic_calendar_month, "Jump to a year", this::years)
                 .row(R.drawable.ic_download, "Auto-download new episodes", lib.autoDownload(f) ? "On" : "Off", false, () -> {
                     boolean on = !lib.autoDownload(f);
                     lib.setAutoDownload(f, on);
@@ -386,7 +400,7 @@ public class EpisodesActivity extends Base {
                     for (int i = 0; i < 3; i++) { final int n = i; k.row(0, QUEUE[i], null, lib.autoQueue(f) == i, () -> { lib.setAutoQueue(f, n); if (n > 0) store.setMine(f, true); updateHeader(); }); }
                     k.show();
                 })
-                .row(R.drawable.ic_schedule, "Keep downloads", keep(lib.keepNewest(f)), false, () -> {
+                .row(R.drawable.ic_inventory_2, "Keep downloads", keep(lib.keepNewest(f)), false, () -> {
                     Sheet k = new Sheet(this).title("Keep downloads");
                     for (final int n : new int[]{0, 1, 3, 5, 10}) k.row(0, keep(n), null, n == lib.keepNewest(f), () -> { lib.setKeepNewest(f, n); Feeds.trim(this, f); apply(); });
                     k.show();
@@ -410,8 +424,9 @@ public class EpisodesActivity extends Base {
                             apply();
                             Ui.snack(this, Ui.count(marked.size(), "episode") + " marked as played", "Undo", () -> { store.setAllPlayed(marked, false); apply(); });
                         }))
-                .row(R.drawable.ic_format_list_bulleted, "More like this", () -> { if (show.topics.isEmpty()) Ui.toast(this, "Nothing similar yet"); else ShowListActivity.open(this, show.topics.get(0)); })
-                .row(R.drawable.ic_share, "Share show", () -> Menus.shareShow(this, show))
+                .row(R.drawable.ic_format_list_bulleted, "More like this", () -> { if (show.topics.isEmpty()) Ui.toast(this, "Nothing similar yet"); else ShowListActivity.open(this, show.topics.get(0)); });
+        Menus.host(this, m, show);
+        m.row(R.drawable.ic_share, "Share show", () -> Menus.shareShow(this, show))
                 .row(R.drawable.ic_block, "Block on this phone", () -> Menus.block(this, show, this::finish))
                 .show();
     }

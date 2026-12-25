@@ -63,6 +63,16 @@ final class Rows {
         LinearLayout actions;
     }
 
+    /** Right opens the menu of the highlighted row. */
+    private static void keys(final Activity a, View row) {
+        row.setOnKeyListener((v, code, e) -> {
+            if (code != android.view.KeyEvent.KEYCODE_DPAD_RIGHT) return false;
+            if (e.getAction() == android.view.KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) v.performLongClick();
+            return true;
+        });
+        row.setOnFocusChangeListener((v, on) -> { if (on && !v.isInTouchMode() && Ui.keypad(a)) Ui.tip(a, "row", "Press \u25b8 for more options", 2); });
+    }
+
     // ---- shows ----
 
     /** Who presents it, unless that only repeats the title. */
@@ -94,8 +104,8 @@ final class Rows {
             t.addView(h.sub, Ui.margins(a, Ui.matchWrap(), 0, 4, 0, 0));
             row.addView(t, Ui.margins(a, Ui.weight(1), 12, 0, 4, 0));
             h.more = Ui.iconButton(a, R.drawable.ic_add_circle, "", 44, 24, Ui.SUBTLE, null);
-            h.more.setFocusable(false);     // keypad: hold OK on the row instead
-            row.addView(h.more);
+            h.more.setFocusable(false);     // keypad: right, or hold OK, on the row instead
+            row.addView(h.more, new LinearLayout.LayoutParams(Ui.touch(a, 48), ViewGroup.LayoutParams.MATCH_PARENT));
             row.setTag(h);
         }
         h.title.setText(s.name());
@@ -111,12 +121,13 @@ final class Rows {
         Ui.tap(row, 10, open);
         row.setOnLongClickListener(v -> { Menus.show(a, s, changed); return true; });
         Ui.rowFocus(row);
+        keys(a, row);
         describe(row, store, s);
         return row;
     }
 
     static void followIcon(ImageView v, boolean on, Show s) {
-        Ui.setIcon(v, on ? R.drawable.ic_check_circle_fill : R.drawable.ic_add_circle, on ? Ui.ACCENT : Ui.SUBTLE,
+        Ui.setIcon(v, on ? R.drawable.ic_check_circle_fill : R.drawable.ic_add_circle, on ? Ui.TEXT : Ui.SUBTLE,
                 (on ? "Unfollow " : "Follow ") + s.name());
     }
 
@@ -151,8 +162,9 @@ final class Rows {
     }
 
     /** "Today · 23 min left" */
-    static String meta(Activity a, Store store, Episode e, boolean withDate) {
-        String day = withDate ? when(a, e) : "";
+    static String meta(Activity a, Store store, Episode e, boolean withDate) { return meta(store, e, withDate ? when(a, e) : ""); }
+
+    private static String meta(Store store, Episode e, String day) {
         float f = heard(store, e);
         long d = e.durationMs();
         String len = store.played(e.audioUrl) ? "Played" : f > 0 && d > 0 ? Ui.length((long) (d * (1 - f))) + " left" : Ui.length(d);
@@ -227,9 +239,11 @@ final class Rows {
             if (withShow || small) {
                 h.more = Ui.iconButton(a, R.drawable.ic_more_vert, "More options", 42, 22, Ui.SUBTLE, null);
                 h.more.setFocusable(false);
+                h.more.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);      // the row offers the same
                 top.addView(h.more, new LinearLayout.LayoutParams(Ui.dp(a, small ? 48 : 42), small ? ViewGroup.LayoutParams.MATCH_PARENT : Ui.dp(a, 48)));       // tall, so it is easy to hit
             } else {
                 h.actions = Ui.horizontal(a);
+                h.actions.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
                 h.actions.setPadding(0, 0, Ui.dp(a, 10), 0);
                 row.addView(h.actions, Ui.margins(a, Ui.matchWrap(), -12, 0, 0, 0));
                 View line = new View(a);
@@ -249,7 +263,7 @@ final class Rows {
             h.about.setVisibility(e.blurb().isEmpty() || small ? View.GONE : View.VISIBLE);
         }
         if (h.actions != null) h.sub.setText(when(a, e));
-        String m = metaOverride != null ? metaOverride : meta(a, store, e, h.actions == null);
+        String m = metaOverride != null ? metaOverride : now && small ? meta(store, e, "") : withShow && small ? meta(store, e, Ui.day(a, e.pubMillis)) : meta(a, store, e, h.actions == null);        // on the small screen the time must fit
         int dl = Downloads.state(a, e.audioUrl);
         if (dl == Downloads.RUNNING || dl == Downloads.QUEUED || dl == Downloads.FAILED) m = Downloads.label(a, e.audioUrl) + (m.isEmpty() ? "" : " \u00b7 " + m);
         if (now) m = (isPlaying(e) ? "Playing" : "Paused") + (m.isEmpty() ? "" : " \u00b7 " + m);
@@ -267,9 +281,10 @@ final class Rows {
         // where the row has its own play button, the rest of it opens the episode, as in Spotify
         Ui.tap(row, 10, v -> { if (h.actions != null && !Ui.keypad(a)) EpisodeActivity.open(a, e); else playOrOpen(a, e); });
         Ui.rowFocus(row);
+        keys(a, row);
         row.setOnLongClickListener(v -> { Menus.episode(a, e, changed); return true; });
         spoken(a, row, e, queued, dl, changed);
-        row.setContentDescription(e.title + ". " + (withShow ? e.showTitle + ". " : "") + m + (dl == Downloads.DONE ? ". Downloaded" : "") + (queued ? ". In Up Next" : ""));
+        row.setContentDescription(e.title + ". " + (withShow ? e.showTitle + ". " : "") + (h.actions != null ? when(a, e) + ". " : "") + m + (dl == Downloads.DONE ? ". Downloaded" : "") + (queued ? ". In Up Next" : ""));
         return row;
     }
 
@@ -279,10 +294,16 @@ final class Rows {
             @Override public void onInitializeAccessibilityNodeInfo(View v, android.view.accessibility.AccessibilityNodeInfo i) {
                 super.onInitializeAccessibilityNodeInfo(v, i);
                 i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.a11y_queue, queued ? "Remove from Up Next" : "Add to Up Next"));
+                if (!isCurrent(e)) i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.a11y_play, "Play"));
+                i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.a11y_save, new Library(a).isSaved(e.audioUrl) ? "Remove from Saved" : "Save episode"));
+                i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.a11y_more, "More options"));
                 i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.a11y_download, dl == Downloads.NONE || dl == Downloads.FAILED ? "Download" : dl == Downloads.DONE ? "Delete download" : "Cancel download"));
             }
             @Override public boolean performAccessibilityAction(View v, int action, android.os.Bundle b) {
                 if (action == R.id.a11y_queue) { Menus.toggleQueue(a, e); changed.run(); return true; }
+                if (action == R.id.a11y_play) { play(a, e); return true; }
+                if (action == R.id.a11y_save) { Menus.toggleSaved(a, e); changed.run(); return true; }
+                if (action == R.id.a11y_more) { Menus.episode(a, e, changed); return true; }
                 if (action == R.id.a11y_download) { Menus.toggleDownload(a, e); changed.run(); return true; }
                 return super.performAccessibilityAction(v, action, b);
             }

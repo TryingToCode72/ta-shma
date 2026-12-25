@@ -32,7 +32,8 @@ public class EpisodeActivity extends Base {
         if (show == null) { finish(); return; }
         boolean small = Ui.compact(this);
         LinearLayout page = Ui.vertical(this);
-        page.addView(topBar("", Ui.iconButton(this, R.drawable.ic_share, "Share", v -> Menus.share(this, e, 0)),
+        LinearLayout bar0;
+        page.addView(bar0 = topBar(e.title, Ui.iconButton(this, R.drawable.ic_share, "Share", v -> Menus.share(this, e, 0)),
                 Ui.iconButton(this, R.drawable.ic_more_vert, "More options", v -> menu())), Ui.matchWrap());
         ScrollView sc = new ScrollView(this);
         sc.setVerticalScrollBarEnabled(false);
@@ -41,6 +42,9 @@ public class EpisodeActivity extends Base {
         box.setPadding(0, 0, 0, Ui.dp(this, 24));
         sc.addView(box);
         head = Ui.vertical(this);
+        final View barTitle = bar0.getChildAt(1);            // comes in once the title below has scrolled away
+        barTitle.setAlpha(0);
+        sc.setOnScrollChangeListener((v, x, y, ox, oy) -> barTitle.setAlpha(Math.max(0f, Math.min(1f, (y - title.getBottom()) / (float) Ui.dp(this, 24) + 1))));
 
         LinearLayout row = Ui.horizontal(this);
         ImageView art = Ui.art(this, small ? 72 : 96, 8);

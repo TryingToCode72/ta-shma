@@ -19,6 +19,7 @@ final class Topics {
         }
     }
 
+    static final int POPULAR = 0xFFB0304F;
     static final List<Topic> ALL = new ArrayList<>();
 
     static {
@@ -28,13 +29,13 @@ final class Topics {
         add("mussar", "Mussar & Emunah", 0xFF7A4BA8, "mussar|emunah|bitachon|chizuk|inspir|mesillas|shmuz|hashkaf|אמונ|מוסר");
         add("chassidus", "Chassidus", 0xFF9A3560, "tanya|chass?id|sich[ao]|likk?utei|breslov|maamar|חסיד|תניא|ליקוטי");
         add("interviews", "Interviews", 0xFFA8641A, "interview|conversation|schmooz");
-        add("history", "Jewish History", 0xFF6B5B3A, "histor|היסטורי");
+        add("history", "Jewish History", 0xFF5A4FB0, "histor|היסטורי");
         add("tanach", "Tanach", 0xFF39719B, "tanach|tanakh|navi\\b|neviim|tehillim|psalms|mishlei|megill|תנ.?ך|נביא|תהל");
         add("mishna", "Mishna & Rambam", 0xFF4D6B2F, "mishna|rambam|maimonid|משנה|רמב");
         add("yomtov", "Shabbos & Yom Tov", 0xFF3F4FA3, "shabb[oa]s|shabbat|holiday|yom tov|chanukah|purim|pesach|elul|sukk|שבת");
         add("tefillah", "Tefillah", 0xFF25767A, "tefil|prayer|daven|siddur|תפיל");
         add("family", "Family & Chinuch", 0xFFB23F4E, "parent|chinuch|marriage|shalom bayis|family|חינוך");
-        add("kids", "For Kids", 0xFF9C5A10, "\\bkids?\\b|children|bedtime|ילד");
+        add("kids", "For Kids", 0xFF1E7FA6, "\\bkids?\\b|children|bedtime|ילד");
         add("business", "Business", 0xFF3B6470, "business|money|entrepreneur|parnas");
         add("news", "News", 0xFF8A3A3A, "\\bnews\\b|headlines|חדשות");
         add("hebrew", "עברית", 0xFF4A5568, "^[^a-z]*[א-ת][^a-z]*$");

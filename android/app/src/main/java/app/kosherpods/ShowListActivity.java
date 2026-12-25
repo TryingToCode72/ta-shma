@@ -33,7 +33,7 @@ public class ShowListActivity extends Base {
         Topics.Topic t = Topics.byId(topic);
         final int bar0 = topic.indexOf('|');
         String name = topic.startsWith(HOST) ? topic.substring(bar0 + 1) : t != null ? t.name : topic.equals(POPULAR) ? "Popular on Ta Shma" : "All shows";
-        int color = t != null ? t.color : topic.equals(POPULAR) ? 0xFF8A5A00 : 0xFF3D4453;
+        int color = t != null ? t.color : topic.equals(POPULAR) ? Topics.POPULAR : 0xFF3D4453;
 
         LinearLayout page = Ui.vertical(this);
         page.setBackground(Tint.header(color, 0.6f, Ui.dp(this, 230)));
@@ -43,7 +43,7 @@ public class ShowListActivity extends Base {
         list.setFastScrollEnabled(topic.equals(ALL));
         final boolean pick = getIntent().getBooleanExtra("pick", false);
         if (pick || Ui.compact(this) && Ui.keypad(this)) {
-            android.widget.TextView hint = Ui.text(this, pick ? "Choose a show to follow it" : "Hold OK to follow", 13, Ui.SUBTLE, Ui.REGULAR);
+            android.widget.TextView hint = Ui.text(this, pick ? "Choose a show to follow it" : "Press \u25b8 to follow and more", 13, Ui.SUBTLE, Ui.REGULAR);
             hint.setPadding(Ui.edge(this), 0, Ui.edge(this), Ui.dp(this, 6));
             page.addView(hint);
         }

@@ -50,7 +50,7 @@ public class EpisodeListActivity extends Base {
         if (mode == null) mode = DOWNLOADS;
         if (playlist() != null && lib.playlistName(playlist()) == null) { finish(); return; }
         String name = playlist() != null ? lib.playlistName(playlist()) : is(SAVED) ? "Saved" : is(HISTORY) ? "History" : is(NEW) ? "New episodes" : "Downloads";
-        int color = playlist() != null ? PlaylistsActivity.COLOR : is(SAVED) ? 0xFF8E3B5E : is(HISTORY) ? 0xFF3F4FA3 : is(NEW) ? 0xFF8A5A00 : 0xFF2B7A5B;
+        int color = playlist() != null ? PlaylistsActivity.COLOR : is(SAVED) ? 0xFF8E3B5E : is(HISTORY) ? 0xFF3F4FA3 : is(NEW) ? 0xFFA8641A : 0xFF2B7A5B;
         LinearLayout page = Ui.vertical(this);
         page.setBackground(Tint.header(color, 0.6f, Ui.dp(this, 230)));
         page.addView(topBar(name, Ui.iconButton(this, R.drawable.ic_more_vert, "More options", v -> menu())), Ui.matchWrap());
@@ -61,7 +61,13 @@ public class EpisodeListActivity extends Base {
         tools.addView(playAll = Ui.primary(this, "Play all", v -> playAll()));
         page.addView(tools, Ui.matchWrap());
         if (is(NEW)) {
-            LinearLayout strip = Shelf.strip(this, page);
+            LinearLayout strip = Ui.compact(this) ? Shelf.stripBeside(this, tools) : Shelf.strip(this, page);
+            if (Ui.compact(this)) {                       // one line for the chips and the button
+                count.setVisibility(View.GONE);
+                tools.removeView(playAll);
+                tools.addView(playAll);
+                tools.setPadding(0, 0, Ui.edge(this), Ui.dp(this, 4));
+            }
             final TextView[] c = new TextView[2];
             for (int i = 0; i < 2; i++) {
                 final int n = i;
@@ -74,7 +80,7 @@ public class EpisodeListActivity extends Base {
         adapter = new Rows.Adapter<Object>() {
             @Override View row(View convert, Object o, int pos) {
                 if (o instanceof Episode) {
-                    View v = Rows.episode(EpisodeListActivity.this, convert, (Episode) o, true, null, () -> refresh());
+                    View v = Rows.episode(EpisodeListActivity.this, convert, (Episode) o, true, is(HISTORY) || is(NEW) ? Rows.meta(EpisodeListActivity.this, store, (Episode) o, false) : null, () -> refresh());        // the day is in the heading
                     v.setOnClickListener(x -> playFrom((Episode) o));
                     return v;
                 }

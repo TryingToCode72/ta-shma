@@ -65,7 +65,7 @@ public class PlaylistsActivity extends Base {
         }
         if (box.getChildCount() == 0) box.addView(Ui.message(this, R.drawable.ic_library_music, "No playlists yet",
                 "Put episodes together for Erev Shabbos, a masechta or a long drive. Choose \u201cAdd to playlist\u201d on any episode.", "New playlist", v -> create()));
-        if (!box.isInTouchMode()) box.post(() -> { View v = box.getChildAt(Math.min(focus, box.getChildCount() - 1)); if (v != null) v.requestFocus(); });
+        box.post(() -> { if (box.isInTouchMode()) return; View v = box.getChildAt(Math.min(focus, box.getChildCount() - 1)); if (v != null) v.requestFocus(); });
     }
 
     /** The first four covers, as on Spotify. */

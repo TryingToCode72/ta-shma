@@ -147,6 +147,7 @@ final class BrowseTab extends MainActivity.Tab {
     private static final java.util.concurrent.ExecutorService finder = java.util.concurrent.Executors.newSingleThreadExecutor();
     private volatile String searched = "";
     private String drawn = "";
+    private Runnable say = () -> { };
     private List<Episode> found = new ArrayList<>();
     private boolean allEpisodes;
 
@@ -183,7 +184,10 @@ final class BrowseTab extends MainActivity.Tab {
         boolean first = !q.equals(drawn) || results.getFirstVisiblePosition() == 0 && results.getChildCount() > 0 && results.getChildAt(0).getTop() >= 0;      // a heading may have come in above
         drawn = q;
         adapter.set(out);
-        if (first) results.setSelection(0);
+        // the list moves on to the first thing that can be chosen, which would push the heading off the top
+        if (first) { if (!out.isEmpty() && out.get(0) instanceof String && out.size() > 1) results.setSelectionFromTop(1, Ui.dp(a, 38)); else results.setSelection(0); }
+        final int n = shows.size(), m = found.size();
+        if (first) { field.removeCallbacks(say); say = () -> field.announceForAccessibility(n + m == 0 ? "Nothing found" : Ui.count(n, "show") + (m > 0 ? ", " + Ui.count(m, "episode") : "")); field.postDelayed(say, 900); }
         results.setVisibility(out.isEmpty() ? View.GONE : View.VISIBLE);
         if (out.isEmpty() || out.size() == 1 && out.get(0).equals(LOOK)) {
             none = Ui.message(a, R.drawable.ic_search, "Nothing for \u201c" + q + "\u201d",
@@ -237,7 +241,7 @@ final class BrowseTab extends MainActivity.Tab {
         final List<Show> pop = a.store.popular(1);
         int cols = a.getResources().getConfiguration().screenWidthDp >= 600 ? 3 : 2;
         Shelf.grid(a, tileBox, cells.size() + 2, cols, 10, i -> {
-            if (i == 0) return Shelf.topic(a, "Popular", 0xFF8A5A00, pop.isEmpty() ? "" : pop.get(0).imageUrl, "Popular", a.store.popular(200).size(), v -> ShowListActivity.open(a, ShowListActivity.POPULAR));
+            if (i == 0) return Shelf.topic(a, "Popular", Topics.POPULAR, pop.isEmpty() ? "" : pop.get(0).imageUrl, "Popular", a.store.popular(200).size(), v -> ShowListActivity.open(a, ShowListActivity.POPULAR));
             if (i == cells.size() + 1) return Shelf.topic(a, "All shows A\u2013Z", 0xFF3D4453, "", "\u05d0 A \u05d1 B", all.size(), v -> ShowListActivity.open(a, ShowListActivity.ALL));
             Object[] c = cells.get(i - 1);
             Topics.Topic t = (Topics.Topic) c[0];

@@ -176,9 +176,8 @@ final class Sheet {
         if (value != null) l.addView(Ui.text(a, value, 13, Ui.SUBTLE, Ui.REGULAR));
         if (on) l.addView(Ui.icon(a, R.drawable.ic_check, 20, Ui.ACCENT));
         if (rows.size() < 9 && Ui.compact(a) && Ui.keypad(a)) {
-            TextView key = Ui.text(a, String.valueOf(rows.size() + 1), 12, 0xFF8A92A3, Ui.MEDIUM);       // the number key for this row
-            key.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            l.addView(key, Ui.margins(a, Ui.wrap(), 10, 0, 0, 0));
+            TextView key = Ui.keycap(a, String.valueOf(rows.size() + 1));
+            l.addView(key, Ui.margins(a, (LinearLayout.LayoutParams) key.getLayoutParams(), 12, 0, 0, 0));
         }
         Ui.tap(l, 10, v -> { d.dismiss(); r.run(); });
         l.setSelected(on);

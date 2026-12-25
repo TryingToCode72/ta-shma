@@ -81,7 +81,7 @@ final class LibraryTab extends MainActivity.Tab {
         box.addView(head, Ui.matchWrap());
 
         final int[] icons = {R.drawable.ic_favorite_fill, R.drawable.ic_download_done_fill, R.drawable.ic_playlist_play, R.drawable.ic_podcasts, R.drawable.ic_library_music, R.drawable.ic_history};
-        final int[] colors = {0xFF8E3B5E, 0xFF2B7A5B, QueueActivity.COLOR, 0xFF8A5A00, PlaylistsActivity.COLOR, 0xFF3F4FA3};
+        final int[] colors = {0xFF8E3B5E, 0xFF2B7A5B, QueueActivity.COLOR, 0xFFA8641A, PlaylistsActivity.COLOR, 0xFF3F4FA3};
         final String[] names = {"Saved", "Downloads", "Up Next", "New episodes", "Playlists", "History"};
         final int[] counts = {allowed(lib.saved()), allowed(lib.downloads()), allowed(lib.queue()), fresh(), lib.playlists().size(), allowed(lib.history())};
         first = Shelf.grid(a, box, 6, 2, 8, i -> {

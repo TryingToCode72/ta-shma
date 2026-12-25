@@ -24,6 +24,7 @@ final class Shelf {
         h.addView(t, Ui.weight(1));
         if (seeAll != null) {
             h.addView(Ui.icon(a, R.drawable.ic_chevron_right, 24, Ui.SUBTLE));
+            h.setMinimumHeight(Ui.touch(a, Ui.compact(a) ? 40 : 48));
             Ui.asButton(Ui.tap(h, 8, seeAll)).setContentDescription(title + ", see all");
         }
         return h;
@@ -38,6 +39,11 @@ final class Shelf {
 
         Strip(Activity a) { super(a); }
 
+        private boolean rtl() { return getLayoutDirection() == LAYOUT_DIRECTION_RTL; }
+
+        // with a fading edge, chips dissolve before a button at the right instead of being cut off
+        @Override protected float getLeftFadingEdgeStrength() { return getScrollX() == 0 ? 0 : super.getLeftFadingEdgeStrength(); }
+
         private int nearest(int x) {
             LinearLayout row = (LinearLayout) getChildAt(0);
             int best = 0;
@@ -49,19 +55,19 @@ final class Shelf {
         }
 
         @Override protected int computeScrollDeltaToGetChildRectOnScreen(android.graphics.Rect r) {
-            return snap && !isLayoutRtl() ? Math.max(0, Math.min(r.left - edge, getChildAt(0).getWidth() - getWidth())) - getScrollX() : super.computeScrollDeltaToGetChildRectOnScreen(r);
+            return snap && !rtl() ? Math.max(0, Math.min(r.left - edge, getChildAt(0).getWidth() - getWidth())) - getScrollX() : super.computeScrollDeltaToGetChildRectOnScreen(r);
         }
 
         @Override public void fling(int v) {
             flung = true;
-            if (!snap || isLayoutRtl()) super.fling(v);
+            if (!snap || rtl()) super.fling(v);
             else smoothScrollTo(nearest(getScrollX() + v / 5), 0);
         }
 
         @Override public boolean onTouchEvent(android.view.MotionEvent e) {
             flung = false;
             boolean r = super.onTouchEvent(e);
-            if (snap && !flung && !isLayoutRtl() && (e.getActionMasked() == android.view.MotionEvent.ACTION_UP || e.getActionMasked() == android.view.MotionEvent.ACTION_CANCEL)) smoothScrollTo(nearest(getScrollX()), 0);
+            if (snap && !flung && !rtl() && (e.getActionMasked() == android.view.MotionEvent.ACTION_UP || e.getActionMasked() == android.view.MotionEvent.ACTION_CANCEL)) smoothScrollTo(nearest(getScrollX()), 0);
             return r;
         }
 
@@ -77,7 +83,19 @@ final class Shelf {
     private static View within(ViewGroup box, View from, View to, int dir) {
         if (dir != View.FOCUS_LEFT && dir != View.FOCUS_RIGHT) return to;
         for (android.view.ViewParent p = to == null ? null : to.getParent(); p != null; p = p.getParent()) if (p == box) return to;
+        // a button in the same line as the strip, such as Sort
+        if (to != null && box instanceof Strip && to.getParent() == box.getParent() && ((LinearLayout) box.getParent()).getOrientation() == LinearLayout.HORIZONTAL) return to;
         return from;
+    }
+
+    /** Chips with something else to their right: they fade out before it. */
+    static LinearLayout stripBeside(Activity a, LinearLayout line) {
+        LinearLayout row = strip(a, line);
+        View s = (View) row.getParent();
+        s.setLayoutParams(Ui.weight(1));
+        s.setHorizontalFadingEdgeEnabled(true);
+        s.setFadingEdgeLength(Ui.dp(a, 24));
+        return row;
     }
 
     static LinearLayout strip(Activity a, LinearLayout into) {
@@ -158,12 +176,25 @@ final class Shelf {
             c.addView(Ui.lines(Ui.text(a, m, 12, Ui.SUBTLE, Ui.REGULAR), 1), Ui.margins(a, Ui.matchWrap(), 0, 3, 0, 0));
             c.setTag("ep:" + e.audioUrl);
             c.setOnLongClickListener(v -> { Menus.episode(a, e, changed); return true; });
-            c.setContentDescription("Play " + e.title + ", " + e.showTitle + ", " + m);
             row.addView(c);
             play.setTag(e);
+            speak(play);
             badges.add(play);
         }
         return badges;
+    }
+
+    /** Play or pause on a card's badge, and the same in words for TalkBack. */
+    static void speak(ImageView badge) {
+        Episode e = (Episode) badge.getTag();
+        Activity a = (Activity) badge.getContext();
+        badge.setImageResource(Rows.isPlaying(e) ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill);
+        View card = badge;
+        while (card != null && !(card.getTag() instanceof String)) card = card.getParent() instanceof View ? (View) card.getParent() : null;
+        if (card == null) return;
+        String rest = e.title + ", " + e.showTitle;
+        card.setContentDescription(Rows.isCurrent(e) ? (Rows.isPlaying(e) ? "Playing, " : "Paused, ") + rest + ", opens the player"
+                : "Play " + rest + ", " + Rows.meta(a, new Store(a), e, true));
     }
 
     private static ImageView badge(Activity a, Episode e, float size) {
@@ -217,7 +248,7 @@ final class Shelf {
             Ui.tap(c, 8, v -> Rows.playOrOpen(a, e));
             c.setTag("ep:" + e.audioUrl);
             c.setOnLongClickListener(v -> { Menus.episode(a, e, changed); return true; });
-            c.setContentDescription("Play " + e.title + ", " + e.showTitle + ", " + m);
+            speak(play);
             col.addView(c, Ui.matchWrap());
         }
         return badges;
@@ -285,13 +316,13 @@ final class Shelf {
         art.setElevation(Ui.dp(a, 5));
         f.addView(art, al);
         LinearLayout t = Ui.vertical(a);
-        t.setPadding(Ui.dp(a, 11), Ui.dp(a, 11), Ui.dp(a, 11), Ui.dp(a, 8));
-        TextView n = Ui.lines(Ui.text(a, name, small && name.length() > 14 ? 13 : 15, 0xFFFFFFFF, Ui.BOLD), 2);
+        t.setPadding(Ui.dp(a, 11), Ui.dp(a, 11), Ui.dp(a, small ? 6 : 11), Ui.dp(a, 8));
+        TextView n = Ui.lines(Ui.text(a, name, small ? 14 : 15, 0xFFFFFFFF, Ui.BOLD), 2);
         t.addView(n, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         t.addView(Ui.text(a, Ui.count(count, "show"), 12, 0xF2FFFFFF, Ui.REGULAR), Ui.margins(a, Ui.wrap(), 0, 4, 0, 0));
         f.addView(t);
         Ui.tap(f, 8, l);
-        f.setForeground(Ui.focusOn(a, 8));
+        f.setForeground(Ui.focusOver(a, 8));
         f.setContentDescription(name + ", " + Ui.count(count, "show"));
         return f;
     }

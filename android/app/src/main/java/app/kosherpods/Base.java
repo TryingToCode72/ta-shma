@@ -72,7 +72,8 @@ abstract class Base extends Activity implements PlayerService.Listener {
             root.addView(mini.view, Ui.matchWrap());
         }
         if (withNav) {
-            nav = new NavBar(this, tab());
+            if (tab() >= 0) lit = tab();
+            nav = new NavBar(this, tab() >= 0 ? tab() : lit);
             root.addView(nav, Ui.matchWrap());
         }
         if (withMini && !withNav) mini.view.setPadding(mini.view.getPaddingLeft(), mini.view.getPaddingTop(), mini.view.getPaddingRight(), Ui.dp(this, Ui.compact(this) ? 6 : 8));
@@ -82,7 +83,39 @@ abstract class Base extends Activity implements PlayerService.Listener {
             return in.consumeSystemWindowInsets();
         });
         setContentView(root);
+        // the first key after a touch: start from what is on the screen, not from the Back button
+        root.getViewTreeObserver().addOnTouchModeChangeListener(touch -> {
+            if (!touch) root.post(() -> { if (!(getCurrentFocus() instanceof EditText)) focusHome(); });
+        });
     }
+
+    /** Where the keypad starts on this screen. */
+    protected View home() { return firstIn(content); }
+
+    protected final void focusHome() { View v = root.isInTouchMode() ? null : home(); if (v != null) v.requestFocus(); }
+
+    /** The first thing in the page itself, below its title bar, that can be chosen and is in full view. */
+    static View firstIn(View v) {
+        if (v == null || !v.isShown() || v instanceof android.widget.HorizontalScrollView) return null;
+        android.graphics.Rect r = new android.graphics.Rect();
+        if (v instanceof android.widget.ListView) {
+            android.widget.ListView l = (android.widget.ListView) v;
+            for (int i = 0; i < l.getChildCount(); i++) {
+                View c = l.getChildAt(i);
+                if (c.isFocusable() && c.getTop() >= l.getPaddingTop()) return c;
+            }
+            return null;
+        }
+        if (v instanceof android.widget.ScrollView) {
+            for (View c : v.getFocusables(View.FOCUS_DOWN)) if (c != v && c.getHeight() > 0 && c.getGlobalVisibleRect(r) && r.height() >= c.getHeight()) return c;
+            return null;
+        }
+        if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) { View c = firstIn(((ViewGroup) v).getChildAt(i)); if (c != null) return c; }
+        return null;
+    }
+
+    /** The bottom tab last used: pages opened from it keep it lit. */
+    static int lit = 0;
 
     /** Which bottom tab is lit on this screen, or -1. */
     protected int tab() { return -1; }

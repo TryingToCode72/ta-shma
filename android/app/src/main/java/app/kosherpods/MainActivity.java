@@ -104,6 +104,8 @@ public class MainActivity extends Base {
         }
     }
 
+    @Override protected View home() { return current < 0 ? null : firstIn(tabs[current].view); }
+
     @Override protected int tab() { return NavBar.HOME; }
 
     @Override protected void topInset(int px) { top = px; for (Tab t : tabs) if (t != null && t.view != null) t.inset(px); }
@@ -125,7 +127,7 @@ public class MainActivity extends Base {
         View keep = getCurrentFocus();
         boolean fromNav = keep != null && nav != null && nav.hasFocus();
         if (current >= 0) tabs[current].view.setVisibility(View.GONE);
-        current = tab;
+        current = lit = tab;
         Tab t = tabs[tab];
         if (t.view == null) { t.view = t.build(); t.inset(top); host.addView(t.view, new FrameLayout.LayoutParams(-1, -1)); }
         t.view.setVisibility(View.VISIBLE);

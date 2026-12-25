@@ -12,6 +12,7 @@ swipe_up; shot 11-player-below
 play 0 3; key KEYCODE_2; sleep 2; shot 12-player-speed; key KEYCODE_BACK
 key KEYCODE_7; sleep 2; shot 13-player-sleep; key KEYCODE_BACK
 key KEYCODE_MENU; sleep 2; shot 14-player-menu; key KEYCODE_BACK
+sh_ input keyevent --duration 1500 KEYCODE_3 || true; sleep 1; shot 15-player-held-3
 home 8; shot 02-home
 swipe_up; shot 03-home-scrolled; swipe_up; swipe_up; shot 04-home-end
 home 3; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; sleep 1; shot 05-home-keypad-focus
@@ -35,7 +36,7 @@ key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; sle
 sh_ input keyevent --longpress KEYCODE_DPAD_CENTER; sleep 2; shot 45-episode-menu; swipe_up; tap_text "Episode details" 5; shot 46-episode
 swipe_up; shot 47-episode-notes
 # what the keypad ring does: up a scrolled page, on a page just opened, and after OK in Continue listening
-open_ EpisodesActivity "Behind the Bima" "" 8; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; sleep 1; shot 57-show-chips-focus; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP; sleep 1; shot 48-show-back-up
+open_ EpisodesActivity "Behind the Bima" "" 8; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; sleep 1; shot 57-show-chips-focus; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP; sleep 1; shot 48-show-back-up
 key KEYCODE_MENU; key KEYCODE_BACK; tap_text "Search this show" 2; typ rabbi; sleep 1; shot 49-show-search
 open_ PlaylistsActivity "" "" 4; shot 54-playlists; tap_text "Erev Shabbos"; shot 55-playlist
 open_ StatsActivity "" "" 4; shot 56-stats
@@ -52,9 +53,11 @@ home 5; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_R
 sh_ settings put system font_scale 1.3; home 6; shot 80-bigtext-home
 open_ EpisodesActivity "Behind the Bima" "" 7; shot 81-bigtext-show
 play 0 6; shot 82-bigtext-player
+sh_ settings put system font_scale 1.8; home 6; shot 83-hugetext-home
 sh_ settings put system font_scale 1.0
 sh_ cmd connectivity airplane-mode enable; sleep 2
 open_ EpisodesActivity "Halacha Headlines" "" 5; shot 90-offline-saved
 open_ EpisodesActivity "10 Minute Sicha" "" 6; shot 91-offline-unsaved
+home 5; shot 92-offline-home
 sh_ cmd connectivity airplane-mode disable; sleep 4
 fi

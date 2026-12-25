@@ -83,7 +83,7 @@ final class HomeTab extends MainActivity.Tab {
         Calendar c = Calendar.getInstance();
         int h = c.get(Calendar.HOUR_OF_DAY);
         if (c.get(Calendar.DAY_OF_WEEK) == Calendar.FRIDAY && h >= 5) return "Good Shabbos";
-        return h < 5 ? "Good night" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+        return h >= 5 && h < 12 ? "Good morning" : h >= 5 && h < 18 ? "Good afternoon" : "Good evening";
     }
 
     /** Started but not finished, most recent first. */
@@ -140,7 +140,7 @@ final class HomeTab extends MainActivity.Tab {
     }
 
     private void badges() {
-        for (android.widget.ImageView v : plays) v.setImageResource(Rows.isPlaying((Episode) v.getTag()) ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill);
+        for (android.widget.ImageView v : plays) Shelf.speak(v);
     }
 
     /** First run, until Done is pressed (or, for someone updating, until they follow anything). */
@@ -222,6 +222,11 @@ final class HomeTab extends MainActivity.Tab {
         first = Shelf.grid(a, box, Math.min(max, quick.size()), cols, 8, i -> Shelf.shortcut(a, quick.get(i), fresh.contains(quick.get(i).key()), changed));
 
         List<Episode> resume = unfinished(store, lib, 10);
+        if (Ui.compact(a)) {                              // the one in the bar at the bottom needn't be here as well
+            PlayerService p = PlayerService.get();
+            Episode bar = p != null && p.episode() != null ? p.episode() : MiniPlayer.last(a);
+            for (java.util.Iterator<Episode> it = resume.iterator(); bar != null && it.hasNext(); ) if (it.next().audioUrl.equals(bar.audioUrl)) it.remove();
+        }
         if (!resume.isEmpty()) {
             box.addView(Shelf.header(a, "Continue listening", null, null), Shelf.gapAbove(a));
             plays.addAll(Ui.compact(a) ? Shelf.wide(a, box, resume, changed) : Shelf.episodes(a, box, resume, changed));

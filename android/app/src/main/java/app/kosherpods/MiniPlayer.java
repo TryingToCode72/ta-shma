@@ -34,22 +34,38 @@ final class MiniPlayer implements PlayerService.Listener {
         view = Ui.vertical(a);
         view.setPadding(Ui.dp(a, 8), Ui.dp(a, 2), Ui.dp(a, 8), Ui.dp(a, small ? 2 : 4));
         card = Ui.vertical(a);
-        Ui.tap(card, 10, v -> open());
+        Ui.tap(card, 10, v -> {
+            PlayerService s = PlayerService.get();
+            if (s != null && s.error() != null) s.toggle(); else open();
+        });
+        card.setOnTouchListener(new View.OnTouchListener() {                 // a swipe up opens the player too
+            private float y;
+            @Override public boolean onTouch(View v, android.view.MotionEvent e) {
+                if (e.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) y = e.getRawY();
+                else if (e.getActionMasked() == android.view.MotionEvent.ACTION_UP && y - e.getRawY() > Ui.dp(a, 24)) { v.setPressed(false); open(); return true; }
+                return false;
+            }
+        });
         LinearLayout row = Ui.horizontal(a);
-        row.setPadding(Ui.dp(a, 8), Ui.dp(a, small ? 5 : 8), Ui.dp(a, 4), Ui.dp(a, small ? 5 : 8));
+        row.setPadding(Ui.dp(a, 8), 0, small ? 0 : Ui.dp(a, 4), 0);
+        int air = small ? 5 : 8;
         art = Ui.art(a, small ? 34 : 42, 6);
-        row.addView(art);
+        row.addView(art, Ui.margins(a, (LinearLayout.LayoutParams) art.getLayoutParams(), 0, air, 0, air));
         LinearLayout t = Ui.vertical(a);
         title = Ui.lines(Ui.text(a, "", 14, Ui.TEXT, Ui.BOLD), 1);
         sub = Ui.lines(Ui.text(a, "", 12, 0xFFD5D9E2, Ui.REGULAR), 1);
         t.addView(title);
         t.addView(sub, Ui.margins(a, Ui.matchWrap(), 0, 2, 0, 0));
-        row.addView(t, Ui.margins(a, Ui.weight(1), 10, 0, 4, 0));
+        row.addView(t, Ui.margins(a, Ui.weight(1), 10, air, 4, air));
         float box = small ? 38 : 48;
         back = Ui.iconButton(a, R.drawable.ic_replay, "Skip back", box, 24, Ui.TEXT, v -> { PlayerService s = PlayerService.get(); if (s != null) s.skipBack(); });
         if (!small) row.addView(back);
         toggle = Ui.iconButton(a, R.drawable.ic_play_arrow_fill, "Play", box, 28, Ui.TEXT, v -> toggle());
-        row.addView(toggle);
+        if (small) {                                                         // as tall as the bar, so it is easy to hit
+            int side = Ui.dp(a, 13);
+            toggle.setPadding(side, 0, side, 0);
+            row.addView(toggle, new LinearLayout.LayoutParams(Ui.dp(a, 54), ViewGroup.LayoutParams.MATCH_PARENT));
+        } else row.addView(toggle);
         card.addView(row, Ui.matchWrap());
         bar = new Ui.Bar(a);
         bar.fill = Ui.TEXT;
@@ -109,7 +125,8 @@ final class MiniPlayer implements PlayerService.Listener {
         String err = s == null ? null : s.error();
         sub.setText(err != null ? "Couldn't play. Tap to retry" : s != null && s.waiting() ? "Waiting for connection\u2026" : loading ? "Loading\u2026" : e.showTitle);
         Ui.setIcon(toggle, playing || loading ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, Ui.TEXT, playing || loading ? "Pause" : "Play");
-        card.setContentDescription("Now playing: " + e.title + ", " + e.showTitle);
+        card.setContentDescription(err != null ? "Couldn't play " + e.title + ". Double tap to try again"
+                : (s != null && s.waiting() ? "Waiting for connection: " : loading ? "Loading: " : playing ? "Now playing: " : "Paused: ") + e.title + ", " + e.showTitle);
         ImageLoader.load(a, e.art(), e.showTitle, art, Ui.dp(a, 42), (c, b) -> card.setBackground(Ui.round(a, Ui.mix(c, Ui.BG, 0.25f), 10)));
         progress();
     }
