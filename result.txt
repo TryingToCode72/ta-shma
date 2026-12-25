@@ -1,0 +1,9 @@
+PASS no release, no offer
+PASS offer shown
+PASS first update installed
+PASS data kept
+PASS says it was updated
+PASS wrong key refused
+PASS damaged refused
+PASS second update installed
+PASS no crashes
