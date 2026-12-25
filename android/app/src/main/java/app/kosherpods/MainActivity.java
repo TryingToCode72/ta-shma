@@ -105,6 +105,11 @@ public class MainActivity extends Base {
         if (b == null && getIntent().getBooleanExtra("search", false)) ((BrowseTab) tabs[NavBar.BROWSE]).focusSearch();
         if (b == null) go(getIntent());
         try { Feeds.schedule(this); } catch (RuntimeException ignored) { }
+        int left = lib.importLeft();
+        if (b == null && left > 0 && !ImportActivity.running()) {
+            lib.setImportLeft(left - 1);
+            host.post(() -> Ui.snack(this, "The Pocket Casts import was cut off before it finished", "Open", () -> startActivity(new Intent(this, ImportActivity.class))));
+        }
     }
 
     @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); b.putInt("tab", Math.max(0, current)); }

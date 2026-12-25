@@ -21,7 +21,7 @@ final class Backup {
 
     private static boolean keep(String file, String key) {
         if (file.equals("kosherpods")) return key.equals("mine");
-        if (file.equals("kosherpods_library")) return !key.startsWith("dl:") && !key.equals("downloads") && !key.equals("latest") && !key.equals("feedCheck") && !key.equals("ahead") && !key.equals("nextup");
+        if (file.equals("kosherpods_library")) return !key.startsWith("dl:") && !key.equals("downloads") && !key.equals("latest") && !key.equals("feedCheck") && !key.equals("ahead") && !key.equals("nextup") && !key.equals("importLeft");
         return true;
     }
 

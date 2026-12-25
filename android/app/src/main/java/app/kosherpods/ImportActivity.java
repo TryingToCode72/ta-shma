@@ -26,6 +26,8 @@ public class ImportActivity extends Base {
     /** The page on the screen now, if any. */
     private static ImportActivity open;
 
+    static boolean running() { return work.busy; }
+
     private LinearLayout box;
     private Ui.Page scroll;
     private TextView count;
@@ -43,7 +45,10 @@ public class ImportActivity extends Base {
         page.addView(scroll, Ui.fill());
         frame(page, true, !Ui.compact(this));
         open = this;
-        if (b == null && !work.busy) work = new Work();
+        if (b == null && !work.busy) {
+            work = new Work();
+            if (lib.importLeft() > 0) work.error = "The last import was cut off before it finished. Choose the same file again to bring over the rest. Nothing comes over twice.";
+        }
         fill();
         if (b == null) shared(getIntent());
     }
@@ -55,7 +60,8 @@ public class ImportActivity extends Base {
     /** A file sent here from Pocket Casts itself. */
     private void shared(Intent i) {
         if (i == null || !Intent.ACTION_SEND.equals(i.getAction())) return;
-        Object u = i.getParcelableExtra(Intent.EXTRA_STREAM);
+        Object u;
+        try { u = i.getParcelableExtra(Intent.EXTRA_STREAM); } catch (RuntimeException e) { return; }        // any app can send something unreadable
         if (u instanceof Uri) read((Uri) u);
     }
 
@@ -83,7 +89,8 @@ public class ImportActivity extends Base {
         }, (f, e) -> {
             w.busy = false;
             w.found = f;
-            if (e != null) w.error = new Store(app).shows().isEmpty() ? "The list of allowed shows isn't here yet. Connect to the internet and try again."
+            if (e instanceof PocketCasts.TooLarge) w.error = "That file is too large, or this phone doesn't have enough free space to open it.";
+            else if (e != null) w.error = new Store(app).shows().isEmpty() ? "The list of allowed shows isn't here yet. Connect to the internet and try again."
                     : "That isn't a file from Pocket Casts, or it is damaged. Choose the zip or OPML file it made.";
             else if (f.subs.isEmpty()) { w.found = null; w.error = "There are no shows in that file."; }
             show();
@@ -106,6 +113,7 @@ public class ImportActivity extends Base {
             Net.MAIN.post(() -> {
                 w.busy = false;
                 w.result = got;
+                if (got == null) new Library(app).setImportLeft(0);        // told here and now
                 if (got == null) w.error = "Something went wrong part of the way. It is safe to import the same file again.";
                 show();
             });
