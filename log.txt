@@ -1,0 +1,43 @@
+12-25 17:59:51.446   305   305 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-25 17:59:51.565   305   305 I AndroidRuntime: Using default boot image
+12-25 17:59:51.565   305   305 I AndroidRuntime: Leaving lock profiling enabled
+12-25 17:59:51.608   306   306 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-25 17:59:51.683   306   306 I AndroidRuntime: Using default boot image
+12-25 17:59:51.683   306   306 I AndroidRuntime: Leaving lock profiling enabled
+12-25 17:59:59.945   768   768 D MediaResumeListener: loaded resume components []
+12-25 18:00:00.111   931   931 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 18:00:00.113   914   914 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-25 18:00:01.751   768   768 D MediaResumeListener: loaded resume components []
+12-25 18:00:02.754  1488  1488 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 18:00:02.769  1488  1488 I AndroidRuntime: Using default boot image
+12-25 18:00:02.769  1488  1488 I AndroidRuntime: Leaving lock profiling enabled
+12-25 18:00:03.100  1488  1488 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 18:00:03.140  1572  1572 I MediaBrowserService: No root for client com.android.bluetooth from service android.service.media.MediaBrowserService$ServiceBinder$1
+12-25 18:00:03.500  1488  1488 D AndroidRuntime: Shutting down VM
+12-25 18:00:14.146   768   768 D MediaResumeListener: Checking for service component for app.kosherpods
+12-25 18:00:14.147   768   857 D MediaResumeListener: Testing if we can connect to ComponentInfo{app.kosherpods/app.kosherpods.BrowseService}
+12-25 18:00:14.633   768   857 D ResumeMediaBrowser: connected
+12-25 18:00:14.633   768   857 D MediaResumeListener: yes we can resume with ComponentInfo{app.kosherpods/app.kosherpods.BrowseService}
+12-25 18:00:25.770  2623  2623 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 18:00:25.773  2623  2623 I AndroidRuntime: Using default boot image
+12-25 18:00:25.773  2623  2623 I AndroidRuntime: Leaving lock profiling enabled
+12-25 18:00:25.843  2623  2623 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 18:00:25.846  2623  2623 D AndroidRuntime: Shutting down VM
+12-25 18:00:30.625  2656  2656 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 18:00:30.628  2656  2656 I AndroidRuntime: Using default boot image
+12-25 18:00:30.628  2656  2656 I AndroidRuntime: Leaving lock profiling enabled
+12-25 18:00:30.713  2656  2656 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 18:00:30.724  2656  2656 D AndroidRuntime: Shutting down VM
+12-25 18:00:39.427  2688  2688 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 18:00:39.430  2688  2688 I AndroidRuntime: Using default boot image
+12-25 18:00:39.430  2688  2688 I AndroidRuntime: Leaving lock profiling enabled
+12-25 18:00:39.508  2688  2688 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 18:00:40.557  2688  2688 D AndroidRuntime: Shutting down VM
+12-25 18:00:41.085  2713  2713 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 18:00:41.087  2713  2713 I AndroidRuntime: Using default boot image
+12-25 18:00:41.087  2713  2713 I AndroidRuntime: Leaving lock profiling enabled
+12-25 18:00:41.152  2713  2713 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 18:00:41.158  2713  2713 D AndroidRuntime: Shutting down VM
+12-25 18:00:41.183   536   584 I ActivityManager: Start proc 2729:app.kosherpods/u0a130 for service {app.kosherpods/app.kosherpods.BrowseService}
+12-25 18:00:41.540   768   768 D ResumeMediaBrowser: Connected for restart true
+12-25 18:00:41.542   768   768 D MediaResumeListener: Connected for restart ComponentInfo{app.kosherpods/app.kosherpods.BrowseService}

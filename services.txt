@@ -1,0 +1,15 @@
+ACTIVITY MANAGER SERVICES (dumpsys activity services)
+  User 0 active services:
+  * ServiceRecord{9799523 u0 app.kosherpods/.PlayerService}
+    intent={act=app.kosherpods.LAST cmp=app.kosherpods/.PlayerService}
+    packageName=app.kosherpods
+    processName=app.kosherpods
+    baseDir=/data/app/~~IShI0IXeRKWiCP8S0mLvPQ==/app.kosherpods-y-CoT9UxrWprJz3_QMefPg==/base.apk
+    dataDir=/data/user/0/app.kosherpods
+    app=ProcessRecord{ff6f58f 2729:app.kosherpods/u0a130}
+    allowWhileInUsePermissionInFgs=false
+    recentCallingPackage=app.kosherpods
+    isForeground=true foregroundId=42 foregroundNoti=Notification(channel=playback shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x62 color=0xffffb020 category=transport actions=4 vis=PUBLIC)
+    createTime=-10s290ms startingBgTimeout=--
+    lastActivity=-10s289ms restartTime=-10s290ms createdFromFg=true
+    startRequested=true delayedStop=false stopIfKilled=true callStart=true lastStartId=2
