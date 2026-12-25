@@ -73,6 +73,22 @@ final class Ui {
         return (float) Math.sqrt(w * w + h * h);
     }
 
+    /**
+     * The Unihertz Atom: 2.45", 240 pixels wide, and it says 120 dpi while there are 200 to the inch. Words would be nine
+     * pixels high and buttons four millimetres, on a phone without keys. Read as 160 dpi they are a third larger.
+     */
+    static Context readable(Context c) {
+        android.util.DisplayMetrics m = c.getResources().getDisplayMetrics();
+        if (Math.min(m.widthPixels, m.heightPixels) > 280 || m.densityDpi >= 160) return c;
+        android.content.res.Configuration now = c.getResources().getConfiguration(), cf = new android.content.res.Configuration();
+        cf.fontScale = now.fontScale;
+        cf.densityDpi = 160;
+        cf.screenWidthDp = now.screenWidthDp * m.densityDpi / 160;
+        cf.screenHeightDp = now.screenHeightDp * m.densityDpi / 160;
+        cf.smallestScreenWidthDp = now.smallestScreenWidthDp * m.densityDpi / 160;
+        return c.createConfigurationContext(cf);
+    }
+
     /** Layout scale: spacing and artwork shrink a little on small screens. */
     static float k(Context c) {
         int w = c.getResources().getConfiguration().smallestScreenWidthDp;
@@ -99,7 +115,7 @@ final class Ui {
     }
 
     static void sawKeypad(Context c) {
-        if (Boolean.TRUE.equals(keypadSeen)) return;
+        if (Boolean.TRUE.equals(keypadSeen) || c.getSharedPreferences("kosherpods_ui", 0).getBoolean("touch", false)) return;      // the photo tour presses keys on phones that have none
         keypadSeen = true;
         c.getSharedPreferences("kosherpods_ui", 0).edit().putBoolean("keypad", true).apply();
     }
