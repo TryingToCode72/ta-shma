@@ -1,0 +1,22 @@
+12-25 17:54:50.123  3107  3107 I TaShma  : Sheet without focus, asking again
+12-25 17:54:54.566  3107  3107 I TaShma  : Sheet without focus, asking again
+12-25 17:54:58.960  3107  3107 I TaShma  : Sheet without focus, asking again
+12-25 17:55:03.366  3107  3107 I TaShma  : Sheet without focus, asking again
+12-25 17:55:07.813  3107  3107 I TaShma  : Sheet without focus, asking again
+12-25 17:55:11.624  3107  3107 W ViewRootImpl[18Forty Podcast]: Cancelling event due to no window focus: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MENU, scanCode=0, metaState=0, flags=0x20, repeatCount=0, eventTime=64777, downTime=64777, deviceId=-1, source=0x101 }
+12-25 17:55:11.625  3107  3107 W ViewRootImpl[18Forty Podcast]: Cancelling event due to no window focus: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MENU, scanCode=0, metaState=0, flags=0x20, repeatCount=0, eventTime=64777, downTime=64777, deviceId=-1, source=0x101 }
+12-25 17:55:12.217  3107  3107 I TaShma  : Sheet without focus, asking again
+12-25 17:55:16.632  3107  3107 I TaShma  : Sheet without focus, asking again
+12-25 17:55:21.046  3107  3107 I TaShma  : Sheet without focus, asking again
+12-25 17:55:24.858  3107  3107 W ViewRootImpl[18Forty Podcast]: Cancelling event due to no window focus: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MENU, scanCode=0, metaState=0, flags=0x20, repeatCount=0, eventTime=78015, downTime=78015, deviceId=-1, source=0x101 }
+12-25 17:55:24.858  3107  3107 W ViewRootImpl[18Forty Podcast]: Cancelling event due to no window focus: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MENU, scanCode=0, metaState=0, flags=0x20, repeatCount=0, eventTime=78015, downTime=78015, deviceId=-1, source=0x101 }
+12-25 17:55:25.451  3107  3107 I TaShma  : Sheet without focus, asking again
+12-25 17:55:29.865  3107  3107 I TaShma  : Sheet without focus, asking again
+12-25 17:55:34.282  3107  3107 I TaShma  : Sheet without focus, asking again
+12-25 17:55:38.074  3107  3107 W ViewRootImpl[18Forty Podcast]: Cancelling event due to no window focus: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MENU, scanCode=0, metaState=0, flags=0x20, repeatCount=0, eventTime=91236, downTime=91236, deviceId=-1, source=0x101 }
+12-25 17:55:38.075  3107  3107 W ViewRootImpl[18Forty Podcast]: Cancelling event due to no window focus: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MENU, scanCode=0, metaState=0, flags=0x20, repeatCount=0, eventTime=91236, downTime=91236, deviceId=-1, source=0x101 }
+12-25 17:55:38.665  3107  3107 I TaShma  : Sheet without focus, asking again
+12-25 17:55:43.083  3107  3107 I TaShma  : Sheet without focus, asking again
+12-25 17:55:47.498  3107  3107 I TaShma  : Sheet without focus, asking again
+12-25 17:55:51.895  3107  3107 I TaShma  : Sheet without focus, asking again
+12-25 17:55:56.308  3107  3107 I TaShma  : Sheet without focus, asking again
