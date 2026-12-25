@@ -57,7 +57,7 @@ public class PlaylistsActivity extends Base {
             ImageView more = Ui.iconButton(this, R.drawable.ic_more_vert, "More options for " + l[1], 44, 22, Ui.SUBTLE, v -> options(this, l, this::fill));
             more.setFocusable(false);
             r.addView(more);
-            Ui.tap(r, 10, v -> EpisodeListActivity.open(this, EpisodeListActivity.PLAYLIST + l[0]));
+            Ui.asButton(Ui.tap(r, 10, v -> EpisodeListActivity.open(this, EpisodeListActivity.PLAYLIST + l[0])));
             Ui.rowFocus(r);
             r.setOnLongClickListener(v -> { options(this, l, this::fill); return true; });
             r.setContentDescription(l[1] + ", " + m);

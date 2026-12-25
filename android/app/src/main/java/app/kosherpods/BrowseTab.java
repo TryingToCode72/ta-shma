@@ -59,10 +59,7 @@ final class BrowseTab extends MainActivity.Tab {
         root.addView(bar, Ui.margins(a, Ui.matchWrap(), Ui.compact(a) ? 14 : 16, 4, Ui.compact(a) ? 14 : 16, 8));
 
         below = new FrameLayout(a);
-        tiles = new ScrollView(a);
-        tiles.setVerticalScrollBarEnabled(false);
-        tiles.setFocusable(false);
-        tiles.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        tiles = new Ui.Page(a);
         tileBox = Ui.vertical(a);
         tileBox.setPadding(0, 0, 0, Ui.dp(a, 20));
         tiles.addView(tileBox);
@@ -206,7 +203,7 @@ final class BrowseTab extends MainActivity.Tab {
         }
         if (!eps.isEmpty() && shows.size() > 6) { out.add("More shows"); out.addAll(shows.subList(6, shows.size())); }
         if (q.length() > 2 && !q.equals(looked) && !Base.offline) out.add(LOOK);
-        boolean first = !q.equals(drawn) || results.getFirstVisiblePosition() == 0 && results.getChildCount() > 0 && results.getChildAt(0).getTop() >= 0;      // a heading may have come in above
+        boolean first = !q.equals(drawn) || !results.hasFocus() && results.getFirstVisiblePosition() == 0 && results.getChildCount() > 0 && results.getChildAt(0).getTop() >= 0;      // a heading may have come in above
         drawn = q;
         adapter.set(out);
         // the list moves on to the first thing that can be chosen, which would push the heading off the top

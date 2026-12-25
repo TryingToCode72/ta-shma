@@ -24,14 +24,14 @@ final class Shelf {
         h.addView(t, Ui.weight(1));
         if (seeAll != null) {
             h.addView(Ui.icon(a, R.drawable.ic_chevron_right, 24, Ui.SUBTLE));
-            h.setMinimumHeight(Ui.touch(a, Ui.compact(a) ? 40 : 48));
+            h.setMinimumHeight(Ui.touch(a, Ui.compact(a) ? 44 : 48));
             Ui.asButton(Ui.tap(h, 8, seeAll)).setContentDescription(title + ", see all");
             Ui.rowFocus(h);
         }
         return h;
     }
 
-    static LinearLayout.LayoutParams gapAbove(Activity a) { return Ui.margins(a, Ui.matchWrap(), 0, Ui.compact(a) ? 14 : 22, 0, 0); }
+    static LinearLayout.LayoutParams gapAbove(Activity a) { return Ui.margins(a, Ui.matchWrap(), 0, Ui.compact(a) ? 6 : 22, 0, 0); }
 
     /** Left and right stop at the ends instead of jumping to another part of the screen. */
     private static final class Strip extends HorizontalScrollView {
@@ -169,12 +169,13 @@ final class Shelf {
             c.addView(f);
             float heard = store.played(e.audioUrl) ? 0 : Rows.heard(store, e);
             Ui.Bar bar = new Ui.Bar(a);
+            bar.fill = Ui.HEARD;
             bar.set(heard);
             bar.setVisibility(heard > 0.004f ? View.VISIBLE : View.INVISIBLE);       // always takes its place, so titles line up
             if (progress) c.addView(bar, Ui.margins(a, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 3)), 0, 7, 0, 0));
             c.addView(Ui.lines(Ui.text(a, e.title, 14, Rows.isCurrent(e) ? Ui.ACCENT : Ui.TEXT, Ui.MEDIUM), 2), Ui.margins(a, Ui.matchWrap(), 0, 7, 0, 0));
-            String m = Rows.meta(a, store, e, heard <= 0.004f);
-            c.addView(Ui.lines(Ui.text(a, m, 12, Ui.SUBTLE, Ui.REGULAR), 1), Ui.margins(a, Ui.matchWrap(), 0, 3, 0, 0));
+            String m = Rows.meta(a, store, e, false);
+            c.addView(Ui.lines(Ui.text(a, m.isEmpty() ? e.showTitle : m + " \u00b7 " + e.showTitle, 12, Ui.SUBTLE, Ui.REGULAR), 1), Ui.margins(a, Ui.matchWrap(), 0, 3, 0, 0));
             c.setTag("ep:" + e.audioUrl);
             c.setTag(R.id.episode, e);
             c.setOnLongClickListener(v -> { Menus.episode(a, e, changed); return true; });
@@ -227,23 +228,26 @@ final class Shelf {
                 row.addView(col, new LinearLayout.LayoutParams(Math.min(Ui.dp(a, 380), screen * (eps.size() <= per ? 94 : 84) / 100), ViewGroup.LayoutParams.WRAP_CONTENT));
             }
             LinearLayout c = Ui.horizontal(a);
-            c.setPadding(Ui.dp(a, 6), Ui.dp(a, 6), Ui.dp(a, 6), Ui.dp(a, 6));
+            c.setPadding(Ui.dp(a, 6), Ui.dp(a, small ? 3 : 6), Ui.dp(a, 6), Ui.dp(a, small ? 3 : 6));
             ImageView art = Ui.art(a, 60, 6);
             ImageLoader.load(a, e.art(), e.showTitle, art, Ui.dp(a, 60));
             c.addView(art);
             LinearLayout t = Ui.vertical(a);
+            if (!e.showTitle.isEmpty()) t.addView(Ui.lines(Ui.text(a, e.showTitle, 12, Ui.SUBTLE, Ui.REGULAR), 1), Ui.margins(a, Ui.matchWrap(), 0, 0, 0, 2));
             t.addView(Ui.lines(Ui.text(a, e.title, 14, Rows.isCurrent(e) ? Ui.ACCENT : Ui.TEXT, Ui.MEDIUM), 2));
             float heard = store.played(e.audioUrl) ? 0 : Rows.heard(store, e);
             String m = Rows.meta(a, store, e, heard <= 0.004f);
-            t.addView(Ui.lines(Ui.text(a, m, 12, Ui.SUBTLE, Ui.REGULAR), 1), Ui.margins(a, Ui.matchWrap(), 0, 4, 0, 0));
+            t.addView(Ui.lines(Ui.text(a, m, 12, Ui.SUBTLE, Ui.REGULAR), 1), Ui.margins(a, Ui.matchWrap(), 0, small ? 2 : 4, 0, 0));
             if (heard > 0.004f) {
                 Ui.Bar bar = new Ui.Bar(a);
+            bar.fill = Ui.HEARD;
                 bar.set(heard);
                 t.addView(bar, Ui.margins(a, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 3)), 0, 6, 0, 0));
             }
             c.addView(t, Ui.margins(a, Ui.weight(1), 12, 0, 10, 0));
             ImageView play = badge(a, e, 32);
-            play.setBackground(Ui.round(a, Ui.CARD_HI, 16));
+            play.setBackground(Ui.round(a, Ui.TEXT, 16));
+            play.setImageTintList(android.content.res.ColorStateList.valueOf(Ui.BG));
             play.setTag(e);
             badges.add(play);
             c.addView(play);
@@ -296,6 +300,38 @@ final class Shelf {
         c.setOnLongClickListener(v -> { Menus.show(a, s, changed); return true; });
         c.setContentDescription(s.name() + (fresh ? ", new episode" : ""));
         return c;
+    }
+
+    /** Coloured tiles side by side, each with a small line over a name: {small line, name, colour, listener}. */
+    static View tiles(final Activity a, LinearLayout into, List<Object[]> l) {
+        final boolean small = Ui.compact(a);
+        LinearLayout g = Ui.vertical(a);
+        g.setPadding(Ui.edge(a) - Ui.dp(a, 4), 0, Ui.edge(a) - Ui.dp(a, 4), 0);
+        int cols = small || a.getResources().getConfiguration().fontScale > 1.3f ? 2 : 3;
+        for (int i = 0; i < l.size(); i += cols) {
+            LinearLayout r = new GridRow(a);
+            for (int j = i; j < Math.min(l.size(), i + cols); j++) {                   // one left over takes the whole line
+                Object[] o = l.get(j);
+                int color = (Integer) o[2];
+                LinearLayout c = Ui.vertical(a);
+                c.setGravity(Gravity.CENTER_VERTICAL);
+                c.setMinimumHeight(small ? Ui.touch(a, 48) : Ui.dp(a, 58));
+                c.setPadding(Ui.dp(a, 11), Ui.dp(a, 6), Ui.dp(a, 8), Ui.dp(a, 6));
+                android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable(
+                        android.graphics.drawable.GradientDrawable.Orientation.TL_BR, new int[]{color, Ui.mix(color, 0xFF000000, 0.28f)});
+                bg.setCornerRadius(Ui.dp(a, 8));
+                c.setBackground(bg);
+                c.addView(Ui.lines(Ui.text(a, (String) o[0], 12, 0xF2FFFFFF, Ui.REGULAR), 1));
+                c.addView(Ui.lines(Ui.text(a, (String) o[1], small ? 14 : 15, 0xFFFFFFFF, Ui.BOLD), 1), Ui.margins(a, Ui.matchWrap(), 0, 2, 0, 0));
+                Ui.asButton(Ui.tap(c, 8, (View.OnClickListener) o[3]));
+                c.setForeground(Ui.focusOver(a, 8));
+                c.setContentDescription(o[0] + ": " + o[1] + ", find episodes");
+                r.addView(c, Ui.margins(a, new LinearLayout.LayoutParams(0, -1, 1), 4, 0, 4, 8));
+            }
+            g.addView(r, Ui.matchWrap());
+        }
+        into.addView(g, Ui.matchWrap());
+        return g;
     }
 
     /** Coloured Browse tile with a tilted cover in the corner. */

@@ -26,7 +26,7 @@ final class HomeTab extends MainActivity.Tab {
         scroll = new ScrollView(a) {
             /** Keypad: rows scrolled to stay clear of the status bar. */
             @Override protected int computeScrollDeltaToGetChildRectOnScreen(android.graphics.Rect r) {
-                r.top -= inset;
+                r.top -= inset + (getScrollY() > 0 || r.top > 0 ? Ui.dp(a, 10) : 0);
                 return super.computeScrollDeltaToGetChildRectOnScreen(r);
             }
         };
@@ -43,7 +43,11 @@ final class HomeTab extends MainActivity.Tab {
         clock.setBackgroundColor(Ui.BG);
         clock.setAlpha(0);
         f.addView(clock, new android.widget.FrameLayout.LayoutParams(-1, 0));
-        scroll.setOnScrollChangeListener((v, x, y, ox, oy) -> clock.setAlpha(Math.min(1f, y / (float) Ui.dp(a, 32))));
+        mist = new View(a);
+        mist.setBackground(new android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM, new int[]{Ui.BG, Ui.BG & 0xFFFFFF}));
+        mist.setAlpha(0);
+        f.addView(mist, new android.widget.FrameLayout.LayoutParams(-1, Ui.dp(a, Ui.compact(a) ? 10 : 16)));
+        scroll.setOnScrollChangeListener((v, x, y, ox, oy) -> { float on = Math.min(1f, y / (float) Ui.dp(a, 32)); clock.setAlpha(on); mist.setAlpha(on); });
         return f;
     }
 
@@ -62,7 +66,7 @@ final class HomeTab extends MainActivity.Tab {
         return true;
     }
 
-    private View clock;
+    private View clock, mist;
     private int inset;
 
     @Override void inset(int px) {
@@ -70,6 +74,7 @@ final class HomeTab extends MainActivity.Tab {
         box.setPadding(0, px, 0, Ui.dp(a, 20));
         clock.getLayoutParams().height = px;
         clock.requestLayout();
+        mist.setTranslationY(px);
     }
 
     @Override void scrollToTop() { scroll.smoothScrollTo(0, 0); }
@@ -106,6 +111,23 @@ final class HomeTab extends MainActivity.Tab {
         return out.size() > max ? new ArrayList<>(out.subList(0, max)) : out;
     }
 
+    /** Until Home is left and opened again, a card stays where it is although its episode was started: the highlight is on it. */
+    private String bar;
+    private final Set<String> kept = new HashSet<>();
+
+    private String inBar() {
+        PlayerService p = PlayerService.get();
+        Episode e = p != null && p.episode() != null ? p.episode() : MiniPlayer.last(a);
+        return e == null ? "" : e.audioUrl;
+    }
+
+    @Override void arrive() {
+        if (inBar().equals(bar)) return;
+        bar = inBar();
+        kept.clear();
+        shown = "";
+    }
+
     @Override void refresh() {
         PlayerService p = PlayerService.get();
         playing = p != null && p.episode() != null ? p.episode().audioUrl : "";
@@ -114,7 +136,8 @@ final class HomeTab extends MainActivity.Tab {
                 : Store.version + "/" + Store.progressVersion + "/" + Library.version + "/" + loading() + "/" + places() + Base.offline + a.feeding + Luach.today() + "/" + aboutVersion + "/" + greeting() + "/" + playing;
         if (now.equals(shown)) { badges(); done(); return; }
         shown = now;
-        final Runnable back = keep(scroll, box, a.getCurrentFocus() == null || !settled);
+        if (bar == null) bar = inBar();
+        final Runnable back = fresh ? () -> scroll.post(() -> { scroll.scrollTo(0, 0); if (!box.isInTouchMode()) firstFocus().requestFocus(View.FOCUS_DOWN); }) : keep(scroll, box, a.getCurrentFocus() == null || !settled);
         final List<Integer> across = new ArrayList<>();
         for (View v : strips()) across.add(v.getScrollX());
         box.removeAllViews();
@@ -126,7 +149,10 @@ final class HomeTab extends MainActivity.Tab {
             if (now2.size() == across.size()) for (int i = 0; i < across.size(); i++) now2.get(i).scrollTo(across.get(i), 0);
         });
         back.run();
+        fresh = false;
     }
+
+    private boolean fresh;         // a page they haven't seen yet: start at its top
 
     private boolean loading() { return a.syncing() && a.store.shows().isEmpty(); }
 
@@ -162,9 +188,11 @@ final class HomeTab extends MainActivity.Tab {
     private void done() {
         if (doneButton == null) return;
         int n = a.store.myShows().size();
-        doneButton.setText("Done \u00b7 " + n + " followed");
-        doneButton.setVisibility(n == 0 ? View.GONE : View.VISIBLE);
-        skip.setVisibility(n == 0 ? View.VISIBLE : View.GONE);
+        doneButton.setText(n == 0 ? "Done" : "Done \u00b7 " + n + " followed");
+        doneButton.setAlpha(n == 0 ? 0.5f : 1f);                   // always there, so the rows don't move when the first is chosen
+        doneButton.setFocusable(n > 0);
+        doneButton.setEnabled(n > 0);
+        skip.setVisibility(n == 0 ? View.VISIBLE : View.INVISIBLE);
     }
 
     private boolean settled;       // the first real screenful has been drawn
@@ -192,7 +220,7 @@ final class HomeTab extends MainActivity.Tab {
         List<Show> mine = store.myShows();
 
         LinearLayout head = Ui.horizontal(a);
-        head.setPadding(Ui.edge(a), Ui.dp(a, Ui.compact(a) ? 2 : 8), Ui.dp(a, 6), Ui.dp(a, 4));
+        head.setPadding(Ui.edge(a), Ui.dp(a, Ui.compact(a) ? 2 : 8), Ui.dp(a, 6), Ui.compact(a) ? 0 : Ui.dp(a, 4));
         head.addView(Ui.lines(Ui.heading(a, picking ? "Welcome" : greeting()), 1), Ui.weight(1));
         doneButton = null;
         if (picking) head.addView(skip = Ui.textButton(a, "Skip", v -> welcomed()));
@@ -213,7 +241,7 @@ final class HomeTab extends MainActivity.Tab {
         Map<String, Integer> perShow = new HashMap<>();
         long week = System.currentTimeMillis() - 14L * 86400000;
         for (Episode e : lib.latest()) {
-            if (!store.isMine(e.feedUrl) || !store.isAllowed(e.feedUrl) || store.played(e.audioUrl) || store.position(e.audioUrl) > 0 || Rows.isCurrent(e)) continue;
+            if (!store.isMine(e.feedUrl) || !store.isAllowed(e.feedUrl) || store.played(e.audioUrl) || (store.position(e.audioUrl) > 0 || Rows.isCurrent(e)) && !kept.contains(e.audioUrl)) continue;
             String k = Store.key(e.feedUrl);
             if (e.pubMillis > System.currentTimeMillis() - 3L * 86400000) fresh.add(k);
             int n = perShow.containsKey(k) ? perShow.get(k) : 0;
@@ -236,10 +264,10 @@ final class HomeTab extends MainActivity.Tab {
         first = Shelf.grid(a, box, Math.min(max, quick.size()), cols, 8, i -> Shelf.shortcut(a, quick.get(i), fresh.contains(quick.get(i).key()), changed));
 
         List<Episode> resume = unfinished(store, lib, 10);
-        if (Ui.compact(a)) {                              // the one in the bar at the bottom needn't be here as well
-            PlayerService p = PlayerService.get();
-            Episode bar = p != null && p.episode() != null ? p.episode() : MiniPlayer.last(a);
-            for (java.util.Iterator<Episode> it = resume.iterator(); bar != null && it.hasNext(); ) if (it.next().audioUrl.equals(bar.audioUrl)) it.remove();
+        for (Episode e : latest) kept.add(e.audioUrl);
+        for (java.util.Iterator<Episode> it = resume.iterator(); it.hasNext(); ) {                // the small screen has the one in the bar at the bottom already
+            String u = it.next().audioUrl;
+            if (Ui.compact(a) && u.equals(bar) || kept.contains(u)) it.remove();
         }
         if (!resume.isEmpty()) {
             box.addView(Shelf.header(a, "Continue listening", null, null), Shelf.gapAbove(a));
@@ -301,10 +329,11 @@ final class HomeTab extends MainActivity.Tab {
         final String[] parsha = Luach.parsha(day, Luach.israel());
         final String week = android.text.TextUtils.join("\u2013", parsha);
         box.addView(Shelf.header(a, "Learn today", null, null), Shelf.gapAbove(a));
-        LinearLayout row = Shelf.strip(a, box);
-        chip(row, "Daf: " + daf, Topics.byId("daf").color, daf);
-        if (parsha.length > 0) chip(row, week, Topics.byId("parsha").color, (parsha[0].length() < 5 ? "parsha " : "") + parsha[0].replaceAll("^Ki | Mos$", ""));
-        if (season != null) chip(row, season, Topics.byId("yomtov").color, season.replace("Tisha B'Av", "Tisha"));
+        List<Object[]> tiles = new ArrayList<>();
+        tile(tiles, "Today's daf", daf, Topics.byId("daf").color, daf);
+        if (parsha.length > 0) tile(tiles, "This week's parsha", week, Topics.byId("parsha").color, (parsha[0].length() < 5 ? "parsha " : "") + parsha[0].replaceAll("^Ki | Mos$", ""));
+        if (season != null) tile(tiles, "Coming up", season, Topics.byId("yomtov").color, season.replace("Tisha B'Av", "Tisha"));
+        Shelf.tiles(a, box, tiles);
 
         if (aboutDay != day) { about = new ArrayList<>(); aboutDay = day; }          // last week's parsha
         List<Episode> l = new ArrayList<>();
@@ -330,15 +359,8 @@ final class HomeTab extends MainActivity.Tab {
         });
     }
 
-    private void chip(LinearLayout row, String words, int color, final String query) {
-        android.widget.TextView c = Ui.chip(a, words, false, v -> a.look(query));
-        android.graphics.drawable.GradientDrawable g = Ui.round(a, color, 18);
-        int in = Ui.dp(a, Ui.compact(a) ? 5 : 6), l = c.getPaddingLeft();
-        c.setBackground(new android.graphics.drawable.InsetDrawable(g, 0, in, 0, in));
-        c.setPadding(l, 0, l, 0);
-        c.setForeground(new android.graphics.drawable.InsetDrawable(Ui.focusOver(a, 18), 0, in, 0, in));
-        c.setContentDescription(words + ", find episodes");
-        row.addView(c, Ui.margins(a, Ui.wrap(), row.getChildCount() == 0 ? 6 : 8, 0, 0, 0));
+    private void tile(List<Object[]> l, String over, String name, int color, String query) {
+        l.add(new Object[]{over, name, color, (View.OnClickListener) v -> a.look(query)});
     }
 
     private static Episode resume0(Store store, Library lib) {
@@ -364,7 +386,7 @@ final class HomeTab extends MainActivity.Tab {
         a.lib.setWelcomed();
         picking = false;
         doneButton = null;
-        scroll.scrollTo(0, 0);
+        fresh = true;
         a.askNotifications();
         a.refresh();
         a.checkFeeds();

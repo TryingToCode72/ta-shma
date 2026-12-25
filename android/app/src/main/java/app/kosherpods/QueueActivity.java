@@ -118,6 +118,7 @@ public class QueueActivity extends Base {
                 v.setAccessibilityDelegate(new View.AccessibilityDelegate() {
                     @Override public void onInitializeAccessibilityNodeInfo(View h, android.view.accessibility.AccessibilityNodeInfo i) {
                         super.onInitializeAccessibilityNodeInfo(h, i);
+                        i.setClassName("android.widget.Button");
                         if (pos > 0) i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.a11y_up, "Move up"));
                         if (pos < adapter.items.size() - 1) i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.a11y_down, "Move down"));
                         i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.a11y_queue, "Remove from Up Next"));

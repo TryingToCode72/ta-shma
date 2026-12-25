@@ -53,12 +53,13 @@ public class EpisodeActivity extends Base {
         row.addView(art);
         LinearLayout t = Ui.vertical(this);
         title = Ui.lines(Ui.text(this, e.title, small ? 16 : 20, Ui.TEXT, Ui.BOLD), 4);
+        Ui.fit(title, small ? 16 : 20, small ? 16 : 18);
         if (android.os.Build.VERSION.SDK_INT >= 28) title.setAccessibilityHeading(true);
         t.addView(title);
         TextView by = Ui.lines(Ui.text(this, show.name(), 14, 0xFFE4E7ED, Ui.MEDIUM), 1);
         by.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        by.setMinHeight(Ui.dp(this, small ? 40 : 48));
-        Ui.tap(by, 6, v -> Rows.open(this, show));
+        by.setMinHeight(Ui.touch(this, 44));
+        Ui.asButton(Ui.tap(by, 6, v -> Rows.open(this, show)));
         t.addView(by, Ui.wrap());
         row.addView(t, Ui.margins(this, Ui.weight(1), 14, 0, 0, 0));
         head.addView(row, Ui.margins(this, Ui.matchWrap(), small ? 14 : 16, 0, small ? 14 : 16, 0));

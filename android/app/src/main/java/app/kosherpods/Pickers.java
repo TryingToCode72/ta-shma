@@ -74,9 +74,10 @@ final class Pickers {
         LinearLayout box = Ui.vertical(a);
         final int[] mins = {5, 10, 15, 20, 30, 45, 60, 90};
         android.view.View thirty = null;
-        for (int i = 0; i < mins.length; i += 4) {
+        final int per = a.getResources().getConfiguration().fontScale >= 1.3f ? 2 : 4;
+        for (int i = 0; i < mins.length; i += per) {
             LinearLayout row = Ui.horizontal(a);
-            for (int j = i; j < i + 4; j++) {
+            for (int j = i; j < i + per; j++) {
                 final int m = mins[j];
                 TextView c = Ui.chip(a, m < 60 ? m + " min" : m == 60 ? "1 hr" : "1\u00bd hr", false, v -> { s.dismiss(); cb.pick(m); });
                 c.setPadding(0, 0, 0, 0);

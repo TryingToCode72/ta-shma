@@ -68,7 +68,14 @@ public class AddShowActivity extends Base {
                 Rows.Holder h = (Rows.Holder) v.getTag();
                 Ui.setIcon(h.more, ok ? R.drawable.ic_check_circle_fill : R.drawable.ic_add_circle, ok ? Ui.TEXT : Ui.SUBTLE, ok ? "Already allowed" : "Review " + s.name());
                 h.more.setOnClickListener(x -> review(s.feedUrl, s));
+                v.setOnLongClickListener(null);                // not allowed yet, so there is nothing to follow or block
                 v.setLongClickable(false);
+                v.setOnFocusChangeListener(null);
+                v.setOnKeyListener((w, code, ev) -> {
+                    if (code != android.view.KeyEvent.KEYCODE_DPAD_RIGHT) return false;
+                    if (ev.getAction() == android.view.KeyEvent.ACTION_DOWN && ev.getRepeatCount() == 0) w.performClick();
+                    return true;
+                });
                 return v;
             }
             @Override String id(Show s) { return s.key(); }

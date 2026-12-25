@@ -114,8 +114,8 @@ final class Luach {
         long kislev = newYear(y) + 59 + (newYear(y + 1) - newYear(y) - (leap(y) ? 383 : 353) == 2 ? 1 : 0);       // Cheshvan has 30 days in a full year
         long c = day - (kislev + 24);
         if (c >= -10 && c < 8) return "Chanukah";
-        if (n >= -29 && n <= -15) return "Purim";                    // to 15 Adar
-        if (n >= -14 && n <= 22) return "Pesach";
+        if (n >= -29 && n <= -14) return "Purim";                    // to 15 Adar (1 Nissan is 1)
+        if (n > -14 && n <= 22) return "Pesach";
         if (n >= 52 && n <= 66) return "Shavuos";
         if (n >= 107 && n <= 127) return "Tisha B'Av";               // to 9 Av
         return null;

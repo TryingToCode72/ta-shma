@@ -24,10 +24,7 @@ final class LibraryTab extends MainActivity.Tab {
     LibraryTab(MainActivity a) { super(a); }
 
     @Override View build() {
-        scroll = new ScrollView(a);
-        scroll.setVerticalScrollBarEnabled(false);
-        scroll.setFocusable(false);
-        scroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        scroll = new Ui.Page(a);
         box = Ui.vertical(a);
         box.setPadding(0, 0, 0, Ui.dp(a, 20));
         scroll.addView(box);
@@ -99,11 +96,11 @@ final class LibraryTab extends MainActivity.Tab {
             t.addView(Ui.lines(Ui.text(a, counts[i] == 0 ? i == 3 ? "All caught up" : i == 4 ? "Make your own" : "Empty" : n, 12, Ui.SUBTLE, Ui.REGULAR), 1), Ui.margins(a, Ui.matchWrap(), 0, 2, 0, 0));
             c.addView(t, Ui.margins(a, Ui.weight(1), 10, 0, 0, 0));
             c.setContentDescription(names[i] + ", " + n);
-            return Ui.tap(c, 10, v -> {
+            return Ui.asButton(Ui.tap(c, 10, v -> {
                 if (i == 2) a.startActivity(new android.content.Intent(a, QueueActivity.class));
                 else if (i == 4) a.startActivity(new android.content.Intent(a, PlaylistsActivity.class));
                 else EpisodeListActivity.open(a, i == 0 ? EpisodeListActivity.SAVED : i == 1 ? EpisodeListActivity.DOWNLOADS : i == 3 ? EpisodeListActivity.NEW : EpisodeListActivity.HISTORY);
-            });
+            }));
         });
 
         final List<Show> mine = store.myShows();
@@ -133,7 +130,7 @@ final class LibraryTab extends MainActivity.Tab {
         sb.addView(Ui.text(a, SORTS[sort], 14, Ui.TEXT, Ui.MEDIUM), Ui.margins(a, Ui.wrap(), 8, 0, 0, 0));
         sb.setTag("sort");
         sb.setContentDescription("Sorted by " + SORTS[sort]);
-        tools.addView(Ui.tap(sb, 20, v -> sort()));
+        tools.addView(Ui.asButton(Ui.tap(sb, 20, v -> sort())));
         tools.addView(new View(a), new LinearLayout.LayoutParams(0, 1, 1));
         final boolean grid = lib.libraryGrid();
         View look = Ui.iconButton(a, grid ? R.drawable.ic_format_list_bulleted : R.drawable.ic_grid_view, grid ? "Show as list" : "Show as grid", 44, 22, Ui.TEXT,
@@ -158,7 +155,7 @@ final class LibraryTab extends MainActivity.Tab {
                 c.setContentDescription(s.name());
                 c.setOnLongClickListener(v -> { Menus.show(a, s, a::refresh); return true; });
                 c.setTag("show:" + s.key());
-                return Ui.tap(c, 10, v -> Rows.open(a, s));
+                return Ui.asButton(Ui.tap(c, 10, v -> Rows.open(a, s)));
             });
             int side = Ui.edge(a) - Ui.dp(a, 6);
             g.setPadding(side, 0, side, 0);
@@ -167,7 +164,7 @@ final class LibraryTab extends MainActivity.Tab {
             String by = Rows.host(s);
             String d = t == null || t <= 0 ? "" : Ui.day(a, t);
             if (pins.contains(s.key())) d = d.isEmpty() ? "Pinned" : "Pinned \u00b7 " + d;
-            View r = Rows.show(a, null, s, d.isEmpty() ? by : by.isEmpty() ? "Latest: " + d : d + " \u00b7 " + by, v -> Rows.open(a, s), a::refresh);
+            View r = Rows.show(a, null, s, d.isEmpty() ? by : by.isEmpty() ? d : d + " \u00b7 " + by, v -> Rows.open(a, s), a::refresh);
             ImageView more = ((Rows.Holder) r.getTag()).more;      // everything here is followed: a tick would say nothing
             Ui.setIcon(more, R.drawable.ic_more_vert, Ui.SUBTLE, "More options for " + s.name());
             more.setOnClickListener(v -> Menus.show(a, s, a::refresh));

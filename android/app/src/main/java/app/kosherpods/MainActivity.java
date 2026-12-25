@@ -28,6 +28,9 @@ public class MainActivity extends Base {
         /** Data may have changed: redraw what differs. */
         abstract void refresh();
 
+        /** The listener comes to this tab, or back to the app. */
+        void arrive() { }
+
         /** Playback changed: cheap update only. */
         void tick() { }
 
@@ -59,7 +62,7 @@ public class MainActivity extends Base {
             });
         }
 
-/** MENU means something of the tab's own just now. */
+        /** MENU means something of the tab's own just now. */
         boolean ownMenu() { return false; }
 
         static boolean focusOn(android.view.ViewGroup box, CharSequence was) {
@@ -173,6 +176,7 @@ public class MainActivity extends Base {
         Tab t = tabs[tab];
         if (t.view == null) { t.view = t.build(); t.inset(top); host.addView(t.view, new FrameLayout.LayoutParams(-1, -1)); }
         t.view.setVisibility(View.VISIBLE);
+        t.arrive();
         t.refresh();
         nav.select(tab);
         if (!fromNav && !t.view.isInTouchMode()) t.view.post(() -> {
@@ -240,6 +244,7 @@ public class MainActivity extends Base {
     @Override protected void onPause() { showing = false; super.onPause(); }
 
     private void resumed() {
+        if (current >= 0) tabs[current].arrive();
         refresh();
         if (Sync.due(this)) sync(false);
         else checkFeeds();

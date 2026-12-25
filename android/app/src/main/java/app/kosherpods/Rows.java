@@ -59,7 +59,13 @@ final class Rows {
 
     /** A ListView takes the focus from what is in its header every time its rows change. This one gives it back. */
     static class Steady extends ListView {
-        Steady(Context c) { super(c); }
+        Steady(Context c) {
+            super(c);
+            setVerticalFadingEdgeEnabled(true);              // rows dissolve under the page's title
+            setFadingEdgeLength(Ui.dp(c, Ui.compact(c) ? 10 : 16));
+        }
+
+        @Override protected float getBottomFadingEdgeStrength() { return 0; }
 
         @Override protected void layoutChildren() {
             View f = isInTouchMode() ? null : findFocus(), top = f;
@@ -231,7 +237,10 @@ final class Rows {
     }
 
     /** "Today · 23 min left" */
-    static String meta(Activity a, Store store, Episode e, boolean withDate) { return meta(store, e, withDate ? when(a, e) : ""); }
+    static String meta(Activity a, Store store, Episode e, boolean withDate) {
+        String m = meta(store, e, withDate ? when(a, e) : "");
+        return m.isEmpty() ? Ui.day(a, e.pubMillis) : m;                // no length in the feed
+    }
 
     private static String meta(Store store, Episode e, String day) {
         float f = heard(store, e);
@@ -302,13 +311,14 @@ final class Rows {
             h.about = Ui.lines(Ui.text(a, "", 13, Ui.SUBTLE, Ui.REGULAR), small ? 1 : 2);
             h.meta = Ui.lines(Ui.text(a, "", 13, Ui.SUBTLE, Ui.REGULAR), 1);
             h.bar = new Ui.Bar(a);
+            h.bar.fill = Ui.HEARD;
             boolean strip = !withShow && !small;             // room for a line of buttons under the text
             if (withShow || strip) t.addView(h.sub, Ui.margins(a, Ui.matchWrap(), 0, 0, 0, 3));
             t.addView(h.title, Ui.margins(a, Ui.matchWrap(), 0, 0, strip ? 10 : 0, 0));
             if (!withShow) t.addView(h.about, Ui.margins(a, Ui.matchWrap(), 0, 5, 10, 0));
             LinearLayout m = Ui.horizontal(a);
             h.icon1 = Ui.icon(a, R.drawable.ic_arrow_circle_down_fill, 15, Ui.GREEN);
-            h.icon2 = Ui.icon(a, R.drawable.ic_playlist_play, 15, Ui.SUBTLE);
+            h.icon2 = Ui.icon(a, R.drawable.ic_playlist_play, 15, Ui.TEXT);
             m.addView(h.icon1, Ui.margins(a, (LinearLayout.LayoutParams) h.icon1.getLayoutParams(), 0, 0, 4, 0));
             m.addView(h.icon2, Ui.margins(a, (LinearLayout.LayoutParams) h.icon2.getLayoutParams(), 0, 0, 4, 0));
             m.addView(h.meta, Ui.weight(1));
@@ -347,6 +357,7 @@ final class Rows {
         }
         if (h.actions != null) h.sub.setText(when(a, e));
         String m = metaOverride != null ? metaOverride : now && small ? meta(store, e, "") : withShow && small ? meta(store, e, Ui.day(a, e.pubMillis)) : meta(a, store, e, h.actions == null);        // on the small screen the time must fit
+        if (m.isEmpty()) m = Ui.day(a, e.pubMillis);
         int dl = Downloads.state(a, e.audioUrl);
         if (dl == Downloads.RUNNING || dl == Downloads.QUEUED || dl == Downloads.FAILED) m = Downloads.label(a, e.audioUrl) + (m.isEmpty() ? "" : " \u00b7 " + m);
         else if (Base.offline && dl != Downloads.DONE) m = "Not downloaded" + (m.isEmpty() ? "" : " \u00b7 " + m);

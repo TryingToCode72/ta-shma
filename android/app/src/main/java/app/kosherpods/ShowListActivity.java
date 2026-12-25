@@ -89,7 +89,9 @@ public class ShowListActivity extends Base {
             @Override String id(Show s) { return s.key(); }
         };
         list.setAdapter(adapter);
-        page.addView(list, Ui.fill());
+        holder = new android.widget.FrameLayout(this);
+        holder.addView(list);
+        page.addView(holder, Ui.fill());
         frame(page, true, !Ui.compact(this));
         fill();
         if (findBox.getVisibility() == View.VISIBLE) openFind(); else list.requestFocus();
@@ -141,7 +143,13 @@ public class ShowListActivity extends Base {
         if (!q.isEmpty()) l = Search.shows(l, q);
         else if (az) { l = new ArrayList<>(l); Collections.sort(l, (x, y) -> x.title.compareToIgnoreCase(y.title)); }
         adapter.set(l);
+        if (none != null) { holder.removeView(none); none = null; }
+        if (l.isEmpty()) holder.addView(none = Ui.message(this, R.drawable.ic_search, q.isEmpty() ? "No shows here" : "Nothing for \u201c" + q + "\u201d",
+                q.isEmpty() ? "Choose All to see every show in this topic." : "Try another spelling, or part of the name.", null, null));
     }
+
+    private android.widget.FrameLayout holder;
+    private View none;
 
     private void sort() {
         new Sheet(this).title("Sort by")

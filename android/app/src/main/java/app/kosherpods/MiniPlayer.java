@@ -67,6 +67,12 @@ final class MiniPlayer implements PlayerService.Listener {
         title = Ui.lines(Ui.text(a, "", 14, Ui.TEXT, Ui.BOLD), 1);
         sub = Ui.lines(Ui.text(a, "", 12, 0xFFD5D9E2, Ui.REGULAR), 1);
         Ui.cap(title, 1.3f);
+        if (android.provider.Settings.Global.getFloat(a.getContentResolver(), "animator_duration_scale", 1f) > 0) {        // a long title runs past once
+            title.setEllipsize(android.text.TextUtils.TruncateAt.MARQUEE);
+            title.setMarqueeRepeatLimit(1);
+            title.setHorizontalFadingEdgeEnabled(true);
+            title.setFadingEdgeLength(Ui.dp(a, 14));
+        }
         Ui.cap(sub, 1.3f);
         t.addView(title);
         t.addView(sub, Ui.margins(a, Ui.matchWrap(), 0, 2, 0, 0));
@@ -114,6 +120,10 @@ final class MiniPlayer implements PlayerService.Listener {
         else Rows.play(a, e);
     }
 
+    private final Runnable run = this::runTitle;
+
+    private void runTitle() { title.setSelected(true); }
+
     void open() { if (episode() != null) PlayerActivity.open(a); else Ui.toast(a, "Nothing is playing yet"); }
 
     void attach() { PlayerService.addListener(this); onStateChanged(); handler.removeCallbacks(tick); handler.post(tick); }
@@ -134,7 +144,12 @@ final class MiniPlayer implements PlayerService.Listener {
         if (e == null) { view.setVisibility(View.GONE); return; }
         view.setVisibility(View.VISIBLE);
         PlayerService s = PlayerService.get();
-        title.setText(e.title);
+        if (!e.title.contentEquals(title.getText())) {
+            title.setSelected(false);
+            title.setText(e.title);
+            title.removeCallbacks(run);
+            title.postDelayed(run, 1500);
+        }
         boolean playing = s != null && s.isPlaying(), loading = s != null && s.isPreparing();
         String err = s == null ? null : s.error();
         sub.setText(err != null ? s.trouble().equals(PlayerService.MOBILE_OFF) ? PlayerService.MOBILE_OFF : "Couldn't play. Tap to retry" : s != null && s.waiting() ? "Waiting for connection\u2026" : loading ? "Loading\u2026" : e.showTitle);

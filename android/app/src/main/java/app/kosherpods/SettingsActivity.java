@@ -20,9 +20,7 @@ public class SettingsActivity extends Base {
         super.onCreate(b);
         LinearLayout page = Ui.vertical(this);
         page.addView(topBar("Settings"), Ui.matchWrap());
-        scroll = new ScrollView(this);
-        scroll.setVerticalScrollBarEnabled(false);
-        scroll.setFocusable(false);
+        scroll = new Ui.Page(this);
         box = Ui.vertical(this);
         box.setPadding(0, 0, 0, Ui.dp(this, 24));
         scroll.addView(box);
@@ -55,7 +53,7 @@ public class SettingsActivity extends Base {
         flag(R.drawable.ic_volume_up, "Volume boost", "Make quiet recordings louder", lib.boost(), on -> { PlayerService s = PlayerService.get(); if (s != null) s.setBoost(on); else lib.setBoost(on); });
         head("Downloads and data");
         flag(R.drawable.ic_wifi, "Wi-Fi only", "Don't use mobile data for downloads", lib.wifiOnly(), on -> { lib.setWifiOnly(on); Downloads.requeue(this); });
-        flag(R.drawable.ic_podcasts, "Play on mobile data", "Off: away from Wi-Fi only downloads play", lib.streamMobile(), lib::setStreamMobile);
+        flag(R.drawable.ic_signal, "Play on mobile data", "Off: away from Wi-Fi only downloads play", lib.streamMobile(), lib::setStreamMobile);
         flag(R.drawable.ic_delete, "Delete when played", "Frees up space. Saved episodes stay", lib.deleteWhenPlayed(), lib::setDeleteWhenPlayed);
         head("Shows");
         flag(R.drawable.ic_notifications, "New episode alerts", "For the shows you follow", lib.newEpisodeAlerts(), lib::setNewEpisodeAlerts);
@@ -66,8 +64,8 @@ public class SettingsActivity extends Base {
         });
         flag(R.drawable.ic_visibility_off, "Hide played episodes", "Show pages open on Unplayed", lib.hidePlayed(), lib::setHidePlayed);
         head("Moving to another phone");
-        value(R.drawable.ic_download, "Save a backup file", "Follows, places, playlists and settings", () -> pickFile(true));
-        value(R.drawable.ic_replay, "Restore from a file", "Adds to what is on this phone. Settings are replaced", () -> Ui.withPin(this, () -> pickFile(false)));
+        value(R.drawable.ic_upload, "Save a backup file", "Follows, places, playlists and settings", () -> pickFile(true));
+        value(R.drawable.ic_restore, "Restore from a file", "Adds to what is on this phone. Settings are replaced", () -> Ui.withPin(this, () -> pickFile(false)));
         head("Allowed list");
         long t = store.lastSync();
         value(R.drawable.ic_sync, "Update list now", t == 0 ? "Never updated" : store.shows().size() + " shows \u00b7 " + android.text.format.DateUtils.getRelativeTimeSpanString(t), this::sync);

@@ -69,7 +69,7 @@ abstract class Base extends Activity implements PlayerService.Listener {
             strip = Ui.text(this, "You're offline  \u00b7  See downloads", 13, Ui.TEXT, Ui.MEDIUM);
             Ui.centered(strip);
             strip.setBackground(Ui.round(this, Ui.CARD_HI, 10));
-            strip.setMinHeight(Ui.dp(this, Ui.compact(this) ? 28 : 40));
+            strip.setMinHeight(Ui.touch(this, Ui.compact(this) ? 40 : 44));
             Ui.asButton(Ui.tap(strip, 10, v -> EpisodeListActivity.open(this, EpisodeListActivity.DOWNLOADS)));
             strip.setVisibility(offline ? View.VISIBLE : View.GONE);
             root.addView(strip, Ui.margins(this, Ui.matchWrap(), 8, 2, 8, 2));
@@ -90,7 +90,10 @@ abstract class Base extends Activity implements PlayerService.Listener {
         setContentView(root);
         // the first key after a touch: start from what is on the screen, not from the Back button
         root.getViewTreeObserver().addOnTouchModeChangeListener(touch -> {
-            if (!touch) root.post(() -> { if (!(getCurrentFocus() instanceof EditText)) focusHome(); });
+            if (touch) return;
+            final Runnable start = () -> { if (!(getCurrentFocus() instanceof EditText)) focusHome(); };
+            root.post(start);
+            root.postDelayed(start, 80);                    // a list may choose a row of its own as it is laid out again
         });
     }
 
@@ -208,6 +211,7 @@ abstract class Base extends Activity implements PlayerService.Listener {
             if (e.getRepeatCount() > 0 && !repeats(c)) return true;                    // one press, one action
             if (c == KeyEvent.KEYCODE_8 && Ui.undo(this)) return true;
         }
+        if ((c == KeyEvent.KEYCODE_DPAD_UP || c == KeyEvent.KEYCODE_DPAD_DOWN) && e.getAction() == KeyEvent.ACTION_DOWN && root != null) root.post(() -> Ui.uncover(this));
         return super.dispatchKeyEvent(e);
     }
 

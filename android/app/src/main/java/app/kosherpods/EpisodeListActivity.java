@@ -55,10 +55,10 @@ public class EpisodeListActivity extends Base {
         page.setBackground(Tint.header(color, 0.6f, Ui.dp(this, 230)));
         page.addView(topBar(name, Ui.iconButton(this, R.drawable.ic_more_vert, "More options", v -> menu())), Ui.matchWrap());
         LinearLayout tools = Ui.horizontal(this);
-        tools.setPadding(Ui.edge(this), Ui.dp(this, 4), Ui.edge(this), Ui.dp(this, 8));
+        tools.setPadding(Ui.edge(this), 0, Ui.edge(this), Ui.dp(this, Ui.compact(this) ? 2 : 6));
         count = Ui.text(this, "", 13, 0xFFD5D9E2, Ui.REGULAR);
         tools.addView(count, Ui.weight(1));
-        tools.addView(playAll = Ui.primary(this, "Play all", v -> playAll()));
+        tools.addView(playAll = Ui.smallPrimary(this, R.drawable.ic_play_arrow_fill, "Play all", v -> playAll()));
         page.addView(tools, Ui.matchWrap());
         if (is(NEW)) {
             LinearLayout strip = Ui.compact(this) ? Shelf.stripBeside(this, tools) : Shelf.strip(this, page);
@@ -66,7 +66,6 @@ public class EpisodeListActivity extends Base {
                 count.setVisibility(View.GONE);
                 tools.removeView(playAll);
                 tools.addView(playAll);
-                playAll.setMinHeight(Ui.dp(this, 36));
                 tools.setPadding(0, 0, Ui.edge(this), Ui.dp(this, 4));
             }
             final TextView[] c = new TextView[2];

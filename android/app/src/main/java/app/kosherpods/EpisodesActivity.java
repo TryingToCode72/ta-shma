@@ -59,6 +59,7 @@ public class EpisodesActivity extends Base {
         FrameLayout stack = new FrameLayout(this);
         page = Ui.vertical(this);
         list = Rows.list(this);
+        list.setVerticalFadingEdgeEnabled(false);          // the bar above it has a fade of its own
         list.addHeaderView(header(), null, false);
         adapter = new Rows.Adapter<Episode>() {
             @Override View row(View convert, Episode e, int pos) { return Rows.episode(EpisodesActivity.this, convert, e, false, null, () -> apply()); }
@@ -139,16 +140,8 @@ public class EpisodesActivity extends Base {
         art = Ui.art(this, small ? 78 : 128, 8);
         row.addView(art);
         LinearLayout t = Ui.vertical(this);
-        title = Ui.lines(Ui.text(this, show.name(), small ? 22 : 24, Ui.TEXT, Ui.BOLD), 3);
-        title.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {       // long names step down a size
-            @Override public boolean onPreDraw() {
-                if (title.getWidth() == 0) return true;
-                title.getViewTreeObserver().removeOnPreDrawListener(this);
-                if (title.getLineCount() <= 2) return true;
-                title.setTextSize(Ui.size(EpisodesActivity.this, small ? 17 : 20));
-                return false;
-            }
-        });
+        title = Ui.lines(Ui.text(this, show.name(), small ? 22 : 24, Ui.TEXT, Ui.BOLD), 2);
+        Ui.fit(title, small ? 22 : 24, small ? 17 : 20, 3);
         author = Ui.lines(Ui.text(this, "", 14, 0xFFE4E7ED, Ui.MEDIUM), 1);
         facts = Ui.lines(Ui.text(this, "", 13, 0xFFD0D4DD, Ui.REGULAR), 1);
         t.addView(title);
@@ -189,9 +182,14 @@ public class EpisodesActivity extends Base {
         LinearLayout strip = Shelf.stripBeside(this, tools);
         for (int i = 0; i < FILTERS.length; i++) {
             final int n = i;
-            chips[i] = Ui.chip(this, (small ? BRIEF : FILTERS)[i], i == filter, v -> { filter = n; for (int j = 0; j < chips.length; j++) Ui.setChip(chips[j], j == n); apply(); });
+            chips[i] = Ui.chip(this, (small ? BRIEF : FILTERS)[i], i == filter, v -> { filter = n; for (int j = 0; j < chips.length; j++) Ui.setChip(chips[j], j == n); if (small) downloaded(chips[3], n == 3); apply(); });
             chips[i].setContentDescription(FILTERS[i]);
-            strip.addView(chips[i], Ui.margins(this, Ui.wrap(), i == 0 ? 6 : 8, 6, 0, 6));
+            if (small && i == 3) {                              // its own words would run off the small screen
+                downloaded(chips[i], i == filter);
+            }
+            int air = Ui.dp(this, 11);
+            if (!small) chips[i].setPadding(air, 0, air, 0);
+            strip.addView(chips[i], Ui.margins(this, Ui.wrap(), 6, 6, 0, 6));
         }
         seasonChip = Ui.chip(this, "All seasons", false, v -> seasons());
         seasonChip.setVisibility(View.GONE);
@@ -203,6 +201,18 @@ public class EpisodesActivity extends Base {
         return header;
     }
 
+    /** The Downloaded chip on the small screen: its sign instead of the word. */
+    private void downloaded(TextView t, boolean on) {
+        android.graphics.drawable.Drawable d = getDrawable(R.drawable.ic_download).mutate();
+        int size = Ui.dp(this, 20);
+        d.setBounds(0, 0, size, size);
+        d.setTint(on ? Ui.BG : Ui.TEXT);
+        t.setText("");
+        t.setCompoundDrawablesRelative(d, null, null, null);
+        int side = Math.max(0, (Ui.touch(this, 44) - size) / 2);
+        t.setPadding(side, 0, side, 0);
+    }
+
     private void about() { new Sheet(this).header(show.imageUrl, show.name(), show.author).message(about).show(); }
 
     private void updateHeader() {
@@ -210,7 +220,7 @@ public class EpisodesActivity extends Base {
         follow.setText(mine ? "Following" : "Follow");
         follow.setBackground(Ui.round(this, 0x33FFFFFF, 24));
         follow.setContentDescription((mine ? "Unfollow " : "Follow ") + show.name());
-        if (!show.name().contentEquals(title.getText())) title.setText(show.name());
+        if (!show.name().contentEquals(title.getText())) { title.setMaxLines(2); title.setText(show.name()); Ui.fit(title, Ui.compact(this) ? 22 : 24, Ui.compact(this) ? 17 : 20, 3); }
         String by = Rows.host(show);
         author.setText(by);
         author.setVisibility(by.isEmpty() ? View.GONE : View.VISIBLE);

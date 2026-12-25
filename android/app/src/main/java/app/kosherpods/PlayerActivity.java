@@ -137,9 +137,9 @@ public class PlayerActivity extends Base {
         title = Ui.lines(Ui.text(this, "", small ? 19 : 22, Ui.TEXT, Ui.BOLD), small ? 2 : 3);
         t.addView(title);
         showName = Ui.lines(Ui.text(this, "", small ? 13 : 15, 0xFFD5D9E2, Ui.REGULAR), 1);
-        Ui.tap(showName, 6, v -> openShow());
+        Ui.asButton(Ui.tap(showName, 6, v -> openShow()));
         showName.setGravity(Gravity.CENTER_VERTICAL);
-        showName.setMinHeight(Ui.touch(this, small ? 30 : 44));
+        showName.setMinHeight(Ui.touch(this, small ? 36 : 44));
         t.addView(showName, Ui.wrap());
         names.addView(t, Ui.weight(1));
         heart = Ui.iconButton(this, R.drawable.ic_favorite, "Save episode", box, 25, Ui.TEXT, v -> toggleSaved());
@@ -262,12 +262,11 @@ public class PlayerActivity extends Base {
 
     private void release() {
         if (held == 0) return;
-        boolean far = Math.abs(held) >= 300_000;
         final int from = heldFrom;
         held = 0;
         dragging = false;
         seekTo(seek.getProgress());
-        if (far) Ui.snack(this, "Moved to " + Ui.time(seek.getProgress()), "Go back", () -> seekTo(from));
+        Ui.snack(this, "Moved to " + Ui.time(seek.getProgress()), "Go back", () -> seekTo(from));
     }
 
     private MiniPlayer hidden;
@@ -431,6 +430,7 @@ public class PlayerActivity extends Base {
         if (!e.audioUrl.equals(shownEpisode)) {
             shownEpisode = e.audioUrl;
             title.setText(e.title);
+            Ui.fit(title, small ? 19 : 22, small ? 17 : 19);
             showName.setText(e.showTitle);
             ImageLoader.load(this, e.art(), e.showTitle, art, 720, (c, b) -> {
                 color = c;

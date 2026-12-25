@@ -28,6 +28,8 @@ import java.util.Locale;
 
 /** Design tokens and view helpers (the app has no XML layouts). */
 final class Ui {
+    /** The part heard, in lists: amber is for what plays now. */
+    static final int HEARD = 0xCCFFFFFF;
     static final int BG = 0xFF0B0D12;
     static final int CARD = 0xFF171B24;
     static final int CARD_HI = 0xFF242A37;
@@ -190,6 +192,42 @@ final class Ui {
         return t;
     }
 
+    /** A title at size sp; at less where it would be cut off, and with even lines when all of it is there. */
+    static void fit(TextView t, float sp, float less) { fit(t, sp, less, 0); }
+
+    /** max: how many lines the smaller size may take, 0 for no more than before. */
+    static void fit(final TextView t, final float sp, final float less, final int max) {
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, size(t.getContext(), sp));
+        t.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_SIMPLE);
+        t.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
+            private boolean tried;
+            @Override public boolean onPreDraw() {
+                android.text.Layout l = t.getLayout();
+                if (l == null || t.getWidth() == 0 || t.isLayoutRequested()) return true;
+                boolean cut = l.getLineCount() > 0 && l.getEllipsisCount(l.getLineCount() - 1) > 0;
+                if (cut && !tried && less < sp) { tried = true; if (max > 0) t.setMaxLines(max); t.setTextSize(TypedValue.COMPLEX_UNIT_SP, size(t.getContext(), less)); return false; }
+                if (t.getViewTreeObserver().isAlive()) t.getViewTreeObserver().removeOnPreDrawListener(this);
+                if (cut || l.getLineCount() < 2) return true;
+                t.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
+                return false;
+            }
+        });
+    }
+
+    /** A page that dissolves under what is above it once it has been scrolled. */
+    static class Page extends android.widget.ScrollView {
+        Page(Context c) {
+            super(c);
+            setVerticalScrollBarEnabled(false);
+            setFocusable(false);
+            setOverScrollMode(OVER_SCROLL_NEVER);
+            setVerticalFadingEdgeEnabled(true);
+            setFadingEdgeLength(dp(c, compact(c) ? 10 : 16));
+        }
+
+        @Override protected float getBottomFadingEdgeStrength() { return 0; }
+    }
+
     /**
      * For buttons. Not setSingleLine: that lays centred text out on an endless line and scrolls to the middle of it,
      * and Android then draws the focus ring, which doesn't scroll along, far off the screen.
@@ -307,6 +345,21 @@ final class Ui {
         return asButton(b);
     }
 
+    /** The same in a smaller size, for beside a line of text. What can be touched is taller than what is drawn. */
+    static TextView smallPrimary(Context c, int icon, String label, View.OnClickListener l) {
+        TextView b = text(c, label, 14, ON_ACCENT, BOLD);
+        oneLine(centered(b));
+        int box = touch(c, 44), in = Math.max(0, (box - dp(c, 36)) / 2);
+        b.setMinHeight(box);
+        tap(b, 18, l);
+        b.setBackground(new android.graphics.drawable.InsetDrawable(round(c, ACCENT, 18), 0, in, 0, in));
+        b.setForeground(new android.graphics.drawable.InsetDrawable(focusOn(c, 18), 0, in, 0, in));
+        b.setPadding(dp(c, 12), 0, dp(c, 16), 0);
+        b.setText(withIcon(b, icon, label));
+        b.setContentDescription(label);
+        return asButton(b);
+    }
+
     /** A label with a small glyph before it, for the main Play button. */
     static CharSequence withIcon(TextView t, int res, String label) {
         Drawable d = t.getContext().getDrawable(res).mutate();
@@ -331,7 +384,7 @@ final class Ui {
     static TextView textButton(Context c, String label, View.OnClickListener l) {
         TextView b = text(c, label, 14, SUBTLE, MEDIUM);
         centered(b);
-        b.setMinHeight(dp(c, 48));
+        b.setMinHeight(Math.max(dp(c, 48), touch(c, 44)));
         b.setPadding(dp(c, 12), 0, dp(c, 12), 0);
         tap(b, 10, l);
         return asButton(b);
@@ -560,6 +613,19 @@ final class Ui {
         return true;
     }
 
+    /** The arrow keys moved on: a message that covers the highlighted row has been seen by now. */
+    static void uncover(Activity a) {
+        View bar = a.findViewById(android.R.id.content).findViewWithTag("snack"), f = a.getCurrentFocus();
+        if (bar == null || f == null) return;
+        Object n = bar.getTag(R.id.episode);
+        int moves = n instanceof Integer ? (Integer) n + 1 : 1;
+        bar.setTag(R.id.episode, moves);
+        android.graphics.Rect x = new android.graphics.Rect(), y = new android.graphics.Rect();
+        if (moves < 2 || !bar.getGlobalVisibleRect(x) || !f.getGlobalVisibleRect(y) || !android.graphics.Rect.intersects(x, y)) return;
+        ((ViewGroup) bar.getParent()).removeView(bar);
+        if (undoFor == bar) { undoFor = null; undo = null; }
+    }
+
     /** Message bar above the mini player, with an optional action such as Undo. */
     static void snack(final Activity a, String s, String action, final Runnable onAction) {
         final FrameLayout content = a.findViewById(android.R.id.content);
@@ -581,7 +647,7 @@ final class Ui {
             undoFor = bar;
             TextView b = text(a, keypad(a) ? action + " (8)" : action, 14, 0xFF7A4B00, BOLD);
             centered(b);
-            b.setMinHeight(dp(a, compact(a) ? 40 : 48));
+            b.setMinHeight(touch(a, compact(a) ? 44 : 48));
             b.setPadding(dp(a, 12), 0, dp(a, 12), 0);
             tap(b, 8, v -> { hide.run(); onAction.run(); });
             bar.addView(asButton(b));
