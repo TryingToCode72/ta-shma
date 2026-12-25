@@ -78,6 +78,7 @@ public class EpisodeActivity extends Base {
 
         LinearLayout buttons = Ui.horizontal(this);
         play = Ui.primary(this, "Play", v -> { if (Rows.isCurrent(e)) Rows.toggle(this); else Rows.play(this, e); });
+        if (Ui.compact(this)) { play.setPadding(Ui.dp(this, 8), 0, Ui.dp(this, 8), 0); Ui.cap(play, 1.1f); }          // so that "Resume" fits beside the three buttons
         buttons.addView(play, Ui.margins(this, Ui.weight(1), 0, 0, 6, 0));
         queue = Ui.iconButton(this, R.drawable.ic_playlist_add, "", v -> { Menus.toggleQueue(this, e); update(); });
         download = Ui.iconButton(this, R.drawable.ic_download, "", v -> { Menus.toggleDownload(this, e); update(); });
