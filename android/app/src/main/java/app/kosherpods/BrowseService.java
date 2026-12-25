@@ -104,10 +104,21 @@ public class BrowseService extends MediaBrowserService {
                 KNOWN.put(e.audioUrl, e.brief());
                 Bitmap b = seen.get(e.art());
                 if (b == null && !seen.containsKey(e.art()) && seen.size() < WITH_ART) seen.put(e.art(), b = art(e.art(), of.equals(RECENT) ? 420 : 120));
-                out.add(new MediaBrowser.MediaItem(new MediaDescription.Builder().setMediaId(EPISODE + e.audioUrl).setTitle(e.title).setSubtitle(e.showTitle).setIconBitmap(b).build(), MediaBrowser.MediaItem.FLAG_PLAYABLE));
+                out.add(new MediaBrowser.MediaItem(new MediaDescription.Builder().setMediaId(EPISODE + e.audioUrl).setTitle(e.title).setSubtitle(e.showTitle).setIconBitmap(b).setExtras(heard(store, e)).build(), MediaBrowser.MediaItem.FLAG_PLAYABLE));
             }
         }
         return out;
+    }
+
+    /** How far they got, for the line under the title. */
+    private static Bundle heard(Store store, Episode e) {
+        long d = e.durationMs();
+        boolean done = store.played(e.audioUrl);
+        double f = done ? 1 : d <= 0 ? 0 : Math.min(1, store.position(e.audioUrl) / (double) d);
+        Bundle b = new Bundle();
+        b.putInt("android.media.extra.PLAYBACK_STATUS", done ? 2 : f > 0 ? 1 : 0);
+        b.putDouble("androidx.media.MediaItem.Extras.COMPLETION_PERCENTAGE", f);
+        return b;
     }
 
     private MediaBrowser.MediaItem folder(String id, String name, int icon) {
