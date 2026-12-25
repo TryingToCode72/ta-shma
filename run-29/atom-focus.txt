@@ -1,0 +1,6 @@
+    mFocusedWindow=Window{68c925d u0 Speed for Meaningful People}
+    mFocusedApp=Token{c2ca10e ActivityRecord{9090b09 u0 app.kosherpods/.PlayerActivity t8}}
+  mCurrentFocus=Window{68c925d u0 Speed for Meaningful People}
+  mFocusedApp=AppWindowToken{6e7072f token=Token{c2ca10e ActivityRecord{9090b09 u0 app.kosherpods/.PlayerActivity t8}}}
+    mFocusedWindow=Window{144917d u0 app.kosherpods/app.kosherpods.PlayerActivity}
+  mCurrentFocus=Window{144917d u0 app.kosherpods/app.kosherpods.PlayerActivity}
