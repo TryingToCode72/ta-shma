@@ -49,19 +49,19 @@ final class Shelf {
         }
 
         @Override protected int computeScrollDeltaToGetChildRectOnScreen(android.graphics.Rect r) {
-            return snap ? Math.max(0, Math.min(r.left - edge, getChildAt(0).getWidth() - getWidth())) - getScrollX() : super.computeScrollDeltaToGetChildRectOnScreen(r);
+            return snap && !isLayoutRtl() ? Math.max(0, Math.min(r.left - edge, getChildAt(0).getWidth() - getWidth())) - getScrollX() : super.computeScrollDeltaToGetChildRectOnScreen(r);
         }
 
         @Override public void fling(int v) {
             flung = true;
-            if (!snap) super.fling(v);
+            if (!snap || isLayoutRtl()) super.fling(v);
             else smoothScrollTo(nearest(getScrollX() + v / 5), 0);
         }
 
         @Override public boolean onTouchEvent(android.view.MotionEvent e) {
             flung = false;
             boolean r = super.onTouchEvent(e);
-            if (snap && !flung && (e.getActionMasked() == android.view.MotionEvent.ACTION_UP || e.getActionMasked() == android.view.MotionEvent.ACTION_CANCEL)) smoothScrollTo(nearest(getScrollX()), 0);
+            if (snap && !flung && !isLayoutRtl() && (e.getActionMasked() == android.view.MotionEvent.ACTION_UP || e.getActionMasked() == android.view.MotionEvent.ACTION_CANCEL)) smoothScrollTo(nearest(getScrollX()), 0);
             return r;
         }
 

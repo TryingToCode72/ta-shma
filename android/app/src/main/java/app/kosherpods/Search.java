@@ -8,8 +8,20 @@ import java.util.regex.Pattern;
 
 /** Finds allowed shows, forgiving the many ways Hebrew words are spelled in English. */
 final class Search {
+    private static final Pattern MARKS = Pattern.compile("[\\u0591-\\u05C7\\u0300-\\u036f'\\u2019\"\u05F3\u05F4]"),
+            OTHER = Pattern.compile("[^a-z0-9\u05d0-\u05ea]+"), DOUBLE = Pattern.compile("([a-z])\\1+"),
+            FINAL_T = Pattern.compile("([aeiou])t\\b"), FINAL_OS = Pattern.compile("[ou]s\\b"),
+            FINAL_AH = Pattern.compile("ah\\b"), FINAL_EY = Pattern.compile("[ei]y\\b");
+
     /** Lower-case, no punctuation, and one spelling for shabbos/shabbat, chanukah/hanuka, halacha/halakha... */
     static String fold(String s) {
+        StringBuilder out = new StringBuilder();
+        for (String w : letters(s).split(" ")) { String c = SAME.get(w); out.append(out.length() == 0 ? "" : " ").append(c == null ? w : c); }
+        return out.toString();
+    }
+
+    /** The spelling rules alone. */
+    private static String letters(String s) {
         String t = java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFKD).toLowerCase(Locale.ROOT);
         t = MARKS.matcher(t).replaceAll("");
         t = OTHER.matcher(t).replaceAll(" ").trim();
@@ -18,10 +30,7 @@ final class Search {
         t = FINAL_T.matcher(t).replaceAll("$1s");            // shabbat / shabbos, brachot / brachos
         t = FINAL_OS.matcher(t).replaceAll("as");
         t = FINAL_AH.matcher(t).replaceAll("a");
-        t = FINAL_EY.matcher(t).replaceAll("i");
-        StringBuilder out = new StringBuilder();
-        for (String w : t.split(" ")) { String c = SAME.get(w); out.append(out.length() == 0 ? "" : " ").append(c == null ? w : c); }
-        return out.toString();
+        return FINAL_EY.matcher(t).replaceAll("i");
     }
 
     /** Words whose spellings differ too much for the rules above, already folded. First in each line is the one kept. */
@@ -30,23 +39,142 @@ final class Search {
     private static final java.util.Map<String, String> OTHER_WAY = new java.util.HashMap<>();
 
     static {
+        // one word a line: the Hebrew first where there is one, then the usual English spelling, then the others
         for (String line : new String[]{
-                "gemara gemora gmara gemoro", "masehta mesehta masehes mesehes maseheta masehas mesehas mesihta masehtos mesehtas masehtas", "parsha parasha parshas parashas parsa parshiyas parshiyos parashat parshat parashiyas",
-                "tehilim silim tehilem thilim tilim", "mishna mishnayas mishnayos misna mishnah mishnas", "halaha halahas halaho halohas haloho", "shabas shabos shabes shabat sabas",
-                "hanuka hanuko hanukah hanaka hanukka", "yizhak yizhok izhak isaac", "yakov jacob yankov yakof", "moshe moishe moshi", "tora toras toiro toro", "tefila tfila tefilas davening davenen",
-                "hasidas hasidus hasidut hasidish hasidic", "musar muser", "emuna emuno", "breslov breslev bratslav brazlav", "lubavih lubavith", "shiur sheur shiurim shiurem", "rabi rav rabbi reb r",
-                "daf dof", "humash humosh", "yomtav yomtov", "pesah pesoh pasover", "sukas sukos sukah suka", "shavuas shavuos shevuas"}) {
-            String[] w = line.split(" ");
-            for (int i = 1; i < w.length; i++) SAME.put(w[i], w[0]);
+                "גמרא|gemara gemora gmara gemoro gemorah",
+                "masechta mesechta maseches mesechtos masechtos masekhet masechet maseket mesechet",
+                "פרשה פרשת|parsha parasha parshas parashas parshat parashat parshiyos parshiyot parshah",
+                "תהילים תהלים|tehillim thilim tehilim tilim",
+                "משנה משניות|mishna mishnah mishnayos mishnayot mishnas",
+                "הלכה הלכות|halacha halachos halachot halocho halochos halakha halakhot",
+                "שבת|shabbos shabbat shabbes shabas",
+                "חנוכה|chanukah hanukkah chanuka hanukah",
+                "יצחק|yitzchak yitzchok isaac yitzhak",
+                "יעקב|yaakov yakov jacob yankov",
+                "משה|moshe moishe",
+                "תורה|torah toras torat",
+                "תפילה|tefillah tefilla tefila tfila tefillos davening",
+                "חסידות|chassidus chasidus chassidut hasidut chasidut chassidish",
+                "מוסר|mussar musar",
+                "אמונה|emunah emuna",
+                "breslov breslev bratslav",
+                "lubavitch lubavich",
+                "שיעור|shiur shiurim",
+                "הרב|rabbi rav rabi reb r",
+                "דף|daf",
+                "תניא|tanya",
+                "פורים|purim",
+                "פסח|pesach passover",
+                "סוכות|sukkos succos sukkot succot",
+                "סוכה|sukkah succah sukka succa",
+                "שבועות|shavuos shavuot shevuos shevuot",
+                "יומטוב|yomtov",
+                "ברכות|brachos berachos brachot berachot berakhot berakhos",
+                "עירובין|eruvin eiruvin",
+                "פסחים|pesachim psachim",
+                "שקלים|shekalim shkalim",
+                "יומא|yoma",
+                "ביצה|beitza beitzah beitsa betza",
+                "ראש|rosh",
+                "תענית|taanis taanit",
+                "מגילה|megillah megilla megila",
+                "מועד|moed moeid",
+                "חגיגה|chagigah chagiga",
+                "יבמות|yevamos yevamot",
+                "כתובות|kesubos ketubot kesuvos ketubos kesubot",
+                "נדרים|nedarim",
+                "נזיר|nazir",
+                "סוטה|sotah sota",
+                "גיטין|gittin gitin",
+                "קידושין|kiddushin kidushin",
+                "בבא|bava baba",
+                "קמא|kamma kama",
+                "מציעא|metzia metziah",
+                "בתרא|basra batra bathra",
+                "סנהדרין|sanhedrin",
+                "מכות|makkos makkot makos makot",
+                "עבודה|avodah avoda",
+                "זרה|zarah zara",
+                "הוריות|horayos horayot",
+                "זבחים|zevachim",
+                "מנחות|menachos menachot",
+                "חולין|chullin chulin hullin",
+                "בכורות|bechoros bechorot",
+                "ערכין|arachin erchin arakhin",
+                "תמורה|temurah temura",
+                "כריתות|kerisus kerisos keritot krisus",
+                "מעילה|meilah meila",
+                "תמיד|tamid",
+                "נדה|niddah nidah nida",
+                "בראשית|bereishis bereshit bereishit breishis breishit",
+                "נח|noach",
+                "לך|lech",
+                "וירא|vayeira vayera",
+                "חיי|chayei chaye",
+                "שרה|sarah sara",
+                "תולדות|toldos toldot",
+                "ויצא|vayeitzei vayetze vayetzei",
+                "וישלח|vayishlach",
+                "וישב|vayeishev vayeshev",
+                "מקץ|mikeitz miketz",
+                "ויגש|vayigash",
+                "ויחי|vayechi vayehi",
+                "שמות|shemos shemot shmos shmot",
+                "וארא|vaera vaeira",
+                "בא|bo",
+                "בשלח|beshalach",
+                "יתרו|yisro yitro",
+                "משפטים|mishpatim",
+                "תרומה|terumah teruma",
+                "תצוה|tetzaveh tetzave",
+                "תשא|sisa tisa",
+                "ויקהל|vayakhel",
+                "פקודי|pekudei",
+                "ויקרא|vayikra",
+                "צו|tzav",
+                "שמיני|shemini shmini",
+                "תזריע|tazria",
+                "מצורע|metzora",
+                "אחרי|acharei achrei",
+                "קדושים|kedoshim",
+                "אמור|emor",
+                "בהר|behar",
+                "בחוקותי|bechukosai bechukotai",
+                "במדבר|bamidbar bemidbar",
+                "נשא|naso nasso",
+                "בהעלותך|behaaloscha behaalotecha behaalosecha behaalotcha",
+                "שלח|shelach shlach",
+                "קרח|korach",
+                "חקת|chukas chukat",
+                "בלק|balak",
+                "פנחס|pinchas",
+                "מטות|matos matot mattos",
+                "מסעי|masei massei",
+                "דברים|devarim",
+                "ואתחנן|vaeschanan vaetchanan",
+                "עקב|eikev ekev",
+                "ראה|reeh",
+                "שופטים|shoftim",
+                "תצא|seitzei teitzei tetze seitze",
+                "תבוא|savo tavo",
+                "נצבים|nitzavim",
+                "וילך|vayeilech vayelech",
+                "האזינו|haazinu",
+        }) {
+            String[] part = line.split("\\|"), w = part[part.length - 1].split(" ");
+            String keep = letters(w[0]);
+            for (int i = 1; i < w.length; i++) SAME.put(letters(w[i]), keep);
+            if (part.length > 1) for (String he : part[0].split(" ")) {
+                if (!OTHER_WAY.containsKey(keep)) OTHER_WAY.put(keep, he);
+                OTHER_WAY.put(he, keep);
+            }
         }
-        String[] he = {"gemara", "\u05d2\u05de\u05e8\u05d0", "parsha", "\u05e4\u05e8\u05e9\u05d4", "halaha", "\u05d4\u05dc\u05db\u05d4", "tehilim", "\u05ea\u05d4\u05d9\u05dc\u05d9\u05dd", "mishna", "\u05de\u05e9\u05e0\u05d4", "daf", "\u05d3\u05e3",
-                "shabas", "\u05e9\u05d1\u05ea", "tora", "\u05ea\u05d5\u05e8\u05d4", "tefila", "\u05ea\u05e4\u05d9\u05dc\u05d4", "hasidas", "\u05d7\u05e1\u05d9\u05d3\u05d5\u05ea", "musar", "\u05de\u05d5\u05e1\u05e8", "emuna", "\u05d0\u05de\u05d5\u05e0\u05d4",
-                "tanya", "\u05ea\u05e0\u05d9\u05d0", "rabi", "\u05d4\u05e8\u05d1", "shiur", "\u05e9\u05d9\u05e2\u05d5\u05e8", "hanuka", "\u05d7\u05e0\u05d5\u05db\u05d4", "pesah", "\u05e4\u05e1\u05d7", "purim", "\u05e4\u05d5\u05e8\u05d9\u05dd"};
-        for (int i = 0; i < he.length; i += 2) { OTHER_WAY.put(he[i], he[i + 1]); OTHER_WAY.put(he[i + 1], he[i]); }
     }
 
     private static int find(String text, String word) {
         int at = text.indexOf(word);
+        if (Character.isDigit(word.charAt(0)))                      // daf 2 isn't daf 12 or 23
+            while (at >= 0 && (at > 0 && Character.isDigit(text.charAt(at - 1)) || at + word.length() < text.length() && Character.isDigit(text.charAt(at + word.length())))) at = text.indexOf(word, at + 1);
         if (at >= 0) return at;
         String other = OTHER_WAY.get(word);
         return other == null ? -1 : text.indexOf(other);
@@ -67,10 +195,6 @@ final class Search {
         return x - i == 2 && y - i == 2 && a.charAt(i) == b.charAt(i + 1) && a.charAt(i + 1) == b.charAt(i);
     }
 
-    private static final Pattern MARKS = Pattern.compile("[\\u0591-\\u05C7\\u0300-\\u036f'\\u2019\"\u05F3\u05F4]"),
-            OTHER = Pattern.compile("[^a-z0-9\u05d0-\u05ea]+"), DOUBLE = Pattern.compile("([a-z])\\1+"),
-            FINAL_T = Pattern.compile("([aeiou])t\\b"), FINAL_OS = Pattern.compile("[ou]s\\b"),
-            FINAL_AH = Pattern.compile("ah\\b"), FINAL_EY = Pattern.compile("[ei]y\\b");
 
     static List<Show> shows(List<Show> all, String query) {
         String q = query.trim().length() < 2 ? query.trim().toLowerCase(Locale.ROOT) : fold(query);          // "r" is only a beginning, not yet a rabbi

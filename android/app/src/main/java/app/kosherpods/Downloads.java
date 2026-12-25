@@ -120,7 +120,10 @@ final class Downloads {
     }
 
     /** Starts a download. Returns false with a reason toast if it can't. */
-    static boolean start(Context c, Episode e) {
+    static boolean start(Context c, Episode e) { return start(c, e, false); }
+
+    /** anyNetwork: this once, also on mobile data. */
+    static boolean start(Context c, Episode e, boolean anyNetwork) {
         if (!new Store(c).isAllowed(e.feedUrl)) return false;
         Library lib = new Library(c);
         int st = state(c, e.audioUrl);
@@ -135,7 +138,7 @@ final class Downloads {
                     .setDescription(e.showTitle)
                     .setDestinationUri(Uri.fromFile(f))
                     .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE)
-                    .setAllowedOverMetered(!lib.wifiOnly())
+                    .setAllowedOverMetered(anyNetwork || !lib.wifiOnly())
                     .setAllowedOverRoaming(false);
             r.addRequestHeader("User-Agent", "TaShma/1.0 (Android podcast player)");
             long id = dm.enqueue(r);
@@ -146,6 +149,16 @@ final class Downloads {
         } catch (Exception ex) {
             return false;
         }
+    }
+
+    /** Waiting for Wi-Fi while the phone is on mobile data. */
+    static boolean waitsForWifi(Context c, String audioUrl) { return state(c, audioUrl) == QUEUED && online(c) && !onWifi(c); }
+
+    static void now(Context c, Episode e) { delete(c, e.audioUrl); start(c, e, true); }
+
+    /** The Wi-Fi setting changed: the system keeps the old rule for downloads already in line, so line them up again. */
+    static void requeue(Context c) {
+        for (Episode e : new Library(c).downloads()) if (state(c, e.audioUrl) == QUEUED) { delete(c, e.audioUrl); start(c, e); }
     }
 
     static void delete(Context c, String audioUrl) {
@@ -168,7 +181,7 @@ final class Downloads {
         switch (state(c, audioUrl)) {
             case DONE: return "Downloaded";
             case RUNNING: int p = percent(c, audioUrl); return "Downloading" + (p >= 0 ? " " + p + "%" : "…");
-            case QUEUED: return "Waiting" + (new Library(c).wifiOnly() ? " for Wi-Fi" : "");
+            case QUEUED: return !online(c) ? "Waiting for a connection" : !onWifi(c) && new Library(c).wifiOnly() ? "Waiting for Wi-Fi" : "Waiting";
             case FAILED: return "Download failed";
             default: return "";
         }

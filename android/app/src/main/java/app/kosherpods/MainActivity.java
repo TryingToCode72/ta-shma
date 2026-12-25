@@ -97,7 +97,11 @@ public class MainActivity extends Base {
         if (to.equals("search")) goTab(NavBar.BROWSE, true);
         else if (to.equals("new")) EpisodeListActivity.open(this, EpisodeListActivity.NEW);
         else if (to.equals("downloads")) EpisodeListActivity.open(this, EpisodeListActivity.DOWNLOADS);
-        else if (to.equals("resume")) { if (PlayerService.get() == null || !PlayerService.get().isPlaying()) mini.toggle(); mini.open(); }
+        else if (to.equals("resume")) {
+            PlayerService s = PlayerService.get();
+            if (s != null && s.episode() != null) s.keepGoing(); else startService(new Intent(this, PlayerService.class).setAction(PlayerService.ACTION_LAST));
+            PlayerActivity.open(this);
+        }
     }
 
     @Override protected int tab() { return NavBar.HOME; }
@@ -168,6 +172,8 @@ public class MainActivity extends Base {
     void checkFeeds() {
         if (Feeds.due(this) && !store.myShows().isEmpty()) Feeds.refresh(this, () -> { if (!isFinishing() && current >= 0) tabs[current].refresh(); });
     }
+
+    @Override protected void onConnection() { if (current >= 0) tabs[current].refresh(); }
 
     @Override public void onStateChanged() { if (current >= 0) tabs[current].tick(); }
 

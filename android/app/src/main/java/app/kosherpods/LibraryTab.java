@@ -121,6 +121,9 @@ final class LibraryTab extends MainActivity.Tab {
             Collections.sort(mine, (x, y) -> Long.compare(by.containsKey(y.key()) ? by.get(y.key()) : 0, by.containsKey(x.key()) ? by.get(x.key()) : 0));
         }
 
+        final java.util.Set<String> pins = lib.pinned();
+        if (!pins.isEmpty()) Collections.sort(mine, (x, y) -> (pins.contains(x.key()) ? 0 : 1) - (pins.contains(y.key()) ? 0 : 1));
+
         LinearLayout tools = Ui.horizontal(a);
         tools.setPadding(Ui.edge(a) - Ui.dp(a, 8), Ui.dp(a, 10), Ui.dp(a, 6), 0);
         LinearLayout sb = Ui.horizontal(a);
@@ -163,6 +166,7 @@ final class LibraryTab extends MainActivity.Tab {
             Long t = newest.get(s.key());
             String by = Rows.host(s);
             String d = t == null || t <= 0 ? "" : Ui.day(a, t);
+            if (pins.contains(s.key())) d = d.isEmpty() ? "Pinned" : "Pinned \u00b7 " + d;
             View r = Rows.show(a, null, s, d.isEmpty() ? by : by.isEmpty() ? "Latest: " + d : d + " \u00b7 " + by, v -> Rows.open(a, s), a::refresh);
             ImageView more = ((Rows.Holder) r.getTag()).more;      // everything here is followed: a tick would say nothing
             Ui.setIcon(more, R.drawable.ic_more_vert, Ui.SUBTLE, "More options for " + s.name());

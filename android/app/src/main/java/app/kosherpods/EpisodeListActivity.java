@@ -25,7 +25,7 @@ public class EpisodeListActivity extends Base {
 
     static void open(Activity a, String mode) { a.startActivity(new Intent(a, EpisodeListActivity.class).putExtra("mode", mode)); }
 
-    /** Playing from a playlist or the saved list carries on down the list. */
+    /** Playing from a playlist carries on down the list. */
     private void playFrom(Episode e) {
         int i = episodes.indexOf(e);
         if (Rows.isCurrent(e) || playlist() == null || i < 0) { Rows.playOrOpen(this, e); return; }

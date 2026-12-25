@@ -22,6 +22,8 @@ final class EpisodeIndex {
 
     private static File file(Context c, String feedUrl) { return Net.cacheFile(c, "index", Store.key(feedUrl)); }
 
+    static boolean has(Context c, Show s) { return file(c, s.feedUrl).exists(); }
+
     static void write(Context c, String feedUrl, List<Episode> eps) {
         JSONArray a = new JSONArray();
         try {

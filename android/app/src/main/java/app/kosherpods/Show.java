@@ -20,7 +20,7 @@ public class Show {
     /** Place in the top list (1 = first), or a large number. */
     public int rank = 9999;
     List<String> topics = new ArrayList<>();
-    private String key, folded, foldedTitle, fileName;
+    private String key, folded, foldedTitle, foldedAuthor, fileName;
 
     public Show(String feedUrl, String title, String author, String imageUrl) {
         this.feedUrl = feedUrl;
@@ -43,6 +43,8 @@ public class Show {
     }
 
     String foldedTitle() { if (foldedTitle == null) foldedTitle = Search.fold(title); return foldedTitle; }
+
+    String foldedAuthor() { if (foldedAuthor == null) foldedAuthor = Search.fold(author); return foldedAuthor; }
 
     /** Name of its file in the search index. */
     String fileName() { if (fileName == null) fileName = Net.sha(key()); return fileName; }

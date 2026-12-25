@@ -34,10 +34,10 @@ final class BrowseTab extends MainActivity.Tab {
                 return v;
             }
             String t = (String) o;
-            return Shelf.header(a, t, null, t.startsWith(MORE) ? v -> { allEpisodes = true; remember(); search(); } : null);
+            return Shelf.header(a, t, null, t.equals(LOOK) ? v -> lookFurther() : t.startsWith(MORE) ? v -> { allEpisodes = true; remember(); search(); } : null);
         }
         @Override String id(Object o) { return o instanceof Show ? "s" + ((Show) o).key() : o instanceof Episode ? "e" + ((Episode) o).audioUrl : (String) o; }
-        @Override public boolean isEnabled(int i) { return super.isEnabled(i) || i < items.size() && items.get(i) instanceof String && ((String) items.get(i)).startsWith(MORE); }
+        @Override public boolean isEnabled(int i) { return super.isEnabled(i) || i < items.size() && items.get(i) instanceof String && (((String) items.get(i)).startsWith(MORE) || items.get(i).equals(LOOK)); }
         @Override public int getViewTypeCount() { return 3; }
         @Override public int getItemViewType(int i) { return items.get(i) instanceof Show ? 0 : items.get(i) instanceof Episode ? 1 : 2; }
     };
@@ -53,7 +53,7 @@ final class BrowseTab extends MainActivity.Tab {
             head.addView(Ui.heading(a, "Browse"), Ui.weight(1));
             root.addView(head, Ui.matchWrap());
         }
-        field = Ui.field(a, Ui.keypad(a) ? "Search shows (press \u2217)" : "Shows, hosts or episodes");
+        field = Ui.field(a, Ui.keypad(a) ? "Shows or episodes (\u2217)" : "Shows, hosts or episodes");
         FrameLayout bar = Ui.searchBox(a, field);
         root.addView(bar, Ui.margins(a, Ui.matchWrap(), Ui.compact(a) ? 14 : 16, 4, Ui.compact(a) ? 14 : 16, 8));
 
@@ -113,7 +113,37 @@ final class BrowseTab extends MainActivity.Tab {
         if (q.length() > 1) a.lib.addSearch(q);
     }
 
-    private static final String MORE = "See all ";
+    private static final String MORE = "See all ", LOOK = "Look in more shows";
+    private String looked = "";
+
+    /** Reads the feeds of the best matching shows that were never opened, so their episodes can be found too. */
+    private void lookFurther() {
+        final String q = field.getText().toString().trim();
+        looked = q;
+        remember();
+        Ui.toast(a, "Looking in more shows\u2026");
+        search();
+        final android.content.Context app = a.getApplicationContext();
+        finder.execute(() -> {
+            Store st = new Store(app);
+            java.util.LinkedHashSet<Show> in = new java.util.LinkedHashSet<>(Search.shows(st.shows(), q));
+            for (String w : q.split(" ")) if (w.length() > 2) in.addAll(Search.shows(st.shows(), w));
+            in.addAll(st.popular(40));
+            java.util.concurrent.ExecutorService pool = java.util.concurrent.Executors.newFixedThreadPool(4);
+            int n = 0;
+            for (final Show s : in) if (n < 15 && !EpisodeIndex.has(app, s)) { n++; pool.execute(() -> { try { FeedParser.load(app, s.feedUrl); } catch (Throwable ignored) { } }); }
+            pool.shutdown();
+            try { pool.awaitTermination(40, java.util.concurrent.TimeUnit.SECONDS); } catch (InterruptedException ignored) { }
+            final List<Episode> l = EpisodeIndex.find(app, st, q, 100);
+            Net.MAIN.post(() -> {
+                if (a.isFinishing() || !q.equals(field.getText().toString().trim())) return;
+                int more = l.size() - found.size();
+                found = l;
+                search();
+                Ui.toast(a, more > 0 ? Ui.count(more, "more episode") + " found" : "Nothing more found");
+            });
+        });
+    }
     private static final java.util.concurrent.ExecutorService finder = java.util.concurrent.Executors.newSingleThreadExecutor();
     private volatile String searched = "";
     private String drawn = "";
@@ -149,12 +179,13 @@ final class BrowseTab extends MainActivity.Tab {
             if (found.size() > max) out.add(MORE + found.size() + " episodes");
         }
         if (!eps.isEmpty() && shows.size() > 6) { out.add("More shows"); out.addAll(shows.subList(6, shows.size())); }
+        if (q.length() > 2 && !q.equals(looked) && !Base.offline) out.add(LOOK);
         boolean first = !q.equals(drawn) || results.getFirstVisiblePosition() == 0 && results.getChildCount() > 0 && results.getChildAt(0).getTop() >= 0;      // a heading may have come in above
         drawn = q;
         adapter.set(out);
         if (first) results.setSelection(0);
         results.setVisibility(out.isEmpty() ? View.GONE : View.VISIBLE);
-        if (out.isEmpty()) {
+        if (out.isEmpty() || out.size() == 1 && out.get(0).equals(LOOK)) {
             none = Ui.message(a, R.drawable.ic_search, "Nothing for \u201c" + q + "\u201d",
                     "Only allowed shows can be found here. Try another spelling, or part of the name.", null, null);
             below.addView(none, new FrameLayout.LayoutParams(-1, -2));

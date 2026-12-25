@@ -297,9 +297,7 @@ public class PlayerActivity extends Base {
     private void toggleSaved() {
         Episode e = episode();
         if (e == null) return;
-        boolean on = !lib.isSaved(e.audioUrl);
-        lib.setSaved(e, on);
-        Ui.toast(this, on ? "Saved to your library" : "Removed from Saved");
+        Menus.toggleSaved(this, e);
         onStateChanged();
     }
 
@@ -348,6 +346,8 @@ public class PlayerActivity extends Base {
             m.row(R.drawable.ic_volume_up, "Volume boost", lib.boost() ? "On" : "Off", false, () -> { s.setBoost(!s.boost()); Ui.toast(this, s.boost() ? "Volume boost on" : "Volume boost off"); });
             m.row(R.drawable.ic_graphic_eq, "Trim silence", lib.trimSilence() ? "On" : "Off", false, this::toggleTrim);
         }
+        m.row(lib.isSaved(e.audioUrl) ? R.drawable.ic_favorite_fill : R.drawable.ic_favorite, lib.isSaved(e.audioUrl) ? "Remove from Saved" : "Save episode", this::toggleSaved);
+        m.row(R.drawable.ic_library_music, "Add to playlist\u2026", () -> Menus.playlist(this, e, () -> { }));
         int dl = Downloads.state(this, e.audioUrl);
         m.row(dl == Downloads.DONE ? R.drawable.ic_delete : R.drawable.ic_download, dl == Downloads.DONE ? "Delete download" : dl == Downloads.NONE || dl == Downloads.FAILED ? "Download" : "Cancel download", () -> Menus.toggleDownload(this, e));
         m.row(R.drawable.ic_podcasts, "Go to show", this::openShow);

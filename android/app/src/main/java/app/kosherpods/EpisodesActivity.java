@@ -229,13 +229,13 @@ public class EpisodesActivity extends Base {
         }
         if (!query.isEmpty()) {
             final List<Episode> in = out;
-            final String q = query;
-            out = Search.episodes(in, q, 500);
+            final String q = query + "/" + filter + "/" + season, words = query;
+            out = Search.episodes(in, words, 500);
             if (q.equals(noted)) { for (Episode e : inNotes) if (!out.contains(e) && in.contains(e)) out.add(e); }
             else {
                 noted = q;
                 inNotes = new ArrayList<>();
-                Net.async(() -> Search.notes(in, q, 100), (l, e) -> { if (l != null && !l.isEmpty() && q.equals(noted) && !isFinishing()) { inNotes = l; apply(); } });
+                Net.async(() -> Search.notes(in, words, 100), (l, e) -> { if (l != null && !l.isEmpty() && q.equals(noted) && !isFinishing()) { inNotes = l; apply(); } });
             }
         }
         boolean same = out.size() == adapter.items.size();
@@ -380,6 +380,12 @@ public class EpisodesActivity extends Base {
                     if (on) { store.setMine(f, true); newest(); updateHeader(); }
                     Ui.toast(this, on ? "New episodes will download by themselves" : "Auto-download is off");
                 })
+                .row(R.drawable.ic_download_done_fill, "Download several\u2026", this::several)
+                .row(R.drawable.ic_playlist_add, "New episodes in Up Next", QUEUE[lib.autoQueue(f)], false, () -> {
+                    Sheet k = new Sheet(this).title("Put new episodes in Up Next");
+                    for (int i = 0; i < 3; i++) { final int n = i; k.row(0, QUEUE[i], null, lib.autoQueue(f) == i, () -> { lib.setAutoQueue(f, n); if (n > 0) store.setMine(f, true); updateHeader(); }); }
+                    k.show();
+                })
                 .row(R.drawable.ic_schedule, "Keep downloads", keep(lib.keepNewest(f)), false, () -> {
                     Sheet k = new Sheet(this).title("Keep downloads");
                     for (final int n : new int[]{0, 1, 3, 5, 10}) k.row(0, keep(n), null, n == lib.keepNewest(f), () -> { lib.setKeepNewest(f, n); Feeds.trim(this, f); apply(); });
@@ -404,9 +410,30 @@ public class EpisodesActivity extends Base {
                             apply();
                             Ui.snack(this, Ui.count(marked.size(), "episode") + " marked as played", "Undo", () -> { store.setAllPlayed(marked, false); apply(); });
                         }))
+                .row(R.drawable.ic_format_list_bulleted, "More like this", () -> { if (show.topics.isEmpty()) Ui.toast(this, "Nothing similar yet"); else ShowListActivity.open(this, show.topics.get(0)); })
                 .row(R.drawable.ic_share, "Share show", () -> Menus.shareShow(this, show))
                 .row(R.drawable.ic_block, "Block on this phone", () -> Menus.block(this, show, this::finish))
                 .show();
+    }
+
+    private static final String[] QUEUE = {"No", "First", "Last"};
+
+    /** For a flight, Yom Tov, or a whole masechta. */
+    private void several() {
+        final List<Episode> l = new ArrayList<>();
+        for (Episode e : adapter.items) if (!store.played(e.audioUrl) && Downloads.state(this, e.audioUrl) == Downloads.NONE) l.add(e);
+        if (l.isEmpty()) { Ui.toast(this, "Nothing left to download here"); return; }
+        Sheet s = new Sheet(this).title("Download from the top of the list");
+        for (int n : new int[]{5, 10, 25, l.size()}) {
+            if (n > l.size() || n < l.size() && n == 0) continue;
+            final List<Episode> some = l.subList(0, n);
+            long t = 0;
+            for (Episode e : some) t += e.durationMs();
+            final Runnable go = () -> { for (Episode e : some) Downloads.start(this, e); apply(); Ui.toast(this, lib.wifiOnly() && !Downloads.onWifi(this) ? "Will download on Wi-Fi" : "Downloading " + Ui.count(some.size(), "episode")); };
+            if (n == l.size() || n < l.size()) s.row(0, n == l.size() ? "All " + n + " unplayed" : "Next " + n, Ui.length(t), false, n <= 25 ? go : () -> Ui.confirm(this, "Download " + some.size() + " episodes?", "They may take a lot of space on this phone.", "Download", go));
+            if (n == l.size()) break;
+        }
+        s.show();
     }
 
     private static String keep(int n) { return n == 0 ? "All" : n == 1 ? "Newest only" : "Newest " + n; }
@@ -420,16 +447,19 @@ public class EpisodesActivity extends Base {
         if (!store.played(e.audioUrl) && Downloads.state(this, e.audioUrl) == Downloads.NONE) Downloads.start(this, e);
     }
 
+    /** Gets the titles ready for searching while still in the background. */
+    private static FeedParser.Feed folded(FeedParser.Feed f) { if (f != null) for (Episode e : f.episodes) { e.folded(); e.blurb(); } return f; }
+
     private void load() {
         if (loading) return;
         loading = true;
         state.removeAllViews();
         if (all.isEmpty()) state.addView(Rows.skeleton(this, 5, false), Ui.matchWrap());
         // show the saved copy at once, then the fresh one
-        Net.async(() -> all.isEmpty() ? FeedParser.cached(this, show.feedUrl) : null, (f, e) -> {
+        Net.async(() -> all.isEmpty() ? folded(FeedParser.cached(this, show.feedUrl)) : null, (f, e) -> {
             if (isFinishing()) return;
             if (f != null && all.isEmpty()) take(f);
-            Net.async(() -> FeedParser.load(this, show.feedUrl), (g, err) -> {
+            Net.async(() -> folded(FeedParser.load(this, show.feedUrl)), (g, err) -> {
                 if (isFinishing()) return;
                 loading = false;
                 state.removeAllViews();
@@ -476,6 +506,7 @@ public class EpisodesActivity extends Base {
         all.clear();
         for (Episode ep : f.episodes) all.add(ep.withShow(show));
         state.removeAllViews();
+        noted = "";                                  // the episodes are new objects: look through their notes again
         lib.setSerial(show.feedUrl, f.serial);
         seasonChip.setVisibility(allSeasons().size() > 1 ? View.VISIBLE : View.GONE);
         moreLikeThis();

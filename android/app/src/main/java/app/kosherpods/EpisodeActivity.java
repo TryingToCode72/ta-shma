@@ -66,7 +66,7 @@ public class EpisodeActivity extends Base {
         buttons.addView(play, Ui.margins(this, Ui.weight(1), 0, 0, 6, 0));
         queue = Ui.iconButton(this, R.drawable.ic_playlist_add, "", v -> { Menus.toggleQueue(this, e); update(); });
         download = Ui.iconButton(this, R.drawable.ic_download, "", v -> { Menus.toggleDownload(this, e); update(); });
-        save = Ui.iconButton(this, R.drawable.ic_favorite, "", v -> { lib.setSaved(e, !lib.isSaved(e.audioUrl)); update(); });
+        save = Ui.iconButton(this, R.drawable.ic_favorite, "", v -> { Menus.toggleSaved(this, e); update(); });
         buttons.addView(queue);
         buttons.addView(download);
         buttons.addView(save);

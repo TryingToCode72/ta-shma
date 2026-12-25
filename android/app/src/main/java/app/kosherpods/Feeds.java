@@ -66,10 +66,12 @@ public class Feeds extends JobService {
         final List<Episode> fresh = Collections.synchronizedList(new ArrayList<Episode>());
         final List<Episode> found = Collections.synchronizedList(new ArrayList<Episode>());
         final Set<String> ok = Collections.synchronizedSet(new HashSet<String>());
+        final java.util.concurrent.atomic.AtomicBoolean late = new java.util.concurrent.atomic.AtomicBoolean();
         ExecutorService pool = Executors.newFixedThreadPool(3);
         for (final Show s : store.myShows()) pool.execute(() -> {
             try {
                 FeedParser.Feed f = FeedParser.load(c, s.feedUrl);
+                if (late.get()) return;
                 if (s.imageUrl.isEmpty()) store.updateMeta(s.feedUrl, "", "", f.imageUrl);
                 long month = System.currentTimeMillis() - DAYS * 86_400_000L;
                 for (int i = 0; !f.fromCache && i < Math.min(PER_SHOW, f.episodes.size()); i++) {       // always the newest one, and a month's worth
@@ -83,7 +85,7 @@ public class Feeds extends JobService {
                     if (e.pubMillis <= seen) break;                       // newest first
                     if (e.pubMillis > System.currentTimeMillis()) { if (!lib.announce(e.audioUrl)) continue; }     // dated ahead by mistake: told once
                     else newest = Math.max(newest, e.pubMillis);
-                    if (seen > 0 && !store.played(e.audioUrl) && fresh.size() < 60) fresh.add(e.withShow(s));
+                    if (seen > 0 && !store.played(e.audioUrl) && (e.pubMillis > System.currentTimeMillis() || !lib.announced(e.audioUrl)) && fresh.size() < 60) fresh.add(e.withShow(s));
                 }
                 if (seen == 0 && newest == 0) newest = 1;
                 if (newest > seen) lib.setNewestSeen(s.feedUrl, newest);
@@ -91,7 +93,7 @@ public class Feeds extends JobService {
             }
         });
         pool.shutdown();
-        pool.awaitTermination(4, TimeUnit.MINUTES);
+        if (!pool.awaitTermination(4, TimeUnit.MINUTES)) { late.set(true); pool.shutdownNow(); }       // the rest get their turn next time
         // keep what we knew about shows that couldn't be reached
         for (Episode e : old) if (!ok.contains(Store.key(e.feedUrl)) && store.isMine(e.feedUrl)) found.add(e);
         List<Episode> all = new ArrayList<>(found);
@@ -102,6 +104,11 @@ public class Feeds extends JobService {
         if (!ok.isEmpty()) lib.setLastFeedCheck(System.currentTimeMillis());
         List<Episode> out = new ArrayList<>(fresh);
         Collections.sort(out, (a, b) -> Long.compare(b.pubMillis, a.pubMillis));
+        for (int i = 0; i < out.size(); i++) {                          // oldest first, so they keep their order in Up Next
+            Episode e = out.get(out.size() - 1 - i);
+            int where = lib.autoQueue(e.feedUrl);
+            if (where > 0 && !lib.inQueue(e.audioUrl)) lib.enqueue(e.brief(), where == 1);
+        }
         Set<String> trimmed = new HashSet<>();
         for (Episode e : out) if (lib.autoDownload(e.feedUrl) && Downloads.start(c, e)) trimmed.add(e.feedUrl);
         for (String f : trimmed) trim(c, f);

@@ -47,6 +47,21 @@ final class HomeTab extends MainActivity.Tab {
         return f;
     }
 
+    /** 7 clears the highlighted card: off Continue listening, or played for a new episode. */
+    @Override boolean key(int code) {
+        View f = box == null ? null : box.findFocus();
+        if (code != android.view.KeyEvent.KEYCODE_7 || f == null || !(f.getTag() instanceof String) || !((String) f.getTag()).startsWith("ep:")) return false;
+        String url = ((String) f.getTag()).substring(3);
+        for (final Episode e : unfinished(a.store, a.lib, 10)) if (e.audioUrl.equals(url)) {
+            if (Rows.isCurrent(e)) Ui.toast(a, "This one is in the player"); else Menus.drop(a, e, a::refresh);
+            return true;
+        }
+        a.store.setPlayed(url, true);
+        a.refresh();
+        Ui.snack(a, "Marked as played", "Undo", () -> { a.store.setPlayed(url, false); a.refresh(); });
+        return true;
+    }
+
     private View clock;
     private int inset;
 
@@ -74,7 +89,9 @@ final class HomeTab extends MainActivity.Tab {
     /** Started but not finished, most recent first. */
     static List<Episode> unfinished(Store store, Library lib, int max) {
         List<Episode> out = new ArrayList<>();
+        Set<String> dropped = lib.dropped();
         for (Episode e : lib.history()) {
+            if (dropped.contains(e.audioUrl) && !Rows.isCurrent(e)) continue;
             if (store.isAllowed(e.feedUrl) && !store.played(e.audioUrl) && (store.position(e.audioUrl) > 0 || Rows.isCurrent(e))) out.add(e);
             if (out.size() >= max) break;
         }
@@ -86,7 +103,7 @@ final class HomeTab extends MainActivity.Tab {
         playing = p != null && p.episode() != null ? p.episode().audioUrl : "";
         // while picking shows on the first run the page stays put: following one only changes its tick
         String now = picking() ? "picking" + a.store.shows().size() + loading()
-                : Store.version + "/" + Store.progressVersion + "/" + Library.version + "/" + loading() + "/" + places() + "/" + greeting() + "/" + playing;
+                : Store.version + "/" + Store.progressVersion + "/" + Library.version + "/" + loading() + "/" + places() + Base.offline + "/" + greeting() + "/" + playing;
         if (now.equals(shown)) { badges(); done(); return; }
         shown = now;
         final Runnable back = keep(scroll, box, a.getCurrentFocus() == null || !settled);
@@ -209,6 +226,14 @@ final class HomeTab extends MainActivity.Tab {
             box.addView(Shelf.header(a, "Continue listening", null, null), Shelf.gapAbove(a));
             plays.addAll(Ui.compact(a) ? Shelf.wide(a, box, resume, changed) : Shelf.episodes(a, box, resume, changed));
         }
+        if (Base.offline) {
+            List<Episode> ready = new ArrayList<>();
+            for (Episode e : lib.downloads()) if (store.isAllowed(e.feedUrl) && !store.played(e.audioUrl) && ready.size() < 12 && Downloads.state(a, e.audioUrl) == Downloads.DONE) ready.add(e);
+            if (!ready.isEmpty()) {
+                box.addView(Shelf.header(a, "Ready to play offline", null, v -> EpisodeListActivity.open(a, EpisodeListActivity.DOWNLOADS)), Shelf.gapAbove(a));
+                plays.addAll(Shelf.wide(a, box, ready, changed));
+            }
+        }
         if (!latest.isEmpty()) {
             box.addView(Shelf.header(a, "New episodes", null, v -> EpisodeListActivity.open(a, EpisodeListActivity.NEW)), Shelf.gapAbove(a));
             plays.addAll(Shelf.wide(a, box, latest, changed));
@@ -245,9 +270,10 @@ final class HomeTab extends MainActivity.Tab {
     }
 
     /** Takes shows not used yet; the order shifts a little each day so Home isn't always the same. */
-    private static List<Show> pick(List<Show> from, Set<Show> used, int max) {
+    private List<Show> pick(List<Show> from, Set<Show> used, int max) {
         List<Show> pool = new ArrayList<>();
-        for (Show s : from) if (!used.contains(s) && !s.imageUrl.isEmpty()) pool.add(s);
+        Set<String> no = a.lib.notFor();
+        for (Show s : from) if (!used.contains(s) && !no.contains(s.key()) && !s.imageUrl.isEmpty()) pool.add(s);
         if (pool.size() > 40) pool = new ArrayList<>(pool.subList(0, 40));
         Collections.shuffle(pool, new java.util.Random(System.currentTimeMillis() / 86400000L));
         List<Show> out = new ArrayList<>(pool.subList(0, Math.min(max, pool.size())));

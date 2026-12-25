@@ -18,6 +18,8 @@ public class Episode {
     public String showImage = "";
     /** Web page and chapter file, when the feed gives them. */
     String link = "", chaptersUrl = "";
+    /** Came from a backup file, so its audio is checked against the feed when it plays. */
+    boolean restored;
     /** From the feed; 0 when it gives none. */
     int season, number;
     /** When it was last played (history only). */
@@ -40,6 +42,7 @@ public class Episode {
                     .put("f", feedUrl).put("st", showTitle).put("si", showImage);
             if (!link.isEmpty()) o.put("l", link);
             if (!chaptersUrl.isEmpty()) o.put("c", chaptersUrl);
+            if (restored) o.put("r", true);
             if (heardAt > 0) o.put("h", heardAt);
             if (cut || description.length() > 4000) o.put("x", true);
         } catch (JSONException ignored) {
@@ -61,6 +64,7 @@ public class Episode {
         e.link = o.optString("l");
         e.chaptersUrl = o.optString("c");
         e.heardAt = o.optLong("h");
+        e.restored = o.optBoolean("r");
         e.cut = o.optBoolean("x") || e.description.length() == 400;      // 5.0 previews had no mark
         return e;
     }

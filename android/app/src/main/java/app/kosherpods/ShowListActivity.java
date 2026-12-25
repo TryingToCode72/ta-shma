@@ -13,7 +13,7 @@ import java.util.List;
 
 /** One Browse topic, the popular list, or every allowed show. */
 public class ShowListActivity extends Base {
-    static final String POPULAR = "popular", ALL = "all";
+    static final String POPULAR = "popular", ALL = "all", HOST = "host:";
     private String topic;
     private ListView list;
     private Rows.Adapter<Show> adapter;
@@ -31,7 +31,8 @@ public class ShowListActivity extends Base {
         topic = getIntent().getStringExtra("topic");
         if (topic == null) topic = ALL;
         Topics.Topic t = Topics.byId(topic);
-        String name = t != null ? t.name : topic.equals(POPULAR) ? "Popular on Ta Shma" : "All shows";
+        final int bar0 = topic.indexOf('|');
+        String name = topic.startsWith(HOST) ? topic.substring(bar0 + 1) : t != null ? t.name : topic.equals(POPULAR) ? "Popular on Ta Shma" : "All shows";
         int color = t != null ? t.color : topic.equals(POPULAR) ? 0xFF8A5A00 : 0xFF3D4453;
 
         LinearLayout page = Ui.vertical(this);
@@ -68,7 +69,7 @@ public class ShowListActivity extends Base {
 
     private void fill() {
         size = store.shows().size();
-        List<Show> l = topic.equals(POPULAR) ? store.popular(200) : topic.equals(ALL) ? store.shows() : store.inTopic(topic);
+        List<Show> l = topic.equals(POPULAR) ? store.popular(200) : topic.equals(ALL) ? store.shows() : topic.startsWith(HOST) ? store.byHost(topic.substring(HOST.length(), topic.indexOf('|'))) : store.inTopic(topic);
         if (az) { l = new ArrayList<>(l); Collections.sort(l, (x, y) -> x.title.compareToIgnoreCase(y.title)); }
         adapter.set(l);
     }

@@ -48,11 +48,14 @@ public class Store {
     private final Context app;
     private final SharedPreferences prefs;
     private final SharedPreferences progress;
+    /** Place in the episode playing now. A file of its own, because it is written every few seconds. */
+    private final SharedPreferences place;
 
     public Store(Context c) {
         app = c.getApplicationContext();
         prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         progress = app.getSharedPreferences(PREFS + "_progress", Context.MODE_PRIVATE);
+        place = app.getSharedPreferences(PREFS + "_place", Context.MODE_PRIVATE);
     }
 
     /** Canonical form used for allowlist comparisons. */
@@ -104,12 +107,13 @@ public class Store {
     }
 
     /** Called after a successful download. */
-    void setRemote(byte[] json, String updated) {
+    boolean setRemote(byte[] json, String updated) {
         synchronized (Store.class) {
-            if (!Net.writeFile(new File(app.getFilesDir(), REMOTE_FILE), json)) return;   // keep the old list and try again later
+            if (!Net.writeFile(new File(app.getFilesDir(), REMOTE_FILE), json)) return false;   // keep the old list and try again later
             remoteCache = null;
             changed();
             prefs.edit().putLong(KEY_LAST_SYNC, System.currentTimeMillis()).putString(KEY_LIST_UPDATED, updated).apply();
+            return true;
         }
     }
 
@@ -195,12 +199,13 @@ public class Store {
     List<Show> like(Show to, int max) {
         final java.util.Map<Show, Integer> score = new HashMap<>();
         boolean he = hebrew(to.title);
-        String host = Search.fold(to.author);
+        String host = to.foldedAuthor();
+        Set<String> no = new Library(app).notFor();
         for (Show s : shows()) {
-            if (s == to || s.key().equals(to.key()) || isMine(s) || s.imageUrl.isEmpty()) continue;
+            if (s == to || s.key().equals(to.key()) || isMine(s) || s.imageUrl.isEmpty() || no.contains(s.key())) continue;
             int n = 0;
             for (String t : s.topics) if (to.topics.contains(t)) n += 10;
-            if (host.length() > 3 && Search.fold(s.author).equals(host)) n += 12;
+            if (host.length() > 3 && s.foldedAuthor().equals(host)) n += 12;
             if (n == 0) continue;
             if (hebrew(s.title) == he) n += 6;
             score.put(s, n * 1000 - Math.min(s.rank, 9999) / 4);
@@ -214,6 +219,14 @@ public class Store {
 
     /** After a restore: read everything again. */
     static void reload() { changed(); progressVersion++; }
+
+    /** Everything from the same host. */
+    List<Show> byHost(String folded) {
+        List<Show> out = new ArrayList<>();
+        for (Show s : shows()) if (s.foldedAuthor().equals(folded)) out.add(s);
+        Collections.sort(out, (a, b) -> a.rank - b.rank);
+        return out;
+    }
 
     List<Show> popular(int max) {
         List<Show> out = new ArrayList<>();
@@ -293,6 +306,7 @@ public class Store {
             Library lib = new Library(app);
             for (Episode e : lib.downloads()) if (key(e.feedUrl).equals(k)) Downloads.delete(app, e.audioUrl);
             lib.forget(k);
+        Widget.update(app);
         }
     }
 
@@ -338,15 +352,24 @@ public class Store {
     /** Goes up when an episode is marked played or unplayed. */
     static int progressVersion;
 
-    public int position(String audioUrl) { return progress.getInt("p:" + audioUrl, 0); }
+    public int position(String audioUrl) { return audioUrl.equals(place.getString("u", "")) ? place.getInt("ms", 0) : progress.getInt("p:" + audioUrl, 0); }
 
-    public void setPosition(String audioUrl, int ms) { progress.edit().putInt("p:" + audioUrl, ms).apply(); }
+    /** While playing: only the small file. */
+    void setPlace(String audioUrl, int ms) {
+        String was = place.getString("u", "");
+        if (!was.isEmpty() && !was.equals(audioUrl)) progress.edit().putInt("p:" + was, place.getInt("ms", 0)).apply();
+        place.edit().putString("u", audioUrl).putInt("ms", ms).apply();
+    }
+
+    private void clearPlace(String audioUrl) { if (audioUrl.equals(place.getString("u", ""))) place.edit().clear().apply(); }
+
+    public void setPosition(String audioUrl, int ms) { clearPlace(audioUrl); progress.edit().putInt("p:" + audioUrl, ms).apply(); }
 
     public boolean played(String audioUrl) { return progress.getBoolean("done:" + audioUrl, false); }
 
     public void setPlayed(String audioUrl, boolean done) {
         SharedPreferences.Editor e = progress.edit().putBoolean("done:" + audioUrl, done);
-        if (done) e.remove("p:" + audioUrl);
+        if (done) { e.remove("p:" + audioUrl); clearPlace(audioUrl); }
         if (done != played(audioUrl)) progressVersion++;
         e.apply();
     }

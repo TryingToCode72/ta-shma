@@ -48,7 +48,7 @@ public class SettingsActivity extends Base {
         flag(R.drawable.ic_graphic_eq, "Trim silence", "Shorten long pauses", lib.trimSilence(), on -> { PlayerService s = PlayerService.get(); if (s != null) s.setTrimSilence(on); else lib.setTrimSilence(on); });
         flag(R.drawable.ic_volume_up, "Volume boost", "Make quiet recordings louder", lib.boost(), on -> { PlayerService s = PlayerService.get(); if (s != null) s.setBoost(on); else lib.setBoost(on); });
         head("Downloads");
-        flag(R.drawable.ic_wifi, "Wi-Fi only", "Don't use mobile data for downloads", lib.wifiOnly(), lib::setWifiOnly);
+        flag(R.drawable.ic_wifi, "Wi-Fi only", "Don't use mobile data for downloads", lib.wifiOnly(), on -> { lib.setWifiOnly(on); Downloads.requeue(this); });
         flag(R.drawable.ic_delete, "Delete when played", "Frees up space. Saved episodes stay", lib.deleteWhenPlayed(), lib::setDeleteWhenPlayed);
         head("Shows");
         flag(R.drawable.ic_notifications, "New episode alerts", "For the shows you follow", lib.newEpisodeAlerts(), lib::setNewEpisodeAlerts);
@@ -60,7 +60,7 @@ public class SettingsActivity extends Base {
         flag(R.drawable.ic_visibility_off, "Hide played episodes", "Show pages open on Unplayed", lib.hidePlayed(), lib::setHidePlayed);
         head("Moving to another phone");
         value(R.drawable.ic_download, "Save a backup file", "Follows, places, playlists and settings", () -> pickFile(true));
-        value(R.drawable.ic_replay, "Restore from a file", "Adds what the backup holds to this phone", () -> Ui.withPin(this, () -> pickFile(false)));
+        value(R.drawable.ic_replay, "Restore from a file", "Adds to what is on this phone. Settings are replaced", () -> Ui.withPin(this, () -> pickFile(false)));
         head("Allowed list");
         long t = store.lastSync();
         value(R.drawable.ic_sync, "Update list now", t == 0 ? "Never updated" : store.shows().size() + " shows \u00b7 " + android.text.format.DateUtils.getRelativeTimeSpanString(t), this::sync);

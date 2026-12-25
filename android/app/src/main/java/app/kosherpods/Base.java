@@ -20,6 +20,21 @@ abstract class Base extends Activity implements PlayerService.Listener {
     protected MiniPlayer mini;
     protected NavBar nav;
     private View content;
+    /** No connection at all. Screens redraw when it changes. */
+    static boolean offline;
+    private TextView strip;
+    private android.net.ConnectivityManager.NetworkCallback net;
+
+    private void checkOnline() {
+        boolean off = !Downloads.online(this);
+        boolean changed = off != offline;
+        offline = off;
+        if (strip != null) strip.setVisibility(off ? View.VISIBLE : View.GONE);
+        if (changed) onConnection();
+    }
+
+    /** The connection came or went. */
+    protected void onConnection() { onDownloads(); }
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -46,6 +61,13 @@ abstract class Base extends Activity implements PlayerService.Listener {
         }
         root.addView(box, Ui.fill());
         if (withMini) {
+            strip = Ui.text(this, "You're offline  \u00b7  See downloads", 13, Ui.TEXT, Ui.MEDIUM);
+            Ui.centered(strip);
+            strip.setBackgroundColor(0xFF3A4152);
+            strip.setMinHeight(Ui.dp(this, Ui.compact(this) ? 32 : 40));
+            Ui.asButton(Ui.tap(strip, 0, v -> EpisodeListActivity.open(this, EpisodeListActivity.DOWNLOADS)));
+            strip.setVisibility(offline ? View.VISIBLE : View.GONE);
+            root.addView(strip, Ui.matchWrap());
             mini = new MiniPlayer(this);
             root.addView(mini.view, Ui.matchWrap());
         }
@@ -72,6 +94,7 @@ abstract class Base extends Activity implements PlayerService.Listener {
         int h = root == null ? 0 : root.getPaddingBottom();
         if (mini != null && mini.view.getVisibility() == View.VISIBLE) h += mini.view.getHeight();
         if (nav != null) h += nav.getHeight();
+        if (strip != null && strip.getVisibility() == View.VISIBLE) h += strip.getHeight();
         return h;
     }
 
@@ -107,9 +130,20 @@ abstract class Base extends Activity implements PlayerService.Listener {
         if (root != null) { root.removeCallbacks(watch); root.postDelayed(watch, 1500); }
         if (mini != null) mini.attach();
         PlayerService.addListener(this);
+        checkOnline();
+        android.net.ConnectivityManager cm = (android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+        net = new android.net.ConnectivityManager.NetworkCallback() {
+            private void look() { Net.MAIN.postDelayed(() -> { if (net == this) checkOnline(); }, 500); }
+            @Override public void onAvailable(android.net.Network n) { look(); }
+            @Override public void onLost(android.net.Network n) { look(); }
+        };
+        try { cm.registerNetworkCallback(new android.net.NetworkRequest.Builder().addCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET).build(), net); }
+        catch (RuntimeException e) { net = null; }                    // some phones allow only so many
     }
 
     @Override protected void onPause() {
+        if (net != null) try { ((android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE)).unregisterNetworkCallback(net); } catch (RuntimeException ignored) { }
+        net = null;
         if (root != null) root.removeCallbacks(watch);
         if (mini != null) mini.detach();
         PlayerService.removeListener(this);

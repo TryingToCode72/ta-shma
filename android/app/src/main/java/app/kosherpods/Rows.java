@@ -66,7 +66,7 @@ final class Rows {
     // ---- shows ----
 
     /** Who presents it, unless that only repeats the title. */
-    static String host(Show s) { return s.author.contains("@") || Search.fold(s.author).equals(s.foldedTitle()) ? "" : s.author; }
+    static String host(Show s) { return s.author.contains("@") || s.foldedAuthor().equals(s.foldedTitle()) ? "" : s.author; }
 
     private static void describe(View row, Store store, Show s) {
         String by = host(s);
@@ -173,6 +173,12 @@ final class Rows {
     static void play(Activity a, Episode e) {
         Show s = new Store(a).find(e.feedUrl);
         if (s == null) { Ui.toast(a, "That show is no longer allowed."); return; }
+        if (!Downloads.online(a) && Downloads.local(a, e.audioUrl) == null) {
+            new Sheet(a).title("You're offline").message("This episode isn't downloaded.")
+                    .row(R.drawable.ic_download_done_fill, "See what's downloaded", () -> EpisodeListActivity.open(a, EpisodeListActivity.DOWNLOADS))
+                    .row(R.drawable.ic_schedule, "Play it when the connection is back", () -> PlayerService.play(a, s, e)).show();
+            return;
+        }
         PlayerService.play(a, s, e);
     }
 
@@ -255,6 +261,7 @@ final class Rows {
         float f = done ? 0 : heard(store, e);
         h.bar.setVisibility(f > 0.004f ? View.VISIBLE : View.GONE);
         h.bar.set(f);
+        row.setAlpha(Base.offline && dl != Downloads.DONE ? 0.5f : 1f);           // can't be played now
         if (h.more != null) h.more.setOnClickListener(v -> Menus.episode(a, e, changed));
         if (h.actions != null) actions(a, h, e, dl, queued, changed);
         // where the row has its own play button, the rest of it opens the episode, as in Spotify

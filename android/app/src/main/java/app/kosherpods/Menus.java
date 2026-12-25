@@ -17,12 +17,29 @@ final class Menus {
         int dl = Downloads.state(a, e.audioUrl);
         if (dl == Downloads.NONE || dl == Downloads.FAILED) {
             Library lib = new Library(a);
-            if (Downloads.start(a, e)) Ui.toast(a, lib.wifiOnly() && !Downloads.onWifi(a) ? "Will download on Wi-Fi" : "Downloading");
-            else Ui.toast(a, "Couldn't start the download");
+            if (!Downloads.start(a, e)) Ui.toast(a, "Couldn't start the download");
+            else if (lib.wifiOnly() && Downloads.online(a) && !Downloads.onWifi(a)) mobile(a, e);
+            else Ui.toast(a, Downloads.online(a) ? "Downloading" : "Will download when you're online");
         } else {
             Downloads.delete(a, e.audioUrl);
             Ui.snack(a, dl == Downloads.DONE ? "Download deleted" : "Download cancelled", "Undo", () -> Downloads.start(a, e));
         }
+    }
+
+    /** On mobile data with "Wi-Fi only" on: it is in line already, but may go now. */
+    private static void mobile(final Activity a, final Episode e) {
+        new Sheet(a).title("You're not on Wi-Fi")
+                .row(R.drawable.ic_wifi, "Wait for Wi-Fi", () -> Ui.toast(a, "Will download on Wi-Fi"))
+                .row(R.drawable.ic_download, "Download now on mobile data", () -> { Downloads.now(a, e); Ui.toast(a, "Downloading"); }).show();
+    }
+
+    /** The heart, wherever it is. */
+    static void toggleSaved(final Activity a, final Episode e) {
+        Library lib = new Library(a);
+        boolean on = !lib.isSaved(e.audioUrl);
+        lib.setSaved(e, on);
+        if (on && lib.downloadSaved()) Downloads.start(a, e);
+        Ui.toast(a, on ? "Saved to your library" : "Removed from Saved");
     }
 
     static void episode(final Activity a, final Episode e, Runnable changedOrNull) {
@@ -37,15 +54,14 @@ final class Menus {
         else s.row(R.drawable.ic_playlist_play, "Play next", () -> { lib.enqueue(e, true); Ui.toast(a, "Playing next"); changed.run(); });
         s.row(queued ? R.drawable.ic_remove : R.drawable.ic_playlist_add, queued ? "Remove from Up Next" : "Add to Up Next", () -> { toggleQueue(a, e); changed.run(); });
         s.row(saved ? R.drawable.ic_favorite_fill : R.drawable.ic_favorite, saved ? "Remove from Saved" : "Save episode", () -> {
-            lib.setSaved(e, !saved);
-            if (!saved && lib.downloadSaved()) Downloads.start(a, e);
-            Ui.toast(a, saved ? "Removed from Saved" : "Saved to your library");
+            toggleSaved(a, e);
             changed.run();
         });
         s.row(dl == Downloads.DONE ? R.drawable.ic_delete : R.drawable.ic_download,
                 dl == Downloads.DONE ? "Delete download" : dl == Downloads.RUNNING || dl == Downloads.QUEUED ? "Cancel download" : "Download",
                 () -> { toggleDownload(a, e); changed.run(); });
         s.row(R.drawable.ic_check_circle, done ? "Mark as unplayed" : "Mark as played", () -> { store.setPlayed(e.audioUrl, !done); changed.run(); });
+        if (Downloads.waitsForWifi(a, e.audioUrl)) s.row(R.drawable.ic_download, "Download now on mobile data", () -> { Downloads.now(a, e); Ui.toast(a, "Downloading"); changed.run(); });
         s.row(R.drawable.ic_library_music, "Add to playlist\u2026", () -> playlist(a, e, changed));
         if (a instanceof EpisodesActivity) {
             final java.util.List<Episode> rest = ((EpisodesActivity) a).after(e);
@@ -67,6 +83,7 @@ final class Menus {
         }
         if (!(a instanceof EpisodeActivity)) s.row(R.drawable.ic_description, "Episode details", () -> EpisodeActivity.open(a, e));
         if (!(a instanceof EpisodesActivity)) s.row(R.drawable.ic_podcasts, "Go to show", () -> { Show sh = store.find(e.feedUrl); if (sh != null) Rows.open(a, sh); });
+        if (!done && store.position(e.audioUrl) > 0 && !lib.dropped().contains(e.audioUrl)) s.row(R.drawable.ic_visibility_off, "Take off Continue listening", () -> drop(a, e, changed));
         if (has(lib.history(), e)) s.row(R.drawable.ic_history, "Remove from history", () -> {
             final java.util.List<Episode> before = lib.history();
             lib.removeHistory(e.audioUrl);
@@ -75,6 +92,13 @@ final class Menus {
         });
         s.row(R.drawable.ic_share, "Share", () -> share(a, e, 0));
         s.show();
+    }
+
+    static void drop(final Activity a, final Episode e, final Runnable changed) {
+        final Library lib = new Library(a);
+        lib.setDropped(e.audioUrl, true);
+        changed.run();
+        Ui.snack(a, "Taken off Continue listening", "Undo", () -> { lib.setDropped(e.audioUrl, false); changed.run(); });
     }
 
     /** Pick a playlist, or start one. */
@@ -122,12 +146,28 @@ final class Menus {
         final Runnable changed = changedOrNull == null ? NOTHING : changedOrNull;
         final Store store = new Store(a);
         boolean mine = store.isMine(s);
-        new Sheet(a).header(s.imageUrl, s.name(), Rows.host(s))
+        final Library lib = new Library(a);
+        Sheet m = new Sheet(a).header(s.imageUrl, s.name(), Rows.host(s))
                 .row(mine ? R.drawable.ic_check_circle_fill : R.drawable.ic_add_circle, mine ? "Unfollow" : "Follow", () -> Rows.toggleFollow(a, s, changed))
-                .row(R.drawable.ic_podcasts, "Go to show", () -> Rows.open(a, s))
-                .row(R.drawable.ic_share, "Share show", () -> shareShow(a, s))
+                .row(R.drawable.ic_podcasts, "Go to show", () -> Rows.open(a, s));
+        if (mine) {
+            final boolean top = lib.pinned().contains(s.key());
+            m.row(top ? R.drawable.ic_bookmark_fill : R.drawable.ic_bookmark, top ? "Unpin" : "Pin to the top of the Library", () -> { lib.setPinned(s, !top); changed.run(); });
+        } else m.row(R.drawable.ic_visibility_off, "Don't suggest this show", () -> {
+            lib.setNotFor(s, true);
+            changed.run();
+            Ui.snack(a, "Won't be suggested again", "Undo", () -> { lib.setNotFor(s, false); changed.run(); });
+        });
+        host(a, m, s);
+        m.row(R.drawable.ic_share, "Share show", () -> shareShow(a, s))
                 .row(R.drawable.ic_block, "Block on this phone", () -> block(a, s, changed))
                 .show();
+    }
+
+    /** "More from this host", when there is more. */
+    static void host(final Activity a, Sheet m, final Show s) {
+        if (Rows.host(s).isEmpty() || new Store(a).byHost(s.foldedAuthor()).size() < 2) return;
+        m.row(R.drawable.ic_format_list_bulleted, "More from " + s.author, () -> ShowListActivity.open(a, ShowListActivity.HOST + s.foldedAuthor() + "|" + s.author));
     }
 
     static void block(final Activity a, final Show s, final Runnable changed) {

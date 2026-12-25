@@ -115,6 +115,27 @@ final class Library {
         }
     }
 
+    // ---- small sets of choices ----
+    private java.util.Set<String> set(String key) { return new java.util.HashSet<>(p.getStringSet(key, new java.util.HashSet<String>())); }
+
+    private void toggle(String key, String what, boolean on) {
+        synchronized (Library.class) {
+            java.util.Set<String> s = set(key);
+            if (on ? !s.add(what) : !s.remove(what)) return;
+            p.edit().putStringSet(key, s).apply();
+            version++;
+        }
+    }
+
+    /** Unfinished episodes taken off Continue listening, by address; playing one brings it back. */
+    java.util.Set<String> dropped() { return set("dropped"); }
+    void setDropped(String audioUrl, boolean on) { toggle("dropped", audioUrl, on); }
+    /** Shows not to suggest, and shows kept at the top of the Library, by key. */
+    java.util.Set<String> notFor() { return set("notFor"); }
+    void setNotFor(Show s, boolean on) { toggle("notFor", s.key(), on); }
+    java.util.Set<String> pinned() { return set("pinned"); }
+    void setPinned(Show s, boolean on) { toggle("pinned", s.key(), on); }
+
     // ---- playlists ----
     /** {id, name} of each, oldest first. */
     List<String[]> playlists() {
@@ -239,6 +260,16 @@ final class Library {
         synchronized (Library.class) {
             java.util.Set<String> s = new java.util.HashSet<>(p.getStringSet("ahead", new java.util.HashSet<String>()));
             if (!s.add(audioUrl)) return false;
+            p.edit().putStringSet("ahead", s).apply();
+            return true;
+        }
+    }
+
+    /** Was this one announced ahead of its date? True once. */
+    boolean announced(String audioUrl) {
+        synchronized (Library.class) {
+            java.util.Set<String> s = set("ahead");
+            if (!s.remove(audioUrl)) return false;
             p.edit().putStringSet("ahead", s).apply();
             return true;
         }
@@ -395,6 +426,9 @@ final class Library {
     /** Newest downloads to keep for a show, 0 = all. */
     int keepNewest(String feed) { return p.getInt(k(feed, "keep"), 0); }
     void setKeepNewest(String feed, int n) { p.edit().putInt(k(feed, "keep"), n).apply(); }
+    /** Put new episodes in Up Next by themselves: 0 no, 1 first, 2 last. */
+    int autoQueue(String feed) { return p.getInt(k(feed, "autoq"), 0); }
+    void setAutoQueue(String feed, int n) { p.edit().putInt(k(feed, "autoq"), n).apply(); }
     boolean alertsFor(String feed) { return p.getBoolean(k(feed, "alerts"), true); }
     void setAlertsFor(String feed, boolean b) { p.edit().putBoolean(k(feed, "alerts"), b).apply(); }
     long lastAutoDownload() { return p.getLong("lastAutoDl", 0); }

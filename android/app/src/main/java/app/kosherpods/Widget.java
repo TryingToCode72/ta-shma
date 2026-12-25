@@ -50,6 +50,6 @@ public class Widget extends AppWidgetProvider {
         artFor = url;
         art = null;
         final Context app = c.getApplicationContext();
-        Net.async(() -> ImageLoader.fetch(app, url, 240), (b, x) -> { if (url.equals(artFor) && b != null) { art = b; update(app); } });
+        Net.async(() -> ImageLoader.fetch(app, url, 240), (b, x) -> { if (!url.equals(artFor)) return; if (b == null) artFor = null; else { art = b; update(app); } });
     }
 }

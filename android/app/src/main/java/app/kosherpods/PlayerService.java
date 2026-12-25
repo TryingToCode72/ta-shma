@@ -118,7 +118,7 @@ public class PlayerService extends Service {
 
     private final Runnable saver = new Runnable() {
         @Override public void run() {
-            savePosition();
+            if (mp != null && prepared && episode != null && !finished) store.setPlace(episode.audioUrl, (int) mp.getCurrentPosition());
             if (heardSeconds >= 60) countListening();
             handler.postDelayed(this, 5000);
         }
@@ -270,10 +270,11 @@ public class PlayerService extends Service {
 
     private void start(Show s, Episode e) {
         if (!store.isAllowed(s.feedUrl)) { stopPlayback(); return; }
-        savePosition();
+        leave();
         countListening();
         release();
         stayAwake(true);
+        lib.setDropped(e.audioUrl, false);
         show = s;
         episode = e;
         prepared = false;
@@ -296,6 +297,9 @@ public class PlayerService extends Service {
         mp = new ExoPlayer.Builder(this)
                 .setAudioAttributes(new androidx.media3.common.AudioAttributes.Builder()
                         .setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_SPEECH).build(), true)
+                // many feeds send http addresses on to https ones, which isn't followed unless asked for
+                .setMediaSourceFactory(new androidx.media3.exoplayer.source.DefaultMediaSourceFactory(new androidx.media3.datasource.DefaultDataSource.Factory(this,
+                        new androidx.media3.datasource.DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setUserAgent("TaShma/1.0 (Android podcast player)"))))
                 .setHandleAudioBecomingNoisy(true)
                 .setWakeMode(C.WAKE_MODE_NETWORK)
                 .setLoadControl(new androidx.media3.exoplayer.DefaultLoadControl.Builder()     // a good few minutes ahead, for tunnels and lifts
@@ -386,11 +390,13 @@ public class PlayerService extends Service {
         final boolean oldest = lib.oldestFirst(s.feedUrl);
         new Thread(() -> {
             Episode full = null;
+            boolean read = false;
             final List<Episode> next = new ArrayList<>();
             List<Chapter> marks = new ArrayList<>();
             try {
                 FeedParser.Feed f = FeedParser.cached(app, s.feedUrl);
                 if (f == null) f = FeedParser.load(app, s.feedUrl);
+                read = !f.episodes.isEmpty();
                 int at = -1;
                 for (int i = 0; i < f.episodes.size(); i++) if (f.episodes.get(i).audioUrl.equals(e.audioUrl)) at = i;
                 if (at >= 0) {
@@ -401,10 +407,12 @@ public class PlayerService extends Service {
                 }
             } catch (Throwable ignored) {
             }
+            final boolean unknown = full == null && e.restored && read;
             final Episode found = full;
             final List<Chapter> ch = marks;
             handler.post(() -> {
                 if (episode != e) return;
+                if (unknown) { stopPlayback(); Ui.toast(this, "That episode isn't in the show's feed."); return; }      // came from a backup file, which anyone can edit
                 later = next;
                 if (found != null && found.description.length() > e.description.length()) { e.description = found.description; e.cut = false; }
                 if (found != null && e.link.isEmpty()) e.link = found.link;
@@ -511,7 +519,10 @@ public class PlayerService extends Service {
 
     /** Play, never pause: from a headset, a car or the notes. */
     void keepGoing() {
-        if (prepared) { if (!isPlaying()) toggle(); }
+        if (prepared) {
+            boolean going = mp.getPlayWhenReady() && mp.getPlaybackState() != Player.STATE_ENDED && mp.getPlaybackSuppressionReason() == Player.PLAYBACK_SUPPRESSION_REASON_NONE;
+            if (!going) toggle();                              // while it fetches audio it counts as playing, so leave it be
+        }
         else if (preparing || waitingSince > 0) { wantPlay = true; notifyListeners(); }
         else toggle();
     }
@@ -519,6 +530,13 @@ public class PlayerService extends Service {
     void seekTo(int ms) {
         if (mp != null && prepared) {
             long d = mp.getDuration();
+            if (d > 2000 && !mp.getPlayWhenReady()) ms = (int) Math.min(ms, d - 1000);      // while paused, reaching the end must not finish it and start the next one
+            if (finished && local && Downloads.local(this, episode.audioUrl) == null) {      // the download was tidied away: stream it from there
+                store.setPlayed(episode.audioUrl, false);
+                store.setPosition(episode.audioUrl, Math.max(0, ms));
+                start(show, episode);
+                return;
+            }
             mp.seekTo(Math.max(0, d > 0 ? Math.min(ms, d) : ms));
             if (finished && (d <= 0 || ms < d - 1000)) {        // went back into an episode that had ended
                 finished = false;
@@ -556,7 +574,8 @@ public class PlayerService extends Service {
             notifyListeners();
             return;
         }
-        List<Episode> q = lib.queue();
+        List<Episode> q = new ArrayList<>();
+        for (Episode e : lib.queue()) if (store.isAllowed(e.feedUrl)) q.add(e);
         Episode next = lib.autoPlayNext() ? upNext() : null, more = q.isEmpty() ? nextInShow() : null;
         if (next != null && !ready(next)) { Episode m = nextInShow(); if (m != null && ready(m)) next = m; }     // offline: a downloaded one from this show will do
         if (next == null) next = more;
@@ -729,13 +748,18 @@ public class PlayerService extends Service {
     Episode episode() { return episode; }
 
     private void savePosition() {
-        if (mp != null && prepared && episode != null && !finished) {
-            store.setPosition(episode.audioUrl, (int) mp.getCurrentPosition());
-        }
+        if (mp != null && prepared && episode != null && !finished) store.setPosition(episode.audioUrl, (int) mp.getCurrentPosition());
+    }
+
+    /** Going on to something else. With only the goodbyes left, this one counts as played. */
+    private void leave() {
+        savePosition();
+        int d = duration();
+        if (episode != null && !finished && d > 0 && position() > 0 && d - position() < Math.min(60_000, d * 3L / 100)) { store.setPlayed(episode.audioUrl, true); lib.finishedOne(); }
     }
 
     void stopPlayback() {
-        savePosition();
+        leave();
         countListening();
         stayAwake(false);
         release();
@@ -764,7 +788,7 @@ public class PlayerService extends Service {
                 | android.media.session.PlaybackState.ACTION_PLAY_PAUSE | android.media.session.PlaybackState.ACTION_STOP
                 | android.media.session.PlaybackState.ACTION_SEEK_TO | android.media.session.PlaybackState.ACTION_FAST_FORWARD | android.media.session.PlaybackState.ACTION_REWIND;
         int st = isPlaying() ? android.media.session.PlaybackState.STATE_PLAYING
-                : preparing ? android.media.session.PlaybackState.STATE_BUFFERING
+                : isPreparing() ? android.media.session.PlaybackState.STATE_BUFFERING
                 : episode != null ? android.media.session.PlaybackState.STATE_PAUSED
                 : android.media.session.PlaybackState.STATE_STOPPED;
         session.setPlaybackState(new android.media.session.PlaybackState.Builder()
@@ -827,7 +851,7 @@ public class PlayerService extends Service {
                 new Intent(this, PlayerService.class).setAction(ACTION_BACK), flags);
         PendingIntent stop = PendingIntent.getService(this, 3,
                 new Intent(this, PlayerService.class).setAction(ACTION_STOP), flags);
-        boolean playing = isPlaying();
+        boolean playing = isPlaying() || isPreparing();
         b.setSmallIcon(R.drawable.ic_podcasts)
                 .setLargeIcon(artwork)
                 .setColor(Ui.ACCENT)
