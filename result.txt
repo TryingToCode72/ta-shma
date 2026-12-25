@@ -1,0 +1,64 @@
+shot f21-1-start
+shot f21-1-start-button
+shot f21-2-preview
+shot f21-2-preview-below
+shot f21-3-working
+shot f21-4-done
+shot f21-4-done-below
+== android
+ok   mine 
+ok   places 
+ok   done 
+ok   saved 
+ok   queue 
+ok   playlist 
+ok   history 
+ok   speed 
+ok   intro 
+ok   outro 
+== same file again, with the keypad
+ok   mine 
+ok   places 
+ok   done 
+ok   saved 
+ok   queue 
+ok   playlist 
+ok   history 
+ok   speed 
+ok   intro 
+ok   outro 
+shot phone-2-preview
+shot phone-4-done
+== iphone
+ok   mine 
+ok   places 
+ok   done 
+ok   saved 
+ok   queue 
+ok   playlist 
+ok   history 
+ok   speed 
+ok   intro 
+ok   outro 
+shot phone-5-home
+shot phone-6-opml
+== opml
+ok   mine 
+shot phone-7-junk
+ok   endless view refused
+1
+shot phone-8-cut-off
+shot phone-9-cut-off
+stopped midway, unfinished mark: 1
+== after being stopped midway
+ok   mine 
+ok   places 
+ok   done 
+ok   saved 
+ok   queue 
+ok   playlist 
+ok   history 
+ok   speed 
+ok   intro 
+ok   outro 
+ALL PASSED

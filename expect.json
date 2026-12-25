@@ -1,0 +1,50 @@
+{
+ "mine": [
+  "anchor.fm/s/10d8acf24/podcast/rss",
+  "feeds.captivate.fm/10minutesicharfo",
+  "feeds.transistor.fm/daf-yomi-by-yct-with-rabbi-dov-linzer-9e59f324-8344-4633-b555-e5b6757f7196",
+  "torahstream.org/Rabbi_Viener/Around_The_Year_5780/rss.xml"
+ ],
+ "places": {
+  "https://episodes.captivate.fm/episode/b038f2b5-c574-406d-bd57-acf6414bd15d.mp3": 754500,
+  "https://episodes.captivate.fm/episode/f159b2b9-e3a7-4de6-9290-d7aabf9bf100.mp3": 60000,
+  "https://anchor.fm/s/112d139c8/podcast/play/130316897/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-29%2F1e2c1bbb-5e9e-384e-95df-9ce9ceeafb87.mp3": 300000,
+  "https://media.transistor.fm/14cf3b58/863f5631.mp3": 1234000
+ },
+ "done": [
+  "https://anchor.fm/s/10d8acf24/podcast/play/131318881/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-13%2F439294236-44100-2-f59d845610d268.m4a",
+  "https://episodes.captivate.fm/episode/87875835-86e3-40ba-a1ce-424bfc3923c1.mp3"
+ ],
+ "saved": [
+  "https://anchor.fm/s/10d8acf24/podcast/play/131318881/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-13%2F439294236-44100-2-f59d845610d268.m4a",
+  "https://anchor.fm/s/10d8acf24/podcast/play/131870188/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-21%2F440051478-44100-2-c41185df77969.m4a"
+ ],
+ "queue": [
+  "https://anchor.fm/s/10d8acf24/podcast/play/131318828/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-13%2F439294118-44100-2-ac49ae3914648.m4a",
+  "https://episodes.captivate.fm/episode/e59cd155-2c01-47d9-a812-b3a17050f09f.mp3",
+  "https://media.transistor.fm/d1ad6a42/17074dfe.mp3"
+ ],
+ "playlist": [
+  "Erev Shabbos",
+  [
+   "https://episodes.captivate.fm/episode/1dd175d6-9c1a-4283-8035-6ff04e657345.mp3",
+   "https://media-cf.torahstream.org/Rabbi_Viener/Around_The_Year_5780/2020-07-30.2.mp3"
+  ]
+ ],
+ "history": [
+  "https://episodes.captivate.fm/episode/b038f2b5-c574-406d-bd57-acf6414bd15d.mp3",
+  "https://episodes.captivate.fm/episode/f159b2b9-e3a7-4de6-9290-d7aabf9bf100.mp3",
+  "https://anchor.fm/s/112d139c8/podcast/play/130316897/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-29%2F1e2c1bbb-5e9e-384e-95df-9ce9ceeafb87.mp3",
+  "https://media.transistor.fm/14cf3b58/863f5631.mp3",
+  "https://episodes.captivate.fm/episode/87875835-86e3-40ba-a1ce-424bfc3923c1.mp3"
+ ],
+ "speed": {
+  "feeds.captivate.fm/10minutesicharfo": 1.5
+ },
+ "intro": {
+  "feeds.captivate.fm/10minutesicharfo": 30
+ },
+ "outro": {
+  "feeds.captivate.fm/10minutesicharfo": 15
+ }
+}
