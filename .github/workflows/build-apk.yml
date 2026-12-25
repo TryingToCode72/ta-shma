@@ -6,6 +6,10 @@ on:
     paths: ['android/**', '.github/workflows/build-apk.yml']
   workflow_dispatch:
 
+# one at a time, so that the newest build is also the last one published
+concurrency:
+  group: build-apk
+
 permissions:
   contents: write
 

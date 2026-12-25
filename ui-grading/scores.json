@@ -1,83 +1,93 @@
 [
- {
-  "round": 0,
-  "build": "4.2 (before)",
-  "look": 4.1,
-  "features": 3.4,
-  "hands": 4.2,
-  "sturdiness": 5.1,
-  "overall": 4.2
- },
- {
-  "round": 1,
-  "build": "5.0, first rebuild (c9ae54d)",
-  "look": 6.6,
-  "features": 8.6,
-  "hands": 6.6,
-  "sturdiness": 5.7,
-  "overall": 6.9
- },
- {
-  "round": 2,
-  "build": "5.0, focus and layout pass (7fce602)",
-  "look": 7.8,
-  "features": 8.1,
-  "hands": 6.5,
-  "sturdiness": 6.6,
-  "overall": 7.3
- },
- {
-  "round": 3,
-  "build": "5.0, playlists, seasons, stats, widget (fd3ef47)",
-  "look": 7.3,
-  "features": 8.9,
-  "hands": 7.5,
-  "sturdiness": 6.8,
-  "overall": 7.7
- },
- {
-  "round": 4,
-  "build": "5.0, offline mode, look and hands fixes (e15f567)",
-  "look": 7.5,
-  "features": 9.0,
-  "hands": 7.3,
-  "sturdiness": 7.1,
-  "overall": 7.7
- },
- {
-  "round": 5,
-  "build": "5.0, series, daf and parsha, bigger player (3312d67)",
-  "look": 8.2,
-  "features": 9.5,
-  "hands": 7.9,
-  "sturdiness": 7.4,
-  "overall": 8.3
- },
- {
-  "round": 6,
-  "build": "5.0, search over all shows, study tiles (b141ed8)",
-  "look": 7.7,
-  "features": 9.5,
-  "hands": 7.2,
-  "sturdiness": 7.3,
-  "overall": 8.0
- },
- {
-  "round": 7,
-  "build": "5.0, round 6 fixes (834c04e)",
-  "look": 7.7,
-  "features": 9.2,
-  "hands": 7.8,
-  "sturdiness": 7.8,
-  "overall": 8.1
- },
- {
-  "round": 8,
-  "build": "5.0, round 7 fixes, episodes to try (0631a07)",
-  "look": 7.7,
-  "features": 9.4,
-  "hands": 8.1,
-  "sturdiness": 7.6,
-  "overall": 8.2
- }
+  {
+    "round": 0,
+    "build": "4.2 (before)",
+    "look": 4.1,
+    "features": 3.4,
+    "hands": 4.2,
+    "sturdiness": 5.1,
+    "overall": 4.2
+  },
+  {
+    "round": 1,
+    "build": "5.0, first rebuild (c9ae54d)",
+    "look": 6.6,
+    "features": 8.6,
+    "hands": 6.6,
+    "sturdiness": 5.7,
+    "overall": 6.9
+  },
+  {
+    "round": 2,
+    "build": "5.0, focus and layout pass (7fce602)",
+    "look": 7.8,
+    "features": 8.1,
+    "hands": 6.5,
+    "sturdiness": 6.6,
+    "overall": 7.3
+  },
+  {
+    "round": 3,
+    "build": "5.0, playlists, seasons, stats, widget (fd3ef47)",
+    "look": 7.3,
+    "features": 8.9,
+    "hands": 7.5,
+    "sturdiness": 6.8,
+    "overall": 7.7
+  },
+  {
+    "round": 4,
+    "build": "5.0, offline mode, look and hands fixes (e15f567)",
+    "look": 7.5,
+    "features": 9.0,
+    "hands": 7.3,
+    "sturdiness": 7.1,
+    "overall": 7.7
+  },
+  {
+    "round": 5,
+    "build": "5.0, series, daf and parsha, bigger player (3312d67)",
+    "look": 8.2,
+    "features": 9.5,
+    "hands": 7.9,
+    "sturdiness": 7.4,
+    "overall": 8.3
+  },
+  {
+    "round": 6,
+    "build": "5.0, search over all shows, study tiles (b141ed8)",
+    "look": 7.7,
+    "features": 9.5,
+    "hands": 7.2,
+    "sturdiness": 7.3,
+    "overall": 8.0
+  },
+  {
+    "round": 7,
+    "build": "5.0, round 6 fixes (834c04e)",
+    "look": 7.7,
+    "features": 9.2,
+    "hands": 7.8,
+    "sturdiness": 7.8,
+    "overall": 8.1
+  },
+  {
+    "round": 8,
+    "build": "5.0, round 7 fixes, episodes to try (0631a07)",
+    "look": 7.7,
+    "features": 9.4,
+    "hands": 8.1,
+    "sturdiness": 7.6,
+    "overall": 8.2
+  },
+  {
+    "round": 9,
+    "build": "5.0 with the Unihertz Atom, import and updates (95248b51)",
+    "look": 7.5,
+    "features": 9.4,
+    "hands": 7.4,
+    "sturdiness": 7.5,
+    "overall": 8.0,
+    "note": "first round that counts the 2.45 inch Atom; the lowest device counts"
+  }
 ]

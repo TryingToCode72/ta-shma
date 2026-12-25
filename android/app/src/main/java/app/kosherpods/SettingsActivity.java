@@ -49,6 +49,7 @@ public class SettingsActivity extends Base {
         flag(R.drawable.ic_playlist_play, "Autoplay Up Next", "Start the next queued episode by itself", lib.autoPlayNext(), lib::setAutoPlayNext);
         flag(R.drawable.ic_podcasts, "Keep playing the show", "When Up Next is empty, go on to the show's next episode", lib.keepPlaying(), lib::setKeepPlaying);
         flag(R.drawable.ic_skip_next_fill, "Next button skips ahead", "On a headset or in the car. Off: goes to the next episode", lib.nextButtonSkips(), lib::setNextButtonSkips);
+        flag(R.drawable.ic_replay, "Step back after a break", "Resume a few seconds earlier, to pick up the thread", lib.stepBack(), lib::setStepBack);
         flag(R.drawable.ic_graphic_eq, "Trim silence", "Shorten long pauses", lib.trimSilence(), on -> { PlayerService s = PlayerService.get(); if (s != null) s.setTrimSilence(on); else lib.setTrimSilence(on); });
         flag(R.drawable.ic_volume_up, "Volume boost", "Make quiet recordings louder", lib.boost(), on -> { PlayerService s = PlayerService.get(); if (s != null) s.setBoost(on); else lib.setBoost(on); });
         head("Downloads and data");
@@ -134,13 +135,13 @@ public class SettingsActivity extends Base {
 
     private LinearLayout line(int icon, String label, String sub) {
         LinearLayout l = Ui.horizontal(this);
-        l.setMinimumHeight(Ui.dp(this, sub != null ? 64 : 56));
+        l.setMinimumHeight(Math.max(Ui.dp(this, sub != null ? 64 : 56), Ui.touch(this, 44)));
         l.setPadding(Ui.edge(this), Ui.dp(this, 7), Ui.edge(this), Ui.dp(this, 7));
         ImageView i = Ui.icon(this, icon, 22, Ui.SUBTLE);
         l.addView(i);
         LinearLayout t = Ui.vertical(this);
         t.addView(Ui.lines(Ui.text(this, label, 16, Ui.TEXT, Ui.MEDIUM), 1));
-        if (sub != null) t.addView(Ui.lines(Ui.text(this, sub, 13, Ui.SUBTLE, Ui.REGULAR), 2), Ui.margins(this, Ui.matchWrap(), 0, 3, 0, 0));
+        if (sub != null) t.addView(Ui.lines(Ui.text(this, sub, 13, Ui.SUBTLE, Ui.REGULAR), Ui.tiny(this) ? 4 : 2), Ui.margins(this, Ui.matchWrap(), 0, 3, 0, 0));
         l.addView(t, Ui.margins(this, Ui.weight(1), 16, 0, 10, 0));
         box.addView(l, Ui.matchWrap());
         return l;

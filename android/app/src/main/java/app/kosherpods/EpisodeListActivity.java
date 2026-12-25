@@ -133,7 +133,7 @@ public class EpisodeListActivity extends Base {
         if (same) adapter.rebind(list); else adapter.set(rows);
         long total = 0, bytes = 0;
         for (Episode e : l) { total += e.durationMs(); if (is(DOWNLOADS)) bytes += Downloads.size(this, e.audioUrl); }
-        count.setText(l.isEmpty() ? "" : Ui.count(l.size(), "episode") + (is(DOWNLOADS) && bytes > 0 ? " \u00b7 " + size(bytes) + " \u00b7 " + size(getFilesDir().getUsableSpace()) + " free" : total > 0 && !is(HISTORY) ? " \u00b7 " + Ui.length(total) : ""));
+        count.setText(l.isEmpty() ? "" : Ui.count(l.size(), "episode") + (is(DOWNLOADS) && bytes > 0 ? " \u00b7 " + size(bytes) + (Ui.tiny(this) ? "" : " \u00b7 ") + (Ui.tiny(this) ? "" : size(getFilesDir().getUsableSpace()) + "\u00a0free") : total > 0 && !is(HISTORY) ? " \u00b7 " + Ui.length(total) : ""));
         ((View) count.getParent()).setVisibility(is(HISTORY) ? View.GONE : View.VISIBLE);
         boolean had = list.hasFocus() || playAll.isFocused();
         playAll.setVisibility(l.isEmpty() || is(HISTORY) || is(STARTED) ? View.GONE : View.VISIBLE);
@@ -239,7 +239,7 @@ public class EpisodeListActivity extends Base {
 
     @Override protected void onDownloads() { if (adapter != null) refresh(); }
 
-    private static String size(long b) { return b >= 1L << 30 ? String.format(java.util.Locale.US, "%.1f GB", b / (double) (1L << 30)) : (b >> 20) + " MB"; }
+    private static String size(long b) { return b >= 1L << 30 ? String.format(java.util.Locale.US, "%.1f\u00a0GB", b / (double) (1L << 30)) : (b >> 20) + "\u00a0MB"; }
 
     /** Keypad: 7 takes the highlighted episode out of the list. */
     @Override public boolean onKeyDown(int code, android.view.KeyEvent ev) {

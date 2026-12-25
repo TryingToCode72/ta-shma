@@ -317,7 +317,7 @@ final class Rows {
             t.addView(h.title, Ui.margins(a, Ui.matchWrap(), 0, 0, strip ? 10 : 0, 0));
             if (!withShow) t.addView(h.about, Ui.margins(a, Ui.matchWrap(), 0, 5, 10, 0));
             LinearLayout m = Ui.horizontal(a);
-            h.icon1 = Ui.icon(a, R.drawable.ic_arrow_circle_down_fill, 15, Ui.GREEN);
+            h.icon1 = Ui.icon(a, R.drawable.ic_arrow_circle_down_fill, Ui.tiny(a) ? 19 : 15, Ui.GREEN);
             h.icon2 = Ui.icon(a, R.drawable.ic_playlist_play, 15, Ui.TEXT);
             m.addView(h.icon1, Ui.margins(a, (LinearLayout.LayoutParams) h.icon1.getLayoutParams(), 0, 0, 4, 0));
             m.addView(h.icon2, Ui.margins(a, (LinearLayout.LayoutParams) h.icon2.getLayoutParams(), 0, 0, 4, 0));
@@ -356,7 +356,7 @@ final class Rows {
             h.about.setVisibility(e.blurb().isEmpty() || small ? View.GONE : View.VISIBLE);
         }
         if (h.actions != null) h.sub.setText(when(a, e));
-        String m = metaOverride != null ? metaOverride : now && small ? meta(store, e, "") : withShow && small ? meta(store, e, Ui.day(a, e.pubMillis)) : meta(a, store, e, h.actions == null);        // on the small screen the time must fit
+        String m = metaOverride != null ? metaOverride : now && small ? meta(store, e, "") : withShow && small ? meta(store, e, Ui.day(a, e.pubMillis)) : Ui.tiny(a) ? meta(store, e, Ui.day(a, e.pubMillis)) : meta(a, store, e, h.actions == null);        // on the small screen the time must fit
         if (m.isEmpty()) m = Ui.day(a, e.pubMillis);
         int dl = Downloads.state(a, e.audioUrl);
         if (dl == Downloads.RUNNING || dl == Downloads.QUEUED || dl == Downloads.FAILED) m = Downloads.label(a, e.audioUrl) + (m.isEmpty() ? "" : " \u00b7 " + m);
@@ -367,7 +367,7 @@ final class Rows {
         h.meta.setTextColor(now ? Ui.ACCENT : dl == Downloads.FAILED ? Ui.RED : Ui.SUBTLE);
         h.icon1.setVisibility(dl == Downloads.DONE ? View.VISIBLE : View.GONE);
         boolean queued = lib.inQueue(e.audioUrl);
-        h.icon2.setVisibility(queued && h.actions == null ? View.VISIBLE : View.GONE);
+        h.icon2.setVisibility(queued && h.actions == null && !Ui.tiny(a) ? View.VISIBLE : View.GONE);
         float f = done ? 0 : heard(store, e);
         h.bar.setVisibility(f > 0.004f ? View.VISIBLE : View.GONE);
         h.bar.set(f);

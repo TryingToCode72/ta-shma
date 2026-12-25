@@ -30,6 +30,7 @@ final class Sync {
         // a list that suddenly lost half its shows may be a mistake: hide them, but keep the files until the next check
         if (shows.size() * 2 > before) Downloads.dropNotAllowed(c);
         store.warm();
+        Feeds.takeBack(c);
         Net.MAIN.post(PlayerService::dropIfNotAllowed);
         Widget.update(c);
         return shows.size();

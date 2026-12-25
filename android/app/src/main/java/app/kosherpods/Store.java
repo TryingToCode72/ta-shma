@@ -112,10 +112,51 @@ public class Store {
         }
     }
 
+    /**
+     * A show whose feed moved to another address: the old one is gone from the list and one new entry has its name and host.
+     * Follows, blocks, episodes in lists and the show's own settings go along.
+     */
+    private void moved(List<Show> was, List<Show> now) {
+        Map<String, Show> old = new HashMap<>(), fresh = new HashMap<>();
+        for (Show s : was) old.put(s.key(), s);
+        for (Show s : now) fresh.put(s.key(), s);
+        Map<String, Show> byName = new HashMap<>();
+        Set<String> twice = new HashSet<>();
+        for (Show s : now) if (!old.containsKey(s.key()) && byName.put(name(s), s) != null) twice.add(name(s));
+        Map<String, String> to = new HashMap<>();
+        Set<String> gone = new HashSet<>();
+        for (Show s : was) if (!fresh.containsKey(s.key())) {
+            if (!gone.add(name(s))) twice.add(name(s));                      // two of that name left: no telling which is which
+            Show n = byName.get(name(s));
+            if (n != null) to.put(s.key(), n.key());
+        }
+        for (Show s : was) if (to.containsKey(s.key()) && twice.contains(name(s))) to.remove(s.key());
+        if (to.isEmpty()) return;
+        Set<String> mine = set(KEY_MINE), hidden = set(KEY_HIDDEN);
+        SharedPreferences.Editor ed = prefs.edit();
+        for (Map.Entry<String, String> m : to.entrySet()) {
+            if (mine.remove(m.getKey())) mine.add(m.getValue());
+            if (hidden.contains(m.getKey())) hidden.add(m.getValue());
+            ed.putString("moved:" + m.getKey(), m.getValue()).remove("moved:" + m.getValue());
+        }
+        ed.putStringSet(KEY_MINE, mine).putStringSet(KEY_HIDDEN, hidden).apply();
+        new Library(app).moved(to);
+    }
+
+    private static String name(Show s) { return s.foldedTitle() + "/" + s.foldedAuthor(); }
+
+    /** The address a show has now, for episodes kept under its old one. */
+    private String current(String key) {
+        for (int i = 0; i < 5; i++) { String n = prefs.getString("moved:" + key, null); if (n == null || n.equals(key)) break; key = n; }
+        return key;
+    }
+
     /** Called after a successful download. */
     boolean setRemote(byte[] json, List<Show> parsed, String updated) {
         synchronized (Store.class) {
+            List<Show> was = remote();
             if (!Net.writeFile(new File(app.getFilesDir(), REMOTE_FILE), json)) return false;   // keep the old list and try again later
+            if (!was.isEmpty()) moved(was, parsed);
             remoteCache = parsed;
             changed();
             prefs.edit().putLong(KEY_LAST_SYNC, System.currentTimeMillis()).putString(KEY_LIST_UPDATED, updated).apply();
@@ -189,7 +230,7 @@ public class Store {
         return out;
     }
 
-    public boolean isMine(String feedUrl) { return mine().contains(key(feedUrl)); }
+    public boolean isMine(String feedUrl) { String k = key(feedUrl); return mine().contains(k) || mine().contains(current(k)); }
 
     boolean isMine(Show s) { return mine().contains(s.key()); }
 
@@ -255,7 +296,7 @@ public class Store {
 
     public boolean isAllowed(String feedUrl) { return find(feedUrl) != null; }
 
-    public Show find(String feedUrl) { return feedUrl == null ? null : byKey().get(key(feedUrl)); }
+    public Show find(String feedUrl) { if (feedUrl == null) return null; String k = key(feedUrl); Show s = byKey().get(k); return s != null ? s : byKey().get(current(k)); }
 
     /** Approves a show on this phone and follows it. Returns false if it was already allowed. */
     public boolean add(Show show) {

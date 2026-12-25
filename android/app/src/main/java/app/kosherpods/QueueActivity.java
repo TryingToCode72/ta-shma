@@ -32,7 +32,7 @@ public class QueueActivity extends Base {
 
         DragList(Context c) { super(c); }
 
-        private int handle() { return Ui.dp(getContext(), 48); }
+        private int handle() { return Ui.touch(getContext(), 48) + Ui.dp(getContext(), 6); }        // the column of the handles, with the margin beside it
 
         @Override public boolean onInterceptTouchEvent(MotionEvent e) {
             if (e.getActionMasked() == MotionEvent.ACTION_DOWN && e.getX() > getWidth() - handle()) {

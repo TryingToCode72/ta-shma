@@ -337,12 +337,27 @@ final class PocketCasts {
             l.add(s);
         }
         List<Sub> lost = new ArrayList<>();
+        Map<Sub, Show> guess = new HashMap<>();
         for (Sub s : f.subs) {
             if (!s.feed.isEmpty()) s.show = store.find(s.feed);
             if (s.show == null && !s.title.isEmpty()) s.show = named(s, byTitle.get(Search.fold(s.title)));
+            if (s.show != null && s.show.foldedTitle().equals(Search.fold(s.title)) && !s.recent.isEmpty() && !sameHost(s, s.show) && (s.feed.isEmpty() || store.find(s.feed) == null)) {
+                guess.put(s, s.show);               // "Daf Yomi" is the name of many: its episodes decide
+                s.show = null;
+            }
             if (s.show == null && !s.recent.isEmpty()) lost.add(s);
         }
         if (!lost.isEmpty()) byEpisodes(c, store, lost);
+        for (Map.Entry<Sub, Show> g : guess.entrySet()) if (g.getKey().show == null && Search.fold(g.getKey().title).split(" ").length > 3) g.getKey().show = g.getValue();      // a long name is hardly chance
+    }
+
+    /** Do they name the same host, as far as can be told? One word in common will do: "Rabbi A. Cohen", "Cohen, Avi". */
+    private static boolean sameHost(Sub s, Show x) {
+        String a = Search.fold(s.author), b = x.foldedAuthor();
+        if (a.isEmpty() || b.isEmpty() || a.contains(b) || b.contains(a)) return true;
+        List<String> in = java.util.Arrays.asList(b.split(" "));
+        for (String w : a.split(" ")) if (w.length() > 3 && !w.equals("rabbi") && in.contains(w)) return true;
+        return false;
     }
 
     /** The show of that name. Where several share it, the host decides. */
@@ -419,7 +434,12 @@ final class PocketCasts {
         }
         // the episodes, one feed at a time
         final Map<Show, List<Ep>> by = new LinkedHashMap<>();
-        for (Ep e : f.eps) if (Found.allowed(e) && store.isAllowed(e.sub.show.feedUrl)) {
+        int file = 17;
+        for (Ep e : f.eps) file = file * 31 + (e.audio + e.title + e.starred + e.queue + e.ms + e.done).hashCode();
+        Set<String> had = lib.imported(file), left = new HashSet<>();
+        for (Ep e : f.eps) if (Found.allowed(e) && !had.contains(e.sub.show.key())) left.add(e.sub.show.key());
+        if (left.isEmpty()) had.clear();             // all of it came over before: they want it again
+        for (Ep e : f.eps) if (Found.allowed(e) && store.isAllowed(e.sub.show.feedUrl) && !had.contains(e.sub.show.key())) {      // the rest of a file is brought once: much may have been heard since
             List<Ep> l = by.get(e.sub.show);
             if (l == null) by.put(e.sub.show, l = new ArrayList<>());
             l.add(e);
@@ -445,7 +465,7 @@ final class PocketCasts {
         for (Ep e : f.eps) {
             if (real.get(e) == null) continue;
             if (e.starred) { starred.add(e); r.starred++; }
-            if (e.queue >= 0) { queue.add(e); r.queued++; }
+            if (e.queue >= 0 && !store.played(real.get(e).audioUrl)) { queue.add(e); r.queued++; }
         }
         Collections.sort(starred, (a, b) -> Long.compare(b.starredAt, a.starredAt));
         Collections.sort(queue, (a, b) -> a.queue - b.queue);
@@ -459,6 +479,8 @@ final class PocketCasts {
             lib.join("pl:" + (id != null ? id : lib.newPlaylist(l.getKey())), in);
             r.lists++;
         }
+        for (Show s : by.keySet()) if (!r.unreached.contains(s.name())) had.add(s.key());
+        lib.setImported(file, had);
         lib.setLastFeedCheck(0);                     // so Home fills up with the new shows
         Downloads.queue(c);
         Widget.update(c);

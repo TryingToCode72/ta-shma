@@ -19,6 +19,9 @@ final class Tint {
         return c;
     }
 
+    /** Between slate and brown. */
+    private static final int QUIET = 0xFF5A4B44;
+
     private static int pick(Bitmap b) {
         Bitmap s = Bitmap.createScaledBitmap(b, 24, 24, true);
         int[] px = new int[24 * 24];
@@ -45,7 +48,7 @@ final class Tint {
             int second = -1;
             for (int i = 0; i < 12; i++) if (!muddy(hueX[i], hueY[i]) && many[i] >= 58 && weight[i] > weight[best] * 0.2f && weight[i] > 6f && (second < 0 || weight[i] > weight[second])) second = i;
             if (second >= 0) best = second;
-            else if (many[best] < 144) return 0xFF3A4152;     // a face or a banner, not the colour of the picture
+            else if (many[best] < 144) return QUIET;               // a face or a banner: a hint of its warmth, no more
         }
         float h = (float) Math.toDegrees(Math.atan2(hueY[best], hueX[best]));
         return safe(h < 0 ? h + 360 : h, sat[best] / weight[best]);

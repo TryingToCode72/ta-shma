@@ -267,13 +267,14 @@ final class Ui {
         TextView t = text(c, s, tiny(c) ? 20 : compact(c) ? 24 : 28, TEXT, BOLD);
         t.setLetterSpacing(-0.015f);
         if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
-        return cap(t, 1.35f);
+        return cap(t, tiny(c) ? 1.15f : 1.35f);
     }
 
     static TextView section(Context c, String s) {
         TextView t = text(c, s, compact(c) ? 18 : 20, TEXT, BOLD);
         t.setLetterSpacing(-0.01f);
         if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
+        if (tiny(c)) cap(t, 1.2f);
         return lines(t, 1);
     }
 
@@ -515,6 +516,7 @@ final class Ui {
     /** Keeps a very short last word ("14") from standing on a line of its own. */
     static String tied(String s) {
         int i = s.lastIndexOf(' ');
+        for (int j = 0; j < s.length(); j++) if (s.charAt(j) >= 0x590 && s.charAt(j) < 0x600) return s;        // numbers and Hebrew change places around such a space
         return i > 0 && s.length() - i <= 4 ? s.substring(0, i) + "\u00a0" + s.substring(i + 1) : s;
     }
 
