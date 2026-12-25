@@ -36,10 +36,20 @@ public class MainActivity extends Base {
         /** Where keypad focus starts. */
         View firstFocus() { return view; }
 
-        /** After a rebuild: give focus back to the same item, else to the first one. Never leaves it on the bars below. */
-        void refocus(android.view.ViewGroup box, CharSequence was) {
-            if (box.isInTouchMode()) return;
-            if (!focusOn(box, was)) firstFocus().requestFocus(View.FOCUS_DOWN);
+        /** Remembers scroll and keypad focus before a rebuild; run the result once the new views are in. */
+        Runnable keep(final android.widget.ScrollView scroll, final android.view.ViewGroup box, final boolean take) {
+            final View f = box.findFocus();
+            final Object tag = f == null ? null : f.getTag();
+            final CharSequence was = f == null ? null : f.getContentDescription();
+            final int section = f == null ? -1 : box.indexOfChild(box.getFocusedChild()), y = scroll.getScrollY();
+            return () -> scroll.post(() -> {
+                scroll.scrollTo(0, y);
+                if (f == null && !take || box.isInTouchMode()) return;
+                View same = tag instanceof String ? box.findViewWithTag(tag) : null;
+                if (same != null && same.requestFocus() || focusOn(box, was)) return;
+                View near = section < 0 ? null : box.getChildAt(Math.min(section, box.getChildCount() - 1));     // it's gone: stay in that part
+                if (near == null || !near.requestFocus(View.FOCUS_DOWN)) firstFocus().requestFocus(View.FOCUS_DOWN);
+            });
         }
 
         static boolean focusOn(android.view.ViewGroup box, CharSequence was) {
@@ -77,8 +87,11 @@ public class MainActivity extends Base {
     @Override protected void topInset(int px) { top = px; host.setPadding(0, px, 0, 0); }
 
     @Override protected void goTab(int tab, boolean search) {
-        if (tab == current && !search) tabs[tab].scrollToTop();
-        searching = search;
+        if (tab == current && !search) {
+            tabs[tab].scrollToTop();
+            if (!host.isInTouchMode() && (nav == null || !nav.hasFocus())) tabs[tab].firstFocus().requestFocus(View.FOCUS_DOWN);
+        }
+        searching = search && tab != current;
         select(tab);
         if (search) ((BrowseTab) tabs[NavBar.BROWSE]).focusSearch();
     }
@@ -134,7 +147,7 @@ public class MainActivity extends Base {
     }
 
     void checkFeeds() {
-        if (Feeds.due(this) && !store.myShows().isEmpty()) Feeds.refresh(this, () -> { if (!isFinishing()) refresh(); });
+        if (Feeds.due(this) && !store.myShows().isEmpty()) Feeds.refresh(this, () -> { if (!isFinishing() && current >= 0) tabs[current].refresh(); });
     }
 
     @Override public void onStateChanged() { if (current >= 0) tabs[current].tick(); }

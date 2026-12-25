@@ -31,8 +31,27 @@ final class Shelf {
 
     static LinearLayout.LayoutParams gapAbove(Activity a) { return Ui.margins(a, Ui.matchWrap(), 0, Ui.compact(a) ? 14 : 22, 0, 0); }
 
+    /** Left and right stop at the ends instead of jumping to another part of the screen. */
+    private static final class Strip extends HorizontalScrollView {
+        Strip(Activity a) { super(a); }
+
+        @Override public View focusSearch(View focused, int dir) { return within(this, focused, super.focusSearch(focused, dir), dir); }
+    }
+
+    private static final class GridRow extends LinearLayout {
+        GridRow(Activity a) { super(a); }
+
+        @Override public View focusSearch(View focused, int dir) { return within(this, focused, super.focusSearch(focused, dir), dir); }
+    }
+
+    private static View within(ViewGroup box, View from, View to, int dir) {
+        if (dir != View.FOCUS_LEFT && dir != View.FOCUS_RIGHT) return to;
+        for (android.view.ViewParent p = to == null ? null : to.getParent(); p != null; p = p.getParent()) if (p == box) return to;
+        return from;
+    }
+
     static LinearLayout strip(Activity a, LinearLayout into) {
-        HorizontalScrollView sc = new HorizontalScrollView(a);
+        HorizontalScrollView sc = new Strip(a);
         sc.setHorizontalScrollBarEnabled(false);
         sc.setOverScrollMode(View.OVER_SCROLL_NEVER);
         sc.setFocusable(false);
@@ -78,34 +97,90 @@ final class Shelf {
         List<ImageView> badges = new java.util.ArrayList<>();
         float w = cardWidth(a);
         Store store = new Store(a);
+        boolean progress = false;
+        for (Episode e : eps) if (!store.played(e.audioUrl) && Rows.heard(store, e) > 0.004f) progress = true;
         for (final Episode e : eps) {
             LinearLayout c = card(a, w, v -> { Rows.playOrOpen(a, e); });
             FrameLayout f = new FrameLayout(a);
             ImageView art = Ui.art(a, w, 8);
             ImageLoader.load(a, e.art(), e.showTitle, art, Ui.dp(a, w));
             f.addView(art, new FrameLayout.LayoutParams(Ui.dp(a, w), Ui.dp(a, w)));
-            ImageView play = Ui.icon(a, Rows.isPlaying(e) ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, 32, Ui.ON_ACCENT);
-            int p = Ui.dp(a, 5);
-            play.setPadding(p, p, p, p);
-            play.setBackground(Ui.round(a, Ui.ACCENT, 16));
+            ImageView play = badge(a, e, 32);
             FrameLayout.LayoutParams pl = new FrameLayout.LayoutParams(Ui.dp(a, 32), Ui.dp(a, 32), Gravity.BOTTOM | Gravity.END);
             pl.setMargins(0, 0, Ui.dp(a, 6), Ui.dp(a, 8));
             f.addView(play, pl);
             c.addView(f);
             float heard = store.played(e.audioUrl) ? 0 : Rows.heard(store, e);
-            if (heard > 0.004f) {
-                Ui.Bar bar = new Ui.Bar(a);
-                bar.set(heard);
-                c.addView(bar, Ui.margins(a, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 3)), 0, 7, 0, 0));
-            }
+            Ui.Bar bar = new Ui.Bar(a);
+            bar.set(heard);
+            bar.setVisibility(heard > 0.004f ? View.VISIBLE : View.INVISIBLE);       // always takes its place, so titles line up
+            if (progress) c.addView(bar, Ui.margins(a, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 3)), 0, 7, 0, 0));
             c.addView(Ui.lines(Ui.text(a, e.title, 14, Rows.isCurrent(e) ? Ui.ACCENT : Ui.TEXT, Ui.MEDIUM), 2), Ui.margins(a, Ui.matchWrap(), 0, 7, 0, 0));
             String m = Rows.meta(a, store, e, heard <= 0.004f);
             c.addView(Ui.lines(Ui.text(a, m, 12, Ui.SUBTLE, Ui.REGULAR), 1), Ui.margins(a, Ui.matchWrap(), 0, 3, 0, 0));
+            c.setTag("ep:" + e.audioUrl);
             c.setOnLongClickListener(v -> { Menus.episode(a, e, changed); return true; });
             c.setContentDescription("Play " + e.title + ", " + e.showTitle + ", " + m);
             row.addView(c);
             play.setTag(e);
             badges.add(play);
+        }
+        return badges;
+    }
+
+    private static ImageView badge(Activity a, Episode e, float size) {
+        ImageView play = Ui.icon(a, Rows.isPlaying(e) ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, size, Ui.TEXT);
+        int p = Ui.dp(a, 5);
+        play.setPadding(p, p, p, p);
+        play.setBackground(Ui.round(a, 0xD90B0D12, size / 2));
+        play.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(a, size), Ui.dp(a, size)));
+        return play;
+    }
+
+    /**
+     * Wide cards with room for a whole title: small artwork, two lines and a play badge.
+     * Several to a column on normal phones, one on the small screen.
+     */
+    static List<ImageView> wide(final Activity a, LinearLayout into, List<Episode> eps, final Runnable changed) {
+        LinearLayout row = strip(a, into);
+        List<ImageView> badges = new java.util.ArrayList<>();
+        boolean small = Ui.compact(a);
+        int per = small ? 1 : 3;
+        Store store = new Store(a);
+        LinearLayout col = null;
+        int screen = a.getResources().getDisplayMetrics().widthPixels;
+        for (int i = 0; i < eps.size(); i++) {
+            final Episode e = eps.get(i);
+            if (i % per == 0) {
+                col = Ui.vertical(a);
+                row.addView(col, new LinearLayout.LayoutParams(Math.min(Ui.dp(a, 380), screen * (eps.size() <= per ? 94 : 84) / 100), ViewGroup.LayoutParams.WRAP_CONTENT));
+            }
+            LinearLayout c = Ui.horizontal(a);
+            c.setPadding(Ui.dp(a, 6), Ui.dp(a, 6), Ui.dp(a, 6), Ui.dp(a, 6));
+            ImageView art = Ui.art(a, 60, 6);
+            ImageLoader.load(a, e.art(), e.showTitle, art, Ui.dp(a, 60));
+            c.addView(art);
+            LinearLayout t = Ui.vertical(a);
+            t.addView(Ui.lines(Ui.text(a, e.title, 14, Rows.isCurrent(e) ? Ui.ACCENT : Ui.TEXT, Ui.MEDIUM), 2));
+            float heard = store.played(e.audioUrl) ? 0 : Rows.heard(store, e);
+            String m = Rows.meta(a, store, e, heard <= 0.004f);
+            t.addView(Ui.lines(Ui.text(a, m, 12, Ui.SUBTLE, Ui.REGULAR), 1), Ui.margins(a, Ui.matchWrap(), 0, 4, 0, 0));
+            if (heard > 0.004f) {
+                Ui.Bar bar = new Ui.Bar(a);
+                bar.set(heard);
+                t.addView(bar, Ui.margins(a, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 3)), 0, 6, 0, 0));
+            }
+            c.addView(t, Ui.margins(a, Ui.weight(1), 12, 0, 10, 0));
+            ImageView play = badge(a, e, 32);
+            play.setBackground(Ui.round(a, Ui.CARD_HI, 16));
+            play.setTag(e);
+            badges.add(play);
+            c.addView(play);
+            Ui.tap(c, 8, v -> Rows.playOrOpen(a, e));
+            c.setTag("ep:" + e.audioUrl);
+            c.setOnLongClickListener(v -> { Menus.episode(a, e, changed); return true; });
+            c.setContentDescription("Play " + e.title + ", " + e.showTitle + ", " + m);
+            col.addView(c, Ui.matchWrap());
         }
         return badges;
     }
@@ -117,7 +192,7 @@ final class Shelf {
         LinearLayout g = Ui.vertical(a);
         g.setPadding(Ui.edge(a) - Ui.dp(a, gap / 2), 0, Ui.edge(a) - Ui.dp(a, gap / 2), 0);
         for (int i = 0; i < count; i += cols) {
-            LinearLayout r = new LinearLayout(a);
+            LinearLayout r = new GridRow(a);
             for (int j = 0; j < cols; j++) {
                 LinearLayout.LayoutParams lp = Ui.margins(a, Ui.weight(1), gap / 2, gap / 2, gap / 2, gap / 2);
                 r.addView(i + j < count ? cell.make(i + j) : new View(a), lp);
@@ -131,8 +206,8 @@ final class Shelf {
     /** Spotify-style shortcut: small artwork and a name in a filled box. */
     static View shortcut(final Activity a, final Show s, boolean fresh, final Runnable changed) {
         LinearLayout c = Ui.horizontal(a);
-        c.setBackground(Ui.round(a, Ui.CARD_HI, 6));
-        Ui.roundCorners(a, c, 6);
+        c.setBackground(Ui.round(a, Ui.CARD_HI, 8));
+        Ui.roundCorners(a, c, 8);
         int h = Ui.compact(a) ? 46 : 56;
         ImageView art = new ImageView(a);
         art.setScaleType(ImageView.ScaleType.CENTER_CROP);
@@ -162,16 +237,18 @@ final class Shelf {
         boolean small = Ui.compact(a);
         int h = Ui.dp(a, small ? 74 : 98);
         f.setMinimumHeight(h);
+        if (small && name.length() > 14 && a.getResources().getConfiguration().fontScale < 1.1f) name = name.replace(" & ", " &\u00a0");
         ImageView art = Ui.art(a, small ? 46 : 66, 5);
         ImageLoader.load(a, image, imageName, art, Ui.dp(a, 66));
         int s = Ui.dp(a, small ? 46 : 66);
         FrameLayout.LayoutParams al = new FrameLayout.LayoutParams(s, s, Gravity.BOTTOM | Gravity.END);
         al.setMargins(0, 0, -s / 6, -s / 10);
         art.setRotation(22);
+        art.setElevation(Ui.dp(a, 5));
         f.addView(art, al);
         LinearLayout t = Ui.vertical(a);
         t.setPadding(Ui.dp(a, 11), Ui.dp(a, 11), Ui.dp(a, 11), Ui.dp(a, 8));
-        TextView n = Ui.lines(Ui.text(a, name, 15, 0xFFFFFFFF, Ui.BOLD), 2);
+        TextView n = Ui.lines(Ui.text(a, name, small && name.length() > 14 ? 13 : 15, 0xFFFFFFFF, Ui.BOLD), 2);
         t.addView(n, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         t.addView(Ui.text(a, Ui.count(count, "show"), 12, 0xF2FFFFFF, Ui.REGULAR), Ui.margins(a, Ui.wrap(), 0, 4, 0, 0));
         f.addView(t);

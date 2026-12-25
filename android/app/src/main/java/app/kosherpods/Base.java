@@ -36,7 +36,15 @@ abstract class Base extends Activity implements PlayerService.Listener {
         this.content = content;
         root = Ui.vertical(this);
         root.setBackgroundColor(Ui.BG);
-        root.addView(content, Ui.fill());
+        // the content fades out just above the bars instead of being cut off
+        android.widget.FrameLayout box = new android.widget.FrameLayout(this);
+        box.addView(content, new android.widget.FrameLayout.LayoutParams(-1, -1));
+        if (withMini) {
+            View fade = new View(this);
+            fade.setBackground(new android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM, new int[]{Ui.BG & 0xFFFFFF, Ui.BG}));
+            box.addView(fade, new android.widget.FrameLayout.LayoutParams(-1, Ui.dp(this, Ui.compact(this) ? 10 : 24), android.view.Gravity.BOTTOM));
+        }
+        root.addView(box, Ui.fill());
         if (withMini) {
             mini = new MiniPlayer(this);
             root.addView(mini.view, Ui.matchWrap());
@@ -114,7 +122,28 @@ abstract class Base extends Activity implements PlayerService.Listener {
         int c = e.getKeyCode();
         if (c >= KeyEvent.KEYCODE_DPAD_UP && c <= KeyEvent.KEYCODE_DPAD_CENTER || c >= KeyEvent.KEYCODE_0 && c <= KeyEvent.KEYCODE_POUND)
             if ((e.getSource() & android.view.InputDevice.SOURCE_KEYBOARD) != 0) Ui.sawKeypad(this);
+        boolean digit = c >= KeyEvent.KEYCODE_0 && c <= KeyEvent.KEYCODE_POUND, typing = getCurrentFocus() instanceof EditText;
+        if (digit && !typing && e.getAction() == KeyEvent.ACTION_DOWN) {
+            if (e.getRepeatCount() > 0 && !repeats(c)) return true;                    // one press, one action
+            if (c == KeyEvent.KEYCODE_8 && Ui.undo(this)) return true;
+        }
         return super.dispatchKeyEvent(e);
+    }
+
+    /** Keys that may be held down. */
+    protected boolean repeats(int code) { return code == KeyEvent.KEYCODE_4 || code == KeyEvent.KEYCODE_6; }
+
+    /** 4 and 6: a screenful up or down in long lists. */
+    private boolean page(View v, boolean down) {
+        if (v == null || v.getVisibility() != View.VISIBLE) return false;
+        if (v instanceof android.widget.ListView) {
+            v.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, down ? KeyEvent.KEYCODE_PAGE_DOWN : KeyEvent.KEYCODE_PAGE_UP));
+            return true;
+        }
+        if (v instanceof android.widget.HorizontalScrollView) return false;
+        if (v instanceof android.widget.ScrollView) { ((android.widget.ScrollView) v).pageScroll(down ? View.FOCUS_DOWN : View.FOCUS_UP); return true; }
+        if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) if (page(((ViewGroup) v).getChildAt(i), down)) return true;
+        return false;
     }
 
     /** Works on every list screen: * search, 5 play/pause, 0 player, MENU more. */
@@ -127,6 +156,8 @@ abstract class Base extends Activity implements PlayerService.Listener {
             case KeyEvent.KEYCODE_1: goTab(NavBar.HOME, false); return true;
             case KeyEvent.KEYCODE_2: goTab(NavBar.BROWSE, false); return true;
             case KeyEvent.KEYCODE_3: goTab(NavBar.LIBRARY, false); return true;
+            case KeyEvent.KEYCODE_4: page(content, false); return true;
+            case KeyEvent.KEYCODE_6: page(content, true); return true;
             case KeyEvent.KEYCODE_MENU: menu(); return true;
             default: return super.onKeyDown(code, e);
         }

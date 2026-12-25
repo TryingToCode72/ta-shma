@@ -35,7 +35,10 @@ final class HomeTab extends MainActivity.Tab {
 
     @Override void scrollToTop() { scroll.smoothScrollTo(0, 0); }
 
-    @Override void menu() { a.startActivity(new Intent(a, SettingsActivity.class)); }
+    @Override void menu() {
+        if (picking && doneButton != null) { doneButton.performClick(); return; }      // saves climbing back up on a keypad
+        a.startActivity(new Intent(a, SettingsActivity.class));
+    }
 
     private static String greeting() {
         Calendar c = Calendar.getInstance();
@@ -48,7 +51,7 @@ final class HomeTab extends MainActivity.Tab {
     static List<Episode> unfinished(Store store, Library lib, int max) {
         List<Episode> out = new ArrayList<>();
         for (Episode e : lib.history()) {
-            if (store.isAllowed(e.feedUrl) && !store.played(e.audioUrl) && store.position(e.audioUrl) > 0 && !Rows.isCurrent(e)) out.add(e);
+            if (store.isAllowed(e.feedUrl) && !store.played(e.audioUrl) && (store.position(e.audioUrl) > 0 || Rows.isCurrent(e))) out.add(e);
             if (out.size() >= max) break;
         }
         return out;
@@ -62,12 +65,7 @@ final class HomeTab extends MainActivity.Tab {
                 : Store.version + "/" + Store.progressVersion + "/" + Library.version + "/" + a.syncing() + "/" + greeting() + "/" + playing;
         if (now.equals(shown)) { badges(); done(); return; }
         shown = now;
-        // remember where the keypad focus and scroll were
-        View f = box.findFocus();
-        final CharSequence focused = f == null ? null : f.getContentDescription();
-        final int section = f == null ? -1 : box.indexOfChild(box.getFocusedChild());
-        final boolean take = f != null || a.getCurrentFocus() == null || !settled;
-        final int y = scroll.getScrollY();
+        final Runnable back = keep(scroll, box, a.getCurrentFocus() == null || !settled);
         final List<Integer> across = new ArrayList<>();
         for (View v : strips()) across.add(v.getScrollX());
         box.removeAllViews();
@@ -75,14 +73,10 @@ final class HomeTab extends MainActivity.Tab {
         fill();
         settled = !a.store.shows().isEmpty();
         scroll.post(() -> {
-            scroll.scrollTo(0, y);
             List<View> now2 = strips();
             if (now2.size() == across.size()) for (int i = 0; i < across.size(); i++) now2.get(i).scrollTo(across.get(i), 0);
-            if (!take || box.isInTouchMode()) return;
-            if (focusOn(box, focused)) return;
-            View near = section < 0 ? null : box.getChildAt(Math.min(section, box.getChildCount() - 1));     // its card is gone: stay in that section
-            if (near == null || !near.requestFocus(View.FOCUS_DOWN)) firstFocus().requestFocus(View.FOCUS_DOWN);
         });
+        back.run();
     }
 
     private String playing = "";
@@ -112,6 +106,7 @@ final class HomeTab extends MainActivity.Tab {
         int n = a.store.myShows().size();
         doneButton.setText(n == 0 ? "Skip" : "Done \u00b7 " + n + " followed");
         doneButton.setBackground(Ui.round(a, n == 0 ? Ui.CARD_HI : Ui.ACCENT, 24));
+        doneButton.setForeground(n == 0 ? Ui.focus(a, 24) : Ui.focusOn(a, 24));
         doneButton.setTextColor(n == 0 ? Ui.TEXT : Ui.ON_ACCENT);
     }
 
@@ -160,6 +155,11 @@ final class HomeTab extends MainActivity.Tab {
             if (n < 2 && e.pubMillis > week && latest.size() < 12) { latest.add(e); perShow.put(k, n + 1); }
         }
 
+        // a little of the current (or last) artwork's colour behind the greeting
+        Episode face = resume0(store, lib);
+        if (face != null && !face.art().isEmpty()) ImageLoader.load(a, face.art(), face.showTitle, new android.widget.ImageView(a), 120,
+                (c, bmp) -> box.setBackground(Tint.header(c, 0.42f, Ui.dp(a, 240))));
+
         // shows listened to lately come first, then the rest
         final List<Show> quick = new ArrayList<>();
         for (Episode e : lib.history()) {
@@ -173,11 +173,11 @@ final class HomeTab extends MainActivity.Tab {
         List<Episode> resume = unfinished(store, lib, 10);
         if (!resume.isEmpty()) {
             box.addView(Shelf.header(a, "Continue listening", null, null), Shelf.gapAbove(a));
-            plays.addAll(Shelf.episodes(a, box, resume, changed));
+            plays.addAll(Ui.compact(a) ? Shelf.wide(a, box, resume, changed) : Shelf.episodes(a, box, resume, changed));
         }
         if (!mine.isEmpty()) {
             box.addView(Shelf.header(a, "New episodes", latest.isEmpty() ? "You're all caught up" : null, v -> EpisodeListActivity.open(a, EpisodeListActivity.NEW)), Shelf.gapAbove(a));
-            if (!latest.isEmpty()) plays.addAll(Shelf.episodes(a, box, latest, changed));
+            if (!latest.isEmpty()) plays.addAll(Shelf.wide(a, box, latest, changed));
         }
 
         // suggestions from the topics of the shows listened to most recently
@@ -205,6 +205,11 @@ final class HomeTab extends MainActivity.Tab {
         }
     }
 
+    private static Episode resume0(Store store, Library lib) {
+        for (Episode e : lib.history()) if (store.isAllowed(e.feedUrl)) return e;
+        return null;
+    }
+
     /** Takes shows not used yet; the order shifts a little each day so Home isn't always the same. */
     private static List<Show> pick(List<Show> from, Set<Show> used, int max) {
         List<Show> pool = new ArrayList<>();
@@ -218,7 +223,7 @@ final class HomeTab extends MainActivity.Tab {
 
     /** First run: pick shows to follow. */
     private void welcome(final Runnable changed) {
-        android.widget.TextView t = Ui.text(a, "Choose a few shows to follow. Their new episodes will show up here.", 15, Ui.SUBTLE, Ui.REGULAR);
+        android.widget.TextView t = Ui.text(a, "Choose a few shows to follow. Their new episodes will show up here." + (Ui.compact(a) && Ui.keypad(a) ? " Press Menu when you're done." : ""), 15, Ui.SUBTLE, Ui.REGULAR);
         t.setLineSpacing(0, 1.2f);
         t.setPadding(Ui.edge(a), 0, Ui.edge(a), Ui.dp(a, 6));
         box.addView(t);
@@ -243,6 +248,7 @@ final class HomeTab extends MainActivity.Tab {
             final View[] r = new View[1];
             r[0] = Rows.show(a, null, s, null, v -> ((Rows.Holder) r[0].getTag()).more.performClick(), changed);     // here OK or a tap chooses
             box.addView(r[0]);
+            if (first == null || first.getParent() == null) first = r[0];
         }
     }
 }

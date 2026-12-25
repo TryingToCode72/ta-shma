@@ -63,13 +63,28 @@ final class Pickers {
 
     /** cb gets ADD_FIVE, or minutes, 0 for off, -1 for the end of this episode. */
     static void sleep(Activity a, String running, final IntPick cb) {
-        final int[] mins = {5, 10, 15, 30, 45, 60, -1};
-        String[] names = {"5 minutes", "10 minutes", "15 minutes", "30 minutes", "45 minutes", "1 hour", "End of episode"};
-        Sheet s = new Sheet(a).title(running.isEmpty() ? "Stop playing in" : "Sleep timer: " + running);
+        final Sheet s = new Sheet(a).title(running.isEmpty() ? "Sleep timer" : "Sleep timer: " + running);
+        LinearLayout box = Ui.vertical(a);
+        final int[] mins = {5, 10, 15, 20, 30, 45, 60, 90};
+        android.view.View thirty = null;
+        for (int i = 0; i < mins.length; i += 4) {
+            LinearLayout row = Ui.horizontal(a);
+            for (int j = i; j < i + 4; j++) {
+                final int m = mins[j];
+                TextView c = Ui.chip(a, m < 60 ? m + " min" : m == 60 ? "1 hr" : "1\u00bd hr", false, v -> { s.dismiss(); cb.pick(m); });
+                c.setPadding(0, 0, 0, 0);
+                c.setContentDescription(m + " minutes");
+                row.addView(c, Ui.margins(a, Ui.weight(1), 3, 1, 3, 1));
+                if (m == 30) thirty = c;
+            }
+            box.addView(row, Ui.matchWrap());
+        }
         if (!running.isEmpty()) s.row(R.drawable.ic_close, "Turn off timer", () -> cb.pick(0));
         if (running.contains(":")) s.row(R.drawable.ic_add, "Add 5 minutes", () -> cb.pick(ADD_FIVE));
-        for (int i = 0; i < mins.length; i++) { final int m = mins[i]; s.row(m < 0 ? R.drawable.ic_skip_next_fill : R.drawable.ic_schedule, names[i], () -> cb.pick(m)); }
+        s.row(R.drawable.ic_skip_next_fill, "End of this episode", () -> cb.pick(-1));
+        s.view(box);
         s.show();
+        if (running.isEmpty() && thirty != null) thirty.requestFocus();
     }
 
     static String seconds(int s) { return s == 0 ? "Off" : s < 60 ? s + " seconds" : (s / 60) + " min" + (s % 60 != 0 ? " " + s % 60 + " sec" : ""); }

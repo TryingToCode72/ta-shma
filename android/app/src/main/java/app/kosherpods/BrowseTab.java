@@ -35,6 +35,7 @@ final class BrowseTab extends MainActivity.Tab {
             return Shelf.header(a, t, null, t.startsWith(MORE) ? v -> { allEpisodes = true; remember(); search(); } : null);
         }
         @Override String id(Object o) { return o instanceof Show ? "s" + ((Show) o).key() : o instanceof Episode ? "e" + ((Episode) o).audioUrl : (String) o; }
+        @Override public boolean isEnabled(int i) { return super.isEnabled(i) || i < items.size() && items.get(i) instanceof String && ((String) items.get(i)).startsWith(MORE); }
         @Override public int getViewTypeCount() { return 3; }
         @Override public int getItemViewType(int i) { return items.get(i) instanceof Show ? 0 : items.get(i) instanceof Episode ? 1 : 2; }
     };
@@ -178,7 +179,7 @@ final class BrowseTab extends MainActivity.Tab {
             row.addView(Ui.iconButton(a, R.drawable.ic_delete, "Clear recent searches", 40, 20, Ui.SUBTLE, v -> { a.lib.clearSearches(); fillTiles(); }));
         }
         final List<Object[]> cells = new ArrayList<>();
-        List<Show> used = new ArrayList<>();
+        List<Show> used = new ArrayList<>(a.store.popular(1));       // it's on the Popular tile
         for (Topics.Topic t : Topics.ALL) {
             List<Show> in = a.store.inTopic(t.id);
             if (in.isEmpty()) continue;

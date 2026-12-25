@@ -36,7 +36,7 @@ final class Ui {
     static final int GREEN = 0xFF4ADE9C;
     static final int RED = 0xFFFF7B72;
     static final int TEXT = 0xFFF5F6F8;
-    static final int SUBTLE = 0xFFA3AABB;
+    static final int SUBTLE = 0xFFB1B8C6;
 
     static final int REGULAR = 400, MEDIUM = 500, BOLD = 700;
     private static final Typeface[] FONTS = new Typeface[3];
@@ -202,8 +202,8 @@ final class Ui {
         e.setTextColor(TEXT);
         e.setTypeface(font(c, REGULAR));
         e.setSingleLine(true);
-        e.setBackground(round(c, CARD_HI, 12));
-        e.setForeground(focus(c, 12));
+        e.setBackground(round(c, CARD_HI, 10));
+        e.setForeground(focus(c, 10));
         e.setTextSize(TypedValue.COMPLEX_UNIT_SP, size(c, 16));
         e.setPadding(dp(c, 14), dp(c, 12), dp(c, 14), dp(c, 12));
         return e;
@@ -261,6 +261,69 @@ final class Ui {
         return asButton(b);
     }
 
+    /** A label with a small glyph before it, for the main Play button. */
+    static CharSequence withIcon(TextView t, int res, String label) {
+        Drawable d = t.getContext().getDrawable(res).mutate();
+        int s = dp(t.getContext(), 22);
+        d.setBounds(0, 0, s, s);
+        d.setTint(t.getCurrentTextColor());
+        android.text.SpannableString x = new android.text.SpannableString("\u25b6 " + label);
+        x.setSpan(new android.text.style.ImageSpan(d) {
+            @Override public int getSize(android.graphics.Paint p, CharSequence c, int a, int b, android.graphics.Paint.FontMetricsInt f) { return s; }
+            @Override public void draw(android.graphics.Canvas c, CharSequence cs, int a, int b, float l, int top, int y, int bottom, android.graphics.Paint p) {
+                android.graphics.Paint.FontMetrics m = p.getFontMetrics();
+                c.save();
+                c.translate(l, y + (m.ascent + m.descent) / 2 - s / 2f);
+                getDrawable().draw(c);
+                c.restore();
+            }
+        }, 0, 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return x;
+    }
+
+    /** Quiet text button for title bars. */
+    static TextView textButton(Context c, String label, View.OnClickListener l) {
+        TextView b = text(c, label, 14, SUBTLE, MEDIUM);
+        centered(b);
+        b.setMinHeight(dp(c, 48));
+        b.setPadding(dp(c, 12), 0, dp(c, 12), 0);
+        tap(b, 10, l);
+        return asButton(b);
+    }
+
+    /** On/off switch in the current Material shape. */
+    static final class Toggle extends View {
+        private final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private boolean on;
+
+        Toggle(Context c, boolean on) {
+            super(c);
+            this.on = on;
+            setLayoutParams(new LinearLayout.LayoutParams(dp(c, 48), dp(c, 28)));
+            setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+        }
+
+        boolean on() { return on; }
+
+        void set(boolean b) { on = b; invalidate(); }
+
+        @Override protected void onDraw(android.graphics.Canvas c) {
+            float h = getHeight(), r = h / 2, line = Math.max(2, h / 14);
+            p.setStyle(android.graphics.Paint.Style.FILL);
+            p.setColor(on ? ACCENT : CARD_HI);
+            c.drawRoundRect(0, 0, getWidth(), h, r, r, p);
+            if (!on) {
+                p.setStyle(android.graphics.Paint.Style.STROKE);
+                p.setStrokeWidth(line);
+                p.setColor(0xFF8A92A3);
+                c.drawRoundRect(line / 2, line / 2, getWidth() - line / 2, h - line / 2, r, r, p);
+                p.setStyle(android.graphics.Paint.Style.FILL);
+            }
+            p.setColor(on ? ON_ACCENT : 0xFFB1B8C6);
+            c.drawCircle(on ? getWidth() - r : r, r, h * (on ? 0.36f : 0.27f), p);
+        }
+    }
+
     /** Focus ring that shows up on amber buttons. */
     static Drawable focusOn(Context c, float radiusDp) {
         GradientDrawable ring = new GradientDrawable();
@@ -278,7 +341,7 @@ final class Ui {
         TextView t = text(c, label, 14, TEXT, MEDIUM);
         centered(t);
         t.setSingleLine(true);
-        t.setMinHeight(dp(c, 36));
+        t.setMinHeight(dp(c, compact(c) ? 42 : 48));      // the pill is drawn a little smaller than what can be touched
         t.setPadding(dp(c, 14), 0, dp(c, 14), 0);
         tap(t, 18, l);
         setChip(t, on);
@@ -286,9 +349,13 @@ final class Ui {
     }
 
     static void setChip(TextView t, boolean on) {
-        t.setBackground(round(t.getContext(), on ? ACCENT : CARD_HI, 18));
-        t.setForeground(on ? focusOn(t.getContext(), 18) : focus(t.getContext(), 18));
-        t.setTextColor(on ? ON_ACCENT : TEXT);
+        Context c = t.getContext();
+        int in = dp(c, compact(c) ? 3 : 6);
+        int l = t.getPaddingLeft(), r = t.getPaddingRight();
+        t.setBackground(new android.graphics.drawable.InsetDrawable(round(c, on ? TEXT : CARD_HI, 18), 0, in, 0, in));
+        t.setPadding(l, 0, r, 0);              // an inset background brings padding of its own
+        t.setForeground(new android.graphics.drawable.InsetDrawable(focus(c, 18), 0, in, 0, in));
+        t.setTextColor(on ? BG : TEXT);
         t.setSelected(on);
     }
 
@@ -389,12 +456,24 @@ final class Ui {
         else android.widget.Toast.makeText(c, s, android.widget.Toast.LENGTH_LONG).show();
     }
 
+    private static Runnable undo;
+    private static View undoFor;
+
+    /** Key 8 presses the button on the message bar, which the arrow keys can't reach in time. */
+    static boolean undo(Activity a) {
+        if (undo == null || undoFor == null || undoFor.getContext() != a || !undoFor.isAttachedToWindow()) return false;
+        undo.run();
+        return true;
+    }
+
     /** Message bar above the mini player, with an optional action such as Undo. */
     static void snack(final Activity a, String s, String action, final Runnable onAction) {
         final FrameLayout content = a.findViewById(android.R.id.content);
         if (content == null) return;
         View old = content.findViewWithTag("snack");
         if (old != null) content.removeView(old);
+        undo = null;
+        undoFor = null;
         final LinearLayout bar = horizontal(a);
         bar.setTag("snack");
         bar.setBackground(round(a, 0xFFF1F2F5, 10));
@@ -402,9 +481,11 @@ final class Ui {
         bar.setMinimumHeight(dp(a, 46));
         TextView t = lines(text(a, s, 14, 0xFF14171E, MEDIUM), 3);
         bar.addView(t, weight(1));
-        final Runnable hide = () -> content.removeView(bar);
+        final Runnable hide = () -> { content.removeView(bar); if (undoFor == bar) { undoFor = null; undo = null; } };
         if (action != null) {
-            TextView b = text(a, action, 14, 0xFF7A4B00, BOLD);
+            undo = () -> { hide.run(); onAction.run(); };
+            undoFor = bar;
+            TextView b = text(a, keypad(a) ? action + " (8)" : action, 14, 0xFF7A4B00, BOLD);
             centered(b);
             b.setMinHeight(dp(a, compact(a) ? 40 : 48));
             b.setPadding(dp(a, 12), 0, dp(a, 12), 0);
@@ -420,7 +501,7 @@ final class Ui {
         bar.setTranslationY(dp(a, 12));
         bar.animate().alpha(1f).translationY(0).setDuration(160).start();
         bar.announceForAccessibility(s);
-        bar.postDelayed(hide, action == null ? 2600 : 5000);
+        bar.postDelayed(hide, action == null ? 2600 : keypad(a) ? 8000 : 5000);
     }
 
     // ---- words ----
@@ -473,13 +554,15 @@ final class Ui {
         if (!store.hasPin()) { action.run(); return; }
         final EditText in = field(a, "PIN");
         in.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
-        new Sheet(a).title("Enter PIN").message("Changing the allowed list needs the PIN.").view(in)
-                .action("OK", () -> {
-                    int wait = store.pinWait();
-                    if (wait > 0) toast(a, "Too many wrong tries. Wait " + (wait < 90 ? wait + " seconds" : (wait + 59) / 60 + " minutes"));
-                    else if (store.checkPin(in.getText().toString())) action.run();
-                    else toast(a, "Wrong PIN");
-                }).show();
+        final Runnable ok = () -> {
+            int wait = store.pinWait();
+            if (wait > 0) toast(a, "Too many wrong tries. Wait " + (wait < 90 ? wait + " seconds" : (wait + 59) / 60 + " minutes"));
+            else if (store.checkPin(in.getText().toString())) action.run();
+            else toast(a, "Wrong PIN");
+        };
+        final Sheet s = new Sheet(a).title("Enter PIN").message("Changing the allowed list needs the PIN.").view(in).action("OK", ok).show();
+        in.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+        in.setOnEditorActionListener((v, id, e) -> { s.dismiss(); ok.run(); return true; });
         in.requestFocus();
     }
 }

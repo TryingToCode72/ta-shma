@@ -39,6 +39,11 @@ final class Tint {
         int best = 0;
         for (int i = 1; i < 12; i++) if (weight[i] > weight[best]) best = i;
         if (weight[best] < 6f) return 0xFF3A4152;             // black-and-white art: neutral slate
+        if (best == 1 || best == 2) {                         // yellow and orange go muddy when dark: prefer another strong colour in the art
+            int second = -1;
+            for (int i = 0; i < 12; i++) if (i != 1 && i != 2 && weight[i] > weight[best] * 0.3f && weight[i] > 6f && (second < 0 || weight[i] > weight[second])) second = i;
+            if (second >= 0) best = second;
+        }
         float h = (float) Math.toDegrees(Math.atan2(hueY[best], hueX[best]));
         return safe(h < 0 ? h + 360 : h, sat[best] / weight[best]);
     }
@@ -46,7 +51,7 @@ final class Tint {
     /** Same hue, brought to a brightness where white text has at least 5.5:1 contrast. */
     private static int safe(float hue, float sat) {
         // dark yellow turns olive: lean towards a warm brown, and mute it
-        if (hue > 38 && hue < 75) { hue = 34 + (hue - 38) * 0.15f; sat = Math.min(sat, 0.62f); }
+        if (hue > 38 && hue < 75) { hue = 30 + (hue - 38) * 0.1f; sat = Math.max(sat, 0.74f); }
         else if (hue >= 75 && hue < 100) { hue = 105; sat = Math.min(sat, 0.5f); }
         float v = 0.62f;
         int c = Color.HSVToColor(new float[]{hue, Math.min(0.78f, Math.max(0.35f, sat)), v});
@@ -66,6 +71,15 @@ final class Tint {
         int top = Ui.mix(Ui.BG, color, strength);
         return new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
                 new int[]{top, Ui.mix(Ui.BG, color, strength * 0.55f), Ui.BG});
+    }
+
+    /** The same, but only behind the top of a page: rows further down stay on the plain background. */
+    static android.graphics.drawable.Drawable header(int color, float strength, int height) {
+        android.graphics.drawable.LayerDrawable d = new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[]{
+                new android.graphics.drawable.ColorDrawable(Ui.BG), wash(color, strength)});
+        d.setLayerHeight(1, height);
+        d.setLayerGravity(1, android.view.Gravity.TOP | android.view.Gravity.FILL_HORIZONTAL);
+        return d;
     }
 
     /** Steady colour for shows without artwork. */

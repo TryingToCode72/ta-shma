@@ -32,7 +32,7 @@ public class ShowListActivity extends Base {
         int color = t != null ? t.color : topic.equals(POPULAR) ? 0xFF8A5A00 : 0xFF3D4453;
 
         LinearLayout page = Ui.vertical(this);
-        page.setBackground(Tint.wash(color, 0.75f));
+        page.setBackground(Tint.header(color, 0.6f, Ui.dp(this, 230)));
         View sort = Ui.iconButton(this, R.drawable.ic_sort, "Sort", v -> sort());
         page.addView(topBar(name, topic.equals(ALL) ? new View[0] : new View[]{sort}), Ui.matchWrap());
         list = Rows.list(this);

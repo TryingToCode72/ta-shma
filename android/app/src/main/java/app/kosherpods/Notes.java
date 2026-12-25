@@ -100,7 +100,7 @@ final class Notes {
         v.setText(t);
         v.setLineSpacing(0, 1.3f);
         v.setPadding(Ui.edge(a), Ui.dp(a, 4), Ui.edge(a), Ui.dp(a, 4));
-        final Runnable ok = !times.isEmpty() ? () -> jump(a, e, times.get(0)) : links.isEmpty() ? null : () -> link(a, links.iterator().next());
+        final Runnable ok = times.size() + links.size() > 1 ? () -> choose(a, e, times, links) : !times.isEmpty() ? () -> jump(a, e, times.get(0)) : links.isEmpty() ? null : () -> link(a, links.iterator().next());
         if (ok != null) Ui.tap(v, 8, x -> ok.run());
         else { v.setFocusable(true); v.setForeground(Ui.focus(a, 8)); }
         if (times.size() + links.size() > 1) v.setMovementMethod(new SpanTouch());
@@ -123,6 +123,13 @@ final class Notes {
         @Override public void onClick(View v) { r.run(); }
 
         @Override public void updateDrawState(TextPaint p) { p.setColor(Ui.ACCENT); }
+    }
+
+    private static void choose(Activity a, Episode e, List<Long> times, Set<String> links) {
+        Sheet s = new Sheet(a).title("In this part of the notes");
+        for (final long t : times) s.row(R.drawable.ic_play_arrow_fill, "Play from " + Ui.time(t), () -> jump(a, e, t));
+        for (final String l : links) s.row(R.drawable.ic_share, l.replaceFirst("^(https?://(www\\.)?|mailto:)", ""), () -> Menus.share(a, "", l));
+        s.show();
     }
 
     static void jump(Activity a, Episode e, long ms) {

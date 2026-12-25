@@ -6,7 +6,6 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
-import android.widget.Switch;
 import android.widget.TextView;
 
 /** Every option in one place: playback, downloads, notifications, the allowed list and the PIN. */
@@ -58,7 +57,7 @@ public class SettingsActivity extends Base {
         value(R.drawable.ic_lock, "PIN lock", store.hasPin() ? "On" : "Off", () -> startActivity(new Intent(this, PinActivity.class)));
         if (Ui.keypad(this)) {
             head("Keypad");
-            TextView k = Ui.text(this, "1 Home  \u00b7  2 Browse  \u00b7  3 Library\n5 play or pause  \u00b7  0 open player\n\u2217 search  \u00b7  # update list\nHold OK for more options", 14, Ui.SUBTLE, Ui.REGULAR);
+            TextView k = Ui.text(this, "1 Home  \u00b7  2 Browse  \u00b7  3 Library\n5 play or pause  \u00b7  0 open player\n\u2217 search  \u00b7  # update list\n4 / 6 page up or down (in Up Next: move an episode)\n7 remove from a list  \u00b7  8 undo\nHold OK for more options", 14, Ui.SUBTLE, Ui.REGULAR);
             k.setLineSpacing(0, 1.35f);
             k.setPadding(Ui.edge(this), 0, Ui.edge(this), 0);
             k.setFocusable(true);
@@ -78,7 +77,7 @@ public class SettingsActivity extends Base {
     private void fillSoon() { box.removeCallbacks(refill); box.postDelayed(refill, 300); }
 
     private void head(String s) {
-        TextView t = Ui.text(this, s, 14, Ui.ACCENT, Ui.BOLD);
+        TextView t = Ui.text(this, s, 14, Ui.SUBTLE, Ui.BOLD);
         if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
         t.setPadding(Ui.edge(this), Ui.dp(this, box.getChildCount() == 0 ? 6 : 20), Ui.edge(this), Ui.dp(this, 6));
         box.addView(t);
@@ -86,7 +85,7 @@ public class SettingsActivity extends Base {
 
     private LinearLayout line(int icon, String label, String sub) {
         LinearLayout l = Ui.horizontal(this);
-        l.setMinimumHeight(Ui.dp(this, 52));
+        l.setMinimumHeight(Ui.dp(this, sub != null ? 64 : 56));
         l.setPadding(Ui.edge(this), Ui.dp(this, 7), Ui.edge(this), Ui.dp(this, 7));
         ImageView i = Ui.icon(this, icon, 22, Ui.SUBTLE);
         l.addView(i);
@@ -108,16 +107,18 @@ public class SettingsActivity extends Base {
 
     private void flag(int icon, String label, String sub, boolean on, final Flag set) {
         LinearLayout l = line(icon, label, sub);
-        final Switch s = new Switch(this);
-        s.setChecked(on);
-        s.setClickable(false);
-        s.setFocusable(false);
-        s.setThumbTintList(new android.content.res.ColorStateList(new int[][]{{android.R.attr.state_checked}, {}}, new int[]{Ui.ACCENT, 0xFFC6CBD6}));
-        s.setTrackTintList(new android.content.res.ColorStateList(new int[][]{{android.R.attr.state_checked}, {}}, new int[]{0xB3FFB020, 0x66C6CBD6}));
-        s.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        final Ui.Toggle s = new Ui.Toggle(this, on);
         l.addView(s);
-        l.setContentDescription(label + ", " + (on ? "on" : "off") + ". " + sub);
-        Ui.tap(l, 10, v -> { boolean x = !s.isChecked(); s.setChecked(x); set.set(x); l.setContentDescription(label + ", " + (x ? "on" : "off") + ". " + sub); });
+        l.setContentDescription(label + ". " + sub);
+        Ui.tap(l, 10, v -> { s.set(!s.on()); set.set(s.on()); });
+        l.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override public void onInitializeAccessibilityNodeInfo(View host, android.view.accessibility.AccessibilityNodeInfo i) {
+                super.onInitializeAccessibilityNodeInfo(host, i);
+                i.setClassName("android.widget.Switch");
+                i.setCheckable(true);
+                i.setChecked(s.on());
+            }
+        });
     }
 
     private void sync() {

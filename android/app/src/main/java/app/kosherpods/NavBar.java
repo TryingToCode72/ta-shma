@@ -27,6 +27,7 @@ final class NavBar extends LinearLayout {
             icons[i] = Ui.icon(a, OFF[i], small ? 20 : 24, Ui.SUBTLE);
             t.addView(icons[i]);
             labels[i] = Ui.text(a, NAMES[i], 12, Ui.SUBTLE, Ui.MEDIUM);
+            if (small && Ui.keypad(a)) labels[i].setText(digit(a, i + 1, NAMES[i]));
             t.addView(labels[i], small ? Ui.margins(a, Ui.wrap(), 6, 0, 0, 0) : Ui.margins(a, Ui.wrap(), 0, 4, 0, 0));
             t.setContentDescription(NAMES[i] + " tab");
             Ui.tap(t, 12, v -> a.goTab(n, false));
@@ -34,6 +35,13 @@ final class NavBar extends LinearLayout {
             addView(t, Ui.weight(1));
         }
         select(current);
+    }
+
+    /** The number key, small and pale, before a label. */
+    static CharSequence digit(android.content.Context c, int n, String label) {
+        android.text.SpannableString s = new android.text.SpannableString(n + "  " + label);
+        s.setSpan(new android.text.style.ForegroundColorSpan(0xFF8A92A3), 0, 1, 0);
+        return s;
     }
 
     void select(int current) {

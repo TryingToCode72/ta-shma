@@ -31,8 +31,8 @@ final class Sheet {
     Sheet(Activity a) {
         this.a = a;
         d = new Dialog(a, R.style.TaShma_Sheet);
-        d.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        box = Ui.vertical(a);
+        d.requestWindowFeature(Window.FEATURE_NO_TITLE);          // the title is still spoken by TalkBack
+        box = new Pull(a);
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(0xFF1A1F2A);
         float r = Ui.dp(a, 20);
@@ -52,6 +52,36 @@ final class Sheet {
         scroll.addView(body);
     }
 
+    /** The sheet can be pulled down to close it, once its list is at the top. */
+    private final class Pull extends LinearLayout {
+        private float fromX, fromY;
+        private boolean pulling;
+
+        Pull(Activity a) { super(a); setOrientation(VERTICAL); }
+
+        @Override public boolean onInterceptTouchEvent(android.view.MotionEvent e) {
+            if (e.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) { fromX = e.getRawX(); fromY = e.getRawY(); pulling = false; }
+            else if (e.getActionMasked() == android.view.MotionEvent.ACTION_MOVE && scroll.getScrollY() == 0) {
+                float dy = e.getRawY() - fromY;
+                pulling = dy > Ui.dp(a, 12) && dy > 1.5f * Math.abs(e.getRawX() - fromX);
+            }
+            return pulling;
+        }
+
+        @Override public boolean onTouchEvent(android.view.MotionEvent e) {
+            float dy = Math.max(0, e.getRawY() - fromY);
+            switch (e.getActionMasked()) {
+                case android.view.MotionEvent.ACTION_DOWN: return true;
+                case android.view.MotionEvent.ACTION_MOVE: setTranslationY(dy); return true;
+                case android.view.MotionEvent.ACTION_UP:
+                case android.view.MotionEvent.ACTION_CANCEL:
+                    if (dy > Math.min(getHeight() / 3f, Ui.dp(a, 140))) d.dismiss(); else animate().translationY(0).setDuration(150).start();
+                    return true;
+                default: return super.onTouchEvent(e);
+            }
+        }
+    }
+
     private static final class MaxScroll extends ScrollView {
         MaxScroll(Activity a) { super(a); setVerticalScrollBarEnabled(false); setFocusable(false); }
 
@@ -62,6 +92,7 @@ final class Sheet {
     }
 
     Sheet title(String s) {
+        d.setTitle(s);
         TextView t = Ui.lines(Ui.text(a, s, 18, Ui.TEXT, Ui.BOLD), 2);
         t.setPadding(Ui.dp(a, 20), Ui.dp(a, 8), Ui.dp(a, 20), Ui.dp(a, 8));
         box.addView(t, Ui.matchWrap());
@@ -70,6 +101,7 @@ final class Sheet {
 
     /** Artwork, title and subtitle, as on Spotify's episode menu. */
     Sheet header(String image, String title, String sub) {
+        d.setTitle(title);
         LinearLayout h = Ui.horizontal(a);
         h.setPadding(Ui.dp(a, 20), Ui.dp(a, 6), Ui.dp(a, 20), Ui.dp(a, 10));
         ImageView art = Ui.art(a, 48, 6);
@@ -119,6 +151,11 @@ final class Sheet {
         l.addView(t, Ui.margins(a, Ui.weight(1), icon != 0 ? 16 : 0, 0, 8, 0));
         if (value != null) l.addView(Ui.text(a, value, 13, Ui.SUBTLE, Ui.REGULAR));
         if (on) l.addView(Ui.icon(a, R.drawable.ic_check, 20, Ui.ACCENT));
+        if (rows.size() < 9 && Ui.compact(a) && Ui.keypad(a)) {
+            TextView key = Ui.text(a, String.valueOf(rows.size() + 1), 12, 0xFF8A92A3, Ui.MEDIUM);       // the number key for this row
+            key.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            l.addView(key, Ui.margins(a, Ui.wrap(), 10, 0, 0, 0));
+        }
         Ui.tap(l, 10, v -> { d.dismiss(); r.run(); });
         l.setSelected(on);
         body.addView(l, Ui.matchWrap());
@@ -153,6 +190,7 @@ final class Sheet {
         d.setOnKeyListener((dd, code, e) -> {
             if (e.getAction() != KeyEvent.ACTION_DOWN || d.getCurrentFocus() instanceof android.widget.EditText) return false;
             int n = code - KeyEvent.KEYCODE_1;
+            if (n >= 0 && n < 9 && e.getRepeatCount() > 0) return true;       // still held from the screen before
             if (n >= 0 && n < 9 && n < rows.size()) { rows.get(n).performClick(); return true; }
             return false;
         });

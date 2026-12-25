@@ -36,6 +36,14 @@ public class PinActivity extends Base {
         page.addView(sc, Ui.fill());
         frame(page, false, false);
         refresh();
+        final EditText first = store.hasPin() ? current : next;
+        first.post(() -> { first.requestFocus(); ((android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(first, 0); });
+    }
+
+    /** A PIN typed while no box is chosen must not open other screens. */
+    @Override public boolean onKeyDown(int code, android.view.KeyEvent e) {
+        if (code >= android.view.KeyEvent.KEYCODE_0 && code <= android.view.KeyEvent.KEYCODE_POUND && !(getCurrentFocus() instanceof EditText)) return true;
+        return super.onKeyDown(code, e);
     }
 
     private TextView remove;

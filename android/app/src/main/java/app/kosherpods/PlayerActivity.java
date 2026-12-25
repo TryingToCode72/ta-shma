@@ -127,8 +127,7 @@ public class PlayerActivity extends Base {
         int side = small ? 14 : 24;
         LinearLayout names = Ui.horizontal(this);
         LinearLayout t = Ui.vertical(this);
-        title = Ui.lines(Ui.text(this, "", small ? 17 : 21, Ui.TEXT, Ui.BOLD), small ? 1 : 2);
-        if (small) { title.setEllipsize(android.text.TextUtils.TruncateAt.MARQUEE); title.setMarqueeRepeatLimit(3); title.setSelected(true); }
+        title = Ui.lines(Ui.text(this, "", small ? 16 : 21, Ui.TEXT, Ui.BOLD), 2);
         t.addView(title);
         showName = Ui.lines(Ui.text(this, "", small ? 13 : 15, 0xFFD5D9E2, Ui.REGULAR), 1);
         Ui.tap(showName, 6, v -> openShow());
@@ -162,8 +161,9 @@ public class PlayerActivity extends Base {
         // speed, back, play, ahead, sleep
         LinearLayout controls = Ui.horizontal(this);
         controls.setGravity(Gravity.CENTER);
-        speed = Ui.text(this, "1\u00d7", 16, Ui.TEXT, Ui.BOLD);
-        Ui.centered(speed);
+        speed = Ui.text(this, "1\u00d7", 17, Ui.TEXT, Ui.BOLD);
+        speed.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+        speed.setPadding(Ui.dp(this, 8), 0, 0, 0);
         Ui.asButton(Ui.tap(speed, 24, v -> speed()));
         controls.addView(speed, new LinearLayout.LayoutParams(0, Ui.dp(this, 48), 1));
         addWeighted(controls, skipButton(false));
@@ -173,8 +173,9 @@ public class PlayerActivity extends Base {
         controls.addView(play);
         addWeighted(controls, skipButton(true));
         sleepBox = Ui.vertical(this);
-        sleepBox.setGravity(Gravity.CENTER);
-        sleep = Ui.icon(this, R.drawable.ic_bedtime, 24, Ui.TEXT);
+        sleepBox.setGravity(Gravity.CENTER_VERTICAL | Gravity.END);
+        sleepBox.setPadding(0, 0, Ui.dp(this, 6), 0);
+        sleep = Ui.icon(this, R.drawable.ic_bedtime, 26, Ui.TEXT);
         sleepBox.addView(sleep);
         sleepLeft = Ui.text(this, "", 11, Ui.ACCENT, Ui.BOLD);
         sleepLeft.setVisibility(View.GONE);
@@ -182,11 +183,11 @@ public class PlayerActivity extends Base {
         Ui.asButton(Ui.tap(sleepBox, 24, v -> sleep()));
         sleepBox.setContentDescription("Sleep timer");
         controls.addView(sleepBox, new LinearLayout.LayoutParams(0, Ui.dp(this, 48), 1));
-        first.addView(controls, Ui.margins(this, Ui.matchWrap(), small ? 6 : 12, small ? 2 : 14, small ? 6 : 12, small ? 6 : 18));
+        first.addView(controls, Ui.margins(this, Ui.matchWrap(), side - 8, small ? 2 : 14, side - 8, small ? 6 : 18));
 
         // Up Next, chapters, notes
         below = Ui.vertical(this);
-        below.setPadding(0, 0, 0, Ui.dp(this, 24));
+        below.setPadding(small ? 0 : Ui.dp(this, 8), 0, small ? 0 : Ui.dp(this, 8), Ui.dp(this, 24));
         all.addView(below, Ui.matchWrap());
 
         frame(scroll, false, false);
@@ -194,6 +195,10 @@ public class PlayerActivity extends Base {
         scroll.addOnLayoutChangeListener((v, l, tt, r, bb, ol, ot, or, ob) -> {
             int want = bb - tt - scroll.getPaddingTop() - peek;
             ViewGroup.LayoutParams lp = first.getLayoutParams();
+            // on tall phones the artwork would float in a gap: give that room to Up Next instead
+            int spare = sq.getHeight() - sq.getWidth() - Ui.dp(this, 40);
+            if (trim == 0 && spare > 0 && want > 0 && lp.height == want && first.getHeight() == want) trim = spare;
+            want -= trim;
             if (want <= 0 || lp.height == want) return;
             final boolean opening = lp.height < 0;
             lp.height = want;
@@ -219,6 +224,7 @@ public class PlayerActivity extends Base {
         onStateChanged();
     }
 
+    private int trim;
     private MiniPlayer hidden;
 
     /** Used for its "resume the last episode" logic; never shown here. */
@@ -409,6 +415,12 @@ public class PlayerActivity extends Base {
         String now = e.audioUrl + "/" + Library.version + "/" + ch + "/" + e.description.length() + "/" + (after == null ? "" : after.audioUrl);
         if (now.equals(shownBelow)) return;
         shownBelow = now;
+        final View had = below.getFocusedChild();
+        final int row = had == null ? -1 : below.indexOfChild(had);
+        if (row >= 0) below.post(() -> {        // keep the keypad's place when an item above or below changes
+            View v = below.getChildAt(Math.min(row, below.getChildCount() - 1));
+            if (v == null || !v.requestFocus(View.FOCUS_DOWN)) play.requestFocus();
+        });
         below.removeAllViews();
         List<Episode> next = new ArrayList<>();
         for (Episode x : q) if (store.isAllowed(x.feedUrl) && next.size() < 3) next.add(x);
@@ -460,8 +472,9 @@ public class PlayerActivity extends Base {
         long d = s != null && s.duration() > 0 ? s.duration() : e.durationMs();
         long p = s != null && s.duration() > 0 ? s.position() : store.position(e.audioUrl);
         if (!dragging && d > 0) {
-            seek.setMax((int) d);
+            if (seek.getMax() != (int) d) { seek.setMax((int) d); seek.setKeyProgressIncrement(15000); }      // setMax resets the step
             seek.setProgress((int) p);
+            if (android.os.Build.VERSION.SDK_INT >= 30) seek.setStateDescription(Ui.length(p) + " of " + Ui.length(d));
             elapsed.setText(Ui.time(p));
             remaining.setText("-" + Ui.time(d - p));
         } else if (!dragging) {

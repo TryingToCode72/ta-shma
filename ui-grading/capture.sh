@@ -48,8 +48,8 @@ for D in ${DEVICE:-f21:480x640:240 phone:720x1560:280}; do
   adb uninstall $PKG >/dev/null 2>&1
   adb install -r -g "$APK" >/dev/null || exit 1
   source "$TOUR"
-  adb logcat -d -b crash > "$OUT/$DEV-crash.txt"
-  adb logcat -d | grep -E "ANR in|FATAL|StrictMode|Choreographer.*Skipped" | tail -40 > "$OUT/$DEV-warnings.txt"
-  sh_ dumpsys gfxinfo $PKG | sed -n '1,30p' > "$OUT/$DEV-gfx.txt"
+  adb logcat -d -b crash > "$OUT/$DEV${PART:+-$PART}-crash.txt"
+  adb logcat -d | grep -E "ANR in|FATAL|StrictMode|Choreographer.*Skipped" | tail -40 > "$OUT/$DEV${PART:+-$PART}-warnings.txt"
+  sh_ dumpsys gfxinfo $PKG | sed -n '1,30p' > "$OUT/$DEV${PART:+-$PART}-gfx.txt"
   adb logcat -b crash -c
 done

@@ -1,6 +1,8 @@
-# Screens photographed for each device. Sourced by capture.sh.
+# Screens photographed for each device. Sourced by capture.sh. PART=a or b does half of them, so two
+# emulators can share the work.
 M=app.kosherpods
 seed
+if [ "${PART:-a}" = a ]; then
 sh_ "run-as $M sh -c 'cp shared_prefs/kosherpods.xml /data/data/$M/keep.xml'"      # followed shows, put back after the first-run shot
 sh_ am force-stop $M; sh_ "run-as $M sh -c 'sed -i /mine/,/set.$/d shared_prefs/kosherpods.xml; rm -f shared_prefs/kosherpods_library.xml.bak'"
 home 7; shot 01-first-run
@@ -22,6 +24,9 @@ open_ ShowListActivity "" "topic=hebrew" 6; shot 25-topic-hebrew
 home 2; swipe_up; key KEYCODE_3; sleep 4; shot 30-library
 swipe_up; shot 31-library-scrolled
 home 2; key KEYCODE_3; sleep 2; tap_text "Show as grid" 3; shot 32-library-grid; tap_text "Show as list" 1
+fi
+if [ "${PART:-b}" = b ]; then
+play 0 6
 open_ EpisodesActivity "Behind the Bima" "" 9; shot 40-show
 swipe_up; shot 41-show-scrolled
 open_ EpisodesActivity "18Forty" "" 8; shot 42-show-noart
@@ -29,6 +34,9 @@ key KEYCODE_MENU; sleep 2; shot 43-show-menu; key KEYCODE_BACK
 key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; sleep 1; shot 44-show-keypad-focus
 sh_ input keyevent --longpress KEYCODE_DPAD_CENTER; sleep 2; shot 45-episode-menu; swipe_up; tap_text "Episode details" 5; shot 46-episode
 swipe_up; shot 47-episode-notes
+# what the keypad ring does: up a scrolled page, on a page just opened, and after OK in Continue listening
+open_ EpisodesActivity "Behind the Bima" "" 8; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP; sleep 1; shot 48-show-back-up
+key KEYCODE_MENU; key KEYCODE_BACK; tap_text "Search this show" 2; typ rabbi; sleep 1; shot 49-show-search
 open_ QueueActivity "" "" 5; shot 50-queue
 open_ EpisodeListActivity "" "mode=downloads" 5; shot 51-downloads
 open_ EpisodeListActivity "" "mode=new" 5; shot 52-new-episodes
@@ -38,6 +46,7 @@ swipe_up; shot 61-settings-scrolled
 open_ PinActivity "" "" 3; shot 62-pin
 open_ AddShowActivity "" "" 3; typ shiur; key KEYCODE_ENTER; sleep 5; shot 63-add-show
 sh_ cmd statusbar expand-notifications; sleep 2; shot 70-notification; sh_ cmd statusbar collapse
+home 5; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_RIGHT KEYCODE_DPAD_CENTER; sleep 7; shot 06-home-after-ok
 sh_ settings put system font_scale 1.3; home 6; shot 80-bigtext-home
 open_ EpisodesActivity "Behind the Bima" "" 7; shot 81-bigtext-show
 play 0 6; shot 82-bigtext-player
@@ -46,3 +55,4 @@ sh_ cmd connectivity airplane-mode enable; sleep 2
 open_ EpisodesActivity "Halacha Headlines" "" 5; shot 90-offline-saved
 open_ EpisodesActivity "10 Minute Sicha" "" 6; shot 91-offline-unsaved
 sh_ cmd connectivity airplane-mode disable; sleep 4
+fi

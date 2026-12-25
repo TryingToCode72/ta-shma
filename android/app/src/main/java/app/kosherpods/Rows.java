@@ -28,6 +28,9 @@ final class Rows {
         @Override public T getItem(int i) { return items.get(i); }
         @Override public long getItemId(int i) { return i < items.size() ? id(items.get(i)).hashCode() : 0; }
         @Override public boolean hasStableIds() { return true; }
+        /** Headings can't be chosen, so the keypad starts on the first real row. */
+        @Override public boolean areAllItemsEnabled() { return false; }
+        @Override public boolean isEnabled(int i) { return i < items.size() && !(items.get(i) instanceof String); }
         @Override public View getView(int i, View convert, ViewGroup parent) { return row(convert, items.get(i), i); }
 
         /** Redraws what's on screen in place: cheaper than notifyDataSetChanged and keeps focus. */
@@ -174,7 +177,7 @@ final class Rows {
         } else {
             h = new Holder();
             row = Ui.vertical(a);
-            row.setPadding(Ui.edge(a), Ui.dp(a, withShow ? 8 : 12), Ui.dp(a, 6), Ui.dp(a, withShow ? 8 : 6));
+            row.setPadding(Ui.edge(a), Ui.dp(a, withShow ? 8 : 12), Ui.dp(a, 6), Ui.dp(a, withShow ? 8 : small ? 10 : 0));
             LinearLayout top = Ui.horizontal(a);
             if (withShow) { h.art = Ui.art(a, 56, 6); top.addView(h.art); }
             LinearLayout t = Ui.vertical(a);
@@ -183,16 +186,17 @@ final class Rows {
             h.about = Ui.lines(Ui.text(a, "", 13, Ui.SUBTLE, Ui.REGULAR), small ? 1 : 2);
             h.meta = Ui.lines(Ui.text(a, "", 13, Ui.SUBTLE, Ui.REGULAR), 1);
             h.bar = new Ui.Bar(a);
+            boolean strip = !withShow && !small;             // room for a line of buttons under the text
+            if (withShow || strip) t.addView(h.sub, Ui.margins(a, Ui.matchWrap(), 0, 0, 0, 3));
             t.addView(h.title);
-            if (withShow) t.addView(h.sub, Ui.margins(a, Ui.matchWrap(), 0, 3, 0, 0));
-            else t.addView(h.about, Ui.margins(a, Ui.matchWrap(), 0, 5, 10, 0));
+            if (!withShow) t.addView(h.about, Ui.margins(a, Ui.matchWrap(), 0, 5, 10, 0));
             LinearLayout m = Ui.horizontal(a);
-            h.icon1 = Ui.icon(a, R.drawable.ic_download_done_fill, 15, Ui.GREEN);
+            h.icon1 = Ui.icon(a, R.drawable.ic_arrow_circle_down_fill, 15, Ui.GREEN);
             h.icon2 = Ui.icon(a, R.drawable.ic_playlist_play, 15, Ui.SUBTLE);
             m.addView(h.icon1, Ui.margins(a, (LinearLayout.LayoutParams) h.icon1.getLayoutParams(), 0, 0, 4, 0));
             m.addView(h.icon2, Ui.margins(a, (LinearLayout.LayoutParams) h.icon2.getLayoutParams(), 0, 0, 4, 0));
             m.addView(h.meta, Ui.weight(1));
-            t.addView(m, Ui.margins(a, Ui.matchWrap(), 0, withShow ? 3 : 6, 0, 0));
+            if (!strip) t.addView(m, Ui.margins(a, Ui.matchWrap(), 0, withShow ? 3 : 6, 0, 0));
             LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 3));
             bl.topMargin = Ui.dp(a, 6);
             bl.rightMargin = Ui.dp(a, 10);
@@ -205,9 +209,11 @@ final class Rows {
                 top.addView(h.more);
             } else {
                 h.actions = Ui.horizontal(a);
-                h.actions.setPadding(0, Ui.dp(a, 2), Ui.dp(a, 4), 0);
-                h.actions.setTranslationX(-Ui.dp(a, 12));
-                row.addView(h.actions, Ui.matchWrap());
+                h.actions.setPadding(0, 0, Ui.dp(a, 10), 0);
+                row.addView(h.actions, Ui.margins(a, Ui.matchWrap(), -12, 0, 0, 0));
+                View line = new View(a);
+                line.setBackgroundColor(0x14FFFFFF);
+                row.addView(line, Ui.margins(a, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1), 0, 4, 10, 0));
             }
             row.setTag(h);
         }
@@ -221,7 +227,8 @@ final class Rows {
             h.about.setText(e.blurb());
             h.about.setVisibility(e.blurb().isEmpty() || small ? View.GONE : View.VISIBLE);
         }
-        String m = metaOverride != null ? metaOverride : meta(a, store, e, true);
+        if (h.actions != null) h.sub.setText(Ui.day(a, e.pubMillis));
+        String m = metaOverride != null ? metaOverride : meta(a, store, e, h.actions == null);
         int dl = Downloads.state(a, e.audioUrl);
         if (dl == Downloads.RUNNING || dl == Downloads.QUEUED || dl == Downloads.FAILED) m = Downloads.label(a, e.audioUrl) + (m.isEmpty() ? "" : " \u00b7 " + m);
         if (now) m = (isPlaying(e) ? "Playing" : "Paused") + (m.isEmpty() ? "" : " \u00b7 " + m);
@@ -246,28 +253,31 @@ final class Rows {
     private static void actions(final Activity a, Holder h, final Episode e, int dl, boolean queued, final Runnable changed) {
         if (h.actions.getChildCount() == 0) {
             for (int i = 0; i < 3; i++) {
-                ImageView b = Ui.iconButton(a, R.drawable.ic_more_horiz, "", 46, 23, Ui.SUBTLE, null);
+                ImageView b = Ui.iconButton(a, R.drawable.ic_more_vert, "", 46, 23, Ui.SUBTLE, null);
                 b.setFocusable(false);
                 h.actions.addView(b);
             }
-            h.actions.addView(new View(a), new LinearLayout.LayoutParams(0, 1, 1));
+            ((ViewGroup) h.meta.getParent()).removeAllViews();      // the length sits between the buttons and play
+            h.meta.setGravity(android.view.Gravity.END);
+            h.meta.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
+            h.actions.addView(h.meta, Ui.margins(a, Ui.weight(1), 4, 0, 10, 0));
             h.play = Ui.icon(a, R.drawable.ic_play_arrow_fill, 36, Ui.BG);
             int p = Ui.dp(a, 6);
             h.play.setPadding(p, p, p, p);
             h.play.setBackground(Ui.round(a, Ui.TEXT, 18));
             FrameTouch box = new FrameTouch(a);
-            box.addView(h.play, new android.widget.FrameLayout.LayoutParams(Ui.dp(a, 36), Ui.dp(a, 36), android.view.Gravity.CENTER));
+            box.addView(h.play, new android.widget.FrameLayout.LayoutParams(Ui.dp(a, 36), Ui.dp(a, 36), android.view.Gravity.CENTER_VERTICAL | android.view.Gravity.END));
             h.actions.addView(box, new LinearLayout.LayoutParams(Ui.dp(a, 48), Ui.dp(a, 48)));
         }
         final Library lib = new Library(a);
         ImageView q = (ImageView) h.actions.getChildAt(0), d = (ImageView) h.actions.getChildAt(1), more = (ImageView) h.actions.getChildAt(2);
-        Ui.setIcon(q, queued ? R.drawable.ic_check_circle_fill : R.drawable.ic_playlist_add, queued ? Ui.ACCENT : Ui.SUBTLE, queued ? "Remove from Up Next" : "Add to Up Next");
+        Ui.setIcon(q, queued ? R.drawable.ic_playlist_add_check : R.drawable.ic_playlist_add, queued ? Ui.ACCENT : Ui.SUBTLE, queued ? "Remove from Up Next" : "Add to Up Next");
         q.setOnClickListener(v -> { Menus.toggleQueue(a, e); changed.run(); });
         boolean busy = dl == Downloads.RUNNING || dl == Downloads.QUEUED;
-        Ui.setIcon(d, dl == Downloads.DONE ? R.drawable.ic_download_done_fill : busy ? R.drawable.ic_downloading : R.drawable.ic_download,
+        Ui.setIcon(d, dl == Downloads.DONE ? R.drawable.ic_arrow_circle_down_fill : busy ? R.drawable.ic_downloading : R.drawable.ic_download,
                 dl == Downloads.DONE ? Ui.GREEN : busy ? Ui.ACCENT : Ui.SUBTLE, dl == Downloads.DONE ? "Downloaded. Tap to delete" : busy ? "Downloading. Tap to cancel" : "Download");
         d.setOnClickListener(v -> { Menus.toggleDownload(a, e); changed.run(); });
-        Ui.setIcon(more, R.drawable.ic_more_horiz, Ui.SUBTLE, "More options");
+        Ui.setIcon(more, R.drawable.ic_more_vert, Ui.SUBTLE, "More options");
         more.setOnClickListener(v -> Menus.episode(a, e, changed));
         final boolean on = isPlaying(e);
         Ui.setIcon(h.play, on ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, Ui.BG, null);

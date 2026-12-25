@@ -36,7 +36,7 @@ public class EpisodeListActivity extends Base {
         String name = is(SAVED) ? "Saved" : is(HISTORY) ? "History" : is(NEW) ? "New episodes" : "Downloads";
         int color = is(SAVED) ? 0xFF8E3B5E : is(HISTORY) ? 0xFF3F4FA3 : is(NEW) ? 0xFF8A5A00 : 0xFF2B7A5B;
         LinearLayout page = Ui.vertical(this);
-        page.setBackground(Tint.wash(color, 0.75f));
+        page.setBackground(Tint.header(color, 0.6f, Ui.dp(this, 230)));
         page.addView(topBar(name, Ui.iconButton(this, R.drawable.ic_more_vert, "More options", v -> menu())), Ui.matchWrap());
         LinearLayout tools = Ui.horizontal(this);
         tools.setPadding(Ui.edge(this), Ui.dp(this, 4), Ui.edge(this), Ui.dp(this, 8));
@@ -54,7 +54,7 @@ public class EpisodeListActivity extends Base {
                 return t;
             }
             @Override String id(Object o) { return o instanceof Episode ? ((Episode) o).audioUrl : (String) o; }
-            @Override public boolean isEnabled(int i) { return items.get(i) instanceof Episode; }
+
         };
         list.setAdapter(adapter);
         holder.addView(list);

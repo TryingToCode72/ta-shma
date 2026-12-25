@@ -46,12 +46,10 @@ final class LibraryTab extends MainActivity.Tab {
         String now = Store.version + "/" + Library.version + "/" + a.lib.librarySort() + a.lib.libraryGrid();
         if (now.equals(shown)) return;
         shown = now;
-        int y = scroll.getScrollY();
-        View f = box.findFocus();
-        final CharSequence was = f == null ? null : f.getContentDescription();
+        final Runnable back = keep(scroll, box, false);
         box.removeAllViews();
         fill();
-        scroll.post(() -> { if (f != null) refocus(box, was); scroll.scrollTo(0, y); });
+        back.run();
     }
 
     private void sort() {
@@ -125,19 +123,22 @@ final class LibraryTab extends MainActivity.Tab {
         sb.setPadding(Ui.dp(a, 8), 0, Ui.dp(a, 12), 0);
         sb.addView(Ui.icon(a, R.drawable.ic_sort, 20, Ui.TEXT));
         sb.addView(Ui.text(a, SORTS[sort], 14, Ui.TEXT, Ui.MEDIUM), Ui.margins(a, Ui.wrap(), 8, 0, 0, 0));
+        sb.setTag("sort");
         sb.setContentDescription("Sorted by " + SORTS[sort]);
         tools.addView(Ui.tap(sb, 20, v -> sort()));
         tools.addView(new View(a), new LinearLayout.LayoutParams(0, 1, 1));
         final boolean grid = lib.libraryGrid();
-        tools.addView(Ui.iconButton(a, grid ? R.drawable.ic_format_list_bulleted : R.drawable.ic_grid_view, grid ? "Show as list" : "Show as grid", 44, 22, Ui.TEXT,
-                v -> { lib.setLibraryGrid(!grid); refresh(); }));
+        View look = Ui.iconButton(a, grid ? R.drawable.ic_format_list_bulleted : R.drawable.ic_grid_view, grid ? "Show as list" : "Show as grid", 44, 22, Ui.TEXT,
+                v -> { lib.setLibraryGrid(!grid); refresh(); });
+        look.setTag("look");
+        tools.addView(look);
         box.addView(tools, Ui.matchWrap());
 
         if (grid) {
             final int cols = a.getResources().getConfiguration().screenWidthDp >= 600 ? 5 : 3;
-            int total = a.getResources().getDisplayMetrics().widthPixels - 2 * Ui.edge(a);
-            final int size = total / cols - Ui.dp(a, 12);
-            Shelf.grid(a, box, mine.size(), cols, 4, i -> {
+            // artwork lines up with the page margin; the cells reach a little past it for the focus ring
+            final int gap = Ui.dp(a, 12), size = (a.getResources().getDisplayMetrics().widthPixels - 2 * Ui.edge(a) - gap * (cols - 1)) / cols;
+            View g = Shelf.grid(a, box, mine.size(), cols, 4, i -> {
                 final Show s = mine.get(i);
                 LinearLayout c = Ui.vertical(a);
                 int p = Ui.dp(a, 4);
@@ -148,8 +149,11 @@ final class LibraryTab extends MainActivity.Tab {
                 c.addView(Ui.lines(Ui.text(a, s.name(), 13, Ui.TEXT, Ui.MEDIUM), 2), Ui.margins(a, Ui.matchWrap(), 0, 6, 0, 0));
                 c.setContentDescription(s.name());
                 c.setOnLongClickListener(v -> { Menus.show(a, s, a::refresh); return true; });
+                c.setTag("show:" + s.key());
                 return Ui.tap(c, 10, v -> Rows.open(a, s));
             });
+            int side = Ui.edge(a) - Ui.dp(a, 6);
+            g.setPadding(side, 0, side, 0);
         } else for (final Show s : mine) {
             Long t = newest.get(s.key());
             String by = s.author.contains("@") ? "" : s.author;
@@ -170,7 +174,7 @@ final class LibraryTab extends MainActivity.Tab {
         for (int s : w) { total += s; max = Math.max(max, s); }
         if (total < 60) return;
         LinearLayout card = Ui.vertical(a);
-        card.setBackground(Ui.round(a, Ui.CARD, 14));
+        card.setBackground(Ui.round(a, Ui.CARD, 10));
         card.setPadding(Ui.dp(a, 16), Ui.dp(a, 14), Ui.dp(a, 16), Ui.dp(a, 12));
         card.addView(Ui.text(a, "Your week", 13, Ui.SUBTLE, Ui.MEDIUM));
         card.addView(Ui.text(a, Ui.length(total * 1000L) + " of listening", 20, Ui.TEXT, Ui.BOLD), Ui.margins(a, Ui.wrap(), 0, 4, 0, 10));
@@ -193,7 +197,7 @@ final class LibraryTab extends MainActivity.Tab {
         card.addView(bars, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         card.setContentDescription("Your week: " + Ui.length(total * 1000L) + " of listening");
         card.setFocusable(true);
-        card.setForeground(Ui.focus(a, 14));
+        card.setForeground(Ui.focus(a, 10));
         box.addView(card, Ui.margins(a, Ui.matchWrap(), 16, 18, 16, 0));
     }
 }

@@ -75,7 +75,7 @@ public class EpisodeActivity extends Base {
         box.addView(notes, Ui.matchWrap());
         page.addView(sc, Ui.fill());
         frame(page, true, !small);
-        ImageLoader.load(this, e.art(), e.showTitle, art, Ui.dp(this, 96), (c, bmp) -> page.setBackground(Tint.wash(c, 0.8f)));
+        ImageLoader.load(this, e.art(), e.showTitle, art, Ui.dp(this, 96), (c, bmp) -> page.setBackground(Tint.header(c, 0.8f, Ui.dp(this, 340))));
         update();
         if (e.cut) {
             notes.addView(Rows.skeleton(this, 3, false));
@@ -94,7 +94,7 @@ public class EpisodeActivity extends Base {
 
     private void update() {
         boolean cur = Rows.isPlaying(e), queued = lib.inQueue(e.audioUrl), saved = lib.isSaved(e.audioUrl);
-        play.setText(cur ? "Pause" : store.position(e.audioUrl) > 0 && !store.played(e.audioUrl) ? "Resume" : "Play");
+        play.setText(Ui.withIcon(play, cur ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, cur ? "Pause" : store.position(e.audioUrl) > 0 && !store.played(e.audioUrl) ? "Resume" : "Play"));
         int dl = Downloads.state(this, e.audioUrl);
         boolean busy = dl == Downloads.RUNNING || dl == Downloads.QUEUED;
         String m = Rows.meta(this, store, e, true);
@@ -102,8 +102,8 @@ public class EpisodeActivity extends Base {
         float f = store.played(e.audioUrl) ? 0 : Rows.heard(store, e);
         bar.setVisibility(f > 0.004f ? View.VISIBLE : View.GONE);
         bar.set(f);
-        Ui.setIcon(queue, queued ? R.drawable.ic_check_circle_fill : R.drawable.ic_playlist_add, queued ? Ui.ACCENT : Ui.TEXT, queued ? "Remove from Up Next" : "Add to Up Next");
-        Ui.setIcon(download, dl == Downloads.DONE ? R.drawable.ic_download_done_fill : busy ? R.drawable.ic_downloading : R.drawable.ic_download,
+        Ui.setIcon(queue, queued ? R.drawable.ic_playlist_add_check : R.drawable.ic_playlist_add, queued ? Ui.ACCENT : Ui.TEXT, queued ? "Remove from Up Next" : "Add to Up Next");
+        Ui.setIcon(download, dl == Downloads.DONE ? R.drawable.ic_arrow_circle_down_fill : busy ? R.drawable.ic_downloading : R.drawable.ic_download,
                 dl == Downloads.DONE ? Ui.GREEN : busy ? Ui.ACCENT : Ui.TEXT, dl == Downloads.DONE ? "Delete download" : busy ? "Cancel download" : "Download");
         Ui.setIcon(save, saved ? R.drawable.ic_favorite_fill : R.drawable.ic_favorite, saved ? Ui.ACCENT : Ui.TEXT, saved ? "Remove from Saved" : "Save episode");
     }

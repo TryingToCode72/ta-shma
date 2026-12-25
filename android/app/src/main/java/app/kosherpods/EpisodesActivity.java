@@ -25,6 +25,8 @@ public class EpisodesActivity extends Base {
     private String query = "";
     private ListView list;
     private Rows.Adapter<Episode> adapter;
+    private View backdrop;
+    private final List<View> top3 = new ArrayList<>();      // hidden while searching, to make room for results
     private LinearLayout page, header, bar, state;
     private final android.graphics.drawable.ColorDrawable barTint = new android.graphics.drawable.ColorDrawable(Ui.BG);
     private float barShown;
@@ -58,6 +60,8 @@ public class EpisodesActivity extends Base {
         };
         list.addFooterView(more = Ui.vertical(this), null, false);
         list.setAdapter(adapter);
+        backdrop = new View(this);                 // the colour behind the header; moves with it
+        stack.addView(backdrop, new FrameLayout.LayoutParams(-1, Ui.dp(this, 460)));
         stack.addView(list, new FrameLayout.LayoutParams(-1, -1));
 
         // collapsing bar: the show's name fades in once the header scrolls away
@@ -73,7 +77,8 @@ public class EpisodesActivity extends Base {
         list.setOnScrollListener(new AbsListView.OnScrollListener() {
             @Override public void onScrollStateChanged(AbsListView v, int s) { }
             @Override public void onScroll(AbsListView v, int first, int visible, int total) {
-                float gone = first > 0 ? 1f : header.getHeight() == 0 ? 0f : Math.min(1f, Math.max(0f, (-header.getTop() - title.getTop()) / (float) Ui.dp(EpisodesActivity.this, 50)));
+                backdrop.setTranslationY(first > 0 || header.getHeight() == 0 ? (first > 0 ? -backdrop.getHeight() : 0) : header.getTop() - list.getPaddingTop());
+                float gone = first > 0 ? 1f : header.getHeight() == 0 ? 0f : Math.min(1f, Math.max(0f, (list.getPaddingTop() - header.getTop() - title.getTop()) / (float) Ui.dp(EpisodesActivity.this, 50)));
                 barShown = gone;
                 barTint.setAlpha((int) (255 * gone));
                 barTitle.setAlpha(gone);
@@ -84,19 +89,26 @@ public class EpisodesActivity extends Base {
         ImageLoader.load(this, show.imageUrl, show.name(), art, art.getLayoutParams().width, (c, bmp) -> tint(c));
         updateHeader();
         load();
-        play.requestFocus();
+        focusPlay();
+    }
+
+    /** ListView takes the first focus itself, which shows no ring: hand it to the Play button. */
+    private void focusPlay() {
+        list.post(() -> { View f = getCurrentFocus(); if (!list.isInTouchMode() && (f == null || f == list)) play.requestFocus(); });
     }
 
     @Override protected void topInset(int px) {
         top = px;
         ((View) bar.getParent()).setPadding(0, 0, 0, 0);
         bar.setPadding(bar.getPaddingLeft(), px + Ui.dp(this, 2), bar.getPaddingRight(), Ui.dp(this, 2));
-        header.setPadding(0, px + Ui.dp(this, Ui.compact(this) ? 46 : 56), 0, Ui.dp(this, 4));
+        // the list starts below the bar, so moving up with the keypad never leaves the chosen row underneath it
+        list.setPadding(0, px + Ui.dp(this, Ui.compact(this) ? 50 : 54), 0, Ui.dp(this, 16));
+        header.setPadding(0, 0, 0, Ui.dp(this, 4));
     }
 
     private void tint(int c) {
         color = c;
-        header.setBackground(Tint.wash(c, 0.85f));
+        backdrop.setBackground(Tint.wash(c, 0.85f));
         barTint.setColor(Ui.mix(Ui.BG, c, 0.7f));
         barTint.setAlpha((int) (255 * barShown));
     }
@@ -117,6 +129,7 @@ public class EpisodesActivity extends Base {
         t.addView(facts, Ui.margins(this, Ui.matchWrap(), 0, 4, 0, 0));
         row.addView(t, Ui.margins(this, Ui.weight(1), 14, 0, 0, 0));
         header.addView(row, Ui.matchWrap());
+        top3.add(row);
 
         LinearLayout buttons = Ui.horizontal(this);
         play = Ui.primary(this, "Play", v -> playBest());
@@ -124,6 +137,7 @@ public class EpisodesActivity extends Base {
         buttons.addView(play, Ui.weight(1));
         buttons.addView(follow, Ui.margins(this, Ui.wrap(), 8, 0, 0, 0));
         header.addView(buttons, Ui.margins(this, Ui.matchWrap(), small ? 14 : 16, small ? 12 : 16, small ? 14 : 16, 0));
+        top3.add(buttons);
 
         blurb = Ui.lines(Ui.text(this, "", 14, 0xFFD5D9E2, Ui.REGULAR), small ? 2 : 3);
         blurb.setPadding(Ui.edge(this), Ui.dp(this, 8), Ui.edge(this), Ui.dp(this, 8));
@@ -132,6 +146,7 @@ public class EpisodesActivity extends Base {
 
         find = Ui.field(this, "Search episodes");
         find.setVisibility(View.GONE);
+        find.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
         find.addTextChangedListener(new android.text.TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
             @Override public void onTextChanged(CharSequence s, int a, int b, int c) { query = s.toString().trim(); find.removeCallbacks(search); find.postDelayed(search, 180); }
@@ -164,12 +179,11 @@ public class EpisodesActivity extends Base {
         facts.setText(f);
         facts.setVisibility(f.isEmpty() ? View.GONE : View.VISIBLE);
         blurb.setText(about);
-        blurb.setVisibility(about.isEmpty() ? View.GONE : View.VISIBLE);
+        blurb.setVisibility(about.isEmpty() || find.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
         Episode e = best();
-        if (e == null) play.setText("Play");
-        else if (Rows.isPlaying(e)) play.setText("Pause");
-        else play.setText(store.position(e.audioUrl) > 0 ? "Resume" : lib.oldestFirst(show.feedUrl) ? "Play next" : "Play latest");
-        play.setContentDescription(e == null ? "Play" : play.getText() + ": " + e.title);
+        final String label = e == null ? "Play" : Rows.isPlaying(e) ? "Pause" : (store.position(e.audioUrl) > 0 ? "Resume" : lib.oldestFirst(show.feedUrl) ? "Play next" : "Play latest");
+        play.setText(Ui.withIcon(play, label.equals("Pause") ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, label));
+        play.setContentDescription(e == null ? "Play" : label + ": " + e.title);
     }
 
     /** What the big button plays: the loaded episode, else the last one left unfinished, else the next in order. */
@@ -219,6 +233,8 @@ public class EpisodesActivity extends Base {
 
     private void openFind() {
         find.setVisibility(View.VISIBLE);
+        blurb.setVisibility(View.GONE);
+        for (View v : top3) v.setVisibility(View.GONE);
         list.setSelection(0);
         find.requestFocus();
         find.postDelayed(() -> ((android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(find, 0), 100);
@@ -342,6 +358,7 @@ public class EpisodesActivity extends Base {
         state.removeAllViews();
         moreLikeThis();
         apply();
+        focusPlay();
     }
 
     @Override protected void onDownloads() { if (adapter != null) adapter.rebind(list); }
@@ -352,7 +369,15 @@ public class EpisodesActivity extends Base {
 
     @SuppressWarnings("deprecation")
     @Override public void onBackPressed() {
-        if (find != null && find.getVisibility() == View.VISIBLE) { find.setText(""); find.setVisibility(View.GONE); return; }
+        if (find != null && find.getVisibility() == View.VISIBLE) {
+            find.setText("");
+            find.setVisibility(View.GONE);
+            for (View v : top3) v.setVisibility(View.VISIBLE);
+            updateHeader();
+            list.setSelection(0);
+            play.requestFocus();
+            return;
+        }
         super.onBackPressed();
     }
 }

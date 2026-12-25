@@ -86,7 +86,7 @@ public class QueueActivity extends Base {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         LinearLayout page = Ui.vertical(this);
-        page.addView(topBar("Up Next", clear = Ui.button(this, "Clear", v -> clear())), Ui.matchWrap());
+        page.addView(topBar("Up Next", clear = Ui.textButton(this, "Clear", v -> clear())), Ui.matchWrap());
         holder = new FrameLayout(this);
         list = new DragList(this);
         list.setDivider(null);
@@ -107,6 +107,7 @@ public class QueueActivity extends Base {
                 View v = Rows.episode(QueueActivity.this, convert, e, true, null, () -> refresh());
                 ImageView grip = ((Rows.Holder) v.getTag()).more;
                 Ui.setIcon(grip, R.drawable.ic_drag_handle, Ui.SUBTLE, "Drag to move");
+                grip.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);      // hold for Move up and Move down
                 grip.setClickable(false);
                 ((Rows.Holder) v.getTag()).icon2.setVisibility(View.GONE);
                 v.setOnClickListener(x -> play(e));
@@ -135,9 +136,13 @@ public class QueueActivity extends Base {
         Sheet s = new Sheet(this).header(e.art(), e.title, e.showTitle)
                 .row(R.drawable.ic_play_arrow_fill, "Play now", () -> play(e));
         if (pos > 0) s.row(R.drawable.ic_keyboard_arrow_up, "Move to top", () -> { lib.enqueue(e, true); refresh(); });
+        if (pos > 0) s.row(R.drawable.ic_keyboard_arrow_up, "Move up", () -> { lib.setQueue(all()); lib.move(pos, pos - 1); refresh(); });
+        if (pos >= 0 && pos < adapter.items.size() - 1) s.row(R.drawable.ic_keyboard_arrow_down, "Move down", () -> { lib.setQueue(all()); lib.move(pos, pos + 1); refresh(); });
         s.row(R.drawable.ic_remove, "Remove from Up Next", () -> remove(e))
                 .row(R.drawable.ic_more_horiz, "More", () -> Menus.episode(this, e, this::refresh)).show();
     }
+
+    private List<Episode> all() { return new ArrayList<>(adapter.items); }
 
     private void remove(final Episode e) {
         final List<Episode> before = lib.queue();
@@ -162,7 +167,8 @@ public class QueueActivity extends Base {
         if (same) adapter.rebind(list); else adapter.set(l);
         long total = 0;
         for (Episode e : l) total += Math.max(0, e.durationMs() - store.position(e.audioUrl));
-        count.setText(l.isEmpty() ? "" : "Next: " + Ui.count(l.size(), "episode") + (total > 0 ? " \u00b7 " + Ui.length(total) : ""));
+        count.setText(l.isEmpty() ? "" : "Next: " + Ui.count(l.size(), "episode") + (total > 0 ? " \u00b7 " + Ui.length(total) : "")
+                + (Ui.compact(this) && Ui.keypad(this) ? "\n4 / 6 move  \u00b7  7 remove" : ""));
         clear.setVisibility(l.isEmpty() ? View.GONE : View.VISIBLE);
 
         PlayerService p = PlayerService.get();
