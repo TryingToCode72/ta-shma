@@ -18,7 +18,7 @@ concurrency:
 jobs:
   shots:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 28
     strategy:
       fail-fast: false
       matrix:
