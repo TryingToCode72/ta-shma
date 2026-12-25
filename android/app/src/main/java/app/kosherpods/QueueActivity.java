@@ -206,7 +206,8 @@ public class QueueActivity extends Base {
         PlayerService p = PlayerService.get();
         final Episode now = p == null ? null : p.episode();
         String key = now == null ? "" : now.audioUrl + p.isPlaying();
-        if (!key.equals(shownNow)) {
+        boolean moved = !key.equals(shownNow);
+        if (moved) {
             shownNow = key;
             nowBox.removeAllViews();
             if (now != null && !Ui.compact(this)) {              // on the small screen the bar at the bottom says it
@@ -216,13 +217,20 @@ public class QueueActivity extends Base {
                 nowBox.addView(Rows.episode(this, null, now, true, null, this::refresh));
             }
         }
-        if (empty != null) { holder.removeView(empty); empty = null; }
+        // a list with nothing in it would still take the keypad's highlight, and show none
+        list.setVisibility(l.isEmpty() && nowBox.getChildCount() == 0 ? View.GONE : View.VISIBLE);
+        list.setFocusable(!l.isEmpty() || nowBox.getChildCount() > 0);
+        if (l.isEmpty() && empty != null && !moved) return;
+        boolean had = empty != null && empty.hasFocus();
+        if (empty != null) { holder.removeView(empty); empty = null; if (had && !l.isEmpty()) list.requestFocus(); }
         if (l.isEmpty()) {
             empty = Ui.message(this, R.drawable.ic_queue_music, "Nothing up next", "Choose \u201cAdd to Up Next\u201d on any episode and it will play after this one.",
                     "Find episodes", v -> goTab(NavBar.HOME, false));
             FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-1, -2);
             lp.topMargin = now == null || Ui.compact(this) ? 0 : Ui.dp(this, 100);
             holder.addView(empty, lp);
+            final View e = empty;
+            holder.post(() -> { if (!holder.isInTouchMode() && e == empty && (getCurrentFocus() == null || getCurrentFocus() == list || !getCurrentFocus().isShown() || had)) e.requestFocus(View.FOCUS_DOWN); });
         }
     }
 

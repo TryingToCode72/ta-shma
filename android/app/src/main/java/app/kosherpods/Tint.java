@@ -39,19 +39,25 @@ final class Tint {
         int best = 0;
         for (int i = 1; i < 12; i++) if (weight[i] > weight[best]) best = i;
         if (weight[best] < 6f) return 0xFF3A4152;             // black-and-white art: neutral slate
-        if (best == 1 || best == 2) {                         // yellow and orange go muddy when dark: prefer another strong colour in the art
+        if (muddy(hueX[best], hueY[best])) {                  // skin, wood, orange and yellow go brown when dark: prefer another strong colour in the art
             int second = -1;
-            for (int i = 0; i < 12; i++) if (i != 1 && i != 2 && weight[i] > weight[best] * 0.2f && weight[i] > 6f && (second < 0 || weight[i] > weight[second])) second = i;
+            for (int i = 0; i < 12; i++) if (!muddy(hueX[i], hueY[i]) && weight[i] > weight[best] * 0.2f && weight[i] > 6f && (second < 0 || weight[i] > weight[second])) second = i;
             if (second >= 0) best = second;
         }
         float h = (float) Math.toDegrees(Math.atan2(hueY[best], hueX[best]));
         return safe(h < 0 ? h + 360 : h, sat[best] / weight[best]);
     }
 
+    private static boolean muddy(float x, float y) {
+        double h = Math.toDegrees(Math.atan2(y, x));
+        return h >= 14 && h < 75;
+    }
+
     /** Same hue, brought to a brightness where white text has at least 5.5:1 contrast. */
     private static int safe(float hue, float sat) {
         // dark yellow turns olive: lean towards deep gold
         if (hue > 38 && hue < 75) { hue = 40; sat = Math.max(sat, 0.68f); }
+        else if (hue >= 14 && hue <= 38) sat = Math.min(sat, 0.5f);           // a quiet brown
         else if (hue >= 75 && hue < 100) { hue = 105; sat = Math.min(sat, 0.5f); }
         float v = 0.62f;
         int c = Color.HSVToColor(new float[]{hue, Math.min(0.78f, Math.max(0.35f, sat)), v});

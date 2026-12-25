@@ -36,7 +36,9 @@ final class EpisodeIndex {
         } catch (org.json.JSONException ignored) {
             return;
         }
-        Net.writeFile(file(c, feedUrl), a.toString().getBytes(StandardCharsets.UTF_8));
+        byte[] now = a.toString().getBytes(StandardCharsets.UTF_8);
+        if (java.util.Arrays.equals(now, Net.readFile(file(c, feedUrl)))) { file(c, feedUrl).setLastModified(System.currentTimeMillis()); return; }        // nothing to show again
+        Net.writeFile(file(c, feedUrl), now);
         synchronized (MEM) { MEM.remove(Store.key(feedUrl)); }
         version++;
     }

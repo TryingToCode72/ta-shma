@@ -281,6 +281,33 @@ final class Library {
         }
     }
 
+    /** Adds what was heard elsewhere, each at its own time. */
+    void joinHistory(List<Episode> add) {
+        synchronized (Library.class) {
+            List<Episode> h = history();
+            java.util.Set<String> have = new java.util.HashSet<>();
+            for (Episode e : h) have.add(e.audioUrl);
+            for (Episode e : add) if (have.add(e.audioUrl)) h.add(e.brief());
+            java.util.Collections.sort(h, (a, b) -> Long.compare(b.heardAt, a.heardAt));
+            Store store = new Store(app);
+            for (int i = h.size() - 1; i > 0 && h.size() > 150; i--) if (store.played(h.get(i).audioUrl)) h.remove(i);        // as in addHistory
+            while (h.size() > 250) h.remove(h.size() - 1);
+            writeList("history", h);
+        }
+    }
+
+    /** Adds to the end of a list what isn't in it yet, with a single write. */
+    void join(String key, List<Episode> add) {
+        synchronized (Library.class) {
+            List<Episode> l = readList(key);
+            java.util.Set<String> have = new java.util.HashSet<>();
+            for (Episode e : l) have.add(e.audioUrl);
+            boolean any = false;
+            for (Episode e : add) if (have.add(e.audioUrl)) { l.add(e.brief()); any = true; }
+            if (any) writeList(key, l);
+        }
+    }
+
     void setHistory(List<Episode> h) { synchronized (Library.class) { writeList("history", h); } }
 
     void clearHistory() { synchronized (Library.class) { writeList("history", new ArrayList<Episode>()); } }

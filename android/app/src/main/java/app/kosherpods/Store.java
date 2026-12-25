@@ -387,6 +387,18 @@ public class Store {
         place.edit().putString("u", audioUrl).putInt("ms", ms).apply();
     }
 
+    /** Places from another app, in one write. Kept only where they are further on than the place here, in episodes not finished here. */
+    void addPlaces(Map<String, Integer> at) {
+        SharedPreferences.Editor e = progress.edit();
+        for (Map.Entry<String, Integer> m : at.entrySet()) {
+            if (played(m.getKey()) || position(m.getKey()) >= m.getValue()) continue;
+            clearPlace(m.getKey());
+            e.putInt("p:" + m.getKey(), m.getValue());
+        }
+        e.apply();
+        progressVersion++;
+    }
+
     private void clearPlace(String audioUrl) { if (audioUrl.equals(place.getString("u", ""))) place.edit().clear().apply(); }
 
     public void setPosition(String audioUrl, int ms) { clearPlace(audioUrl); progress.edit().putInt("p:" + audioUrl, ms).apply(); }

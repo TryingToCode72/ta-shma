@@ -69,6 +69,7 @@ public class SettingsActivity extends Base {
         head("Moving to another phone");
         value(R.drawable.ic_upload, "Save a backup file", "Follows, places, playlists and settings", () -> pickFile(true));
         value(R.drawable.ic_restore, "Restore from a file", "Adds to what is on this phone. Settings are replaced", () -> Ui.withPin(this, () -> pickFile(false)));
+        value(R.drawable.ic_podcasts, "Import from Pocket Casts", "Shows, places, Up Next and playlists", () -> startActivity(new Intent(this, ImportActivity.class)));
         head("Allowed list");
         long t = store.lastSync();
         value(R.drawable.ic_sync, "Update list now", t == 0 ? "Never updated" : store.shows().size() + " shows \u00b7 " + android.text.format.DateUtils.getRelativeTimeSpanString(t), this::sync);

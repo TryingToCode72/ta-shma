@@ -180,7 +180,7 @@ final class Shelf {
             c.addView(Ui.lines(Ui.text(a, e.title, 14, Rows.isCurrent(e) ? Ui.ACCENT : Ui.TEXT, Ui.MEDIUM), 2), Ui.margins(a, Ui.matchWrap(), 0, 7, 0, 0));
             String m = Rows.meta(a, store, e, false);
             if (gone(a, e)) { f.setAlpha(0.45f); m = "Not downloaded"; }
-            c.addView(Ui.lines(Ui.text(a, m.isEmpty() ? e.showTitle : m + " \u00b7 " + e.showTitle, 12, Ui.SUBTLE, Ui.REGULAR), 1), Ui.margins(a, Ui.matchWrap(), 0, 3, 0, 0));
+            c.addView(Ui.lines(Ui.text(a, m.isEmpty() ? e.showTitle : m, 12, Ui.SUBTLE, Ui.REGULAR), 1), Ui.margins(a, Ui.matchWrap(), 0, 3, 0, 0));
             c.setTag("ep:" + e.audioUrl);
             c.setTag(R.id.episode, e);
             c.setOnLongClickListener(v -> { Menus.episode(a, e, changed); return true; });

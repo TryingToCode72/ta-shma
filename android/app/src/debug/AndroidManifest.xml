@@ -3,5 +3,6 @@
     <application>
         <!-- Debug builds only: lets the screenshot tour fill the app with real shows and open any screen. -->
         <activity android:name="app.kosherpods.DemoActivity" android:exported="true" />
+        <provider android:name="app.kosherpods.DemoFiles" android:authorities="app.kosherpods.demo" android:exported="false" />
     </application>
 </manifest>

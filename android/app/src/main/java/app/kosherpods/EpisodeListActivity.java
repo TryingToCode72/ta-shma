@@ -177,14 +177,16 @@ public class EpisodeListActivity extends Base {
         Sheet s = new Sheet(this).title(is(SAVED) ? "Saved" : is(HISTORY) ? "History" : is(STARTED) ? "Continue listening" : is(NEW) ? "New episodes" : "Downloads");
         if (is(STARTED)) s.row(R.drawable.ic_done_all, "Mark all as played", () -> {
             final List<Episode> marked = store.setAllPlayed(episodes, true);
+            final Runnable back = Downloads.played(this, marked);
             refresh();
-            Ui.snack(this, Ui.count(marked.size(), "episode") + " marked as played", "Undo", () -> { store.setAllPlayed(marked, false); refresh(); });
+            Ui.snack(this, Ui.count(marked.size(), "episode") + " marked as played", "Undo", () -> { store.setAllPlayed(marked, false); back.run(); refresh(); });
         });
         else if (is(NEW)) s.row(R.drawable.ic_sync, "Check for new episodes", () -> { Ui.toast(this, "Checking your shows\u2026"); Feeds.refresh(this, this::refresh); })
                 .row(R.drawable.ic_done_all, "Mark all as played", () -> {
                     final List<Episode> marked = store.setAllPlayed(episodes, true);
+                    final Runnable back = Downloads.played(this, marked);
                     refresh();
-                    Ui.snack(this, Ui.count(marked.size(), "episode") + " marked as played", "Undo", () -> { store.setAllPlayed(marked, false); refresh(); });
+                    Ui.snack(this, Ui.count(marked.size(), "episode") + " marked as played", "Undo", () -> { store.setAllPlayed(marked, false); back.run(); refresh(); });
                 });
         else if (is(HISTORY)) s.row(R.drawable.ic_delete, "Clear history", () -> Ui.confirm(this, "Clear history?", "Your place in each episode is kept.", "Clear", () -> { lib.clearHistory(); refresh(); }));
         else if (is(DOWNLOADS)) s.row(R.drawable.ic_delete, "Delete all downloads", () -> Ui.confirm(this, "Delete all downloads?", "Every downloaded episode will be removed from this phone.", "Delete",
