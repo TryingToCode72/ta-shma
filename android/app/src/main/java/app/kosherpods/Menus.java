@@ -72,9 +72,11 @@ final class Menus {
     static void toggleSaved(final Activity a, final Episode e) {
         Library lib = new Library(a);
         boolean on = !lib.isSaved(e.audioUrl);
+        final java.util.List<Episode> before = lib.saved();
         lib.setSaved(e, on);
         if (on && lib.downloadSaved()) Downloads.start(a, e);
-        Ui.toast(a, on ? "Saved to your library" : "Removed from Saved");
+        if (on) { Ui.toast(a, "Saved to your library"); return; }
+        Ui.snack(a, "Removed from Saved", "Undo", () -> { lib.setSavedList(before, e); if (a instanceof Base) ((Base) a).onDownloads(); });
     }
 
     static void episode(final Activity a, final Episode e, Runnable changedOrNull) {
@@ -85,8 +87,8 @@ final class Menus {
         final int dl = Downloads.state(a, e.audioUrl);
         Sheet s = new Sheet(a).header(e.art(), e.title, e.showTitle);
         // the number keys must mean the same for every episode, so the first place is never left out
-        if (Rows.isCurrent(e)) s.row(R.drawable.ic_replay, "Start from the beginning", () -> { PlayerService p = PlayerService.get(); if (p != null) { p.seekTo(0); p.keepGoing(); } });
-        else s.row(R.drawable.ic_playlist_play, "Play next", () -> {
+        if (Rows.isCurrent(e)) s.numbered(1).row(R.drawable.ic_replay, "Start from the beginning", () -> { PlayerService p = PlayerService.get(); if (p != null) { p.seekTo(0); p.keepGoing(); } });
+        else s.numbered(1).row(R.drawable.ic_playlist_play, "Play next", () -> {
             final java.util.List<Episode> before = lib.queue();
             lib.enqueue(e, true);
             Downloads.queue(a);
@@ -94,16 +96,16 @@ final class Menus {
             final Runnable back = lib.undoer(before);
             Ui.snack(a, "Playing next", "Undo", () -> { back.run(); changed.run(); });
         });
-        s.row(queued ? R.drawable.ic_remove : R.drawable.ic_playlist_add, queued ? "Remove from Up Next" : "Add to Up Next", () -> { toggleQueue(a, e); changed.run(); });
-        s.row(saved ? R.drawable.ic_favorite_fill : R.drawable.ic_favorite, saved ? "Remove from Saved" : "Save episode", () -> {
+        s.numbered(2).row(queued ? R.drawable.ic_remove : R.drawable.ic_playlist_add, queued ? "Remove from Up Next" : "Add to Up Next", () -> { toggleQueue(a, e); changed.run(); });
+        s.numbered(3).row(saved ? R.drawable.ic_favorite_fill : R.drawable.ic_favorite, saved ? "Remove from Saved" : "Save episode", () -> {
             toggleSaved(a, e);
             changed.run();
         });
-        s.row(dl == Downloads.DONE ? R.drawable.ic_delete : R.drawable.ic_download,
+        s.numbered(4).row(dl == Downloads.DONE ? R.drawable.ic_delete : R.drawable.ic_download,
                 dl == Downloads.DONE ? "Delete download" : dl == Downloads.RUNNING || dl == Downloads.QUEUED ? "Cancel download" : "Download",
                 () -> { toggleDownload(a, e); changed.run(); });
-        if (Ui.compact(a) && !(a instanceof EpisodeActivity)) s.row(R.drawable.ic_description, "Episode details", () -> EpisodeActivity.open(a, e));        // in sight without scrolling
-        s.row(R.drawable.ic_check_circle, done ? "Mark as unplayed" : "Mark as played", () -> played(a, e, !done, changed));
+        if (Ui.compact(a) && !(a instanceof EpisodeActivity)) s.numbered(7).row(R.drawable.ic_description, "Episode details", () -> EpisodeActivity.open(a, e));        // in sight without scrolling
+        s.numbered(5).row(R.drawable.ic_check_circle, done ? "Mark as unplayed" : "Mark as played", () -> played(a, e, !done, changed));
         if (a instanceof EpisodesActivity) {
             final java.util.List<Episode> older = ((EpisodesActivity) a).older(e);
             if (!older.isEmpty()) s.row(R.drawable.ic_done_all, "Mark all older ones as played", () -> {
@@ -114,17 +116,17 @@ final class Menus {
             });
         }
         if (Downloads.waitsForWifi(a, e.audioUrl)) s.row(R.drawable.ic_download, "Download now on mobile data", () -> { Downloads.now(a, e); Ui.toast(a, "Downloading"); changed.run(); });
-        s.row(R.drawable.ic_library_music, "Add to playlist\u2026", () -> playlist(a, e, changed));
+        s.numbered(6).row(R.drawable.ic_library_music, "Add to playlist\u2026", () -> playlist(a, e, changed));
         if (a instanceof EpisodesActivity) {
             final java.util.List<Episode> rest = ((EpisodesActivity) a).after(e);
             if (!rest.isEmpty()) {
-                s.row(R.drawable.ic_format_list_bulleted, "Play from here on", () -> {
+                s.numbered(8).row(R.drawable.ic_format_list_bulleted, "Play from here on", () -> {
                     final java.util.List<Episode> before = lib.queue();
                     lib.enqueueAll(rest.subList(0, Math.min(30, rest.size())), true);
                     Rows.play(a, e);
                     Ui.snack(a, Ui.count(Math.min(30, rest.size()), "episode") + " follow in Up Next", "Undo", lib.undoer(before));
                 });
-                s.row(R.drawable.ic_playlist_add, "Queue this and the next " + Math.min(5, rest.size()), () -> {
+                s.numbered(9).row(R.drawable.ic_playlist_add, "Queue this and the next " + Math.min(5, rest.size()), () -> {
                     final java.util.List<Episode> before = lib.queue();
                     java.util.List<Episode> six = new java.util.ArrayList<>(rest.subList(0, Math.min(5, rest.size())));
                     six.add(0, e);

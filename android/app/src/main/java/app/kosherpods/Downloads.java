@@ -77,9 +77,17 @@ final class Downloads {
     /** Written down, but not yet handed to the system: they are waiting, not lost. */
     private static final java.util.Set<String> STARTING = java.util.Collections.synchronizedSet(new java.util.HashSet<String>());
 
+    private static final long ASKED = -2;            // in place of the system's number, until there is one
+
+    /** Takes up what an app that was stopped halfway had still to ask for. */
+    static void carryOn(Context c) {
+        Library lib = new Library(c);
+        for (Episode e : lib.downloads()) if (lib.downloadId(e.audioUrl) == ASKED && !STARTING.contains(e.audioUrl)) { lib.setDownloadId(e.audioUrl, -1); start(c, e); }
+    }
+
     static int state(Context c, String audioUrl) {
         int s = known(c, audioUrl);
-        return s == NONE && STARTING.contains(audioUrl) && new Library(c).isDownload(audioUrl) ? QUEUED : s;
+        return s == NONE && new Library(c).downloadId(audioUrl) == ASKED ? QUEUED : s;
     }
 
     private static int known(Context c, String audioUrl) {
@@ -167,13 +175,16 @@ final class Downloads {
         Net.async(() -> {
             int n = 0;
             Library lib = new Library(app);
-            for (int i = 0; i < all.size(); i += 20) {                 // written down first, so none is lost if the app is stopped halfway
+            List<Episode> ask = new java.util.ArrayList<>();
+            for (Episode e : all) if (known(app, e.audioUrl) == NONE) ask.add(e);
+            for (Episode e : ask) STARTING.add(e.audioUrl);
+            lib.askFor(ask, ASKED);                                     // written down first, so none is lost if the app is stopped halfway
+            for (int i = 0; i < all.size(); i += 20) {
                 List<Episode> part = all.subList(i, Math.min(all.size(), i + 20));
                 java.util.Set<String> not = new java.util.HashSet<>();
-                for (Episode e : part) STARTING.add(e.audioUrl);
-                lib.addDownloads(part);
-                for (Episode e : part) try { if (begin(app, e, false)) n++; else not.add(e.audioUrl); } finally { STARTING.remove(e.audioUrl); }
-                if (!not.isEmpty()) lib.removeDownloads(not);
+                for (Episode e : part) try { if (!lib.isDownload(e.audioUrl)) continue;             // called off meanwhile
+                    if (begin(app, e, false)) n++; else not.add(e.audioUrl); } finally { STARTING.remove(e.audioUrl); }
+                if (!not.isEmpty()) { lib.removeDownloads(not); for (String u : not) lib.setDownloadId(u, -1); }
             }
             return n;
         }, then);

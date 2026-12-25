@@ -152,7 +152,7 @@ public class EpisodesActivity extends Base {
         float big = getResources().getConfiguration().fontScale, less = small && big > 1.3f ? 1.3f / big : 1f;
         Ui.fit(title, (small ? 22 : 24) * less, (small ? 17 : 20) * less, 3);
         author = Ui.lines(Ui.text(this, "", 14, 0xFFE4E7ED, Ui.MEDIUM), !small && big > 1.3f ? 2 : 1);
-        brief = small || big > 1.3f;
+        brief = small || big >= 1.25f;
         facts = Ui.lines(Ui.text(this, "", 13, 0xFFD0D4DD, Ui.REGULAR), 1);
         if (small) { Ui.cap(author, 1.3f); Ui.cap(facts, 1.3f); }
         t.addView(title);
@@ -467,6 +467,12 @@ public class EpisodesActivity extends Base {
 
     /** The search key looks in this show; a second press goes to all shows. */
     @Override public boolean onKeyDown(int code, android.view.KeyEvent e) {
+        View row = code == android.view.KeyEvent.KEYCODE_7 && !(getCurrentFocus() instanceof EditText) ? list.getFocusedChild() : null;
+        if (row != null && row.getTag(R.id.episode) instanceof Episode) {              // as in New episodes
+            Episode x = (Episode) row.getTag(R.id.episode);
+            Menus.played(this, x, !store.played(x.audioUrl), () -> { apply(); updateHeader(); });
+            return true;
+        }
         if (code == android.view.KeyEvent.KEYCODE_STAR && adapter != null && !(getCurrentFocus() instanceof EditText) && findBox.getVisibility() != View.VISIBLE) { openFind(); return true; }
         return super.onKeyDown(code, e);
     }

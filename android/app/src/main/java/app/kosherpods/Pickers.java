@@ -43,6 +43,7 @@ final class Pickers {
         };
         android.view.View minus = Ui.iconButton(a, R.drawable.ic_remove, "Slower", v1 -> set.pick(v[0] - 0.1f));
         android.view.View plus = Ui.iconButton(a, R.drawable.ic_add, "Faster", v1 -> set.pick(v[0] + 0.1f));
+        if (Ui.tiny(a)) for (android.view.View b : new android.view.View[]{minus, plus}) b.setMinimumWidth(Ui.touch(a, 58));
         minus.setBackground(Ui.round(a, Ui.CARD_HI, 24));
         plus.setBackground(Ui.round(a, Ui.CARD_HI, 24));
         step.addView(minus);

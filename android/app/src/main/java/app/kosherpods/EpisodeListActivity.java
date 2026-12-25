@@ -213,9 +213,9 @@ public class EpisodeListActivity extends Base {
         final int p = episodes.indexOf(e);
         if (p < 0) { Menus.episode(this, e, this::refresh); return; }
         Sheet s = new Sheet(this).header(e.art(), e.title, e.showTitle).numbered(1).row(R.drawable.ic_play_arrow_fill, "Play from here", () -> playFrom(e));
-        if (p > 0) s.numbered(2).row(R.drawable.ic_keyboard_arrow_up, "Move to top", () -> move(p, 0));
-        if (p > 0) s.numbered(3).row(R.drawable.ic_keyboard_arrow_up, "Move up", () -> move(p, p - 1));
-        if (p < episodes.size() - 1) s.numbered(4).row(R.drawable.ic_keyboard_arrow_down, "Move down", () -> move(p, p + 1));
+        if (p > 0) s.numbered(2).row(R.drawable.ic_vertical_align_top, "Move to top", () -> move(p, 0));
+        if (p > 0) s.numbered(4).row(R.drawable.ic_keyboard_arrow_up, "Move up", () -> move(p, p - 1));
+        if (p < episodes.size() - 1) s.numbered(6).row(R.drawable.ic_keyboard_arrow_down, "Move down", () -> move(p, p + 1));
         s.numbered(7).row(R.drawable.ic_remove, "Take out of the playlist", () -> takeOut(e))
                 .numbered(9).row(R.drawable.ic_more_horiz, "More", () -> Menus.episode(this, e, this::refresh)).show();
     }
@@ -230,6 +230,7 @@ public class EpisodeListActivity extends Base {
         lib.setPlaylist(pl, l);
         refresh();
         list.announceForAccessibility("Moved to " + (to + 1) + " of " + episodes.size());
+        Ui.follow(list, to);
         Ui.snack(this, "Moved", "Undo", () -> { lib.setPlaylist(pl, before); refresh(); });
         if (!list.isInTouchMode()) list.post(() -> { View v = list.getChildAt(to - list.getFirstVisiblePosition()); if (v != null) v.requestFocus(); });
     }

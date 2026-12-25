@@ -73,6 +73,7 @@ public class Feeds extends JobService {
             int n = Downloads.state(c, e.audioUrl) == Downloads.FAILED ? lib.tries(e.audioUrl) : 9;          // asking also takes finished files over from the system
             if (n < 3 && Downloads.start(c, e)) lib.setTries(e.audioUrl, n + 1);
         }
+        Downloads.carryOn(c);
         Downloads.tidy(c);
         List<Episode> old = lib.latest();
         // first run after an update: what the list already shows isn't new
@@ -100,7 +101,7 @@ public class Feeds extends JobService {
                     if (e.pubMillis <= seen) break;                       // newest first
                     if (e.pubMillis > System.currentTimeMillis()) { if (!lib.announce(e.audioUrl)) continue; }     // dated ahead by mistake: told once
                     else newest = Math.max(newest, e.pubMillis);
-                    if (seen > 0 && !store.played(e.audioUrl) && (e.pubMillis > System.currentTimeMillis() || !lib.announced(e.audioUrl)) && fresh.size() < 60) fresh.add(e.withShow(s));
+                    if (seen > 0 && !store.played(e.audioUrl) && (e.pubMillis > System.currentTimeMillis() || !lib.announced(e.audioUrl)) && fresh.size() < 400) fresh.add(e.withShow(s));
                 }
                 if (seen == 0 && newest == 0) newest = 1;
                 if (newest > seen) dates.put(s.feedUrl, newest);
@@ -178,12 +179,13 @@ public class Feeds extends JobService {
                 List<Episode> fresh = check(this);
                 Library lib = new Library(this);
                 Store store = new Store(this);
+                lib.join("untold", fresh);                    // struck off only once they are told
                 List<Episode> tell = new ArrayList<>(fresh);
                 Set<String> once = new HashSet<>();
                 for (Episode e : fresh) once.add(e.audioUrl);
                 for (Episode e : lib.untold()) if (once.add(e.audioUrl) && store.isMine(e.feedUrl) && store.isAllowed(e.feedUrl) && !store.played(e.audioUrl) && store.position(e.audioUrl) <= 0 && e.pubMillis > System.currentTimeMillis() - 3 * 86_400_000L) tell.add(e);
-                lib.setUntold(new ArrayList<Episode>());
                 if (lib.newEpisodeAlerts()) notifyNew(tell);
+                lib.setUntold(new ArrayList<Episode>());
             } catch (Throwable ignored) {
             }
             jobFinished(params, false);

@@ -145,6 +145,7 @@ public class PlayerActivity extends Base {
         LinearLayout names = Ui.horizontal(this);
         LinearLayout t = Ui.vertical(this);
         title = Ui.lines(Ui.text(this, "", small ? 19 : 22, Ui.TEXT, Ui.BOLD), small ? 2 : 3);
+        title.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_SIMPLE);
         t.addView(title);
         showName = Ui.lines(Ui.text(this, "", small ? 13 : 15, 0xFFD5D9E2, Ui.REGULAR), 1);
         Ui.asButton(Ui.tap(showName, 6, v -> line()));
@@ -263,13 +264,12 @@ public class PlayerActivity extends Base {
                 handler.removeCallbacks(keySeek);
                 handler.postDelayed(keySeek, 350);
             }
-            private long was;
-            @Override public void onStartTrackingTouch(SeekBar sb) { was = PlayerService.get() == null ? sb.getProgress() : PlayerService.get().position(); handler.removeCallbacks(keySeek); keyed = false; dragging = true; }
+            private int was;
+            private Episode in;
+            @Override public void onStartTrackingTouch(SeekBar sb) { was = sb.getProgress(); in = episode(); handler.removeCallbacks(keySeek); keyed = false; dragging = true; }
             @Override public void onStopTrackingTouch(SeekBar sb) {
                 dragging = false;
-                seekTo(sb.getProgress());
-                final long back = was;
-                if (Math.abs(sb.getProgress() - back) > 60_000) Ui.snack(PlayerActivity.this, "Moved to " + Ui.time(sb.getProgress()), "Go back", () -> seekTo((int) back));       // a brush of the thumb must not cost the place
+                jump(in, was);                 // a brush of the thumb must not cost the place
             }
         });
         onStateChanged();
@@ -295,7 +295,7 @@ public class PlayerActivity extends Base {
     /** Two minutes, and half a minute more for every moment the key stays down. Shown on the bar, done on release. */
     private void hold(int dir, int repeat) {
         if (repeat > 0 && held == 0) return;                                        // held since the screen before
-        if (repeat == 0) heldFrom = seek.getProgress();
+        if (repeat == 0) { heldFrom = seek.getProgress(); heldIn = episode(); }
         held += dir * (repeat == 0 ? 120_000 : 30_000);
         dragging = true;
         int p = Math.max(0, Math.min(seek.getMax(), heldFrom + held));
@@ -306,11 +306,28 @@ public class PlayerActivity extends Base {
 
     private void release() {
         if (held == 0) return;
-        final int from = heldFrom;
         held = 0;
         dragging = false;
-        seekTo(seek.getProgress());
-        Ui.snack(this, "Moved to " + Ui.time(seek.getProgress()), "Go back", () -> seekTo(from));
+        jump(heldIn, heldFrom);
+    }
+
+    private Episode heldIn;
+
+    /** To where the bar was put, in the episode it was put for, with a way back. Never quite to the end: a slip must not finish it. */
+    private void jump(final Episode in, final int from) {
+        Episode now = episode();
+        if (in == null || now == null || !in.audioUrl.equals(now.audioUrl)) { progress(); return; }          // the next one started meanwhile
+        int to = seek.getProgress();
+        if (seek.getMax() > 60_000) to = Math.min(to, Math.max(from, seek.getMax() - 5000));
+        seekTo(to);
+        if (Math.abs(to - from) <= 60_000) return;
+        Ui.snack(this, "Moved to " + Ui.time(to), "Go back", () -> {
+            Episode on = episode();
+            if (on != null && on.audioUrl.equals(in.audioUrl)) { seekTo(from); return; }
+            store.setPlayed(in.audioUrl, false);
+            store.setPosition(in.audioUrl, Math.max(1, from));
+            Rows.play(this, in);
+        });
     }
 
     private MiniPlayer hidden;
@@ -348,6 +365,14 @@ public class PlayerActivity extends Base {
         f.setContentDescription((ahead ? "Skip ahead " : "Skip back ") + sec + " seconds");
         n.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         Ui.asButton(Ui.tap(f, 27, v -> skip(ahead ? lib.skipFwdSec() : -lib.skipBackSec())));
+        f.setOnLongClickListener(v -> {                      // two minutes, as with 1 and 3 on a keypad
+            Episode in = episode();
+            if (in == null || seek.getMax() < 1000) return false;
+            int from = seek.getProgress();
+            seek.setProgress(Math.max(0, Math.min(seek.getMax(), from + (ahead ? 120_000 : -120_000))));
+            jump(in, from);
+            return true;
+        });
         return f;
     }
 
@@ -440,8 +465,6 @@ public class PlayerActivity extends Base {
         if (e == null) return;
         Sheet m = new Sheet(this).header(e.art(), e.title, e.showTitle);
         m.row(R.drawable.ic_queue_music, "Up Next", lib.queue().size() + "  ", false, () -> startActivity(new Intent(this, QueueActivity.class)));
-        if (s != null && !s.chapters().isEmpty()) m.row(R.drawable.ic_format_list_bulleted, "Chapters", this::chapters)
-                .row(R.drawable.ic_skip_next_fill, "Next chapter", () -> chapter(1)).row(R.drawable.ic_skip_previous_fill, "Previous chapter", () -> chapter(-1));
         if (s != null) {
             m.row(R.drawable.ic_volume_up, "Volume boost", s.boost() ? "On" : "Off", false, () -> toggleBoost(s));
             m.row(R.drawable.ic_graphic_eq, "Trim silence", s.trimSilence() ? "On" : "Off", false, this::toggleTrim);
@@ -451,6 +474,8 @@ public class PlayerActivity extends Base {
         int dl = Downloads.state(this, e.audioUrl);
         m.row(dl == Downloads.DONE ? R.drawable.ic_delete : R.drawable.ic_download, dl == Downloads.DONE ? "Delete download" : dl == Downloads.NONE || dl == Downloads.FAILED ? "Download" : "Cancel download", () -> Menus.toggleDownload(this, e));
         m.row(R.drawable.ic_podcasts, "Go to show", this::openShow);
+        if (s != null && !s.chapters().isEmpty()) m.row(R.drawable.ic_format_list_bulleted, "Chapters", this::chapters)
+                .row(R.drawable.ic_skip_next_fill, "Next chapter", () -> chapter(1)).row(R.drawable.ic_skip_previous_fill, "Previous chapter", () -> chapter(-1));       // last, so the number keys of the others stay the same
         final long at = s != null && s.duration() > 0 ? s.position() : 0;
         m.row(R.drawable.ic_share, "Share", () -> {
             if (at <= 60000) { Menus.share(this, e, 0); return; }

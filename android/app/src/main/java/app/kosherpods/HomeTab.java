@@ -268,6 +268,8 @@ final class HomeTab extends MainActivity.Tab {
             if (s != null && store.isMine(s) && !quick.contains(s)) quick.add(s);
         }
         for (Show s : mine) if (!quick.contains(s)) quick.add(s);
+        final java.util.Set<String> pins = a.lib.pinned();
+        if (!pins.isEmpty()) java.util.Collections.sort(quick, (x, y) -> (pins.contains(x.key()) ? 0 : 1) - (pins.contains(y.key()) ? 0 : 1));
         int cols = Ui.tiny(a) || Ui.compact(a) && a.getResources().getConfiguration().fontScale >= 1.5f ? 1 : 2, max = Ui.compact(a) && a.getResources().getConfiguration().fontScale >= 1.5f ? 2 : Ui.tiny(a) ? 3 : Ui.compact(a) ? 4 : 6;
         first = Shelf.grid(a, box, Math.min(max, quick.size()), cols, 8, i -> Shelf.shortcut(a, quick.get(i), fresh.contains(quick.get(i).key()), changed));
 

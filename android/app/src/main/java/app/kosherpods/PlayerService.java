@@ -157,6 +157,7 @@ public class PlayerService extends Service {
     private boolean byItself;        // this episode was started by the one before it ending
     private final List<Episode> skipped = new ArrayList<>();         // taken from Up Next, but their host had trouble: they go to its end
     private void putBack() { for (Episode x : skipped) if (!(episode != null && episode.audioUrl.equals(x.audioUrl)) && !lib.inQueue(x.audioUrl) && !store.played(x.audioUrl)) lib.enqueue(x, false); skipped.clear(); }
+    private boolean fromQueue;
     private int misses;              // episodes in a row that wouldn't play
     private float speed = 1.0f;
     private Store store;
@@ -381,6 +382,7 @@ public class PlayerService extends Service {
         if (lastHeard == 0) for (Episode h : lib.history()) if (h.audioUrl.equals(e.audioUrl)) lastHeard = h.heardAt;
         lib.addHistory(e);
         lib.setNextUp(e.feedUrl, null);
+        fromQueue = lib.inQueue(e.audioUrl);
         lib.dequeue(e.audioUrl);
         loadArtwork(e);
         startForeground(NOTIF_ID, buildNotification());
@@ -470,7 +472,7 @@ public class PlayerService extends Service {
                     misses++;
                     Episode bad = episode;
                     int code = ex.getCause() instanceof androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException ? ((androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException) ex.getCause()).responseCode : 0;
-                    if (code != 0 && code != 404 && code != 410) skipped.add(bad);           // trouble that may pass
+                    if (fromQueue && code != 0 && code != 404 && code != 410) skipped.add(bad);           // trouble that may pass
                     if (next()) { byItself = true; Ui.toast(PlayerService.this, "Skipped \u201c" + bad.title + "\u201d, which couldn't be played"); return; }
                 }
                 if (network && was && (waitingSince == 0 || System.currentTimeMillis() - waitingSince < 10 * 60_000L)) {
@@ -1015,6 +1017,7 @@ public class PlayerService extends Service {
 
     void stopPlayback() {
         leave(null);
+        putBack();
         countListening();
         stayAwake(false);
         release();
@@ -1132,6 +1135,7 @@ public class PlayerService extends Service {
     }
 
     @Override public void onDestroy() {
+        putBack();
         savePosition();
         countListening();
         stayAwake(false);

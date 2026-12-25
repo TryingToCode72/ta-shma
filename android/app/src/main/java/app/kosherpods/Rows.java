@@ -329,7 +329,7 @@ final class Rows {
             bl.topMargin = Ui.dp(a, 6);
             bl.rightMargin = Ui.dp(a, 10);
             t.addView(h.bar, bl);
-            top.addView(t, Ui.margins(a, Ui.weight(1), withShow ? 12 : 0, 0, 0, 0));
+            top.addView(t, Ui.margins(a, Ui.weight(1), withShow ? 12 : 0, 0, Ui.tiny(a) ? -9 : 0, 0));            // the free part of the button beside it
             row.addView(top, Ui.matchWrap());
             if (withShow || small) {
                 h.more = Ui.iconButton(a, R.drawable.ic_more_vert, "More options", 42, 22, Ui.SUBTLE, null);

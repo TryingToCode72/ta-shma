@@ -149,7 +149,8 @@ public class QueueActivity extends Base {
                 ImageView grip = ((Rows.Holder) v.getTag()).more;
                 Ui.setIcon(grip, R.drawable.ic_drag_handle, Ui.SUBTLE, "Drag to move");
                 grip.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);      // hold for Move up and Move down
-                grip.setClickable(false);
+                grip.setFocusable(false);
+                grip.setOnClickListener(x -> more(e));          // a tap that was meant to drag must not start the episode
                 ((Rows.Holder) v.getTag()).icon2.setVisibility(View.GONE);
                 v.setOnClickListener(x -> play(e));
                 Rows.swipe(v, R.drawable.ic_remove, () -> remove(e));
@@ -188,9 +189,9 @@ public class QueueActivity extends Base {
         Sheet s = new Sheet(this).header(e.art(), e.title, e.showTitle)
                 .numbered(1).row(R.drawable.ic_play_arrow_fill, "Play now", () -> play(e));
         // the same key does the same wherever the episode stands
-        if (pos > 0) s.numbered(2).row(R.drawable.ic_keyboard_arrow_up, "Move to top", () -> { List<Episode> before = lib.queue(); lib.enqueue(e, true); refresh(); moved(before); });
-        if (pos > 0) s.numbered(3).row(R.drawable.ic_keyboard_arrow_up, "Move up", () -> move(pos, pos - 1));
-        if (pos >= 0 && pos < adapter.items.size() - 1) s.numbered(4).row(R.drawable.ic_keyboard_arrow_down, "Move down", () -> move(pos, pos + 1));
+        if (pos > 0) s.numbered(2).row(R.drawable.ic_vertical_align_top, "Move to top", () -> { List<Episode> before = lib.queue(); lib.enqueue(e, true); refresh(); moved(before); });
+        if (pos > 0) s.numbered(4).row(R.drawable.ic_keyboard_arrow_up, "Move up", () -> move(pos, pos - 1));
+        if (pos >= 0 && pos < adapter.items.size() - 1) s.numbered(6).row(R.drawable.ic_keyboard_arrow_down, "Move down", () -> move(pos, pos + 1));
         s.numbered(7).row(R.drawable.ic_remove, "Remove from Up Next", () -> remove(e))
                 .numbered(9).row(R.drawable.ic_more_horiz, "More", () -> Menus.episode(this, e, this::refresh)).show();
     }
@@ -203,6 +204,7 @@ public class QueueActivity extends Base {
         lib.move(adapter.items.get(from).audioUrl, adapter.items.get(to).audioUrl, to > from);
         refresh();
         list.announceForAccessibility("Moved to " + (to + 1) + " of " + adapter.items.size());
+        Ui.follow(list, to + list.getHeaderViewsCount());
         moved(before);
     }
 

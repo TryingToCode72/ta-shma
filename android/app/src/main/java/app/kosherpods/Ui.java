@@ -527,6 +527,27 @@ final class Ui {
         return he < 0 || en < 0 || he < en ? s : HEBREW.matcher(android.os.Build.VERSION.SDK_INT < 29 ? turned(s) : s).replaceAll("$0\u200f");
     }
 
+    static boolean reader(Context c) {
+        android.view.accessibility.AccessibilityManager am = (android.view.accessibility.AccessibilityManager) c.getSystemService(Context.ACCESSIBILITY_SERVICE);
+        return am != null && am.isTouchExplorationEnabled();
+    }
+
+    /** What TalkBack stands on inside this, if anything. */
+    static View read(View v) {
+        if (v.isAccessibilityFocused()) return v;
+        if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) { View r = read(((ViewGroup) v).getChildAt(i)); if (r != null) return r; }
+        return null;
+    }
+
+    static void standOn(View v) { if (v != null) v.performAccessibilityAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null); }
+
+    /** TalkBack goes along with a row that moved to another place in its list, instead of staying with the one now there. */
+    static void follow(final android.widget.ListView l, final int pos) {
+        if (!reader(l.getContext())) return;
+        if (pos < l.getFirstVisiblePosition() || pos > l.getLastVisiblePosition()) l.setSelection(pos);
+        l.postDelayed(() -> standOn(l.getChildAt(pos - l.getFirstVisiblePosition())), 120);
+    }
+
     private static final java.util.regex.Pattern NUMBER = java.util.regex.Pattern.compile("(?<=[\\u0590-\\u05ff] )\\d[\\d.,-]*(?<=\\d)(?![\\w])");
 
     /** Android 9 and older put a number on the wrong side once the title takes two lines: written backwards and marked so, it stays in the line's own order. */
@@ -576,6 +597,15 @@ final class Ui {
         t.setPadding(l, 0, r, 0);              // an inset background brings padding of its own
         t.setForeground(new android.graphics.drawable.InsetDrawable(on ? focusOver(c, 24) : focus(c, 24), by, in, by, in));
         t.setTextColor(on ? BG : TEXT);
+        if (t.getText() instanceof android.text.Spanned) {                         // its number key
+            android.text.SpannableString x = new android.text.SpannableString(t.getText());
+            for (android.text.style.ForegroundColorSpan k : x.getSpans(0, x.length(), android.text.style.ForegroundColorSpan.class)) {
+                int from = x.getSpanStart(k), to = x.getSpanEnd(k);
+                x.removeSpan(k);
+                x.setSpan(new android.text.style.ForegroundColorSpan(on ? 0xFF4A4F5C : SUBTLE), from, to, 0);
+            }
+            t.setText(x);
+        }
         t.setSelected(on);
     }
 
@@ -766,8 +796,7 @@ final class Ui {
         if (android.os.Build.VERSION.SDK_INT >= 29) stay = ((android.view.accessibility.AccessibilityManager) a.getSystemService(Context.ACCESSIBILITY_SERVICE))
                 .getRecommendedTimeoutMillis(stay, 4 /* text */ | (action == null ? 0 : 1 /* controls */));
         else if (action != null) {
-            android.view.accessibility.AccessibilityManager am = (android.view.accessibility.AccessibilityManager) a.getSystemService(Context.ACCESSIBILITY_SERVICE);
-            if (am != null && am.isTouchExplorationEnabled()) stay = 20_000;
+            if (reader(a)) stay = 20_000;
         }
         bar.postDelayed(hide, stay);
     }

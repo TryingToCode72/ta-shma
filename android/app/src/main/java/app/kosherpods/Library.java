@@ -366,6 +366,18 @@ final class Library {
         }
     }
 
+    /** Puts one back where it was. */
+    void setSavedList(List<Episode> before, Episode e) {
+        synchronized (Library.class) {
+            List<Episode> s = saved();
+            if (has(s, e.audioUrl)) return;
+            int at = 0;
+            for (int i = 0; i < before.size(); i++) if (before.get(i).audioUrl.equals(e.audioUrl)) at = i;
+            s.add(Math.min(at, s.size()), e.brief());
+            writeList("saved", s);
+        }
+    }
+
     /** Newest episodes of followed shows, newest first. Filled by Feeds. */
     List<Episode> latest() { synchronized (Library.class) { return readList("latest"); } }
 
@@ -481,6 +493,14 @@ final class Library {
             for (Episode e : l) if (!has(d, e.audioUrl)) d.add(e.brief());
             writeList("downloads", d);
         }
+    }
+
+    /** Adds them all at once, marked as still to be handed to the system. */
+    void askFor(List<Episode> l, long mark) {
+        SharedPreferences.Editor ed = p.edit();
+        for (Episode e : l) ed.putLong("dl:" + e.audioUrl, mark);
+        ed.commit();
+        addDownloads(l);
     }
 
     void removeDownloads(java.util.Collection<String> urls) {

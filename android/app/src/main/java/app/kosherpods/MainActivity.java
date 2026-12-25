@@ -48,12 +48,20 @@ public class MainActivity extends Base {
 
         /** Remembers scroll and keypad focus before a rebuild; run the result once the new views are in. */
         Runnable keep(final android.widget.ScrollView scroll, final android.view.ViewGroup box, final boolean take) {
-            final View f = box.findFocus();
+            final View f = box.findFocus(), heard = Ui.reader(box.getContext()) ? Ui.read(box) : null;
+            final Object heardTag = heard == null ? null : heard.getTag();
+            final CharSequence heardWords = heard == null ? null : heard.getContentDescription();
             final Object tag = f == null ? null : f.getTag();
             final CharSequence was = f == null ? null : f.getContentDescription();
             final int section = f == null ? -1 : box.indexOfChild(box.getFocusedChild()), y = scroll.getScrollY();
             return () -> scroll.post(() -> {
                 scroll.scrollTo(0, y);
+                if (heard != null && !heard.isAttachedToWindow()) {             // TalkBack's place, too
+                    View v = heardTag instanceof String ? box.findViewWithTag(heardTag) : null;
+                    java.util.ArrayList<View> hits = new java.util.ArrayList<>();
+                    if (v == null && heardWords != null && heardWords.length() > 0) box.findViewsWithText(hits, heardWords, View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION);
+                    Ui.standOn(v != null ? v : hits.isEmpty() ? null : hits.get(0));
+                }
                 if (f == null && !take || box.isInTouchMode()) return;
                 View same = tag instanceof String ? box.findViewWithTag(tag) : null;
                 if (same != null && same.requestFocus() || focusOn(box, was)) return;

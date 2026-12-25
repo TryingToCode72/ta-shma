@@ -83,6 +83,13 @@ public class SettingsActivity extends Base {
         if (up != null) value(R.drawable.ic_download, "Update to " + up.name, Update.busy ? "Installing\u2026" : up.megabytes() + " \u00b7 You have " + Update.installed(this), () -> Update.offer(this, up));
         else value(R.drawable.ic_download, "Check for app update", seen == 0 ? "You have " + Update.installed(this) : "You have the newest \u00b7 Checked " + android.text.format.DateUtils.getRelativeTimeSpanString(seen), this::checkApp);
         flag(R.drawable.ic_notifications, "Tell me about updates", "Looks for a new version twice a day", Update.alerts(this), on -> Update.setAlerts(this, on));
+        if (!Ui.keypad(this)) {
+            head("Quick ways");
+            TextView k = Ui.text(this, "Swipe an episode to the right: add it to Up Next\nHold an episode or a show: everything you can do with it\nSwipe the bar at the bottom sideways: skip\nHold \u2261 in Up Next: move an episode\nHold a skip button in the player: two minutes\nPull the player down: close it", 14, Ui.SUBTLE, Ui.REGULAR);
+            k.setLineSpacing(0, 1.35f);
+            k.setPadding(Ui.edge(this), 0, Ui.edge(this), 0);
+            box.addView(k);
+        }
         if (Ui.keypad(this)) {
             head("Keypad");
             TextView k = Ui.text(this, "1 Home  \u00b7  2 Browse  \u00b7  3 Library\n5 play or pause  \u00b7  0 open player  \u00b7  9 Up Next\n\u2217 search  \u00b7  # update list  \u00b7  Menu options\n4 / 6 page up or down, hold for top or end\n(in Up Next they move an episode)\n7 remove from a list  \u00b7  8 undo\nHold 9 to add an episode to Up Next\nMenu or \u25b8 for more about a show or episode\n\nIn the player: 4 / 6 skip, hold for chapters\n1 / 3 two minutes  \u00b7  2 speed  \u00b7  0 close  \u00b7  7 sleep timer\n8 volume boost  \u00b7  \u2217 trim silence  \u00b7  # chapters", 14, Ui.SUBTLE, Ui.REGULAR);

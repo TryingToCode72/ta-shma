@@ -73,7 +73,7 @@ abstract class Base extends Activity implements PlayerService.Listener {
             strip = Ui.text(this, "You're offline  \u00b7  See downloads", 13, Ui.TEXT, Ui.MEDIUM);
             Ui.centered(strip);
             strip.setBackground(Ui.round(this, Ui.CARD_HI, 10));
-            strip.setMinHeight(Ui.touch(this, Ui.compact(this) ? 30 : 44));
+            strip.setMinHeight(Ui.touch(this, Ui.compact(this) ? 38 : 44));
             Ui.asButton(Ui.tap(strip, 10, v -> EpisodeListActivity.open(this, EpisodeListActivity.DOWNLOADS)));
             strip.setVisibility(offline ? View.VISIBLE : View.GONE);
             bars.addView(strip, Ui.margins(this, Ui.matchWrap(), 8, 2, 8, 2));

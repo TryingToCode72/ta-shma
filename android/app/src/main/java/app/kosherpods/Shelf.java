@@ -207,7 +207,7 @@ final class Shelf {
         if (card == null) return;
         String rest = e.title + ", " + e.showTitle;
         card.setContentDescription(Rows.isCurrent(e) ? (Rows.isPlaying(e) ? "Playing, " : "Paused, ") + rest + ", opens the player"
-                : "Play " + rest + ", " + Rows.meta(a, new Store(a), e, true));
+                : "Play " + rest + ", " + (gone(a, e) ? "Not downloaded, " : "") + Rows.meta(a, new Store(a), e, true));
     }
 
     private static ImageView badge(Activity a, Episode e, float size) {
