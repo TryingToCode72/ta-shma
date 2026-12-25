@@ -63,21 +63,26 @@ final class LibraryTab extends MainActivity.Tab {
         s.show();
     }
 
+    private int allowed(List<Episode> l) {
+        int n = 0;
+        for (Episode e : l) if (a.store.isAllowed(e.feedUrl)) n++;
+        return n;
+    }
+
     private void fill() {
         final Library lib = a.lib;
         final Store store = a.store;
         LinearLayout head = Ui.horizontal(a);
         head.setPadding(Ui.edge(a), Ui.dp(a, Ui.compact(a) ? 2 : 8), Ui.dp(a, 6), Ui.dp(a, 4));
         head.addView(Ui.lines(Ui.heading(a, "Library"), 1), Ui.weight(1));
-        head.addView(Ui.iconButton(a, R.drawable.ic_add, "Add a show", v -> Ui.withPin(a, () ->
-                a.startActivity(new android.content.Intent(a, AddShowActivity.class)))));
+        head.addView(Ui.iconButton(a, R.drawable.ic_add, "Add a show", v -> Ui.withPin(a, () -> AddShowActivity.open(a))));
         head.addView(Ui.iconButton(a, R.drawable.ic_settings, "Settings", v -> a.startActivity(new android.content.Intent(a, SettingsActivity.class))));
         box.addView(head, Ui.matchWrap());
 
         final int[] icons = {R.drawable.ic_favorite_fill, R.drawable.ic_download_done_fill, R.drawable.ic_playlist_play, R.drawable.ic_history};
         final int[] colors = {0xFF8E3B5E, 0xFF2B7A5B, 0xFF8A5A00, 0xFF3F4FA3};
         final String[] names = {"Saved", "Downloads", "Up Next", "History"};
-        final int[] counts = {lib.saved().size(), lib.downloads().size(), lib.queue().size(), lib.history().size()};
+        final int[] counts = {allowed(lib.saved()), allowed(lib.downloads()), allowed(lib.queue()), allowed(lib.history())};
         first = Shelf.grid(a, box, 4, 2, 8, i -> {
             LinearLayout c = Ui.horizontal(a);
             c.setBackground(Ui.round(a, Ui.CARD, 10));

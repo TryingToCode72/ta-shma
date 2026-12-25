@@ -250,6 +250,10 @@ public class Store {
         hidden.add(k);
         putSet(KEY_HIDDEN, hidden);
         setMine(feedUrl, false);
+        // nothing of it stays behind: downloads, queue, saved
+        Library lib = new Library(app);
+        for (Episode e : lib.downloads()) if (key(e.feedUrl).equals(k)) Downloads.delete(app, e.audioUrl);
+        lib.forget(k);
     }
 
     // ---- PIN ----
@@ -259,7 +263,7 @@ public class Store {
         if (pinWait() > 0) return false;
         boolean ok = hasPin() && hash(pin).equals(prefs.getString(KEY_PIN, ""));
         int wrong = ok ? 0 : prefs.getInt("pin_wrong", 0) + 1;
-        prefs.edit().putInt("pin_wrong", wrong).putLong("pin_wrong_at", System.currentTimeMillis()).apply();
+        prefs.edit().putInt("pin_wrong", wrong).putLong("pin_wrong_up", android.os.SystemClock.elapsedRealtime()).apply();
         return ok;
     }
 
@@ -267,7 +271,9 @@ public class Store {
     int pinWait() {
         int wrong = prefs.getInt("pin_wrong", 0);
         if (wrong < 5) return 0;
-        long gone = Math.abs(System.currentTimeMillis() - prefs.getLong("pin_wrong_at", 0)) / 1000;
+        // time since the phone started, which changing the clock doesn't affect; after a restart, count from the restart
+        long up = android.os.SystemClock.elapsedRealtime(), at = prefs.getLong("pin_wrong_up", 0);
+        long gone = (up >= at ? up - at : up) / 1000;
         return (int) Math.max(0, Math.min(3600, 30L << Math.min(7, wrong - 5)) - gone);
     }
 
@@ -289,6 +295,9 @@ public class Store {
     }
 
     // ---- progress ----
+    /** Goes up when an episode is marked played or unplayed. */
+    static int progressVersion;
+
     public int position(String audioUrl) { return progress.getInt("p:" + audioUrl, 0); }
 
     public void setPosition(String audioUrl, int ms) { progress.edit().putInt("p:" + audioUrl, ms).apply(); }
@@ -298,6 +307,20 @@ public class Store {
     public void setPlayed(String audioUrl, boolean done) {
         SharedPreferences.Editor e = progress.edit().putBoolean("done:" + audioUrl, done);
         if (done) e.remove("p:" + audioUrl);
+        if (done != played(audioUrl)) progressVersion++;
         e.apply();
+    }
+
+    /** One write for a whole show. Returns the ones that changed, so it can be undone. */
+    List<Episode> setAllPlayed(List<Episode> all, boolean done) {
+        SharedPreferences.Editor e = progress.edit();
+        List<Episode> changed = new ArrayList<>();
+        for (Episode x : all) if (played(x.audioUrl) != done) {
+            e.putBoolean("done:" + x.audioUrl, done);
+            changed.add(x);
+        }
+        progressVersion++;
+        e.apply();
+        return changed;
     }
 }

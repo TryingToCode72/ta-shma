@@ -71,7 +71,12 @@ public class QueueActivity extends Base {
                 case MotionEvent.ACTION_CANCEL:
                     from = -1;
                     drop();
-                    lib.setQueue(adapter.items);
+                    // only the order comes from the screen: an episode that started playing meanwhile stays out
+                    List<Episode> live = lib.queue(), out = new ArrayList<>();
+                    for (Episode x : adapter.items) for (Episode y : live) if (y.audioUrl.equals(x.audioUrl)) out.add(y);
+                    for (Episode y : live) if (!out.contains(y)) out.add(y);
+                    lib.setQueue(out);
+                    refresh();
                     return true;
                 default: return true;
             }
@@ -149,6 +154,7 @@ public class QueueActivity extends Base {
     }
 
     private void refresh() {
+        if (list.from >= 0) return;             // mid-drag: catch up on release
         List<Episode> l = new ArrayList<>();
         for (Episode e : lib.queue()) if (store.isAllowed(e.feedUrl)) l.add(e);
         boolean same = l.size() == adapter.items.size();

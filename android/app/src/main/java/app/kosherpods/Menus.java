@@ -43,20 +43,41 @@ final class Menus {
                 dl == Downloads.DONE ? "Delete download" : dl == Downloads.RUNNING || dl == Downloads.QUEUED ? "Cancel download" : "Download",
                 () -> { toggleDownload(a, e); changed.run(); });
         s.row(R.drawable.ic_check_circle, done ? "Mark as unplayed" : "Mark as played", () -> { store.setPlayed(e.audioUrl, !done); changed.run(); });
-        if (!e.description.isEmpty()) s.row(R.drawable.ic_description, "Episode notes", () -> notes(a, e));
+        if (!(a instanceof EpisodeActivity)) s.row(R.drawable.ic_description, "Episode details", () -> EpisodeActivity.open(a, e));
         if (!(a instanceof EpisodesActivity)) s.row(R.drawable.ic_podcasts, "Go to show", () -> { Show sh = store.find(e.feedUrl); if (sh != null) Rows.open(a, sh); });
-        s.row(R.drawable.ic_share, "Share", () -> share(a, e.title + " \u2013 " + e.showTitle, e.audioUrl));
+        if (has(lib.history(), e)) s.row(R.drawable.ic_history, "Remove from history", () -> {
+            final java.util.List<Episode> before = lib.history();
+            lib.removeHistory(e.audioUrl);
+            changed.run();
+            Ui.snack(a, "Removed from history", "Undo", () -> { lib.setHistory(before); changed.run(); });
+        });
+        s.row(R.drawable.ic_share, "Share", () -> share(a, e, 0));
         s.show();
     }
 
-    static void notes(Activity a, Episode e) {
-        String t = FeedParser.plain(e.description);
-        new Sheet(a).header(e.art(), e.title, e.showTitle).message(t.isEmpty() ? "This episode has no notes." : t).show();
+    private static boolean has(java.util.List<Episode> l, Episode e) {
+        for (Episode x : l) if (x.audioUrl.equals(e.audioUrl)) return true;
+        return false;
+    }
+
+    /** Shares the episode's web page if it has one, else the audio. fromMs adds "from 28:43". */
+    static void share(final Activity a, final Episode e, final long fromMs) {
+        Net.async(() -> e.link.isEmpty() && e.cut ? Notes.full(a, e) : e, (x, err) -> {
+            if (a.isFinishing()) return;
+            share(a, e.title + " \u2013 " + e.showTitle + (fromMs > 0 ? " (from " + Ui.time(fromMs) + ")" : ""), e.link.isEmpty() ? e.audioUrl : e.link);
+        });
+    }
+
+    /** Shares the show's web page if its feed names one. */
+    static void shareShow(final Activity a, final Show s) {
+        Net.async(() -> { FeedParser.Feed f = FeedParser.cached(a, s.feedUrl); return f == null ? "" : f.link; }, (link, err) -> {
+            if (!a.isFinishing()) share(a, s.name(), link == null || link.isEmpty() ? s.feedUrl : link);
+        });
     }
 
     static void share(Activity a, String title, String url) {
         a.startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain")
-                .putExtra(Intent.EXTRA_SUBJECT, title).putExtra(Intent.EXTRA_TEXT, title + "\n" + url), "Share"));
+                .putExtra(Intent.EXTRA_SUBJECT, title).putExtra(Intent.EXTRA_TEXT, title.isEmpty() ? url : title + "\n" + url), "Share"));
     }
 
     static void show(final Activity a, final Show s, Runnable changedOrNull) {
@@ -66,7 +87,7 @@ final class Menus {
         new Sheet(a).header(s.imageUrl, s.name(), s.author.contains("@") ? "" : s.author)
                 .row(mine ? R.drawable.ic_check_circle_fill : R.drawable.ic_add_circle, mine ? "Unfollow" : "Follow", () -> Rows.toggleFollow(a, s, changed))
                 .row(R.drawable.ic_podcasts, "Go to show", () -> Rows.open(a, s))
-                .row(R.drawable.ic_share, "Share show", () -> share(a, s.name(), s.feedUrl))
+                .row(R.drawable.ic_share, "Share show", () -> shareShow(a, s))
                 .row(R.drawable.ic_block, "Block on this phone", () -> block(a, s, changed))
                 .show();
     }

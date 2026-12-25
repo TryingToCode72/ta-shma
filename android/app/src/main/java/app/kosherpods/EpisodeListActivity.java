@@ -3,8 +3,6 @@ package app.kosherpods;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
@@ -19,14 +17,11 @@ public class EpisodeListActivity extends Base {
     static final String SAVED = "saved", DOWNLOADS = "downloads", HISTORY = "history", NEW = "new";
     private String mode;
     private ListView list;
-    private Rows.Adapter<Episode> adapter;
+    private Rows.Adapter<Object> adapter;
     private FrameLayout holder;
     private View empty;
     private TextView count;
-    private final Handler handler = new Handler(Looper.getMainLooper());
-    private final Runnable poll = new Runnable() {
-        @Override public void run() { adapter.rebind(list); handler.postDelayed(this, 2000); }
-    };
+    private List<Episode> episodes = new ArrayList<>();
 
     static void open(Activity a, String mode) { a.startActivity(new Intent(a, EpisodeListActivity.class).putExtra("mode", mode)); }
 
@@ -51,9 +46,15 @@ public class EpisodeListActivity extends Base {
         page.addView(tools, Ui.matchWrap());
         holder = new FrameLayout(this);
         list = Rows.list(this);
-        adapter = new Rows.Adapter<Episode>() {
-            @Override View row(View convert, Episode e, int pos) { return Rows.episode(EpisodeListActivity.this, convert, e, true, null, () -> refresh()); }
-            @Override String id(Episode e) { return e.audioUrl; }
+        adapter = new Rows.Adapter<Object>() {
+            @Override View row(View convert, Object o, int pos) {
+                if (o instanceof Episode) return Rows.episode(EpisodeListActivity.this, convert, (Episode) o, true, null, () -> refresh());
+                TextView t = Ui.section(EpisodeListActivity.this, (String) o);          // a day in History
+                t.setPadding(Ui.edge(EpisodeListActivity.this), Ui.dp(EpisodeListActivity.this, pos == 0 ? 2 : 16), 0, Ui.dp(EpisodeListActivity.this, 4));
+                return t;
+            }
+            @Override String id(Object o) { return o instanceof Episode ? ((Episode) o).audioUrl : (String) o; }
+            @Override public boolean isEnabled(int i) { return items.get(i) instanceof Episode; }
         };
         list.setAdapter(adapter);
         holder.addView(list);
@@ -79,12 +80,22 @@ public class EpisodeListActivity extends Base {
 
     private void refresh() {
         List<Episode> l = load();
-        boolean same = l.size() == adapter.items.size();
-        for (int i = 0; same && i < l.size(); i++) same = l.get(i).audioUrl.equals(adapter.items.get(i).audioUrl);
-        if (same) adapter.rebind(list); else adapter.set(l);
+        episodes = l;
+        List<Object> rows = new ArrayList<>();
+        String day = null;
+        for (Episode e : l) {
+            if (is(HISTORY)) {
+                String d = e.heardAt > 0 ? Ui.day(this, e.heardAt) : "Earlier";
+                if (!d.equals(day)) rows.add(day = d);
+            }
+            rows.add(e);
+        }
+        boolean same = rows.size() == adapter.items.size();
+        for (int i = 0; same && i < rows.size(); i++) same = adapter.id(rows.get(i)).equals(adapter.id(adapter.items.get(i)));
+        if (same) adapter.rebind(list); else adapter.set(rows);
         long total = 0, bytes = 0;
         for (Episode e : l) { total += e.durationMs(); if (is(DOWNLOADS)) bytes += Downloads.file(this, e.audioUrl).length(); }
-        count.setText(l.isEmpty() ? "" : Ui.count(l.size(), "episode") + (is(DOWNLOADS) && bytes > 0 ? " \u00b7 " + (bytes / 1048576) + " MB" : total > 0 && !is(HISTORY) ? " \u00b7 " + Ui.length(total) : ""));
+        count.setText(l.isEmpty() ? "" : Ui.count(l.size(), "episode") + (is(DOWNLOADS) && bytes > 0 ? " \u00b7 " + size(bytes) + " \u00b7 " + size(getFilesDir().getUsableSpace()) + " free" : total > 0 && !is(HISTORY) ? " \u00b7 " + Ui.length(total) : ""));
         playAll.setVisibility(l.isEmpty() || is(HISTORY) ? View.GONE : View.VISIBLE);
         if (empty != null) { holder.removeView(empty); empty = null; }
         if (l.isEmpty()) {
@@ -101,8 +112,8 @@ public class EpisodeListActivity extends Base {
     /** Plays the first unfinished episode and queues the rest. */
     private void playAll() {
         List<Episode> l = new ArrayList<>();
-        for (Episode e : adapter.items) if (!store.played(e.audioUrl) && l.size() < 50) l.add(e);
-        if (l.isEmpty()) l.addAll(adapter.items);
+        for (Episode e : episodes) if (!store.played(e.audioUrl) && l.size() < 50) l.add(e);
+        if (l.isEmpty()) l.addAll(episodes);
         final List<Episode> before = lib.queue();
         for (int i = l.size() - 1; i > 0; i--) lib.enqueue(l.get(i), true);
         Rows.play(this, l.get(0));
@@ -112,17 +123,38 @@ public class EpisodeListActivity extends Base {
     @Override protected void menu() {
         Sheet s = new Sheet(this).title(is(SAVED) ? "Saved" : is(HISTORY) ? "History" : is(NEW) ? "New episodes" : "Downloads");
         if (is(NEW)) s.row(R.drawable.ic_sync, "Check for new episodes", () -> { Ui.toast(this, "Checking your shows\u2026"); Feeds.refresh(this, this::refresh); })
-                .row(R.drawable.ic_done_all, "Mark all as played", () -> { for (Episode e : adapter.items) store.setPlayed(e.audioUrl, true); refresh(); });
+                .row(R.drawable.ic_done_all, "Mark all as played", () -> {
+                    final List<Episode> marked = store.setAllPlayed(episodes, true);
+                    refresh();
+                    Ui.snack(this, Ui.count(marked.size(), "episode") + " marked as played", "Undo", () -> { store.setAllPlayed(marked, false); refresh(); });
+                });
         else if (is(HISTORY)) s.row(R.drawable.ic_delete, "Clear history", () -> Ui.confirm(this, "Clear history?", "Your place in each episode is kept.", "Clear", () -> { lib.clearHistory(); refresh(); }));
         else if (is(DOWNLOADS)) s.row(R.drawable.ic_delete, "Delete all downloads", () -> Ui.confirm(this, "Delete all downloads?", "Every downloaded episode will be removed from this phone.", "Delete",
-                () -> { for (Episode e : new ArrayList<>(adapter.items)) Downloads.delete(this, e.audioUrl); refresh(); }));
-        else s.row(R.drawable.ic_download, "Download all", () -> { for (Episode e : adapter.items) Downloads.start(this, e); refresh(); });
+                () -> { for (Episode e : new ArrayList<>(episodes)) Downloads.delete(this, e.audioUrl); refresh(); }));
+        else s.row(R.drawable.ic_download, "Download all", () -> { for (Episode e : episodes) Downloads.start(this, e); refresh(); });
         s.show();
     }
 
     @Override public void onStateChanged() { refresh(); }
 
-    @Override protected void onResume() { super.onResume(); refresh(); handler.post(poll); }
+    @Override protected void onResume() { super.onResume(); refresh(); }
 
-    @Override protected void onPause() { handler.removeCallbacks(poll); super.onPause(); }
+    @Override protected void onDownloads() { refresh(); }
+
+    private static String size(long b) { return b >= 1L << 30 ? String.format(java.util.Locale.US, "%.1f GB", b / (double) (1L << 30)) : (b >> 20) + " MB"; }
+
+    /** Keypad: 7 takes the highlighted episode out of the list. */
+    @Override public boolean onKeyDown(int code, android.view.KeyEvent ev) {
+        View v = code == android.view.KeyEvent.KEYCODE_7 ? list.getFocusedChild() : null;
+        int p = v == null ? -1 : list.getPositionForView(v);
+        if (p >= 0 && p < adapter.items.size() && adapter.items.get(p) instanceof Episode && !is(NEW)) {
+            final Episode e = (Episode) adapter.items.get(p);
+            if (is(DOWNLOADS)) Menus.toggleDownload(this, e);
+            else if (is(SAVED)) { lib.setSaved(e, false); Ui.snack(this, "Removed from Saved", "Undo", () -> { lib.setSaved(e, true); refresh(); }); }
+            else { final List<Episode> before = lib.history(); lib.removeHistory(e.audioUrl); Ui.snack(this, "Removed from history", "Undo", () -> { lib.setHistory(before); refresh(); }); }
+            refresh();
+            return true;
+        }
+        return super.onKeyDown(code, ev);
+    }
 }

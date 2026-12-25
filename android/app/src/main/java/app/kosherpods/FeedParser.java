@@ -22,7 +22,7 @@ final class FeedParser {
         String title = "";
         String author = "";
         String imageUrl = "";
-        String description = "";
+        String description = "", link = "";
         final List<Episode> episodes = new ArrayList<>();
         boolean fromCache;
     }
@@ -33,9 +33,19 @@ final class FeedParser {
     static Feed load(Context c, String feedUrl) throws Exception {
         File cache = Net.cacheFile(c, "feeds", Store.normalize(feedUrl));
         try {
-            byte[] data = Net.get(Store.normalize(feedUrl));
+            android.content.SharedPreferences marks = c.getApplicationContext().getSharedPreferences("kosherpods_http", Context.MODE_PRIVATE);
+            String k = Store.key(feedUrl);
+            String[] m = cache.exists() ? new String[]{marks.getString("e:" + k, null), marks.getString("m:" + k, null)} : new String[2];
+            byte[] data = Net.get(Store.normalize(feedUrl), m);
+            if (data == null) {                              // nothing new since last time
+                byte[] old = Net.readFile(cache);
+                if (old != null) return parse(old);
+                data = Net.get(Store.normalize(feedUrl));
+                m = new String[2];
+            }
             Feed f = parse(data);
-            Net.writeFile(cache, data);
+            if (Net.writeFile(cache, data)) marks.edit().putString("e:" + k, m[0]).putString("m:" + k, m[1]).apply();
+            EpisodeIndex.write(c, feedUrl, f.episodes);
             return f;
         } catch (Exception e) {
             byte[] old = Net.readFile(cache);
@@ -76,6 +86,9 @@ final class FeedParser {
                     }
                 } else if ("image".equals(name) && ep == null && (ns == null || ns.isEmpty())) {
                     inImage = true;
+                } else if ("chapters".equals(name) && ep != null) {
+                    String url = p.getAttributeValue(null, "url");
+                    if (url != null) ep.chaptersUrl = url.trim();
                 } else if ("enclosure".equals(name) && ep != null) {
                     String url = p.getAttributeValue(null, "url");
                     if (url != null && ep.audioUrl.isEmpty()) ep.audioUrl = url.trim();
@@ -84,13 +97,14 @@ final class FeedParser {
                     String text = null;
                     if ("title".equals(name) || "pubDate".equals(name) || "author".equals(name)
                             || "duration".equals(name) || "description".equals(name)
-                            || "summary".equals(name) || "url".equals(name) || "encoded".equals(name)) {
+                            || "summary".equals(name) || "url".equals(name) || "encoded".equals(name) || "link".equals(name)) {
                         text = safeText(p);
                     }
                     if (text != null) {
                         text = text.trim();
                         if (ep != null) {
                             if ("title".equals(name) && (ns == null || ns.isEmpty())) ep.title = text;
+                            else if ("link".equals(name) && text.startsWith("http")) ep.link = text;
                             else if ("pubDate".equals(name)) { ep.pubDate = text; ep.pubMillis = parseDate(text); }
                             else if ("duration".equals(name)) ep.duration = formatDuration(text);
                             else if (("description".equals(name) || "summary".equals(name) || "encoded".equals(name))
@@ -99,6 +113,7 @@ final class FeedParser {
                             if ("url".equals(name) && feed.imageUrl.isEmpty()) feed.imageUrl = text;
                         } else {
                             if ("title".equals(name) && feed.title.isEmpty()) feed.title = text;
+                            else if ("link".equals(name) && text.startsWith("http") && feed.link.isEmpty()) feed.link = text;
                             else if ("author".equals(name) && ITUNES.equals(ns)) feed.author = text;
                             else if (("description".equals(name) || "summary".equals(name)) && feed.description.isEmpty())
                                 feed.description = text;

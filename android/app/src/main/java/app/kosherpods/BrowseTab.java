@@ -29,9 +29,10 @@ final class BrowseTab extends MainActivity.Tab {
     /** Show or Episode or String (a heading). */
     private final Rows.Adapter<Object> adapter = new Rows.Adapter<Object>() {
         @Override View row(View convert, Object o, int pos) {
-            if (o instanceof Show) return Rows.show(a, convert, (Show) o, null, v -> { remember(); Rows.open(a, (Show) o); }, () -> rebind(results));
-            if (o instanceof Episode) return Rows.episode(a, convert, (Episode) o, true, null, () -> rebind(results));
-            return Shelf.header(a, (String) o, null, null);
+            if (o instanceof Show) return Rows.show(a, convert, (Show) o, null, v -> { remember(); Rows.open(a, (Show) o); }, () -> search());
+            if (o instanceof Episode) return Rows.episode(a, convert, (Episode) o, true, null, () -> search());
+            String t = (String) o;
+            return Shelf.header(a, t, null, t.startsWith(MORE) ? v -> { allEpisodes = true; remember(); search(); } : null);
         }
         @Override String id(Object o) { return o instanceof Show ? "s" + ((Show) o).key() : o instanceof Episode ? "e" + ((Episode) o).audioUrl : (String) o; }
         @Override public int getViewTypeCount() { return 3; }
@@ -117,6 +118,13 @@ final class BrowseTab extends MainActivity.Tab {
         if (q.length() > 1) a.lib.addSearch(q);
     }
 
+    private static final String MORE = "See all ";
+    private static final java.util.concurrent.ExecutorService finder = java.util.concurrent.Executors.newSingleThreadExecutor();
+    private volatile String searched = "";
+    private String drawn = "";
+    private List<Episode> found = new ArrayList<>();
+    private boolean allEpisodes;
+
     private void search() {
         String q = field.getText().toString().trim();
         clear.setVisibility(q.isEmpty() ? View.GONE : View.VISIBLE);
@@ -125,27 +133,37 @@ final class BrowseTab extends MainActivity.Tab {
         if (q.isEmpty()) { results.setVisibility(View.GONE); fillTiles(); return; }
         List<Object> out = new ArrayList<>();
         List<Show> shows = Search.shows(a.store.shows(), q);
-        List<Episode> pool = new ArrayList<>();
-        for (Episode e : a.lib.latest()) if (a.store.isAllowed(e.feedUrl)) pool.add(e);
-        for (Episode e : a.lib.history()) if (a.store.isAllowed(e.feedUrl) && !contains(pool, e)) pool.add(e);
-        List<Episode> eps = Search.episodes(pool, q, 6);
+        if (!q.equals(searched)) {
+            searched = q;
+            found = new ArrayList<>();
+            allEpisodes = false;
+            final android.content.Context app = a.getApplicationContext();
+            finder.execute(() -> {
+                if (!q.equals(searched)) return;                    // typed on
+                final List<Episode> l = EpisodeIndex.find(app, new Store(app), q, 100);
+                Net.MAIN.post(() -> { if (q.equals(searched) && !a.isFinishing() && !l.isEmpty()) { found = l; search(); } });
+            });
+        }
+        final int max = allEpisodes ? 100 : 5;
+        List<Episode> eps = found.size() > max ? found.subList(0, max) : found;
         if (!shows.isEmpty() && !eps.isEmpty()) out.add("Shows");
         out.addAll(eps.isEmpty() || shows.size() <= 6 ? shows : shows.subList(0, 6));
-        if (!eps.isEmpty()) { out.add("Episodes from your shows"); out.addAll(eps); }
+        if (!eps.isEmpty()) {
+            out.add("Episodes");
+            out.addAll(eps);
+            if (found.size() > max) out.add(MORE + found.size() + " episodes");
+        }
         if (!eps.isEmpty() && shows.size() > 6) { out.add("More shows"); out.addAll(shows.subList(6, shows.size())); }
+        boolean first = !q.equals(drawn);
+        drawn = q;
         adapter.set(out);
-        results.setSelection(0);
+        if (first) results.setSelection(0);
         results.setVisibility(out.isEmpty() ? View.GONE : View.VISIBLE);
         if (out.isEmpty()) {
             none = Ui.message(a, R.drawable.ic_search, "Nothing for \u201c" + q + "\u201d",
                     "Only allowed shows can be found here. Try another spelling, or part of the name.", null, null);
             below.addView(none, new FrameLayout.LayoutParams(-1, -2));
         }
-    }
-
-    private static boolean contains(List<Episode> l, Episode e) {
-        for (Episode x : l) if (x.audioUrl.equals(e.audioUrl)) return true;
-        return false;
     }
 
     private void fillTiles() {
@@ -182,7 +200,7 @@ final class BrowseTab extends MainActivity.Tab {
         });
     }
 
-    @Override void refresh() { if (field.getText().length() == 0) fillTiles(); else adapter.rebind(results); }
+    @Override void refresh() { if (field.getText().length() == 0) fillTiles(); else search(); }
 
     @Override void tick() { if (results.getVisibility() == View.VISIBLE) adapter.rebind(results); }
 

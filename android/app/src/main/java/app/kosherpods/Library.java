@@ -94,16 +94,30 @@ final class Library {
         return next;
     }
 
+    /** Drops a blocked show's episodes from Up Next and Saved. */
+    synchronized void forget(String key) {
+        for (String list : new String[]{"queue", "saved"}) {
+            List<Episode> l = readList(list);
+            boolean gone = false;
+            for (int i = l.size() - 1; i >= 0; i--) if (Store.key(l.get(i).feedUrl).equals(key)) { l.remove(i); gone = true; }
+            if (gone) writeList(list, l);
+        }
+    }
+
     // ---- history, saved episodes, new episodes from followed shows ----
     synchronized List<Episode> history() { return readList("history"); }
 
     synchronized void addHistory(Episode e) {
         List<Episode> h = history();
         for (int i = h.size() - 1; i >= 0; i--) if (h.get(i).audioUrl.equals(e.audioUrl)) h.remove(i);
-        h.add(0, e.brief());
+        Episode b = e.brief();
+        b.heardAt = System.currentTimeMillis();
+        h.add(0, b);
         while (h.size() > 150) h.remove(h.size() - 1);
         writeList("history", h);
     }
+
+    synchronized void setHistory(List<Episode> h) { writeList("history", h); }
 
     synchronized void clearHistory() { writeList("history", new ArrayList<Episode>()); }
 
@@ -128,6 +142,10 @@ final class Library {
     synchronized List<Episode> latest() { return readList("latest"); }
 
     synchronized void setLatest(List<Episode> l) { writeList("latest", l); }
+
+    /** Date of the newest episode already known for a followed show, 0 if never checked. */
+    long newestSeen(String feed) { return p.getLong(k(feed, "seen"), 0); }
+    void setNewestSeen(String feed, long t) { p.edit().putLong(k(feed, "seen"), t).apply(); }
 
     long lastFeedCheck() { return p.getLong("feedCheck", 0); }
     void setLastFeedCheck(long t) { p.edit().putLong("feedCheck", t).apply(); }
@@ -187,6 +205,8 @@ final class Library {
 
     long downloadId(String audioUrl) { return p.getLong("dl:" + audioUrl, -1); }
 
+    boolean isDownload(String audioUrl) { return has(readList("downloads"), audioUrl); }
+
     void setDownloadId(String audioUrl, long id) {
         if (id < 0) p.edit().remove("dl:" + audioUrl).apply();
         else p.edit().putLong("dl:" + audioUrl, id).apply();
@@ -205,6 +225,10 @@ final class Library {
     void setBoost(boolean b) { p.edit().putBoolean("boost", b).apply(); }
     boolean autoPlayNext() { return p.getBoolean("autoNext", true); }
     void setAutoPlayNext(boolean b) { p.edit().putBoolean("autoNext", b).apply(); }
+    boolean keepPlaying() { return p.getBoolean("keepPlaying", true); }
+    void setKeepPlaying(boolean b) { p.edit().putBoolean("keepPlaying", b).apply(); }
+    boolean welcomed() { return p.getBoolean("welcomed", false); }
+    void setWelcomed() { p.edit().putBoolean("welcomed", true).apply(); }
     boolean wifiOnly() { return p.getBoolean("wifiOnly", true); }
     void setWifiOnly(boolean b) { p.edit().putBoolean("wifiOnly", b).apply(); }
     boolean hidePlayed() { return p.getBoolean("hidePlayed", false); }
@@ -232,6 +256,11 @@ final class Library {
     void setOutroSec(String feed, int s) { p.edit().putInt(k(feed, "outro"), s).apply(); }
     boolean autoDownload(String feed) { return p.getBoolean(k(feed, "autodl"), false); }
     void setAutoDownload(String feed, boolean b) { p.edit().putBoolean(k(feed, "autodl"), b).apply(); }
+    /** Newest downloads to keep for a show, 0 = all. */
+    int keepNewest(String feed) { return p.getInt(k(feed, "keep"), 0); }
+    void setKeepNewest(String feed, int n) { p.edit().putInt(k(feed, "keep"), n).apply(); }
+    boolean alertsFor(String feed) { return p.getBoolean(k(feed, "alerts"), true); }
+    void setAlertsFor(String feed, boolean b) { p.edit().putBoolean(k(feed, "alerts"), b).apply(); }
     long lastAutoDownload() { return p.getLong("lastAutoDl", 0); }
     void setLastAutoDownload(long t) { p.edit().putLong("lastAutoDl", t).apply(); }
 

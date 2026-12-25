@@ -42,18 +42,19 @@ public class SettingsActivity extends Base {
         value(R.drawable.ic_replay, "Skip back", lib.skipBackSec() + " sec", () -> Pickers.seconds(this, "Skip back", lib.skipBackSec(), SKIPS, v -> { lib.setSkipBackSec(v); fill(); }));
         value(R.drawable.ic_forward_media, "Skip ahead", lib.skipFwdSec() + " sec", () -> Pickers.seconds(this, "Skip ahead", lib.skipFwdSec(), SKIPS, v -> { lib.setSkipFwdSec(v); fill(); }));
         flag(R.drawable.ic_playlist_play, "Autoplay Up Next", "Start the next queued episode by itself", lib.autoPlayNext(), lib::setAutoPlayNext);
+        flag(R.drawable.ic_podcasts, "Keep playing the show", "When Up Next is empty, go on to the show's next episode", lib.keepPlaying(), lib::setKeepPlaying);
         flag(R.drawable.ic_graphic_eq, "Trim silence", "Shorten long pauses", lib.trimSilence(), on -> { PlayerService s = PlayerService.get(); if (s != null) s.setTrimSilence(on); else lib.setTrimSilence(on); });
         flag(R.drawable.ic_volume_up, "Volume boost", "Make quiet recordings louder", lib.boost(), on -> { PlayerService s = PlayerService.get(); if (s != null) s.setBoost(on); else lib.setBoost(on); });
         head("Downloads");
         flag(R.drawable.ic_wifi, "Wi-Fi only", "Don't use mobile data for downloads", lib.wifiOnly(), lib::setWifiOnly);
-        flag(R.drawable.ic_delete, "Delete when played", "Frees up space after you finish", lib.deleteWhenPlayed(), lib::setDeleteWhenPlayed);
+        flag(R.drawable.ic_delete, "Delete when played", "Frees up space. Saved episodes stay", lib.deleteWhenPlayed(), lib::setDeleteWhenPlayed);
         head("Shows");
         flag(R.drawable.ic_notifications, "New episode alerts", "For the shows you follow", lib.newEpisodeAlerts(), lib::setNewEpisodeAlerts);
         flag(R.drawable.ic_visibility_off, "Hide played episodes", "Show pages open on Unplayed", lib.hidePlayed(), lib::setHidePlayed);
         head("Allowed list");
         long t = store.lastSync();
         value(R.drawable.ic_sync, "Update list now", t == 0 ? "Never updated" : store.shows().size() + " shows \u00b7 " + android.text.format.DateUtils.getRelativeTimeSpanString(t), this::sync);
-        value(R.drawable.ic_add_circle, "Add a show", null, () -> Ui.withPin(this, () -> startActivity(new Intent(this, AddShowActivity.class))));
+        value(R.drawable.ic_add_circle, "Add a show", null, () -> Ui.withPin(this, () -> AddShowActivity.open(this)));
         value(R.drawable.ic_lock, "PIN lock", store.hasPin() ? "On" : "Off", () -> startActivity(new Intent(this, PinActivity.class)));
         if (Ui.keypad(this)) {
             head("Keypad");

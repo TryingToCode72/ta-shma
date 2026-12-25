@@ -9,7 +9,6 @@ import android.graphics.Paint;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.text.method.LinkMovementMethod;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
@@ -202,13 +201,12 @@ public class PlayerActivity extends Base {
                 if (!user) return;
                 elapsed.setText(Ui.time(p));
                 remaining.setText("-" + Ui.time(sb.getMax() - p));
-                if (!dragging) { PlayerService s = PlayerService.get(); if (s != null) s.seekTo(p); }   // keypad left/right
+                if (!dragging) seekTo(p);   // keypad left/right
             }
             @Override public void onStartTrackingTouch(SeekBar sb) { dragging = true; }
             @Override public void onStopTrackingTouch(SeekBar sb) {
                 dragging = false;
-                PlayerService s = PlayerService.get();
-                if (s != null) s.seekTo(sb.getProgress());
+                seekTo(sb.getProgress());
             }
         });
         onStateChanged();
@@ -245,7 +243,7 @@ public class PlayerActivity extends Base {
         f.setMinimumHeight(box);
         f.setContentDescription((ahead ? "Skip ahead " : "Skip back ") + sec + " seconds");
         n.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        Ui.asButton(Ui.tap(f, 27, v -> { PlayerService s = PlayerService.get(); if (s != null) { if (ahead) s.skipForward(); else s.skipBack(); } }));
+        Ui.asButton(Ui.tap(f, 27, v -> skip(ahead ? lib.skipFwdSec() : -lib.skipBackSec())));
         return f;
     }
 
@@ -254,6 +252,28 @@ public class PlayerActivity extends Base {
         if (s != null && s.episode() != null) return s.episode();
         if (PlayerService.pendingEpisode != null) return PlayerService.pendingEpisode;
         return MiniPlayer.last(this);
+    }
+
+    /** Moves in the loaded episode or, before anything is loaded, moves the place it will start from. */
+    private void seekTo(int ms) {
+        PlayerService s = PlayerService.get();
+        Episode e = episode();
+        if (s != null && s.episode() != null) s.seekTo(ms);
+        else if (e != null) { long d = e.durationMs(); store.setPosition(e.audioUrl, (int) Math.max(1, d > 0 ? Math.min(ms, d - 1000) : ms)); progress(); }
+    }
+
+    private void skip(int sec) {
+        PlayerService s = PlayerService.get();
+        Episode e = episode();
+        if (s != null && s.episode() != null) s.seekBy(sec * 1000);
+        else if (e != null) seekTo(store.position(e.audioUrl) + sec * 1000);
+    }
+
+    /** Next or previous chapter; without chapters, a plain skip. */
+    private void chapter(int by) {
+        PlayerService s = PlayerService.get();
+        if (s != null && s.chapter(by)) { int c = s.currentChapter(); if (c >= 0) Ui.toast(this, s.chapters().get(c).title); }
+        else skip(by > 0 ? lib.skipFwdSec() : -lib.skipBackSec());
     }
 
     private void openShow() {
@@ -272,15 +292,22 @@ public class PlayerActivity extends Base {
     }
 
     private void speed() {
-        final PlayerService s = PlayerService.get();
-        if (s == null || s.show() == null) return;
-        Pickers.speed(this, "Speed for " + s.show().name(), s.speed(), false, v -> { s.setSpeed(v); lib.setShowSpeed(s.show().feedUrl, v); });
+        Episode e = episode();
+        final Show show = e == null ? null : store.find(e.feedUrl);
+        if (show == null) return;
+        Pickers.speed(this, "Speed for " + show.name(), lib.speedFor(show.feedUrl), false, v -> {
+            lib.setShowSpeed(show.feedUrl, v);
+            PlayerService s = PlayerService.get();
+            if (s != null && s.show() != null && s.show().key().equals(show.key())) s.setSpeed(v); else onStateChanged();
+        });
     }
 
     private void sleep() {
         final PlayerService s = PlayerService.get();
-        if (s == null) return;
-        Pickers.sleep(this, s.sleepLabel(), m -> { s.setSleep(m); Ui.toast(this, m == 0 ? "Sleep timer off" : m < 0 ? "Stopping after this episode" : "Stopping in " + m + " minutes"); });
+        if (s == null || s.episode() == null) { Ui.toast(this, "Start playing first, then set the timer"); return; }
+        Pickers.sleep(this, s.sleepLabel(), m -> {
+            if (m == Pickers.ADD_FIVE) { s.addSleep(5); Ui.toast(this, "5 minutes added"); return; }
+            s.setSleep(m); Ui.toast(this, m == 0 ? "Sleep timer off" : m < 0 ? "Stopping after this episode" : "Stopping in " + m + " minutes"); });
     }
 
     private void chapters() {
@@ -303,7 +330,8 @@ public class PlayerActivity extends Base {
         if (e == null) return;
         Sheet m = new Sheet(this).header(e.art(), e.title, e.showTitle);
         m.row(R.drawable.ic_queue_music, "Up Next", lib.queue().size() + "  ", false, () -> startActivity(new Intent(this, QueueActivity.class)));
-        if (s != null && !s.chapters().isEmpty()) m.row(R.drawable.ic_format_list_bulleted, "Chapters", this::chapters);
+        if (s != null && !s.chapters().isEmpty()) m.row(R.drawable.ic_format_list_bulleted, "Chapters", this::chapters)
+                .row(R.drawable.ic_skip_next_fill, "Next chapter", () -> chapter(1)).row(R.drawable.ic_skip_previous_fill, "Previous chapter", () -> chapter(-1));
         if (s != null) {
             m.row(R.drawable.ic_volume_up, "Volume boost", lib.boost() ? "On" : "Off", false, () -> { s.setBoost(!s.boost()); Ui.toast(this, s.boost() ? "Volume boost on" : "Volume boost off"); });
             m.row(R.drawable.ic_graphic_eq, "Trim silence", lib.trimSilence() ? "On" : "Off", false, this::toggleTrim);
@@ -311,14 +339,16 @@ public class PlayerActivity extends Base {
         int dl = Downloads.state(this, e.audioUrl);
         m.row(dl == Downloads.DONE ? R.drawable.ic_delete : R.drawable.ic_download, dl == Downloads.DONE ? "Delete download" : dl == Downloads.NONE || dl == Downloads.FAILED ? "Download" : "Cancel download", () -> Menus.toggleDownload(this, e));
         m.row(R.drawable.ic_podcasts, "Go to show", this::openShow);
-        m.row(R.drawable.ic_share, "Share", () -> Menus.share(this, e.title + " \u2013 " + e.showTitle, e.audioUrl));
+        m.row(R.drawable.ic_share, "Share", () -> Menus.share(this, e, 0));
+        final long at = s != null && s.duration() > 0 ? s.position() : 0;
+        if (at > 60000) m.row(R.drawable.ic_share, "Share from " + Ui.time(at), () -> Menus.share(this, e, at));
         if (Ui.keypad(this)) m.row(R.drawable.ic_keyboard, "Keypad shortcuts", this::keys);
         if (s != null) m.row(R.drawable.ic_stop_fill, "Stop and close", () -> { s.stopPlayback(); finish(); });
         m.show();
     }
 
     private void keys() {
-        new Sheet(this).title("Keypad shortcuts").message("5  Play or pause\n4 / 6  Skip back / ahead\n1 / 3  Back / ahead 2 minutes\n2  Speed\n0  Next common speed\n7  Sleep timer\n8  Volume boost\n9  Up Next\n\u2217  Trim silence\n#  Chapters\nMenu  More options").show();
+        new Sheet(this).title("Keypad shortcuts").message("5  Play or pause\n4 / 6  Skip back / ahead\nHold 4 / 6  Previous / next chapter\n1 / 3  Back / ahead 2 minutes\n2  Speed\n0  Next common speed\n7  Sleep timer\n8  Volume boost\n9  Up Next\n\u2217  Trim silence\n#  Chapters\nMenu  More options").show();
     }
 
     private void toggleTrim() {
@@ -353,6 +383,7 @@ public class PlayerActivity extends Base {
         boolean playing = s != null && s.isPlaying(), loading = s != null && s.isPreparing();
         Ui.setIcon(play, playing || loading ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, Ui.ON_ACCENT, playing ? "Pause" : "Play");
         play.setImageAlpha(loading ? 110 : 255);
+        if (s != null && s.waiting()) from.setText("Waiting for connection\u2026");
         if (s != null && s.error() != null) from.setText("Couldn't play. Check your connection and try again");
         from.setTextColor(s != null && s.error() != null ? Ui.RED : Ui.TEXT);
         speed.setText(Pickers.speed(s != null && s.episode() != null ? s.speed() : lib.speedFor(e.feedUrl)));
@@ -368,14 +399,20 @@ public class PlayerActivity extends Base {
     private void fillBelow(final Episode e, PlayerService s) {
         List<Episode> q = lib.queue();
         int ch = s == null ? 0 : s.chapters().size();
-        String now = e.audioUrl + "/" + Library.version + "/" + ch;
+        Episode after = s == null ? null : s.nextInShow();
+        String now = e.audioUrl + "/" + Library.version + "/" + ch + "/" + e.description.length() + "/" + (after == null ? "" : after.audioUrl);
         if (now.equals(shownBelow)) return;
         shownBelow = now;
         below.removeAllViews();
         List<Episode> next = new ArrayList<>();
         for (Episode x : q) if (store.isAllowed(x.feedUrl) && next.size() < 3) next.add(x);
         below.addView(Shelf.header(this, "Up Next", null, v -> startActivity(new Intent(this, QueueActivity.class))));
-        if (next.isEmpty()) {
+        if (next.isEmpty() && after != null) {
+            TextView t = Ui.text(this, "Next from this show", 13, Ui.SUBTLE, Ui.REGULAR);
+            t.setPadding(Ui.edge(this), 0, Ui.edge(this), 0);
+            below.addView(t);
+            below.addView(Rows.episode(this, null, after, true, null, this::onStateChanged));
+        } else if (next.isEmpty()) {
             TextView t = Ui.text(this, "Nothing queued. Add episodes and they'll play one after another.", 14, Ui.SUBTLE, Ui.REGULAR);
             t.setPadding(Ui.edge(this), 0, Ui.edge(this), 0);
             t.setLineSpacing(0, 1.2f);
@@ -398,21 +435,15 @@ public class PlayerActivity extends Base {
                 below.addView(Ui.tap(r, 8, v -> { PlayerService p = PlayerService.get(); if (p != null) p.seekTo((int) c.startMs); }));
             }
         }
-        String notes = FeedParser.plain(e.description);
-        if (!notes.isEmpty()) {
+        if (!e.description.isEmpty()) {
             below.addView(Shelf.header(this, "About this episode", null, null), Shelf.gapAbove(this));
             String m = Rows.meta(this, store, e, true);
             TextView d = Ui.text(this, m, 13, Ui.SUBTLE, Ui.REGULAR);
             d.setPadding(Ui.edge(this), 0, Ui.edge(this), Ui.dp(this, 8));
             below.addView(d);
-            TextView n = Ui.text(this, "", 15, 0xFFD5D9E2, Ui.REGULAR);
-            n.setAutoLinkMask(0);
-            n.setText(notes);
-            n.setLineSpacing(0, 1.3f);
-            n.setPadding(Ui.edge(this), 0, Ui.edge(this), 0);
-            n.setFocusable(true);
-            n.setForeground(Ui.focus(this, 8));
-            below.addView(n);
+            LinearLayout n = Ui.vertical(this);
+            Notes.fill(this, n, e);
+            below.addView(n, Ui.matchWrap());
         }
     }
 
@@ -434,6 +465,7 @@ public class PlayerActivity extends Base {
         int c = s == null ? -1 : s.currentChapter();
         chapter.setVisibility(c >= 0 && !small ? View.VISIBLE : View.GONE);
         if (c >= 0) chapter.setText(s.chapters().get(c).title);
+        if (small) { String l = c >= 0 ? s.chapters().get(c).title : e.showTitle; if (!l.contentEquals(showName.getText())) showName.setText(l); }     // no room for both
         String sl = s == null ? "" : s.sleepLabel();
         sleep.setImageTintList(ColorStateList.valueOf(sl.isEmpty() ? Ui.TEXT : Ui.ACCENT));
         sleepLeft.setVisibility(sl.isEmpty() ? View.GONE : View.VISIBLE);
@@ -478,15 +510,14 @@ public class PlayerActivity extends Base {
         if (code == KeyEvent.KEYCODE_5 || code == KeyEvent.KEYCODE_SPACE) { mini().toggle(); return true; }
         if (code == KeyEvent.KEYCODE_9) { startActivity(new Intent(this, QueueActivity.class)); return true; }
         if (code == KeyEvent.KEYCODE_MENU) { menu(); return true; }
+        if (code == KeyEvent.KEYCODE_4 || code == KeyEvent.KEYCODE_6) { if (e.getRepeatCount() == 0) e.startTracking(); return true; }   // acts on release; held = chapter
+        if (code == KeyEvent.KEYCODE_1) { skip(-120); return true; }
+        if (code == KeyEvent.KEYCODE_3) { skip(120); return true; }
+        if (code == KeyEvent.KEYCODE_2) { speed(); return true; }
+        if (code == KeyEvent.KEYCODE_7) { sleep(); return true; }
         if (s != null) {
             switch (code) {
-                case KeyEvent.KEYCODE_4: s.skipBack(); return true;
-                case KeyEvent.KEYCODE_6: s.skipForward(); return true;
-                case KeyEvent.KEYCODE_2: speed(); return true;
-                case KeyEvent.KEYCODE_7: sleep(); return true;
                 case KeyEvent.KEYCODE_8: s.setBoost(!s.boost()); Ui.toast(this, s.boost() ? "Volume boost on" : "Volume boost off"); return true;
-                case KeyEvent.KEYCODE_1: s.seekBy(-120000); return true;
-                case KeyEvent.KEYCODE_3: s.seekBy(120000); return true;
                 case KeyEvent.KEYCODE_0: s.cycleSpeed(); onStateChanged(); return true;
                 case KeyEvent.KEYCODE_STAR: toggleTrim(); return true;
                 case KeyEvent.KEYCODE_POUND: chapters(); return true;
@@ -495,5 +526,18 @@ public class PlayerActivity extends Base {
         }
         if (code >= KeyEvent.KEYCODE_0 && code <= KeyEvent.KEYCODE_POUND) return true;
         return super.onKeyDown(code, e);
+    }
+
+    @Override public boolean onKeyLongPress(int code, KeyEvent e) {
+        if (code == KeyEvent.KEYCODE_4 || code == KeyEvent.KEYCODE_6) { chapter(code == KeyEvent.KEYCODE_6 ? 1 : -1); return true; }
+        return super.onKeyLongPress(code, e);
+    }
+
+    @Override public boolean onKeyUp(int code, KeyEvent e) {
+        if (code == KeyEvent.KEYCODE_4 || code == KeyEvent.KEYCODE_6) {
+            if (e.isTracking() && !e.isCanceled()) skip(code == KeyEvent.KEYCODE_6 ? lib.skipFwdSec() : -lib.skipBackSec());
+            return true;
+        }
+        return super.onKeyUp(code, e);
     }
 }

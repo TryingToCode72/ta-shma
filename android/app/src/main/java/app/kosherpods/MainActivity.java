@@ -39,23 +39,22 @@ public class MainActivity extends Base {
         /** After a rebuild: give focus back to the same item, else to the first one. Never leaves it on the bars below. */
         void refocus(android.view.ViewGroup box, CharSequence was) {
             if (box.isInTouchMode()) return;
-            if (was != null) {
-                java.util.ArrayList<View> hits = new java.util.ArrayList<>();
-                box.findViewsWithText(hits, was, View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION);
-                for (View v : hits) if (was.equals(v.getContentDescription()) && v.requestFocus()) return;
-            }
-            firstFocus().requestFocus(View.FOCUS_DOWN);
+            if (!focusOn(box, was)) firstFocus().requestFocus(View.FOCUS_DOWN);
+        }
+
+        static boolean focusOn(android.view.ViewGroup box, CharSequence was) {
+            if (was == null || was.length() == 0) return false;
+            java.util.ArrayList<View> hits = new java.util.ArrayList<>();
+            box.findViewsWithText(hits, was, View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION);
+            for (View v : hits) if (was.toString().contentEquals(v.getContentDescription()) && v.requestFocus()) return true;
+            return false;
         }
     }
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         PlayerService.createChannel(this);
-        // Android 13+ (Dumber OS is Android 14): player notification and lock-screen controls need this.
-        if (android.os.Build.VERSION.SDK_INT >= 33
-                && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 7);
-        }
+        if (!store.myShows().isEmpty()) askNotifications();         // new users are asked once they follow something
         tabs[NavBar.HOME] = new HomeTab(this);
         tabs[NavBar.BROWSE] = new BrowseTab(this);
         tabs[NavBar.LIBRARY] = new LibraryTab(this);
@@ -104,7 +103,11 @@ public class MainActivity extends Base {
         });
     }
 
-    void refresh() { if (current >= 0) tabs[current].refresh(); if (mini != null) mini.onStateChanged(); }
+    void refresh() {
+        if (current >= 0) tabs[current].refresh();
+        if (mini != null) mini.onStateChanged();
+        if (new Library(this).lastFeedCheck() == 0) checkFeeds();       // just followed a show: fetch its episodes
+    }
 
     boolean syncing() { return syncing; }
 
@@ -123,7 +126,14 @@ public class MainActivity extends Base {
         });
     }
 
-    private void checkFeeds() {
+    /** Android 13+ (Dumber OS is Android 14): new-episode alerts need this. */
+    void askNotifications() {
+        if (android.os.Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED)
+            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 7);
+    }
+
+    void checkFeeds() {
         if (Feeds.due(this) && !store.myShows().isEmpty()) Feeds.refresh(this, () -> { if (!isFinishing()) refresh(); });
     }
 

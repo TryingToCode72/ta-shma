@@ -39,6 +39,12 @@
         <activity android:name=".PinActivity" android:exported="false"
             android:windowSoftInputMode="stateHidden|adjustResize" />
 
+        <receiver android:name=".HeadsetReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON" />
+            </intent-filter>
+        </receiver>
+        <activity android:name=".EpisodeActivity" android:exported="false" />
         <service android:name=".PlayerService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
         <service android:name=".Feeds" android:exported="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />

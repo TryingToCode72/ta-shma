@@ -56,6 +56,7 @@ public class EpisodesActivity extends Base {
             @Override View row(View convert, Episode e, int pos) { return Rows.episode(EpisodesActivity.this, convert, e, false, null, () -> apply()); }
             @Override String id(Episode e) { return e.audioUrl; }
         };
+        list.addFooterView(more = Ui.vertical(this), null, false);
         list.setAdapter(adapter);
         stack.addView(list, new FrameLayout.LayoutParams(-1, -1));
 
@@ -133,7 +134,7 @@ public class EpisodesActivity extends Base {
         find.setVisibility(View.GONE);
         find.addTextChangedListener(new android.text.TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
-            @Override public void onTextChanged(CharSequence s, int a, int b, int c) { query = s.toString().trim(); apply(); }
+            @Override public void onTextChanged(CharSequence s, int a, int b, int c) { query = s.toString().trim(); find.removeCallbacks(search); find.postDelayed(search, 180); }
             @Override public void afterTextChanged(android.text.Editable e) { }
         });
         header.addView(find, Ui.margins(this, Ui.matchWrap(), 16, 6, 16, 4));
@@ -214,6 +215,8 @@ public class EpisodesActivity extends Base {
                 !query.isEmpty() ? "Try fewer words." : "Choose All to see every episode.", null, null));
     }
 
+    private final Runnable search = this::apply;
+
     private void openFind() {
         find.setVisibility(View.VISIBLE);
         list.setSelection(0);
@@ -240,16 +243,36 @@ public class EpisodesActivity extends Base {
                     if (on) { store.setMine(f, true); newest(); updateHeader(); }
                     Ui.toast(this, on ? "New episodes will download by themselves" : "Auto-download is off");
                 })
-                .row(R.drawable.ic_speed, "Speed for this show", sp > 0 ? Pickers.speed(sp) : "Default", false, () -> Pickers.speed(this, "Speed for this show", lib.speedFor(f), true, v -> lib.setShowSpeed(f, v)))
+                .row(R.drawable.ic_schedule, "Keep downloads", keep(lib.keepNewest(f)), false, () -> {
+                    Sheet k = new Sheet(this).title("Keep downloads");
+                    for (final int n : new int[]{0, 1, 3, 5, 10}) k.row(0, keep(n), null, n == lib.keepNewest(f), () -> { lib.setKeepNewest(f, n); Feeds.trim(this, f); apply(); });
+                    k.show();
+                })
+                .row(R.drawable.ic_notifications, "New episode alerts", !lib.newEpisodeAlerts() ? "Off in Settings" : lib.alertsFor(f) ? "On" : "Off", false, () -> {
+                    if (!lib.newEpisodeAlerts()) { startActivity(new android.content.Intent(this, SettingsActivity.class)); return; }
+                    lib.setAlertsFor(f, !lib.alertsFor(f));
+                    Ui.toast(this, lib.alertsFor(f) ? "You'll be told about new episodes" : "No alerts for this show");
+                })
+                .row(R.drawable.ic_speed, "Speed for this show", sp > 0 ? Pickers.speed(sp) : "Default", false, () -> Pickers.speed(this, "Speed for this show", lib.speedFor(f), true, v -> {
+                    lib.setShowSpeed(f, v);
+                    PlayerService ps = PlayerService.get();
+                    if (ps != null && ps.show() != null && Store.key(ps.show().feedUrl).equals(show.key())) ps.setSpeed(lib.speedFor(f));
+                }))
                 .row(R.drawable.ic_forward_media, "Skip intro", secs(lib.introSec(f)), false, () -> Pickers.seconds(this, "Skip the first\u2026", lib.introSec(f), secs, v -> lib.setIntroSec(f, v)))
                 .row(R.drawable.ic_skip_next_fill, "Skip outro", secs(lib.outroSec(f)), false, () -> Pickers.seconds(this, "Skip the last\u2026", lib.outroSec(f), secs, v -> lib.setOutroSec(f, v)))
                 .row(R.drawable.ic_sync, "Check for new episodes", this::load)
                 .row(R.drawable.ic_done_all, "Mark all as played", () -> Ui.confirm(this, "Mark all as played?", "Every episode of this show will be marked as played.", "Mark played",
-                        () -> { for (Episode e : all) store.setPlayed(e.audioUrl, true); apply(); }))
-                .row(R.drawable.ic_share, "Share show", () -> Menus.share(this, show.name(), f))
+                        () -> {
+                            final List<Episode> marked = store.setAllPlayed(all, true);
+                            apply();
+                            Ui.snack(this, Ui.count(marked.size(), "episode") + " marked as played", "Undo", () -> { store.setAllPlayed(marked, false); apply(); });
+                        }))
+                .row(R.drawable.ic_share, "Share show", () -> Menus.shareShow(this, show))
                 .row(R.drawable.ic_block, "Block on this phone", () -> Menus.block(this, show, this::finish))
                 .show();
     }
+
+    private static String keep(int n) { return n == 0 ? "All" : n == 1 ? "Newest only" : "Newest " + n; }
 
     private static String secs(int s) { return s == 0 ? "Off" : s + " sec"; }
 
@@ -286,6 +309,19 @@ public class EpisodesActivity extends Base {
         });
     }
 
+    private LinearLayout more;
+
+    /** "More like this" under the last episode. */
+    private void moreLikeThis() {
+        if (more.getChildCount() > 0 || show.topics.isEmpty()) return;
+        final String t = show.topics.get(0);
+        List<Show> l = new ArrayList<>();
+        for (Show s : store.inTopic(t)) if (s != show && !store.isMine(s) && !s.imageUrl.isEmpty() && l.size() < 12) l.add(s);
+        if (l.size() < 3 || Topics.byId(t) == null) return;
+        more.addView(Shelf.header(this, "More like this", Topics.byId(t).name, v -> ShowListActivity.open(this, t)), Shelf.gapAbove(this));
+        Shelf.shows(this, more, l, null);
+    }
+
     private void take(FeedParser.Feed f) {
         store.updateMeta(show.feedUrl, f.title, f.author, f.imageUrl);
         if (show.author.isEmpty()) show.author = f.author;
@@ -297,12 +333,15 @@ public class EpisodesActivity extends Base {
         all.clear();
         for (Episode ep : f.episodes) all.add(ep.withShow(show));
         state.removeAllViews();
+        moreLikeThis();
         apply();
     }
 
+    @Override protected void onDownloads() { if (adapter != null) adapter.rebind(list); }
+
     @Override public void onStateChanged() { if (adapter != null) { adapter.rebind(list); updateHeader(); } }
 
-    @Override protected void onResume() { super.onResume(); if (adapter != null) apply(); }
+    @Override protected void onResume() { super.onResume(); if (adapter == null) return; if (!store.isAllowed(show.feedUrl)) finish(); else apply(); }
 
     @SuppressWarnings("deprecation")
     @Override public void onBackPressed() {

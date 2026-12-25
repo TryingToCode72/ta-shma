@@ -59,12 +59,15 @@ final class Pickers {
         plus.requestFocus();
     }
 
-    /** cb gets minutes, 0 for off, -1 for the end of this episode. */
+    static final int ADD_FIVE = -5;
+
+    /** cb gets ADD_FIVE, or minutes, 0 for off, -1 for the end of this episode. */
     static void sleep(Activity a, String running, final IntPick cb) {
         final int[] mins = {5, 10, 15, 30, 45, 60, -1};
         String[] names = {"5 minutes", "10 minutes", "15 minutes", "30 minutes", "45 minutes", "1 hour", "End of episode"};
         Sheet s = new Sheet(a).title(running.isEmpty() ? "Stop playing in" : "Sleep timer: " + running);
         if (!running.isEmpty()) s.row(R.drawable.ic_close, "Turn off timer", () -> cb.pick(0));
+        if (running.contains(":")) s.row(R.drawable.ic_add, "Add 5 minutes", () -> cb.pick(ADD_FIVE));
         for (int i = 0; i < mins.length; i++) { final int m = mins[i]; s.row(m < 0 ? R.drawable.ic_skip_next_fill : R.drawable.ic_schedule, names[i], () -> cb.pick(m)); }
         s.show();
     }

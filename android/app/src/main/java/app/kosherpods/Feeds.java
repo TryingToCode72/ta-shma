@@ -46,8 +46,9 @@ public class Feeds extends JobService {
         final Store store = new Store(c);
         final Library lib = new Library(c);
         List<Episode> old = lib.latest();
-        Set<String> known = new HashSet<>(), knownFeeds = new HashSet<>();
-        for (Episode e : old) { known.add(e.audioUrl); knownFeeds.add(Store.key(e.feedUrl)); }
+        // first run after an update: what the list already shows isn't new
+        for (Episode e : old) if (lib.newestSeen(e.feedUrl) == 0) lib.setNewestSeen(e.feedUrl, e.pubMillis);
+        final List<Episode> fresh = Collections.synchronizedList(new ArrayList<Episode>());
         final List<Episode> found = Collections.synchronizedList(new ArrayList<Episode>());
         final Set<String> ok = Collections.synchronizedSet(new HashSet<String>());
         ExecutorService pool = Executors.newFixedThreadPool(3);
@@ -55,8 +56,16 @@ public class Feeds extends JobService {
             try {
                 FeedParser.Feed f = FeedParser.load(c, s.feedUrl);
                 if (s.imageUrl.isEmpty()) store.updateMeta(s.feedUrl, "", "", f.imageUrl);
-                for (int i = 0; i < Math.min(PER_SHOW, f.episodes.size()); i++) found.add(f.episodes.get(i).withShow(s).brief());
-                ok.add(s.key());
+                for (int i = 0; !f.fromCache && i < Math.min(PER_SHOW, f.episodes.size()); i++) found.add(f.episodes.get(i).withShow(s).brief());
+                if (!f.fromCache) ok.add(s.key());
+                else return;
+                long seen = lib.newestSeen(s.feedUrl), newest = seen;
+                for (Episode e : f.episodes) {
+                    if (e.pubMillis <= seen) break;                       // newest first
+                    newest = Math.max(newest, e.pubMillis);
+                    if (seen > 0 && !store.played(e.audioUrl) && fresh.size() < 60) fresh.add(e.withShow(s));
+                }
+                if (newest > seen) lib.setNewestSeen(s.feedUrl, Math.min(newest, System.currentTimeMillis()));
             } catch (Throwable ignored) {
             }
         });
@@ -69,12 +78,22 @@ public class Feeds extends JobService {
         if (all.size() > MAX) all = new ArrayList<>(all.subList(0, MAX));
         lib.setLatest(all);
         if (!ok.isEmpty()) lib.setLastFeedCheck(System.currentTimeMillis());
-        List<Episode> fresh = new ArrayList<>();
-        for (Episode e : all) if (!known.contains(e.audioUrl) && knownFeeds.contains(Store.key(e.feedUrl)) && !store.played(e.audioUrl)) {
-            fresh.add(e);
-            if (lib.autoDownload(e.feedUrl)) Downloads.start(c, e);
-        }
-        return fresh;
+        List<Episode> out = new ArrayList<>(fresh);
+        Collections.sort(out, (a, b) -> Long.compare(b.pubMillis, a.pubMillis));
+        Set<String> trimmed = new HashSet<>();
+        for (Episode e : out) if (lib.autoDownload(e.feedUrl) && Downloads.start(c, e) && trimmed.add(Store.key(e.feedUrl))) trim(c, e.feedUrl);
+        return out;
+    }
+
+    /** Keeps only the newest downloads of a show, if a limit is set. Saved episodes always stay. */
+    static void trim(Context c, String feed) {
+        Library lib = new Library(c);
+        int keep = lib.keepNewest(feed);
+        if (keep <= 0) return;
+        List<Episode> mine = new ArrayList<>();
+        for (Episode e : lib.downloads()) if (Store.key(e.feedUrl).equals(Store.key(feed)) && !lib.isSaved(e.audioUrl)) mine.add(e);
+        Collections.sort(mine, (a, b) -> Long.compare(b.pubMillis, a.pubMillis));
+        for (int i = keep; i < mine.size(); i++) if (!Rows.isCurrent(mine.get(i))) Downloads.delete(c, mine.get(i).audioUrl);
     }
 
     // ---- background check every few hours ----
@@ -91,6 +110,7 @@ public class Feeds extends JobService {
         new Thread(() -> {
             try {
                 if (Sync.due(this)) try { Sync.run(this); } catch (Exception ignored) { }
+                Net.MAIN.post(PlayerService::dropIfNotAllowed);
                 List<Episode> fresh = check(this);
                 if (new Library(this).newEpisodeAlerts()) notifyNew(fresh);
             } catch (Throwable ignored) {
@@ -102,27 +122,39 @@ public class Feeds extends JobService {
 
     @Override public boolean onStopJob(JobParameters p) { return true; }
 
+    /** One notification per show, with its artwork and buttons to play or queue the newest episode. */
     @SuppressWarnings("deprecation")
     private void notifyNew(List<Episode> fresh) {
-        if (fresh.isEmpty()) return;
+        Library lib = new Library(this);
+        java.util.LinkedHashMap<String, List<Episode>> byShow = new java.util.LinkedHashMap<>();
+        for (Episode e : fresh) if (lib.alertsFor(e.feedUrl)) {
+            String k = Store.key(e.feedUrl);
+            if (!byShow.containsKey(k)) byShow.put(k, new ArrayList<Episode>());
+            byShow.get(k).add(e);
+        }
+        if (byShow.isEmpty()) return;
         NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-        Notification.Builder b;
-        if (android.os.Build.VERSION.SDK_INT >= 26) {
-            nm.createNotificationChannel(new android.app.NotificationChannel(CHANNEL, "New episodes", NotificationManager.IMPORTANCE_LOW));
-            b = new Notification.Builder(this, CHANNEL);
-        } else b = new Notification.Builder(this);
-        Episode e = fresh.get(0);
-        Notification.InboxStyle in = new Notification.InboxStyle();
-        for (int i = 0; i < Math.min(5, fresh.size()); i++) in.addLine(fresh.get(i).showTitle + ": " + fresh.get(i).title);
-        Intent open = fresh.size() == 1
-                ? new Intent(this, EpisodesActivity.class).putExtra("feed", e.feedUrl)
-                : new Intent(this, EpisodeListActivity.class).putExtra("mode", EpisodeListActivity.NEW);
-        b.setSmallIcon(R.drawable.ic_podcasts)
-                .setContentTitle(fresh.size() == 1 ? e.showTitle : fresh.size() + " new episodes")
-                .setContentText(fresh.size() == 1 ? e.title : e.showTitle + " and more")
-                .setStyle(in).setAutoCancel(true).setColor(Ui.ACCENT)
-                .setContentIntent(PendingIntent.getActivity(this, 9, open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-        nm.notify(43, b.build());
+        boolean channels = android.os.Build.VERSION.SDK_INT >= 26;
+        if (channels) nm.createNotificationChannel(new android.app.NotificationChannel(CHANNEL, "New episodes", NotificationManager.IMPORTANCE_DEFAULT));
+        int flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE, n = 0;
+        for (List<Episode> l : byShow.values()) {
+            if (++n > 6) break;
+            Episode e = l.get(0);
+            int id = 1000 + (Store.key(e.feedUrl).hashCode() & 0xffff);
+            Notification.InboxStyle in = new Notification.InboxStyle();
+            for (int i = 0; i < Math.min(5, l.size()); i++) in.addLine(l.get(i).title);
+            Notification.Builder b = channels ? new Notification.Builder(this, CHANNEL) : new Notification.Builder(this);
+            b.setSmallIcon(R.drawable.ic_podcasts).setContentTitle(e.showTitle).setContentText(l.size() == 1 ? e.title : l.size() + " new episodes")
+                    .setStyle(l.size() == 1 ? new Notification.BigTextStyle().bigText(e.title) : in)
+                    .setAutoCancel(true).setColor(Ui.ACCENT).setGroup("new").setOnlyAlertOnce(true)
+                    .setContentIntent(PendingIntent.getActivity(this, id, new Intent(this, EpisodesActivity.class).putExtra("feed", e.feedUrl).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), flags));
+            try { b.setLargeIcon(ImageLoader.fetch(this, e.art(), 240)); } catch (Throwable ignored) { }
+            String json = e.brief().toJson().toString();
+            Intent play = new Intent(this, PlayerService.class).setAction(PlayerService.ACTION_PLAY).putExtra("episode", json).putExtra("clear", id);
+            Intent queue = new Intent(this, PlayerService.class).setAction(PlayerService.ACTION_QUEUE).putExtra("episode", json).putExtra("clear", id);
+            b.addAction(R.drawable.ic_play_arrow_fill, "Play", channels ? PendingIntent.getForegroundService(this, id, play, flags) : PendingIntent.getService(this, id, play, flags));
+            b.addAction(R.drawable.ic_playlist_add, "Up Next", PendingIntent.getService(this, id + 100000, queue, flags));
+            nm.notify(id, b.build());
+        }
     }
 }

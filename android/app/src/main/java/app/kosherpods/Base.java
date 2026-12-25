@@ -80,13 +80,28 @@ abstract class Base extends Activity implements PlayerService.Listener {
 
     @Override public void onStateChanged() { }
 
+    /** A download moved on or finished: redraw its row. */
+    protected void onDownloads() { }
+
+    private boolean wasBusy;
+    private final Runnable watch = new Runnable() {
+        @Override public void run() {
+            boolean busy = Downloads.busy(Base.this);
+            if (busy || wasBusy) onDownloads();
+            wasBusy = busy;
+            root.postDelayed(this, busy ? 1500 : 3000);
+        }
+    };
+
     @Override protected void onResume() {
         super.onResume();
+        if (root != null) { root.removeCallbacks(watch); root.postDelayed(watch, 1500); }
         if (mini != null) mini.attach();
         PlayerService.addListener(this);
     }
 
     @Override protected void onPause() {
+        if (root != null) root.removeCallbacks(watch);
         if (mini != null) mini.detach();
         PlayerService.removeListener(this);
         super.onPause();

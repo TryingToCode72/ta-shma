@@ -106,7 +106,7 @@ final class MiniPlayer implements PlayerService.Listener {
         title.setText(e.title);
         boolean playing = s != null && s.isPlaying(), loading = s != null && s.isPreparing();
         String err = s == null ? null : s.error();
-        sub.setText(err != null ? "Couldn't play. Tap to retry" : loading ? "Loading\u2026" : e.showTitle);
+        sub.setText(err != null ? "Couldn't play. Tap to retry" : s != null && s.waiting() ? "Waiting for connection\u2026" : loading ? "Loading\u2026" : e.showTitle);
         Ui.setIcon(toggle, playing || loading ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, Ui.TEXT, playing ? "Pause" : "Play");
         card.setContentDescription("Now playing: " + e.title + ", " + e.showTitle);
         ImageLoader.load(a, e.art(), e.showTitle, art, Ui.dp(a, 42), (c, b) -> card.setBackground(Ui.round(a, Ui.mix(c, Ui.BG, 0.25f), 10)));

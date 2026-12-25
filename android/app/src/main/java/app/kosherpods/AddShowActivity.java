@@ -29,8 +29,24 @@ public class AddShowActivity extends Base {
     private View over;
     private Rows.Adapter<Show> adapter;
 
+    /** Set by open(), which is only called after the PIN. Android may also try to bring this screen back by itself. */
+    private static boolean unlocked;
+
+    static void open(android.app.Activity a) {
+        unlocked = true;
+        a.startActivity(new android.content.Intent(a, AddShowActivity.class));
+    }
+
+    @Override protected void onStop() {
+        super.onStop();
+        if (isChangingConfigurations()) return;
+        unlocked = false;
+        finish();                       // leaving the app or the screen locks it again
+    }
+
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        if (!unlocked && store.hasPin()) { finish(); return; }
         LinearLayout page = Ui.vertical(this);
         page.addView(topBar("Add a show"), Ui.matchWrap());
         LinearLayout row = Ui.horizontal(this);
@@ -86,7 +102,7 @@ public class AddShowActivity extends Base {
         }
         Ui.toast(this, "Checking the feed\u2026");
         Net.async(() -> FeedParser.parse(Net.get(feedUrl)), (f, e) -> {
-            if (isFinishing()) return;
+            if (isFinishing() || isDestroyed()) return;
             if (f == null) { Ui.toast(this, "That link isn't a podcast feed, or it can't be reached."); return; }
             final Show s = new Show(feedUrl, !f.title.isEmpty() ? f.title : hintShow != null ? hintShow.title : feedUrl,
                     !f.author.isEmpty() ? f.author : hintShow != null ? hintShow.author : "",
@@ -113,7 +129,7 @@ public class AddShowActivity extends Base {
             }
             return out;
         }, (r, e) -> {
-            if (isFinishing()) return;
+            if (isFinishing() || isDestroyed()) return;
             over(null);
             if (r != null) adapter.set(r);
             if (e != null) over(Ui.message(this, R.drawable.ic_cloud_off, "Search didn't work", "Check your connection and try again.", "Try again", v -> search(q)));

@@ -1,0 +1,122 @@
+package app.kosherpods;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+
+/** One episode: artwork, buttons and the complete notes. */
+public class EpisodeActivity extends Base {
+    private static Episode passed;
+    private Episode e;
+    private LinearLayout head, notes;
+    private TextView play, meta, title;
+    private ImageView queue, download, save;
+    private Ui.Bar bar;
+
+    static void open(Activity a, Episode e) {
+        passed = e;
+        a.startActivity(new Intent(a, EpisodeActivity.class).putExtra("episode", e.brief().toJson().toString()));
+    }
+
+    @Override protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        try { e = Episode.fromJson(new org.json.JSONObject(getIntent().getStringExtra("episode"))); } catch (Exception ex) { finish(); return; }
+        if (passed != null && passed.audioUrl.equals(e.audioUrl)) e = passed;       // spares looking up the notes again
+        final Show show = store.find(e.feedUrl);
+        if (show == null) { finish(); return; }
+        boolean small = Ui.compact(this);
+        LinearLayout page = Ui.vertical(this);
+        page.addView(topBar("", Ui.iconButton(this, R.drawable.ic_share, "Share", v -> Menus.share(this, e, 0)),
+                Ui.iconButton(this, R.drawable.ic_more_vert, "More options", v -> menu())), Ui.matchWrap());
+        ScrollView sc = new ScrollView(this);
+        sc.setVerticalScrollBarEnabled(false);
+        sc.setFocusable(false);
+        LinearLayout box = Ui.vertical(this);
+        box.setPadding(0, 0, 0, Ui.dp(this, 24));
+        sc.addView(box);
+        head = Ui.vertical(this);
+
+        LinearLayout row = Ui.horizontal(this);
+        ImageView art = Ui.art(this, small ? 72 : 96, 8);
+        row.addView(art);
+        LinearLayout t = Ui.vertical(this);
+        title = Ui.lines(Ui.text(this, e.title, small ? 16 : 20, Ui.TEXT, Ui.BOLD), 4);
+        if (android.os.Build.VERSION.SDK_INT >= 28) title.setAccessibilityHeading(true);
+        t.addView(title);
+        TextView by = Ui.lines(Ui.text(this, show.name(), 14, 0xFFE4E7ED, Ui.MEDIUM), 1);
+        by.setPadding(0, Ui.dp(this, 5), 0, Ui.dp(this, 5));
+        Ui.tap(by, 6, v -> Rows.open(this, show));
+        t.addView(by, Ui.wrap());
+        row.addView(t, Ui.margins(this, Ui.weight(1), 14, 0, 0, 0));
+        head.addView(row, Ui.margins(this, Ui.matchWrap(), small ? 14 : 16, 0, small ? 14 : 16, 0));
+        meta = Ui.text(this, "", 13, 0xFFD5D9E2, Ui.REGULAR);
+        head.addView(meta, Ui.margins(this, Ui.matchWrap(), small ? 14 : 16, 10, small ? 14 : 16, 0));
+        bar = new Ui.Bar(this);
+        head.addView(bar, Ui.margins(this, new LinearLayout.LayoutParams(-1, Ui.dp(this, 3)), small ? 14 : 16, 8, small ? 14 : 16, 0));
+
+        LinearLayout buttons = Ui.horizontal(this);
+        play = Ui.primary(this, "Play", v -> { if (Rows.isCurrent(e)) PlayerService.get().toggle(); else Rows.play(this, e); });
+        buttons.addView(play, Ui.margins(this, Ui.weight(1), 0, 0, 6, 0));
+        queue = Ui.iconButton(this, R.drawable.ic_playlist_add, "", v -> { Menus.toggleQueue(this, e); update(); });
+        download = Ui.iconButton(this, R.drawable.ic_download, "", v -> { Menus.toggleDownload(this, e); update(); });
+        save = Ui.iconButton(this, R.drawable.ic_favorite, "", v -> { lib.setSaved(e, !lib.isSaved(e.audioUrl)); update(); });
+        buttons.addView(queue);
+        buttons.addView(download);
+        buttons.addView(save);
+        head.addView(buttons, Ui.margins(this, Ui.matchWrap(), small ? 14 : 16, 12, small ? 6 : 8, 12));
+        box.addView(head, Ui.matchWrap());
+        notes = Ui.vertical(this);
+        box.addView(notes, Ui.matchWrap());
+        page.addView(sc, Ui.fill());
+        frame(page, true, !small);
+        ImageLoader.load(this, e.art(), e.showTitle, art, Ui.dp(this, 96), (c, bmp) -> page.setBackground(Tint.wash(c, 0.8f)));
+        update();
+        if (e.cut) {
+            notes.addView(Rows.skeleton(this, 3, false));
+            Net.async(() -> Notes.full(this, e), (x, err) -> { if (!isDestroyed()) fillNotes(); });
+        } else fillNotes();
+        play.post(() -> play.requestFocus());
+    }
+
+    private void fillNotes() {
+        Notes.fill(this, notes, e);
+        if (notes.getChildCount() > 0) return;
+        TextView t = Ui.text(this, "This episode has no notes.", 15, Ui.SUBTLE, Ui.REGULAR);
+        t.setPadding(Ui.edge(this), 0, Ui.edge(this), 0);
+        notes.addView(t);
+    }
+
+    private void update() {
+        boolean cur = Rows.isPlaying(e), queued = lib.inQueue(e.audioUrl), saved = lib.isSaved(e.audioUrl);
+        play.setText(cur ? "Pause" : store.position(e.audioUrl) > 0 && !store.played(e.audioUrl) ? "Resume" : "Play");
+        int dl = Downloads.state(this, e.audioUrl);
+        boolean busy = dl == Downloads.RUNNING || dl == Downloads.QUEUED;
+        String m = Rows.meta(this, store, e, true);
+        meta.setText(busy || dl == Downloads.FAILED ? Downloads.label(this, e.audioUrl) + " \u00b7 " + m : m);
+        float f = store.played(e.audioUrl) ? 0 : Rows.heard(store, e);
+        bar.setVisibility(f > 0.004f ? View.VISIBLE : View.GONE);
+        bar.set(f);
+        Ui.setIcon(queue, queued ? R.drawable.ic_check_circle_fill : R.drawable.ic_playlist_add, queued ? Ui.ACCENT : Ui.TEXT, queued ? "Remove from Up Next" : "Add to Up Next");
+        Ui.setIcon(download, dl == Downloads.DONE ? R.drawable.ic_download_done_fill : busy ? R.drawable.ic_downloading : R.drawable.ic_download,
+                dl == Downloads.DONE ? Ui.GREEN : busy ? Ui.ACCENT : Ui.TEXT, dl == Downloads.DONE ? "Delete download" : busy ? "Cancel download" : "Download");
+        Ui.setIcon(save, saved ? R.drawable.ic_favorite_fill : R.drawable.ic_favorite, saved ? Ui.ACCENT : Ui.TEXT, saved ? "Remove from Saved" : "Save episode");
+    }
+
+    @Override protected void menu() { Menus.episode(this, e, this::update); }
+
+    @Override public void onStateChanged() { if (save != null) update(); }
+
+    @Override protected void onDownloads() { update(); }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (save == null) return;
+        if (!store.isAllowed(e.feedUrl)) finish(); else update();
+    }
+}

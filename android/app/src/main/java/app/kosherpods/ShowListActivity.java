@@ -39,7 +39,7 @@ public class ShowListActivity extends Base {
         list.setFastScrollEnabled(topic.equals(ALL));
         adapter = new Rows.Adapter<Show>() {
             @Override View row(View convert, Show s, int pos) {
-                View v = Rows.show(ShowListActivity.this, convert, s, null, x -> Rows.open(ShowListActivity.this, s), () -> adapter.rebind(list));
+                View v = Rows.show(ShowListActivity.this, convert, s, null, x -> Rows.open(ShowListActivity.this, s), () -> changed());
                 return v;
             }
             @Override String id(Show s) { return s.key(); }
@@ -51,7 +51,13 @@ public class ShowListActivity extends Base {
         list.requestFocus();
     }
 
+    private int size;
+
+    /** A show was followed, or blocked and so no longer here. */
+    private void changed() { if (store.shows().size() != size) fill(); else adapter.rebind(list); }
+
     private void fill() {
+        size = store.shows().size();
         List<Show> l = topic.equals(POPULAR) ? store.popular(200) : topic.equals(ALL) ? store.shows() : store.inTopic(topic);
         if (az) { l = new ArrayList<>(l); Collections.sort(l, (x, y) -> x.title.compareToIgnoreCase(y.title)); }
         adapter.set(l);
@@ -65,5 +71,5 @@ public class ShowListActivity extends Base {
 
     @Override protected void menu() { if (!topic.equals(ALL)) sort(); }
 
-    @Override protected void onResume() { super.onResume(); adapter.rebind(list); }
+    @Override protected void onResume() { super.onResume(); changed(); }
 }

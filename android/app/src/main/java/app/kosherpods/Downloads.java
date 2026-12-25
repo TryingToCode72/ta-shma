@@ -29,44 +29,61 @@ final class Downloads {
         return st == DONE || st == NONE ? f : null;   // NONE: record gone but file complete
     }
 
-    static int state(Context c, String audioUrl) {
-        long id = new Library(c).downloadId(audioUrl);
-        if (id < 0) return file(c, audioUrl).exists() ? DONE : NONE;
+    /** What the system download manager last said, by download id: {status, percent}. */
+    private static java.util.Map<Long, int[]> seen = new java.util.HashMap<>();
+    private static long seenAt;
+    /** Finished downloads: their state never needs asking again. */
+    private static final java.util.Set<String> FINISHED = java.util.Collections.synchronizedSet(new java.util.HashSet<String>());
+
+    /** One query covers every download, at most once a second. */
+    private static synchronized java.util.Map<Long, int[]> all(Context c) {
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (seenAt != 0 && now - seenAt < 1000) return seen;
+        java.util.Map<Long, int[]> m = new java.util.HashMap<>();
         DownloadManager dm = (DownloadManager) c.getSystemService(Context.DOWNLOAD_SERVICE);
-        if (dm == null) return NONE;
-        Cursor cur = null;
-        try {
-            cur = dm.query(new DownloadManager.Query().setFilterById(id));
-            if (cur == null || !cur.moveToFirst()) return file(c, audioUrl).exists() ? DONE : NONE;
-            int s = cur.getInt(cur.getColumnIndex(DownloadManager.COLUMN_STATUS));
-            if (s == DownloadManager.STATUS_SUCCESSFUL) return DONE;
-            if (s == DownloadManager.STATUS_FAILED) return FAILED;
-            if (s == DownloadManager.STATUS_RUNNING) return RUNNING;
-            return QUEUED;
-        } catch (Exception e) {
-            return NONE;
-        } finally {
-            if (cur != null) cur.close();
+        try (Cursor cur = dm == null ? null : dm.query(new DownloadManager.Query())) {
+            while (cur != null && cur.moveToNext()) {
+                long done = cur.getLong(cur.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR));
+                long total = cur.getLong(cur.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES));
+                m.put(cur.getLong(cur.getColumnIndexOrThrow(DownloadManager.COLUMN_ID)),
+                        new int[]{cur.getInt(cur.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS)), total > 0 ? (int) (done * 100 / total) : -1});
+            }
+        } catch (Exception ignored) {
         }
+        seen = m;
+        seenAt = now;
+        return m;
+    }
+
+    private static synchronized void changed() { seenAt = 0; }
+
+    static int state(Context c, String audioUrl) {
+        if (FINISHED.contains(audioUrl)) return DONE;
+        Library lib = new Library(c);
+        if (!lib.isDownload(audioUrl)) return NONE;             // the usual answer, straight from memory
+        long id = lib.downloadId(audioUrl);
+        int[] d = id < 0 ? null : all(c).get(id);
+        int s = d == null ? file(c, audioUrl).exists() ? DONE : NONE
+                : d[0] == DownloadManager.STATUS_SUCCESSFUL ? DONE
+                : d[0] == DownloadManager.STATUS_FAILED ? FAILED
+                : d[0] == DownloadManager.STATUS_RUNNING ? RUNNING : QUEUED;
+        if (s == DONE) FINISHED.add(audioUrl);
+        return s;
     }
 
     /** 0-100, or -1 if unknown. */
     static int percent(Context c, String audioUrl) {
-        long id = new Library(c).downloadId(audioUrl);
-        DownloadManager dm = (DownloadManager) c.getSystemService(Context.DOWNLOAD_SERVICE);
-        if (id < 0 || dm == null) return -1;
-        Cursor cur = null;
-        try {
-            cur = dm.query(new DownloadManager.Query().setFilterById(id));
-            if (cur == null || !cur.moveToFirst()) return -1;
-            long done = cur.getLong(cur.getColumnIndex(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR));
-            long total = cur.getLong(cur.getColumnIndex(DownloadManager.COLUMN_TOTAL_SIZE_BYTES));
-            return total > 0 ? (int) (done * 100 / total) : -1;
-        } catch (Exception e) {
-            return -1;
-        } finally {
-            if (cur != null) cur.close();
+        int[] d = all(c).get(new Library(c).downloadId(audioUrl));
+        return d == null ? -1 : d[1];
+    }
+
+    /** Is anything still waiting or downloading? */
+    static boolean busy(Context c) {
+        for (Episode e : new Library(c).downloads()) {
+            int s = state(c, e.audioUrl);
+            if (s == RUNNING || s == QUEUED) return true;
         }
+        return false;
     }
 
     static boolean onWifi(Context c) {
@@ -97,6 +114,7 @@ final class Downloads {
             long id = dm.enqueue(r);
             lib.setDownloadId(e.audioUrl, id);
             lib.addDownload(e);
+            changed();
             return true;
         } catch (Exception ex) {
             return false;
@@ -112,15 +130,17 @@ final class Downloads {
         }
         File f = file(c, audioUrl);
         if (f.exists()) f.delete();
+        FINISHED.remove(audioUrl);
+        changed();
         lib.setDownloadId(audioUrl, -1);
         lib.removeDownload(audioUrl);
     }
 
     static String label(Context c, String audioUrl) {
         switch (state(c, audioUrl)) {
-            case DONE: return "⬇ Downloaded";
-            case RUNNING: int p = percent(c, audioUrl); return "⬇ Downloading" + (p >= 0 ? " " + p + "%" : "…");
-            case QUEUED: return "⬇ Waiting" + (new Library(c).wifiOnly() ? " for Wi-Fi" : "");
+            case DONE: return "Downloaded";
+            case RUNNING: int p = percent(c, audioUrl); return "Downloading" + (p >= 0 ? " " + p + "%" : "…");
+            case QUEUED: return "Waiting" + (new Library(c).wifiOnly() ? " for Wi-Fi" : "");
             case FAILED: return "Download failed";
             default: return "";
         }

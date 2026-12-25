@@ -1,0 +1,61 @@
+package app.kosherpods;
+
+import android.content.Context;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.File;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Titles of every episode of the shows that were followed or opened, so search can go through
+ * all of them without reading whole feeds again. One small file per show.
+ */
+final class EpisodeIndex {
+    private static final Map<String, List<Episode>> MEM = new HashMap<>();
+
+    private static File file(Context c, String feedUrl) { return Net.cacheFile(c, "index", Store.key(feedUrl)); }
+
+    static void write(Context c, String feedUrl, List<Episode> eps) {
+        JSONArray a = new JSONArray();
+        try {
+            for (int i = 0; i < Math.min(4000, eps.size()); i++) {
+                Episode e = eps.get(i);
+                a.put(new JSONObject().put("t", e.title).put("a", e.audioUrl).put("pm", e.pubMillis).put("du", e.duration)
+                        .put("i", e.imageUrl).put("l", e.link).put("x", true));
+            }
+        } catch (org.json.JSONException ignored) {
+            return;
+        }
+        Net.writeFile(file(c, feedUrl), a.toString().getBytes(StandardCharsets.UTF_8));
+        synchronized (MEM) { MEM.remove(Store.key(feedUrl)); }
+    }
+
+    private static List<Episode> read(Context c, Show s) {
+        synchronized (MEM) { if (MEM.containsKey(s.key())) return MEM.get(s.key()); }
+        List<Episode> out = new ArrayList<>();
+        byte[] d = Net.readFile(file(c, s.feedUrl));
+        if (d == null) return out;
+        try {
+            JSONArray a = new JSONArray(new String(d, StandardCharsets.UTF_8));
+            for (int i = 0; i < a.length(); i++) out.add(Episode.fromJson(a.getJSONObject(i)).withShow(s));
+        } catch (Exception ignored) {
+        }
+        synchronized (MEM) { if (MEM.size() > 60) MEM.clear(); MEM.put(s.key(), out); }
+        return out;
+    }
+
+    /** Blocking. Matches in allowed shows only, newest first. */
+    static List<Episode> find(Context c, Store store, String query, int max) {
+        List<Episode> hits = new ArrayList<>();
+        for (Show s : store.shows()) hits.addAll(Search.episodes(read(c, s), query, 200));
+        Collections.sort(hits, (x, y) -> Long.compare(y.pubMillis, x.pubMillis));
+        return hits.size() > max ? new ArrayList<>(hits.subList(0, max)) : hits;
+    }
+}

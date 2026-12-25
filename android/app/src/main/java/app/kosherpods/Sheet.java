@@ -90,9 +90,13 @@ final class Sheet {
         TextView t = Ui.text(a, s, 15, Ui.SUBTLE, Ui.REGULAR);
         t.setLineSpacing(0, 1.25f);
         t.setPadding(Ui.dp(a, 20), 0, Ui.dp(a, 20), Ui.dp(a, 8));
+        t.setFocusable(true);                 // lets the arrow keys scroll long text
+        if (first == null) reading = t;
         body.addView(t, Ui.matchWrap());
         return this;
     }
+
+    private View reading;
 
     Sheet view(View v) {
         body.addView(v, Ui.margins(a, Ui.matchWrap(), 20, 6, 20, 6));
@@ -140,7 +144,8 @@ final class Sheet {
     Sheet onClose(Runnable r) { d.setOnDismissListener(x -> r.run()); return this; }
 
     Sheet show() {
-        if (a.isFinishing()) return this;
+        if (a.isFinishing() || a.isDestroyed()) return this;
+        if (first == null) first = reading;
         box.addView(scroll, Ui.matchWrap());
         if (buttons != null) box.addView(buttons, Ui.matchWrap());
         d.setContentView(box);

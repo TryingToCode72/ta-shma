@@ -16,6 +16,12 @@ public class Episode {
     public String feedUrl = "";
     public String showTitle = "";
     public String showImage = "";
+    /** Web page and chapter file, when the feed gives them. */
+    String link = "", chaptersUrl = "";
+    /** When it was last played (history only). */
+    long heardAt;
+    /** The notes were shortened to save space; Notes.full() finds the rest. */
+    boolean cut;
 
     Episode withShow(Show s) {
         feedUrl = s.feedUrl;
@@ -30,6 +36,10 @@ public class Episode {
             o.put("t", title).put("a", audioUrl).put("d", description.length() > 4000 ? description.substring(0, 4000) : description)
                     .put("pm", pubMillis).put("du", duration).put("i", imageUrl)
                     .put("f", feedUrl).put("st", showTitle).put("si", showImage);
+            if (!link.isEmpty()) o.put("l", link);
+            if (!chaptersUrl.isEmpty()) o.put("c", chaptersUrl);
+            if (heardAt > 0) o.put("h", heardAt);
+            if (cut || description.length() > 4000) o.put("x", true);
         } catch (JSONException ignored) {
         }
         return o;
@@ -46,6 +56,10 @@ public class Episode {
         e.feedUrl = o.optString("f");
         e.showTitle = o.optString("st");
         e.showImage = o.optString("si");
+        e.link = o.optString("l");
+        e.chaptersUrl = o.optString("c");
+        e.heardAt = o.optLong("h");
+        e.cut = o.optBoolean("x") || e.description.length() == 400;      // 5.0 previews had no mark
         return e;
     }
 
@@ -55,7 +69,7 @@ public class Episode {
     /** Copy without the long show notes, for lists that can grow. */
     Episode brief() {
         Episode e = fromJson(toJson());
-        if (e.description.length() > 400) e.description = e.description.substring(0, 400);
+        if (e.description.length() > 400) { e.description = e.description.substring(0, 400); e.cut = true; }
         return e;
     }
 
@@ -69,6 +83,10 @@ public class Episode {
         }
         return blurb;
     }
+
+    private String folded;
+    /** Title normalised for search. */
+    String folded() { if (folded == null) folded = Search.fold(title); return folded; }
 
     Show show() { return new Show(feedUrl, showTitle, "", showImage); }
 

@@ -22,7 +22,15 @@ final class Net {
     static final ExecutorService POOL = Executors.newFixedThreadPool(4);
     static final Handler MAIN = new Handler(Looper.getMainLooper());
 
-    static byte[] get(String url) throws IOException {
+    private static final int MAX_BYTES = 40 * 1024 * 1024;
+
+    static byte[] get(String url) throws IOException { return get(url, null); }
+
+    /**
+     * marks holds {ETag, Last-Modified} from last time (or nulls) and is updated from the reply.
+     * Returns null when the server says nothing changed.
+     */
+    static byte[] get(String url, String[] marks) throws IOException {
         String current = url;
         for (int hop = 0; hop < 8; hop++) {
             HttpURLConnection c = (HttpURLConnection) new URL(current).openConnection();
@@ -30,7 +38,10 @@ final class Net {
             c.setReadTimeout(30000);
             c.setInstanceFollowRedirects(false);
             c.setRequestProperty("User-Agent", "TaShma/1.0 (Android podcast player)");
+            if (marks != null && marks[0] != null) c.setRequestProperty("If-None-Match", marks[0]);
+            if (marks != null && marks[1] != null) c.setRequestProperty("If-Modified-Since", marks[1]);
             int code = c.getResponseCode();
+            if (code == 304 && marks != null) { c.disconnect(); return null; }
             if (code >= 300 && code < 400) {
                 String loc = c.getHeaderField("Location");
                 c.disconnect();
@@ -42,6 +53,7 @@ final class Net {
                 c.disconnect();
                 throw new IOException("HTTP " + code);
             }
+            if (marks != null) { marks[0] = c.getHeaderField("ETag"); marks[1] = c.getHeaderField("Last-Modified"); }
             try (InputStream in = c.getInputStream()) {
                 return readAll(in);
             } finally {
@@ -55,7 +67,10 @@ final class Net {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         byte[] buf = new byte[16384];
         int n;
-        while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+        while ((n = in.read(buf)) > 0) {
+            out.write(buf, 0, n);
+            if (out.size() > MAX_BYTES) throw new IOException("Too large");      // an audio stream, not a feed
+        }
         return out.toByteArray();
     }
 
@@ -118,6 +133,8 @@ final class Net {
                     r = job.run();
                 } catch (Exception e) {
                     err = e;
+                } catch (Throwable e) {              // out of memory on a huge feed
+                    err = new Exception(e);
                 }
                 final T fr = r;
                 final Exception fe = err;

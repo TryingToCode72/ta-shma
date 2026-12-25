@@ -38,6 +38,10 @@ public class PlayerService extends Service {
     static final String ACTION_STOP = "app.kosherpods.STOP";
     static final String ACTION_SKIP = "app.kosherpods.SKIP";
     static final String ACTION_BACK = "app.kosherpods.BACK";
+    /** From a new-episode notification: add the "episode" extra to Up Next. */
+    static final String ACTION_QUEUE = "app.kosherpods.QUEUE";
+    /** From a headset's Play button when the app isn't running: carry on with the last episode. */
+    static final String ACTION_LAST = "app.kosherpods.LAST";
 
     private static final int NOTIF_ID = 42;
     private static final String CHANNEL = "playback";
@@ -69,6 +73,12 @@ public class PlayerService extends Service {
         c.startService(i);
     }
 
+    /** Stops a show that was taken off the list while it was playing. Main thread. */
+    static void dropIfNotAllowed() {
+        PlayerService s = instance;
+        if (s != null && s.show != null && !s.store.isAllowed(s.show.feedUrl)) s.stopPlayback();
+    }
+
     private ExoPlayer mp;
     /** Chapter marks read from the episode's ID3 tags: start ms and title. */
     private android.graphics.Bitmap artwork;      // for the notification and lock screen
@@ -81,6 +91,11 @@ public class PlayerService extends Service {
     private Episode episode;
     private boolean prepared;
     private boolean preparing;
+    private boolean wantPlay;        // start as soon as it's loaded; Pause while loading clears it
+    private boolean outroDone;
+    private boolean local;           // playing a downloaded file
+    private long waitingSince;       // connection lost: when we began waiting for it, 0 = not waiting
+    private List<Episode> later = new ArrayList<>();      // what follows in the same show
     private String error;
     private float speed = 1.0f;
     private Store store;
@@ -124,9 +139,15 @@ public class PlayerService extends Service {
             @Override public void onSeekTo(long pos) { seekTo((int) pos); }
             @Override public void onSkipToNext() { skipForward(); }
             @Override public void onSkipToPrevious() { skipBack(); }
+            @Override public void onCustomAction(String action, android.os.Bundle extras) {
+                if (ACTION_BACK.equals(action)) skipBack();
+                else if (ACTION_SKIP.equals(action)) skipForward();
+            }
         });
         session.setFlags(android.media.session.MediaSession.FLAG_HANDLES_MEDIA_BUTTONS
                 | android.media.session.MediaSession.FLAG_HANDLES_TRANSPORT_CONTROLS);
+        session.setMediaButtonReceiver(PendingIntent.getBroadcast(this, 8, new Intent(Intent.ACTION_MEDIA_BUTTON).setClass(this, HeadsetReceiver.class),
+                PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0)));
         session.setActive(true);
     }
 
@@ -134,6 +155,20 @@ public class PlayerService extends Service {
 
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
         String action = intent == null ? null : intent.getAction();
+        if (intent != null && intent.hasExtra("clear"))
+            ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).cancel(intent.getIntExtra("clear", 0));
+        Episode given = given(intent);
+        if (ACTION_QUEUE.equals(action)) {
+            if (given != null && store.isAllowed(given.feedUrl)) { lib.enqueue(given, false); android.widget.Toast.makeText(this, "Added to Up Next", android.widget.Toast.LENGTH_SHORT).show(); }
+        } else if (ACTION_PLAY.equals(action) && given != null || ACTION_LAST.equals(action)) {
+            // started from outside the app, so Android wants the notification up at once, whatever happens next
+            startForeground(NOTIF_ID, buildNotification());
+            if (ACTION_LAST.equals(action) && episode != null) { if (!isPlaying()) toggle(); return START_NOT_STICKY; }
+            Episode e = given != null ? given : lib.history().isEmpty() ? null : lib.history().get(0);
+            Show s = e == null ? null : store.find(e.feedUrl);
+            if (s != null) start(s, e);
+            else if (show == null) stopForeground(true);
+        } else
         if (ACTION_PLAY.equals(action) && pendingShow != null && pendingEpisode != null) {
             Show s = pendingShow;
             Episode e = pendingEpisode;
@@ -153,6 +188,11 @@ public class PlayerService extends Service {
         return START_NOT_STICKY;
     }
 
+    private static Episode given(Intent i) {
+        String json = i == null ? null : i.getStringExtra("episode");
+        try { return json == null ? null : Episode.fromJson(new org.json.JSONObject(json)); } catch (org.json.JSONException e) { return null; }
+    }
+
     private void start(Show s, Episode e) {
         if (!store.isAllowed(s.feedUrl)) { stopPlayback(); return; }
         savePosition();
@@ -161,7 +201,11 @@ public class PlayerService extends Service {
         episode = e;
         prepared = false;
         preparing = true;
+        wantPlay = true;
         finished = false;
+        outroDone = false;
+        waitingSince = 0;
+        later = new ArrayList<>();
         error = null;
         speed = lib.speedFor(s.feedUrl);
         lib.addHistory(e);
@@ -171,11 +215,14 @@ public class PlayerService extends Service {
         chapters.clear();
         readId3 = false;
         chapters.addAll(notesChapters(e.description));
+        lookUp(s, e);
         mp = new ExoPlayer.Builder(this)
                 .setAudioAttributes(new androidx.media3.common.AudioAttributes.Builder()
                         .setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_SPEECH).build(), true)
                 .setHandleAudioBecomingNoisy(true)
                 .setWakeMode(C.WAKE_MODE_NETWORK)
+                .setLoadControl(new androidx.media3.exoplayer.DefaultLoadControl.Builder()     // a good few minutes ahead, for tunnels and lifts
+                        .setBufferDurationsMs(120_000, 420_000, 1500, 3000).build())
                 .setSeekBackIncrementMs(lib.skipBackSec() * 1000L)
                 .setSeekForwardIncrementMs(lib.skipFwdSec() * 1000L)
                 .build();
@@ -192,7 +239,10 @@ public class PlayerService extends Service {
                     if (pos > 0 && (d <= 0 || pos < d - 5000 - outro)) mp.seekTo(pos);
                     else if (intro > 0 && (d <= 0 || intro < d)) mp.seekTo(intro);
                     setupBoost();
-                    resume();
+                    waitingSince = 0;
+                    error = null;
+                    if (wantPlay) resume();
+                    else { applySpeed(); updateNotification(); notifyListeners(); }
                 } else if (state == Player.STATE_ENDED) {
                     finishEpisode();
                 } else {
@@ -205,18 +255,30 @@ public class PlayerService extends Service {
             }
             @Override public void onAudioSessionIdChanged(int id) { setupBoost(); }
             @Override public void onPlayerError(PlaybackException ex) {
-                error = "Could not play this episode (" + ex.getErrorCodeName() + ")";
+                boolean network = ex.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED || ex.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT;
+                savePosition();
+                boolean was = wantPlay && (preparing || mp != null && mp.getPlayWhenReady());
                 preparing = false;
                 prepared = false;
                 handler.removeCallbacks(saver);
+                if (network && was && (waitingSince == 0 || System.currentTimeMillis() - waitingSince < 10 * 60_000L)) {
+                    if (waitingSince == 0) waitingSince = System.currentTimeMillis();
+                    error = null;
+                    handler.removeCallbacks(retry);
+                    handler.postDelayed(retry, 5000);
+                } else {
+                    waitingSince = 0;
+                    error = "Could not play this episode (" + ex.getErrorCodeName() + ")";
+                }
                 updateNotification();
                 notifyListeners();
             }
             @Override public void onMetadata(Metadata m) { readChapters(m); }
         });
         try {
-            java.io.File local = Downloads.local(this, e.audioUrl);
-            android.net.Uri uri = local != null ? android.net.Uri.fromFile(local) : android.net.Uri.parse(e.audioUrl);
+            java.io.File file = Downloads.local(this, e.audioUrl);
+            local = file != null;
+            android.net.Uri uri = local ? android.net.Uri.fromFile(file) : android.net.Uri.parse(e.audioUrl);
             mp.setMediaItem(MediaItem.fromUri(uri));
             mp.prepare();
         } catch (Exception ex) {
@@ -224,6 +286,70 @@ public class PlayerService extends Service {
             preparing = false;
         }
         notifyListeners();
+    }
+
+    /** After losing the connection: try again every few seconds, from the same place. */
+    private final Runnable retry = new Runnable() {
+        @Override public void run() {
+            if (mp == null || waitingSince == 0) return;
+            preparing = true;
+            mp.prepare();
+            notifyListeners();
+        }
+    };
+
+    boolean waiting() { return waitingSince > 0; }
+
+    /** Reads the show's saved feed in the background: full notes, chapters, and what comes after this episode. */
+    private void lookUp(final Show s, final Episode e) {
+        final Context app = getApplicationContext();
+        final boolean oldest = lib.oldestFirst(s.feedUrl);
+        new Thread(() -> {
+            Episode full = null;
+            final List<Episode> next = new ArrayList<>();
+            List<Chapter> marks = new ArrayList<>();
+            try {
+                FeedParser.Feed f = FeedParser.cached(app, s.feedUrl);
+                if (f == null) f = FeedParser.load(app, s.feedUrl);
+                int at = -1;
+                for (int i = 0; i < f.episodes.size(); i++) if (f.episodes.get(i).audioUrl.equals(e.audioUrl)) at = i;
+                if (at >= 0) {
+                    full = f.episodes.get(at);
+                    for (int i = at + (oldest ? -1 : 1); i >= 0 && i < f.episodes.size() && next.size() < 30; i += oldest ? -1 : 1) next.add(f.episodes.get(i).withShow(s).brief());
+                    marks = notesChapters(full.description);
+                    if (marks.isEmpty() && !full.chaptersUrl.isEmpty()) marks = fileChapters(full.chaptersUrl);
+                }
+            } catch (Throwable ignored) {
+            }
+            final Episode found = full;
+            final List<Chapter> ch = marks;
+            handler.post(() -> {
+                if (episode != e) return;
+                later = next;
+                if (found != null && found.description.length() > e.description.length()) { e.description = found.description; e.cut = false; }
+                if (found != null && e.link.isEmpty()) e.link = found.link;
+                if (!readId3 && ch.size() > chapters.size()) { chapters.clear(); chapters.addAll(ch); }
+                notifyListeners();
+            });
+        }, "lookup").start();
+    }
+
+    /** The podcast namespace's chapter file. */
+    private static List<Chapter> fileChapters(String url) throws Exception {
+        List<Chapter> out = new ArrayList<>();
+        org.json.JSONArray a = new org.json.JSONObject(new String(Net.get(url), "UTF-8")).getJSONArray("chapters");
+        for (int i = 0; i < a.length(); i++) {
+            org.json.JSONObject o = a.getJSONObject(i);
+            if (o.optBoolean("toc", true)) out.add(new Chapter((long) (o.getDouble("startTime") * 1000), o.optString("title", "Chapter " + (i + 1))));
+        }
+        return out;
+    }
+
+    /** The next unplayed episode of this show, for when Up Next is empty. Null if switched off or there is none. */
+    Episode nextInShow() {
+        if (!lib.keepPlaying()) return null;
+        for (Episode x : later) if (!store.played(x.audioUrl) && store.isAllowed(x.feedUrl)) return x;
+        return null;
     }
 
     private void loadArtwork(final Episode e) {
@@ -261,8 +387,14 @@ public class PlayerService extends Service {
 
     void resume() {
         if (mp == null || !prepared) return;
+        if (!store.isAllowed(show.feedUrl)) { stopPlayback(); return; }
         applySpeed();
-        if (mp.getPlaybackState() == Player.STATE_ENDED) mp.seekTo(0);     // replay from the start
+        wantPlay = true;
+        if (mp.getPlaybackState() == Player.STATE_ENDED || finished) {     // replay from the start
+            if (local && Downloads.local(this, episode.audioUrl) == null) { start(show, episode); return; }   // the download was tidied away
+            mp.seekTo(0);
+            outroDone = false;
+        }
         finished = false;
         mp.play();
         store.setPlayed(episode.audioUrl, false);
@@ -273,6 +405,8 @@ public class PlayerService extends Service {
     }
 
     void pause() {
+        wantPlay = false;
+        waitingSince = 0;
         if (mp != null && prepared) {
             mp.pause();                  // also while buffering, so the sleep timer always works
             savePosition();
@@ -283,15 +417,24 @@ public class PlayerService extends Service {
     }
 
     void toggle() {
-        if (mp != null && prepared && mp.getPlayWhenReady() && mp.getPlaybackState() != Player.STATE_ENDED) pause();
-        else if (prepared) resume();
-        else if (show != null && episode != null && !preparing) start(show, episode);
+        if (mp != null && prepared && mp.getPlayWhenReady() && mp.getPlaybackState() != Player.STATE_ENDED) {
+            if (mp.getPlaybackSuppressionReason() != Player.PLAYBACK_SUPPRESSION_REASON_NONE) { mp.pause(); resume(); }   // silenced by another app
+            else pause();
+        } else if (prepared) resume();
+        else if (preparing) { if (wantPlay) pause(); else { wantPlay = true; notifyListeners(); } }
+        else if (waitingSince > 0) pause();
+        else if (show != null && episode != null) start(show, episode);
     }
 
     void seekTo(int ms) {
         if (mp != null && prepared) {
             long d = mp.getDuration();
             mp.seekTo(Math.max(0, d > 0 ? Math.min(ms, d) : ms));
+            if (finished && (d <= 0 || ms < d - 1000)) {        // went back into an episode that had ended
+                finished = false;
+                store.setPlayed(episode.audioUrl, false);
+                if (mp.getPlayWhenReady()) { handler.removeCallbacks(saver); handler.postDelayed(saver, 5000); }
+            }
             savePosition();
             notifyListeners();
         }
@@ -308,7 +451,7 @@ public class PlayerService extends Service {
         store.setPlayed(done.audioUrl, true);
         finished = true;                 // don't write a position back over "played"
         handler.removeCallbacks(saver);
-        if (lib.deleteWhenPlayed() && Downloads.state(this, done.audioUrl) == Downloads.DONE) Downloads.delete(this, done.audioUrl);
+        if (lib.deleteWhenPlayed() && !lib.isSaved(done.audioUrl) && Downloads.state(this, done.audioUrl) == Downloads.DONE) Downloads.delete(this, done.audioUrl);
         Episode next = lib.popNext(done.audioUrl);
         while (next != null && !store.isAllowed(next.feedUrl)) next = lib.popNext(next.audioUrl);
         if (sleepAtEnd) {
@@ -325,6 +468,8 @@ public class PlayerService extends Service {
             return;
         }
         if (next != null) lib.enqueue(next, true);
+        Episode more = next == null ? nextInShow() : null;
+        if (more != null) { start(show, more); return; }
         if (mp != null && prepared) { try { if (mp.isPlaying()) mp.pause(); } catch (Exception ignored) { } }
         updateNotification();
         notifyListeners();
@@ -340,7 +485,7 @@ public class PlayerService extends Service {
             heardSeconds++;
             int outro = lib.outroSec(show.feedUrl) * 1000;
             int d = duration();
-            if (outro > 0 && d > outro + 10000 && position() >= d - outro) finishEpisode();
+            if (outro > 0 && !outroDone && d > outro + 10000 && position() >= d - outro) { outroDone = true; finishEpisode(); }
         }
     }
 
@@ -349,6 +494,10 @@ public class PlayerService extends Service {
         sleepAtEnd = minutes < 0;
         sleepAt = minutes > 0 ? System.currentTimeMillis() + minutes * 60000L : 0;
         notifyListeners();
+    }
+
+    void addSleep(int minutes) {
+        if (sleepAt > 0) { sleepAt += minutes * 60000L; notifyListeners(); } else setSleep(minutes);
     }
 
     /** "", "End of episode", or minutes:seconds left. */
@@ -394,6 +543,7 @@ public class PlayerService extends Service {
         for (int i = 0; i < speeds.length; i++) if (Math.abs(speeds[i] - speed) < 0.01f) idx = i;
         speed = speeds[(idx + 1) % speeds.length];
         applySpeed();
+        if (show != null) lib.setShowSpeed(show.feedUrl, speed);
         return speed;
     }
 
@@ -446,13 +596,23 @@ public class PlayerService extends Service {
         return idx;
     }
 
+    /** Start of the next chapter, or of this one (or the one before, when it has only just begun). */
+    boolean chapter(int by) {
+        if (chapters.isEmpty()) return false;
+        int c = currentChapter(), to = c + 1;
+        if (by < 0) to = c >= 0 && position() - chapters.get(c).startMs > 3000 ? c : c - 1;
+        if (to >= chapters.size()) return false;
+        seekTo(to < 0 ? 0 : (int) chapters.get(to).startMs);
+        return true;
+    }
+
     float speed() { return speed; }
 
     boolean isPlaying() { return mp != null && prepared && mp.isPlaying(); }
 
     /** Loading at the start, or waiting for more audio. */
     boolean isPreparing() {
-        return preparing || mp != null && prepared && mp.getPlayWhenReady() && mp.getPlaybackState() == Player.STATE_BUFFERING;
+        return waitingSince > 0 || preparing && wantPlay || mp != null && prepared && mp.getPlayWhenReady() && mp.getPlaybackState() == Player.STATE_BUFFERING;
     }
 
     String error() { return error; }
@@ -487,6 +647,7 @@ public class PlayerService extends Service {
 
     private void release() {
         handler.removeCallbacks(saver);
+        handler.removeCallbacks(retry);
         if (enhancer != null) { try { enhancer.release(); } catch (Throwable ignored) { } enhancer = null; }
         if (mp != null) {
             try { mp.release(); } catch (Exception ignored) { }
@@ -500,14 +661,17 @@ public class PlayerService extends Service {
         if (session == null) return;
         long actions = android.media.session.PlaybackState.ACTION_PLAY | android.media.session.PlaybackState.ACTION_PAUSE
                 | android.media.session.PlaybackState.ACTION_PLAY_PAUSE | android.media.session.PlaybackState.ACTION_STOP
-                | android.media.session.PlaybackState.ACTION_SEEK_TO | android.media.session.PlaybackState.ACTION_FAST_FORWARD | android.media.session.PlaybackState.ACTION_REWIND
-                | android.media.session.PlaybackState.ACTION_SKIP_TO_NEXT | android.media.session.PlaybackState.ACTION_SKIP_TO_PREVIOUS;
+                | android.media.session.PlaybackState.ACTION_SEEK_TO | android.media.session.PlaybackState.ACTION_FAST_FORWARD | android.media.session.PlaybackState.ACTION_REWIND;
         int st = isPlaying() ? android.media.session.PlaybackState.STATE_PLAYING
                 : preparing ? android.media.session.PlaybackState.STATE_BUFFERING
                 : episode != null ? android.media.session.PlaybackState.STATE_PAUSED
                 : android.media.session.PlaybackState.STATE_STOPPED;
         session.setPlaybackState(new android.media.session.PlaybackState.Builder()
-                .setActions(actions).setState(st, position(), isPlaying() ? speed : 0f).build());
+                .setActions(actions)
+                // Android 13+ draws these itself, so they carry the skip buttons that the notification shows on older phones
+                .addCustomAction(new android.media.session.PlaybackState.CustomAction.Builder(ACTION_BACK, "Back " + lib.skipBackSec() + " seconds", R.drawable.ic_replay).build())
+                .addCustomAction(new android.media.session.PlaybackState.CustomAction.Builder(ACTION_SKIP, "Ahead " + lib.skipFwdSec() + " seconds", R.drawable.ic_forward_media).build())
+                .setState(st, position(), isPlaying() ? speed : 0f).build());
         if (episode != null) {
             session.setMetadata(new android.media.MediaMetadata.Builder()
                     .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, episode.title)
@@ -563,7 +727,7 @@ public class PlayerService extends Service {
                 .setLargeIcon(artwork)
                 .setColor(Ui.ACCENT)
                 .setContentTitle(episode != null ? episode.title : "Ta Shma")
-                .setContentText(error != null ? "Couldn't play this episode" : show != null ? show.title : "")
+                .setContentText(error != null ? "Couldn't play this episode" : waitingSince > 0 ? "Waiting for connection\u2026" : show != null ? show.title : "")
                 .setContentIntent(open)
                 .setDeleteIntent(stop)
                 .setOngoing(playing)

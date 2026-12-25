@@ -72,8 +72,10 @@ final class Shelf {
         }
     }
 
-    static void episodes(final Activity a, LinearLayout into, List<Episode> eps, final Runnable changed) {
+    /** Returns the play badges, each tagged with its episode, so they can follow playback without a rebuild. */
+    static List<ImageView> episodes(final Activity a, LinearLayout into, List<Episode> eps, final Runnable changed) {
         LinearLayout row = strip(a, into);
+        List<ImageView> badges = new java.util.ArrayList<>();
         float w = cardWidth(a);
         Store store = new Store(a);
         for (final Episode e : eps) {
@@ -102,7 +104,10 @@ final class Shelf {
             c.setOnLongClickListener(v -> { Menus.episode(a, e, changed); return true; });
             c.setContentDescription("Play " + e.title + ", " + e.showTitle + ", " + m);
             row.addView(c);
+            play.setTag(e);
+            badges.add(play);
         }
+        return badges;
     }
 
     interface Cell { View make(int i); }

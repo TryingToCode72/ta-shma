@@ -26,7 +26,7 @@ final class ImageLoader {
 
     /** done gets the artwork's colour (and the bitmap, or null when a drawn cover is shown). */
     static void load(final Context c, final String url, final String name, final ImageView into, final int sizePx, final Done done) {
-        final String key = url + "@" + bucket(sizePx);
+        final String key = (url == null || url.isEmpty() ? "cover:" + name : url) + "@" + bucket(sizePx);
         if (key.equals(into.getTag()) && into.getDrawable() != null && done == null) return;
         into.setTag(key);
         if (url == null || url.isEmpty()) { cover(c, name, into, done); return; }

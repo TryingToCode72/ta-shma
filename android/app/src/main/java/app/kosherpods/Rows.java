@@ -112,7 +112,7 @@ final class Rows {
         final Store store = new Store(a);
         final boolean on = !store.isMine(s);
         store.setMine(s.feedUrl, on);
-        if (on) new Library(a).setLastFeedCheck(0);       // fetch its episodes for Home
+        if (on) { Library l = new Library(a); l.setLastFeedCheck(0); l.setNewestSeen(s.feedUrl, 0); }     // fetch its episodes for Home
         changed.run();
         Ui.snack(a, on ? "Following " + s.name() : "Unfollowed " + s.name(), "Undo", () -> { store.setMine(s.feedUrl, !on); changed.run(); });
     }
@@ -235,7 +235,8 @@ final class Rows {
         h.bar.set(f);
         if (h.more != null) h.more.setOnClickListener(v -> Menus.episode(a, e, changed));
         if (h.actions != null) actions(a, h, e, dl, queued, changed);
-        Ui.tap(row, 10, v -> playOrOpen(a, e));
+        // where the row has its own play button, the rest of it opens the episode, as in Spotify
+        Ui.tap(row, 10, v -> { if (h.actions != null && !Ui.keypad(a)) EpisodeActivity.open(a, e); else playOrOpen(a, e); });
         row.setOnLongClickListener(v -> { Menus.episode(a, e, changed); return true; });
         row.setContentDescription(e.title + ". " + (withShow ? e.showTitle + ". " : "") + m + (dl == Downloads.DONE ? ". Downloaded" : "") + (queued ? ". In Up Next" : ""));
         return row;
