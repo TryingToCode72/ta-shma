@@ -161,6 +161,7 @@ public final class Update extends BroadcastReceiver {
         }, (session, e) -> {
             if (e != null) {
                 busy = false;
+                prefs(app).edit().remove("offered").apply();        // offer it again next time
                 Ui.toast(a.isFinishing() ? app : a, "Couldn't download the update. Check your connection and free space.");
                 return;
             }
