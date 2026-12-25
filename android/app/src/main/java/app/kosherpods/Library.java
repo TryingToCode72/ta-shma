@@ -512,6 +512,10 @@ final class Library {
     /** Hours between background checks for new episodes. */
     int checkHours() { return p.getInt("checkHours", 4); }
     void setCheckHours(int h) { p.edit().putInt("checkHours", h).apply(); }
+    /** Above 0 while an import from Pocket Casts isn't finished: how many more times to say so if it was cut off. Saved at once, because the app may be stopped. */
+    int importLeft() { return p.getInt("importLeft", 0); }
+    @android.annotation.SuppressLint("ApplySharedPref")
+    void setImportLeft(int n) { if (n == 0) p.edit().remove("importLeft").commit(); else p.edit().putInt("importLeft", n).commit(); }
     boolean welcomed() { return p.getBoolean("welcomed", false); }
     void setWelcomed() { p.edit().putBoolean("welcomed", true).apply(); }
     boolean wifiOnly() { return p.getBoolean("wifiOnly", true); }

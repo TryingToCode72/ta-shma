@@ -11,11 +11,11 @@ tap() { dump; adb shell input tap $(python3 "$HERE/../../ui-grading/find.py" /tm
 fresh() {
   adb uninstall $M >/dev/null 2>&1; adb install -r -g "$APK" >/dev/null || exit 1
   adb shell run-as $M mkdir -p files/demo
-  for f in android.zip ios.zip shows.opml junk.zip; do adb push -q "$IN/$f" /data/local/tmp/ >/dev/null; adb shell chmod 644 /data/local/tmp/$f; adb shell run-as $M cp /data/local/tmp/$f files/demo/$f; done; }
+  for f in android.zip ios.zip shows.opml junk.zip evil.zip; do adb push -q "$IN/$f" /data/local/tmp/ >/dev/null; adb shell chmod 644 /data/local/tmp/$f; adb shell run-as $M cp /data/local/tmp/$f files/demo/$f; done; }
 share() { adb shell am start -W -n $M/.ImportActivity --activity-clear-task -a android.intent.action.SEND -t application/zip --eu android.intent.extra.STREAM content://$M.demo/$1 >/dev/null; }
 check() { # check <label> <expect>
   adb shell am force-stop $M; rm -rf /tmp/prefs; mkdir -p /tmp/prefs
-  for f in kosherpods kosherpods_progress kosherpods_library; do adb exec-out run-as $M cat shared_prefs/$f.xml > /tmp/prefs/$f.xml 2>/dev/null; [ -s /tmp/prefs/$f.xml ] || rm -f /tmp/prefs/$f.xml; done
+  for f in kosherpods kosherpods_progress kosherpods_library; do adb exec-out run-as $M cat shared_prefs/$f.xml > /tmp/prefs/$f.xml 2>/dev/null; grep -q "<map" /tmp/prefs/$f.xml || rm -f /tmp/prefs/$f.xml; done
   echo "== $1"; python3 "$HERE/check.py" "$IN/$2" /tmp/prefs || FAIL=1; }
 
 adb shell settings put secure show_ime_with_hard_keyboard 0
@@ -40,6 +40,16 @@ adb shell am start -W -n $M/.MainActivity >/dev/null; sleep 12; shot phone-5-hom
 fresh; share shows.opml
 if await "Ready to bring over" 60; then shot phone-6-opml; tap Import; await "All done" 60; check opml expect-opml.json; fi
 share junk.zip; await "isn't a file from Pocket Casts\|isn&apos;t a file from Pocket Casts" 30 && shot phone-7-junk
+share evil.zip; await "isn't a file from Pocket Casts\|isn&apos;t a file from Pocket Casts" 15 && echo "ok   endless view refused"
+# stopped by Android in the middle of an import
+adb shell am force-stop $M; adb shell "run-as $M sh -c \"sed -i 's#<map>#<map><int name=\\\"importLeft\\\" value=\\\"3\\\" />#' shared_prefs/kosherpods_library.xml; grep -c importLeft shared_prefs/kosherpods_library.xml\""
+adb shell am start -W -n $M/.MainActivity >/dev/null; await "was cut off" 4 && shot phone-8-cut-off
+adb shell am start -W -n $M/.ImportActivity >/dev/null; await "was cut off" 5 && shot phone-9-cut-off
+share android.zip; await "Ready to bring over" 60; tap Import
+for _ in $(seq 1 40); do adb exec-out run-as $M cat shared_prefs/kosherpods_progress.xml 2>/dev/null | grep -q 'p:' && break; sleep 0.2; done
+adb shell am force-stop $M; echo "stopped midway, unfinished mark: $(adb exec-out run-as $M cat shared_prefs/kosherpods_library.xml | grep -c importLeft)"
+share android.zip; await "Ready to bring over" 60; tap Import; await "All done" 120; check "after being stopped midway" expect.json
+grep -q importLeft /tmp/prefs/kosherpods_library.xml && { echo "FAIL still marked as unfinished"; FAIL=1; }
 adb logcat -d -b crash > "$OUT/crash.txt"; [ -s "$OUT/crash.txt" ] && { echo "FAIL crashes"; cat "$OUT/crash.txt"; FAIL=1; }
 [ $FAIL = 0 ] && echo "ALL PASSED" || echo "SOMETHING FAILED"
 exit $FAIL

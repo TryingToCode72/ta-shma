@@ -3,6 +3,8 @@ package app.kosherpods;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteException;
+import android.os.CancellationSignal;
 import android.util.Xml;
 
 import org.xmlpull.v1.XmlPullParser;
@@ -88,7 +90,11 @@ final class PocketCasts {
 
     interface Progress { void at(int done, int of); }
 
-    private static final long MAX_BYTES = 1L << 30;
+    /** For the file and all that is unpacked from it, together. */
+    private static final long MAX_BYTES = 300L << 20;
+    /** Left free on the phone. */
+    private static final long SPARE_BYTES = 50L << 20;
+    private static final long QUERY_MS = 60_000;
 
     // ---- reading ----
 
@@ -101,10 +107,11 @@ final class PocketCasts {
         dir.mkdirs();
         try {
             File f = new File(dir, "file");
-            copy(in, f);
+            long[] left = {Math.min(MAX_BYTES, dir.getUsableSpace() - SPARE_BYTES)};
+            copy(in, f, left);
             Found out = new Found();
             if (starts(f, "SQLite format 3")) database(f, out);
-            else if (starts(f, "PK")) unzip(f, dir, out);
+            else if (starts(f, "PK")) unzip(f, dir, out, left);
             else try (InputStream i = new FileInputStream(f)) { opml(i, out); }
             match(c, store, out);
             return out;
@@ -113,18 +120,21 @@ final class PocketCasts {
         }
     }
 
+    /** More than a listener's own database would be, or than this phone has room for. */
+    static final class TooLarge extends IOException { }
+
     private static void clear(File dir) {
         File[] l = dir.listFiles();
         if (l != null) for (File f : l) f.delete();
         dir.delete();
     }
 
-    private static void copy(InputStream in, File to) throws IOException {
+    /** left[0] is how much more may be written. */
+    private static void copy(InputStream in, File to, long[] left) throws IOException {
         try (OutputStream o = new FileOutputStream(to)) {
             byte[] b = new byte[65536];
-            long all = 0;
             for (int n; (n = in.read(b)) > 0; ) {
-                if ((all += n) > MAX_BYTES) throw new IOException("Too large");
+                if ((left[0] -= n) < 0) throw new TooLarge();
                 o.write(b, 0, n);
             }
         }
@@ -139,7 +149,7 @@ final class PocketCasts {
         return true;
     }
 
-    private static void unzip(File zip, File dir, Found out) throws Exception {
+    private static void unzip(File zip, File dir, Found out, long[] left) throws Exception {
         try (ZipFile z = new ZipFile(zip)) {
             ZipEntry db = null, list = null;
             for (Enumeration<? extends ZipEntry> all = z.entries(); all.hasMoreElements(); ) {
@@ -153,10 +163,10 @@ final class PocketCasts {
             }
             if (db != null) {
                 File f = new File(dir, "pc.db");
-                try (InputStream i = z.getInputStream(db)) { copy(i, f); }
+                try (InputStream i = z.getInputStream(db)) { copy(i, f, left); }
                 // the newest changes may still be in the file next to it
                 ZipEntry wal = z.getEntry(db.getName() + "-wal");
-                if (wal != null) try (InputStream i = z.getInputStream(wal)) { copy(i, new File(dir, "pc.db-wal")); }
+                if (wal != null) try (InputStream i = z.getInputStream(wal)) { copy(i, new File(dir, "pc.db-wal"), left); }
                 database(f, out);
             } else if (list != null) {
                 try (InputStream i = z.getInputStream(list)) { opml(i, out); }
@@ -187,10 +197,17 @@ final class PocketCasts {
     /** The Android and iPhone apps name everything differently. A column that isn't there reads as empty. */
     private static void database(File f, Found out) throws Exception {
         try (SQLiteDatabase db = SQLiteDatabase.openDatabase(f.getPath(), null, SQLiteDatabase.OPEN_READWRITE | SQLiteDatabase.NO_LOCALIZED_COLLATORS, x -> { })) {
-            out.whole = true;
-            if (has(db, "podcast_episodes")) tables(db, out, false);
-            else if (has(db, "SJEpisode")) tables(db, out, true);
-            else throw new Exception("Not a Pocket Casts database");
+            final CancellationSignal stop = new CancellationSignal();        // a file made to trouble the app could keep a query going for ever
+            final Runnable late = stop::cancel;
+            Net.MAIN.postDelayed(late, QUERY_MS);
+            try {
+                out.whole = true;
+                if (has(db, "podcast_episodes")) tables(db, stop, out, false);
+                else if (has(db, "SJEpisode")) tables(db, stop, out, true);
+                else throw new Exception("Not a Pocket Casts database");
+            } finally {
+                Net.MAIN.removeCallbacks(late);
+            }
         }
     }
 
@@ -199,7 +216,8 @@ final class PocketCasts {
     }
 
     /** SELECT with NULL for each column this version of the app doesn't have. "a|b" takes the first that isn't empty. */
-    private static Cursor pick(SQLiteDatabase db, String table, String rest, String[] args, String... cols) {
+    private static Cursor pick(SQLiteDatabase db, CancellationSignal stop, String table, String rest, String[] args, String... cols) {
+        if (!has(db, table)) throw new SQLiteException("No table " + table);         // a view of that name could be anything
         Set<String> have = new HashSet<>();
         try (Cursor c = db.rawQuery("PRAGMA table_info(" + table + ")", null)) { while (c.moveToNext()) have.add(c.getString(1)); }
         StringBuilder q = new StringBuilder("SELECT ");
@@ -208,7 +226,7 @@ final class PocketCasts {
             for (String n : cols[i].split("\\|")) if (have.contains(n)) one.append("NULLIF(").append(n).append(",0),");
             q.append(i == 0 ? "" : ",").append(one).append("NULL,NULL)");
         }
-        return db.rawQuery(q + " FROM " + table + " " + rest, args);
+        return db.rawQuery(q + " FROM " + table + " " + rest, args, stop);
     }
 
     private static String text(Cursor c, int i) { String s = c.isNull(i) ? null : c.getString(i); return s == null ? "" : s.trim(); }
@@ -216,11 +234,11 @@ final class PocketCasts {
     /** Android keeps milliseconds, iPhone seconds. */
     private static long time(Cursor c, int i) { double t = c.isNull(i) ? 0 : c.getDouble(i); return t <= 0 ? 0 : (long) (t < 1e11 ? t * 1000 : t); }
 
-    private static void tables(SQLiteDatabase db, Found out, boolean ios) {
+    private static void tables(SQLiteDatabase db, CancellationSignal stop, Found out, boolean ios) {
         Map<String, Sub> subs = new HashMap<>();
         try (Cursor c = ios
-                ? pick(db, "SJPodcast", "", null, "uuid", "title", "author", "subscribed", "overrideGlobalEffects", "playbackSpeed", "startFrom", "skipLast", "wasDeleted")
-                : pick(db, "podcasts", "", null, "uuid", "title", "author", "subscribed", "override_global_effects", "playback_speed", "start_from", "skip_last", "is_deleted")) {
+                ? pick(db, stop, "SJPodcast", "", null, "uuid", "title", "author", "subscribed", "overrideGlobalEffects", "playbackSpeed", "startFrom", "skipLast", "wasDeleted")
+                : pick(db, stop, "podcasts", "", null, "uuid", "title", "author", "subscribed", "override_global_effects", "playback_speed", "start_from", "skip_last", "is_deleted")) {
             while (c.moveToNext()) {
                 Sub s = new Sub();
                 s.id = text(c, 0);
@@ -242,8 +260,8 @@ final class PocketCasts {
                 : "WHERE playing_status IN (2,3) OR starred=1" + (next ? " OR uuid IN (SELECT episodeUuid FROM up_next_episodes)" : "") + (lists ? " OR uuid IN (SELECT episode_uuid FROM manual_playlist_episodes)" : "");
         Map<String, Ep> eps = new HashMap<>();
         try (Cursor c = ios
-                ? pick(db, table, want, null, "uuid", "podcastUuid", "title", "downloadUrl", "publishedDate", "playedUpTo", "playingStatus", "keepEpisode", "lastPlaybackInteractionDate|playedUpToModified|playingStatusModified", "starredModified|keepEpisodeModified")
-                : pick(db, table, want, null, "uuid", "podcast_id", "title", "download_url", "published_date", "played_up_to", "playing_status", "starred", "last_playback_interaction_date|played_up_to_modified|playing_status_modified", "last_starred_date|starred_modified")) {
+                ? pick(db, stop, table, want, null, "uuid", "podcastUuid", "title", "downloadUrl", "publishedDate", "playedUpTo", "playingStatus", "keepEpisode", "lastPlaybackInteractionDate|playedUpToModified|playingStatusModified", "starredModified|keepEpisodeModified")
+                : pick(db, stop, table, want, null, "uuid", "podcast_id", "title", "download_url", "published_date", "played_up_to", "playing_status", "starred", "last_playback_interaction_date|played_up_to_modified|playing_status_modified", "last_starred_date|starred_modified")) {
             while (c.moveToNext()) {
                 Ep e = episode(subs, text(c, 1), text(c, 2), text(c, 3), time(c, 4));
                 e.ms = (int) Math.max(0, Math.min(Integer.MAX_VALUE, c.getDouble(5) * 1000));
@@ -257,19 +275,19 @@ final class PocketCasts {
             }
         }
         if (next) try (Cursor c = ios
-                ? pick(db, "SJPlaylistEpisode", "WHERE playlist_id=1 AND wasDeleted=0 ORDER BY episodePosition", null, "episodeUuid", "podcastUuid", "title", "none", "none", "playlist_uuid")
-                : pick(db, "up_next_episodes", "ORDER BY position", null, "episodeUuid", "podcastUuid", "title", "downloadUrl", "publishedDate", "none")) {
+                ? pick(db, stop, "SJPlaylistEpisode", "WHERE playlist_id=1 AND wasDeleted=0 ORDER BY episodePosition", null, "episodeUuid", "podcastUuid", "title", "none", "none", "playlist_uuid")
+                : pick(db, stop, "up_next_episodes", "ORDER BY position", null, "episodeUuid", "podcastUuid", "title", "downloadUrl", "publishedDate", "none")) {
             for (int n = 0; c.moveToNext(); n++) if (text(c, 5).isEmpty()) listed(c, 0, subs, eps, out).queue = n;
         }
         if (lists) try (Cursor l = ios
-                ? pick(db, "SJFilteredPlaylist", "WHERE manual=1 AND wasDeleted=0 ORDER BY sortPosition", null, "uuid", "playlistName")
-                : pick(db, "playlists", "WHERE manual=1 AND deleted=0 ORDER BY sortPosition", null, "uuid", "title")) {
+                ? pick(db, stop, "SJFilteredPlaylist", "WHERE manual=1 AND wasDeleted=0 ORDER BY sortPosition", null, "uuid", "playlistName")
+                : pick(db, stop, "playlists", "WHERE manual=1 AND deleted=0 ORDER BY sortPosition", null, "uuid", "title")) {
             while (l.moveToNext()) {
                 List<Ep> in = new ArrayList<>();
                 String[] id = {text(l, 0)};
                 try (Cursor c = ios
-                        ? pick(db, "SJPlaylistEpisode", "WHERE playlist_uuid=? AND wasDeleted=0 ORDER BY episodePosition", id, "episodeUuid", "podcastUuid", "title", "none", "none")
-                        : pick(db, "manual_playlist_episodes", "WHERE playlist_uuid=? ORDER BY sort_position", id, "episode_uuid", "podcast_uuid", "title", "download_url", "published_at")) {
+                        ? pick(db, stop, "SJPlaylistEpisode", "WHERE playlist_uuid=? AND wasDeleted=0 ORDER BY episodePosition", id, "episodeUuid", "podcastUuid", "title", "none", "none")
+                        : pick(db, stop, "manual_playlist_episodes", "WHERE playlist_uuid=? ORDER BY sort_position", id, "episode_uuid", "podcast_uuid", "title", "download_url", "published_at")) {
                     while (c.moveToNext()) in.add(listed(c, 0, subs, eps, out));
                 }
                 String name = text(l, 1);
@@ -277,9 +295,9 @@ final class PocketCasts {
                 List<Ep> same = out.playlists.get(name);
                 if (same == null) out.playlists.put(name, in); else same.addAll(in);
             }
-        } catch (android.database.sqlite.SQLiteException ignored) {      // before Pocket Casts had playlists of this kind
+        } catch (SQLiteException ignored) {      // before Pocket Casts had playlists of this kind
         }
-        for (Sub s : out.subs) if (s.followed) try (Cursor c = pick(db, table, "WHERE " + of + "=? ORDER BY " + when + " DESC LIMIT 25", new String[]{s.id}, "title", ios ? "downloadUrl" : "download_url", when)) {
+        for (Sub s : out.subs) if (s.followed) try (Cursor c = pick(db, stop, table, "WHERE " + of + "=? ORDER BY " + when + " DESC LIMIT 25", new String[]{s.id}, "title", ios ? "downloadUrl" : "download_url", when)) {
             while (c.moveToNext()) {
                 Ep e = new Ep();
                 e.title = text(c, 0);
@@ -390,6 +408,7 @@ final class PocketCasts {
         final Store store = new Store(c);
         final Library lib = new Library(c);
         final Result r = new Result();
+        lib.setImportLeft(3);
         for (Sub s : f.follow()) {
             if (!store.isAllowed(s.show.feedUrl)) continue;                     // the list may have changed meanwhile
             store.setMine(s.show.feedUrl, true);
@@ -406,13 +425,13 @@ final class PocketCasts {
             l.add(e);
         }
         final Map<Ep, Episode> real = Collections.synchronizedMap(new HashMap<Ep, Episode>());
-        final AtomicInteger n = new AtomicInteger(), missing = new AtomicInteger();
+        final AtomicInteger n = new AtomicInteger();
         ExecutorService pool = Executors.newFixedThreadPool(3);
         progress.at(0, by.size());
         for (final Map.Entry<Show, List<Ep>> x : by.entrySet()) pool.execute(() -> {
             try {
-                List<Episode> all = FeedParser.load(c, x.getKey().feedUrl).episodes;
-                missing.addAndGet(find(all, x.getKey(), x.getValue(), real));
+                int gone = find(FeedParser.load(c, x.getKey().feedUrl).episodes, x.getKey(), x.getValue(), real);
+                synchronized (r) { r.missing += gone; heard(store, lib, x.getValue(), real, r); }
             } catch (Throwable e) {                  // no connection, or out of memory on a huge feed
                 r.unreached.add(x.getKey().name());
             }
@@ -420,23 +439,14 @@ final class PocketCasts {
         });
         pool.shutdown();
         pool.awaitTermination(2, TimeUnit.HOURS);
-        r.missing = missing.get();
 
-        List<Episode> done = new ArrayList<>(), heard = new ArrayList<>();
-        Map<String, Integer> places = new HashMap<>();
+        // the lists keep their order across shows, so they wait for all of them
         List<Ep> starred = new ArrayList<>(), queue = new ArrayList<>();
         for (Ep e : f.eps) {
-            Episode is = real.get(e);
-            if (is == null) continue;
-            if (e.done) { done.add(is); r.done++; }
-            if (e.going) { places.put(is.audioUrl, e.ms); r.going++; }
+            if (real.get(e) == null) continue;
             if (e.starred) { starred.add(e); r.starred++; }
             if (e.queue >= 0) { queue.add(e); r.queued++; }
-            if (e.going || e.done && e.heard > 0) { is.heardAt = e.heard > 0 ? e.heard : Math.max(1, is.pubMillis); heard.add(is); }
         }
-        store.addPlaces(places);
-        store.setAllPlayed(done, true);
-        lib.joinHistory(heard);
         Collections.sort(starred, (a, b) -> Long.compare(b.starredAt, a.starredAt));
         Collections.sort(queue, (a, b) -> a.queue - b.queue);
         lib.join("saved", episodes(starred, real));
@@ -452,7 +462,24 @@ final class PocketCasts {
         lib.setLastFeedCheck(0);                     // so Home fills up with the new shows
         Downloads.queue(c);
         Widget.update(c);
+        lib.setImportLeft(0);
         return r;
+    }
+
+    /** Places, played marks and history of one show, kept as soon as its feed is read: Android may stop the app at any time. */
+    private static void heard(Store store, Library lib, List<Ep> eps, Map<Ep, Episode> real, Result r) {
+        List<Episode> done = new ArrayList<>(), heard = new ArrayList<>();
+        Map<String, Integer> places = new HashMap<>();
+        for (Ep e : eps) {
+            Episode is = real.get(e);
+            if (is == null) continue;
+            if (e.done) { done.add(is); r.done++; }
+            if (e.going) { places.put(is.audioUrl, e.ms); r.going++; }
+            if (e.going || e.done && e.heard > 0) { is.heardAt = e.heard > 0 ? e.heard : Math.max(1, is.pubMillis); heard.add(is); }
+        }
+        if (!places.isEmpty()) store.addPlaces(places);
+        if (!done.isEmpty()) store.setAllPlayed(done, true);
+        if (!heard.isEmpty()) lib.joinHistory(heard);
     }
 
     private static List<Episode> episodes(List<Ep> l, Map<Ep, Episode> real) {
@@ -481,7 +508,7 @@ final class PocketCasts {
                 for (Episode e : same) if (near(w.pub, e.pubMillis)) { hit = e; break; }
                 if (hit == null && same.size() == 1 && (w.pub == 0 || same.get(0).pubMillis == 0)) hit = same.get(0);
             }
-            if (hit == null) missing++; else to.put(w, hit.withShow(show));
+            if (hit == null) missing++; else to.put(w, hit.withShow(show).brief());
         }
         return missing;
     }

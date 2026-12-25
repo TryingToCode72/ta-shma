@@ -157,7 +157,7 @@ def iphone():
     for n, e in enumerate(playlist): insert(db, 'SJPlaylistEpisode', dict(episodeUuid=e['id'], episodePosition=n, playlist_id=1, playlist_uuid='p1', title=e['title'], podcastUuid=e['show']['id']))
     db.commit(); db.close()
     with zipfile.ZipFile(OUT + '/ios.zip', 'w', zipfile.ZIP_DEFLATED) as z:
-        z.writestr('Pocket Casts Export/info.txt', 'x'); z.write(f, 'Pocket Casts Export/export.pcasts/podcast_newDB.sqlite3')
+        z.writestr('Pocket Casts Export/info.txt', 'x'); z.write(f, 'Pocket Casts Export/export.pcasts/database.sqlite3')
 
 
 android(); iphone()
@@ -165,4 +165,8 @@ with open(OUT + '/shows.opml', 'w', encoding='utf-8') as o:
     o.write("<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>\n<opml version=\"1.0\"><head><title>Pocket Casts Feeds</title></head><body><outline text=\"feeds\">")
     for s in followed: o.write('<outline type="rss" text=%s xmlUrl=%s />' % (quoteattr(s['title']), quoteattr(s.get('url', 'https://example.com/feed'))))
     o.write('</outline></body></opml>')
+# a database made to hang whoever reads it
+evil = sqlite3.connect(':memory:')
+evil.executescript('CREATE TABLE podcast_episodes (uuid TEXT); CREATE VIEW podcasts AS WITH RECURSIVE r(uuid) AS (SELECT 1 UNION ALL SELECT uuid + 1 FROM r) SELECT uuid FROM r;')
+with zipfile.ZipFile(OUT + '/evil.zip', 'w') as z: z.writestr('pocketcasts', evil.serialize())
 open(OUT + '/junk.zip', 'wb').write(b'PK not a zip at all')
