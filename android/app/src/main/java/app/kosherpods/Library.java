@@ -459,6 +459,8 @@ final class Library {
         p.edit().putString("searches", new JSONArray(s).toString()).apply();
     }
 
+    void setSearches(List<String> l) { p.edit().putString("searches", new JSONArray(l).toString()).apply(); }
+
     void clearSearches() { p.edit().remove("searches").apply(); }
 
     // ---- downloads (metadata; files handled by Downloads) ----
@@ -618,9 +620,11 @@ final class Library {
     void setShowSpeed(String feed, float s) { p.edit().putFloat(k(feed, "speed"), s).apply(); }
     /** Boost and trimming as last chosen for this show, or else as in Settings. */
     boolean boost(String feed) { return p.getBoolean(k(feed, "boost"), boost()); }
-    void setBoost(String feed, boolean b) { p.edit().putBoolean(k(feed, "boost"), b).apply(); }
+    void setBoost(String feed, boolean b) { own(k(feed, "boost"), b, boost()); }
     boolean trimSilence(String feed) { return p.getBoolean(k(feed, "trim"), trimSilence()); }
-    void setTrimSilence(String feed, boolean b) { p.edit().putBoolean(k(feed, "trim"), b).apply(); }
+    void setTrimSilence(String feed, boolean b) { own(k(feed, "trim"), b, trimSilence()); }
+    /** Only what differs is the show's own: back to the same, it follows Settings again. */
+    private void own(String key, boolean b, boolean usual) { if (b == usual) p.edit().remove(key).apply(); else p.edit().putBoolean(key, b).apply(); }
     int introSec(String feed) { return p.getInt(k(feed, "intro"), 0); }
     void setIntroSec(String feed, int s) { p.edit().putInt(k(feed, "intro"), s).apply(); }
     int outroSec(String feed) { return p.getInt(k(feed, "outro"), 0); }

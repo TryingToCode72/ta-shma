@@ -86,7 +86,8 @@ final class LibraryTab extends MainActivity.Tab {
             LinearLayout c = Ui.horizontal(a);
             c.setBackground(Ui.round(a, Ui.CARD, 10));
             boolean tiny = Ui.tiny(a);
-            c.setPadding(Ui.dp(a, tiny ? 8 : 10), Ui.dp(a, 9), Ui.dp(a, tiny ? 4 : 10), Ui.dp(a, 9));
+            c.setPadding(Ui.dp(a, tiny ? 8 : 10), Ui.dp(a, Ui.compact(a) ? 5 : 9), Ui.dp(a, tiny ? 4 : 10), Ui.dp(a, Ui.compact(a) ? 5 : 9));
+            c.setMinimumHeight(Ui.touch(a, 44));
             ImageView ic = Ui.icon(a, icons[i], tiny ? 28 : 34, 0xFFFFFFFF);
             int p = Ui.dp(a, tiny ? 5 : 8);
             ic.setPadding(p, p, p, p);
@@ -107,6 +108,7 @@ final class LibraryTab extends MainActivity.Tab {
         final List<Show> mine = store.myShows();
         if (mine.isEmpty()) {
             box.addView(Ui.message(a, R.drawable.ic_podcasts, "No shows yet", "Shows you follow are kept here.", "Find shows", v -> a.goTab(NavBar.BROWSE, false)));
+            week();
             return;
         }
         final Map<String, Long> newest = new HashMap<>(), played = new HashMap<>();

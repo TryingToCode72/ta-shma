@@ -82,6 +82,10 @@ public class EpisodeListActivity extends Base {
                 if (o instanceof Episode) {
                     View v = Rows.episode(EpisodeListActivity.this, convert, (Episode) o, true, is(HISTORY) || is(NEW) ? Rows.meta(EpisodeListActivity.this, store, (Episode) o, false) : null, () -> refresh());        // the day is in the heading
                     v.setOnClickListener(x -> playFrom((Episode) o));
+                    if (playlist() != null) {
+                        v.setOnLongClickListener(x -> { rowOptions((Episode) o); return true; });
+                        ((Rows.Holder) v.getTag()).more.setOnClickListener(x -> rowOptions((Episode) o));
+                    }
                     return v;
                 }
                 TextView t = Ui.section(EpisodeListActivity.this, (String) o);          // a day in History
@@ -168,15 +172,7 @@ public class EpisodeListActivity extends Base {
     @Override protected void menu() {
         final String pl = playlist();
         if (pl != null) {
-            final View v = list.getFocusedChild();
-            final int p = v == null ? -1 : list.getPositionForView(v);
-            Sheet s = new Sheet(this).title(lib.playlistName(pl));
-            if (p >= 0 && p < episodes.size()) {                                       // for the highlighted episode
-                if (p > 0) s.row(R.drawable.ic_keyboard_arrow_up, "Move this episode up", () -> move(p, p - 1));
-                if (p < episodes.size() - 1) s.row(R.drawable.ic_keyboard_arrow_down, "Move this episode down", () -> move(p, p + 1));
-                s.row(R.drawable.ic_remove, "Take this episode out", () -> takeOut(episodes.get(p)));
-            }
-            s.row(R.drawable.ic_download, "Download all", this::downloadAll)
+            new Sheet(this).title(lib.playlistName(pl)).row(R.drawable.ic_download, "Download all", this::downloadAll)
                     .row(R.drawable.ic_more_horiz, "Rename or delete", () -> PlaylistsActivity.options(this, new String[]{pl, lib.playlistName(pl)}, () -> { if (lib.playlistName(pl) == null) finish(); else recreate(); })).show();
             return;
         }
@@ -212,14 +208,30 @@ public class EpisodeListActivity extends Base {
         s.show();
     }
 
+    /** For one episode of a playlist: its place in it comes first. */
+    private void rowOptions(final Episode e) {
+        final int p = episodes.indexOf(e);
+        if (p < 0) { Menus.episode(this, e, this::refresh); return; }
+        Sheet s = new Sheet(this).header(e.art(), e.title, e.showTitle).row(R.drawable.ic_play_arrow_fill, "Play from here", () -> playFrom(e));
+        if (p > 0) s.row(R.drawable.ic_keyboard_arrow_up, "Move up", () -> move(p, p - 1));
+        if (p < episodes.size() - 1) s.row(R.drawable.ic_keyboard_arrow_down, "Move down", () -> move(p, p + 1));
+        if (p > 1) s.row(R.drawable.ic_keyboard_arrow_up, "Move to top", () -> move(p, 0));
+        s.row(R.drawable.ic_remove, "Take out of the playlist", () -> takeOut(e))
+                .row(R.drawable.ic_more_horiz, "More", () -> Menus.episode(this, e, this::refresh)).show();
+    }
+
     private void move(int from, int to) {
         final String pl = playlist();
+        if (from >= episodes.size() || to >= episodes.size()) return;           // it changed while the menu was open
+        final List<Episode> before = lib.playlist(pl);
         List<Episode> l = new ArrayList<>(episodes);
         l.add(to, l.remove(from));
         for (Episode e : lib.playlist(pl)) if (!store.isAllowed(e.feedUrl)) l.add(e);
         lib.setPlaylist(pl, l);
         refresh();
-        list.post(() -> { View v = list.getChildAt(to - list.getFirstVisiblePosition()); if (v != null) v.requestFocus(); });
+        list.announceForAccessibility("Moved to " + (to + 1) + " of " + episodes.size());
+        Ui.snack(this, "Moved", "Undo", () -> { lib.setPlaylist(pl, before); refresh(); });
+        if (!list.isInTouchMode()) list.post(() -> { View v = list.getChildAt(to - list.getFirstVisiblePosition()); if (v != null) v.requestFocus(); });
     }
 
     private void downloadAll() { Downloads.startAll(this, episodes, (n, e) -> { if (isFinishing()) return; refresh(); Ui.toast(this, "Downloading " + Ui.count(n == null ? 0 : n, "episode")); }); }

@@ -40,8 +40,11 @@ public class QueueActivity extends Base {
                     removeCallbacks(grab);
                     downY = e.getY();
                     at = e.getX() > getWidth() - handle() ? pointToPosition((int) e.getX(), (int) e.getY()) - getHeaderViewsCount() : -1;
+                    from = -1;
+                    drop();
+                    if (super.onInterceptTouchEvent(e)) return true;              // still rolling: this touch only stops it
                     if (at >= 0 && at < adapter.items.size()) postDelayed(grab, 140);
-                    break;
+                    return false;
                 case MotionEvent.ACTION_MOVE:
                     if (from >= 0) return true;
                     if (Math.abs(e.getY() - downY) > android.view.ViewConfiguration.get(getContext()).getScaledTouchSlop()) removeCallbacks(grab);       // scrolling with the thumb at the edge
@@ -55,6 +58,9 @@ public class QueueActivity extends Base {
             }
             return super.onInterceptTouchEvent(e);
         }
+
+        // a row being swiped keeps the finger to itself
+        @Override public void requestDisallowInterceptTouchEvent(boolean no) { if (no) removeCallbacks(grab); super.requestDisallowInterceptTouchEvent(no); }
 
         private float downY;
         private int at = -1;
@@ -79,7 +85,7 @@ public class QueueActivity extends Base {
         private void drop() { if (lifted != null) lifted.setBackground(null); lifted = null; }
 
         @Override public boolean onTouchEvent(MotionEvent e) {
-            if (from < 0) return super.onTouchEvent(e);
+            if (from < 0) { removeCallbacks(grab); return super.onTouchEvent(e); }
             switch (e.getActionMasked()) {
                 case MotionEvent.ACTION_MOVE: {
                     int y = (int) e.getY(), edge = Ui.dp(getContext(), 40);
@@ -119,7 +125,9 @@ public class QueueActivity extends Base {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         LinearLayout page = Ui.vertical(this);
-        page.addView(topBar("Up Next", clear = Ui.textButton(this, "Clear", v -> clear()), Ui.iconButton(this, R.drawable.ic_more_vert, "More options", v -> menu())), Ui.matchWrap());
+        clear = Ui.textButton(this, "Clear", v -> clear());
+        View more = Ui.iconButton(this, R.drawable.ic_more_vert, "More options", v -> menu());
+        page.addView(Ui.tiny(this) ? topBar("Up Next", more) : topBar("Up Next", clear, more), Ui.matchWrap());        // the smallest screen has it in the menu, away from a slip of the thumb
         holder = new FrameLayout(this);
         list = new DragList(this);
         list.setDivider(null);
@@ -179,7 +187,7 @@ public class QueueActivity extends Base {
         final int pos = adapter.items.indexOf(e);
         Sheet s = new Sheet(this).header(e.art(), e.title, e.showTitle)
                 .row(R.drawable.ic_play_arrow_fill, "Play now", () -> play(e));
-        if (pos > 0) s.row(R.drawable.ic_keyboard_arrow_up, "Move to top", () -> { lib.enqueue(e, true); refresh(); });
+        if (pos > 0) s.row(R.drawable.ic_keyboard_arrow_up, "Move to top", () -> { List<Episode> before = lib.queue(); lib.enqueue(e, true); refresh(); moved(before); });
         if (pos > 0) s.row(R.drawable.ic_keyboard_arrow_up, "Move up", () -> move(pos, pos - 1));
         if (pos >= 0 && pos < adapter.items.size() - 1) s.row(R.drawable.ic_keyboard_arrow_down, "Move down", () -> move(pos, pos + 1));
         s.row(R.drawable.ic_remove, "Remove from Up Next", () -> remove(e))
@@ -211,6 +219,7 @@ public class QueueActivity extends Base {
 
     private void remove(final Episode e) {
         final List<Episode> before = lib.queue();
+        start = null;
         lib.dequeue(e.audioUrl);
         refresh();
         final Runnable back = lib.undoer(before);
@@ -231,6 +240,7 @@ public class QueueActivity extends Base {
 
     private void clear() {
         final List<Episode> before = lib.queue();
+        start = null;
         lib.setQueue(new ArrayList<>());
         refresh();
         final Runnable back = lib.undoer(before);
@@ -249,6 +259,7 @@ public class QueueActivity extends Base {
         for (Episode e : l) total += Math.max(0, e.durationMs() - store.position(e.audioUrl));
         count.setText(l.isEmpty() ? "" : "Next \u00b7 " + Ui.count(l.size(), "episode") + (total > 0 ? " \u00b7 " + Ui.length(total) : ""));
         if (l.size() > 1 && Ui.keypad(this) && !list.isInTouchMode() && !tipped) { tipped = true; list.postDelayed(() -> Ui.tip(this, "queue", "4 and 6 move an episode, 7 takes it out", 3), 600); }
+        if (l.size() > 1 && !Ui.keypad(this) && !tipped) { tipped = true; list.postDelayed(() -> Ui.tip(this, "queuetouch", "Swipe right to take one out, hold for more", 2), 900); }
         clear.setVisibility(l.isEmpty() ? View.GONE : View.VISIBLE);
 
         PlayerService p = PlayerService.get();

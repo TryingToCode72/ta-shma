@@ -48,7 +48,7 @@ final class Backup {
             }
             all.put(f, o);
         }
-        return new JSONObject().put("tashma", 1).put("data", all).toString().getBytes("UTF-8");
+        return new JSONObject().put("tashma", 1).put("names", new Store(c).names()).put("data", all).toString().getBytes("UTF-8");
     }
 
     /** What kind of value a key holds, or null if the app has no such key. Nothing else is taken from a file. */
@@ -116,6 +116,7 @@ final class Backup {
         for (SharedPreferences.Editor p : ready) p.commit();
         Library.reload();
         Store.reload();
+        if (in.optJSONObject("names") != null) new Store(c).adopt(in.getJSONObject("names"));
         new Library(c).setLastFeedCheck(0);
         Widget.update(c);
         return new Store(c).myShows().size();

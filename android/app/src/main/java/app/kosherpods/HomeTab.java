@@ -283,7 +283,7 @@ final class HomeTab extends MainActivity.Tab {
             for (Episode e : lib.downloads()) if (store.isAllowed(e.feedUrl) && !store.played(e.audioUrl) && ready.size() < 12 && Downloads.state(a, e.audioUrl) == Downloads.DONE) ready.add(e);
             if (!ready.isEmpty()) {
                 saysOffline = Ui.compact(a);              // no room to say it twice
-                box.addView(Shelf.header(a, saysOffline ? "Offline: ready to play" : "Ready to play offline", null, v -> EpisodeListActivity.open(a, EpisodeListActivity.DOWNLOADS)), Shelf.gapAbove(a));
+                box.addView(Shelf.header(a, "Ready to play offline", null, v -> EpisodeListActivity.open(a, EpisodeListActivity.DOWNLOADS)), Shelf.gapAbove(a));
                 plays.addAll(Shelf.wide(a, box, ready, changed));
             }
         }

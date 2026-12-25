@@ -67,6 +67,7 @@ public class SettingsActivity extends Base {
             s.show();
         });
         flag(R.drawable.ic_visibility_off, "Hide played episodes", "Show pages open on Unplayed", lib.hidePlayed(), lib::setHidePlayed);
+        value(R.drawable.ic_bar_chart, "Your listening", "This week and month, and the shows you hear most", () -> startActivity(new Intent(this, StatsActivity.class)));
         head("Moving to another phone");
         value(R.drawable.ic_upload, "Save a backup file", "Follows, places, playlists and settings", () -> pickFile(true));
         value(R.drawable.ic_restore, "Restore from a file", "Adds to what is on this phone. Settings are replaced", () -> Ui.withPin(this, () -> pickFile(false)));

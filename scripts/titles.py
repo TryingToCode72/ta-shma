@@ -8,7 +8,7 @@ Usage: titles.py OUT.gz [--limit N]
 Gzipped UTF-8 text:
   tashma-titles<TAB>1<TAB>minutes since 1970
   S<TAB>key of the show's feed                      (as in Store.key)
-  minutes since 1970<TAB>seconds long<TAB>title<TAB>audio address      (newest first, up to PER_SHOW)
+  minutes since 1970<TAB>seconds long<TAB>title<TAB>audio address      (newest first, up to PER_SHOW, or MORE)
 """
 import concurrent.futures, email.utils, gzip, html, json, os, re, sys, time, urllib.request
 
@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from enrich import key          # noqa: E402
 
-PER_SHOW = 25
+PER_SHOW, MORE = 25, 75          # the best known 300 shows keep more
 MAX_FEED = 30_000_000
 UA = "TaShmaAllowlistBot/1.0 (+https://github.com)"
 ITEM = re.compile(r"<item[\s>].*?</item>", re.S | re.I)
@@ -49,7 +49,7 @@ def minutes(s):
         return 0
 
 
-def episodes(xml):
+def episodes(xml, deep=False):
     """[(minutes, seconds, title, url)], newest first"""
     out = []
     for item in ITEM.findall(xml):
@@ -60,7 +60,7 @@ def episodes(xml):
             continue
         out.append((minutes(tag(item, "pubDate")), seconds(tag(item, "itunes:duration")), title[:200], url))
     out.sort(key=lambda e: -e[0])          # keeps the feed's order where there are no dates
-    return out[:PER_SHOW]
+    return out[:MORE if deep else PER_SHOW]
 
 
 def read(url):
@@ -84,7 +84,7 @@ def read(url):
 
 def one(show):
     try:
-        return show, episodes(read(show["url"])), None
+        return show, episodes(read(show["url"]), 0 < show.get("rank", 0) <= 300), None
     except Exception as e:
         return show, [], str(e)
 

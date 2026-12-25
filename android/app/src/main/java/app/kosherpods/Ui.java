@@ -501,6 +501,7 @@ final class Ui {
 
     /** A hint shown the first few times it could help. */
     static void tip(Activity a, String key, String words, int times) {
+        if (undoFor != null && undoFor.isAttachedToWindow()) return;          // a hint can wait, an Undo can't
         if (first(a, key, times)) toast(a, words);
     }
 
@@ -523,7 +524,7 @@ final class Ui {
             if (he < 0 && c >= 0x5d0 && c <= 0x5ea) he = i;
             else if (en < 0 && (c >= 'A' && c <= 'Z' || c >= 'a' && c <= 'z')) en = i;
         }
-        return he < 0 || en < 0 || he < en ? s : HEBREW.matcher(s).replaceAll("\u202b$0\u202c");
+        return he < 0 || en < 0 || he < en ? s : HEBREW.matcher(s).replaceAll("$0\u200f");
     }
 
     /** Keeps a very short last word ("14") from standing on a line of its own. */
@@ -558,11 +559,12 @@ final class Ui {
 
     static void setChip(TextView t, boolean on) {
         Context c = t.getContext();
+        int by = tiny(c) ? touch(c, 2) : 0;            // there chips stand so close that the gap must be touchable too
         int in = tiny(c) ? touch(c, 7) : dp(c, compact(c) ? 5 : 6);
         int l = t.getPaddingLeft(), r = t.getPaddingRight();
-        t.setBackground(new android.graphics.drawable.InsetDrawable(round(c, on ? TEXT : 0x24FFFFFF, 24), 0, in, 0, in));
+        t.setBackground(new android.graphics.drawable.InsetDrawable(round(c, on ? TEXT : 0x24FFFFFF, 24), by, in, by, in));
         t.setPadding(l, 0, r, 0);              // an inset background brings padding of its own
-        t.setForeground(new android.graphics.drawable.InsetDrawable(on ? focusOver(c, 24) : focus(c, 24), 0, in, 0, in));
+        t.setForeground(new android.graphics.drawable.InsetDrawable(on ? focusOver(c, 24) : focus(c, 24), by, in, by, in));
         t.setTextColor(on ? BG : TEXT);
         t.setSelected(on);
     }
@@ -678,6 +680,7 @@ final class Ui {
 
     private static Runnable undo;
     private static View undoFor;
+    static long undoGone;          // when the last one went: an 8 just after it was still meant for it
 
     /** Key 8 presses the button on the message bar, which the arrow keys can't reach in time. */
     static boolean undo(Activity a) {
@@ -705,16 +708,17 @@ final class Ui {
         undoFor = null;
         final LinearLayout bar = horizontal(a);
         bar.setTag("snack");
-        bar.setBackground(round(a, 0xFFF1F2F5, 10));
+        final boolean dark = a instanceof PlayerActivity;                // over the artwork, a light bar would outshine everything
+        bar.setBackground(round(a, dark ? 0xF7262A34 : 0xFFF1F2F5, 10));
         bar.setPadding(dp(a, 16), dp(a, 4), dp(a, action == null ? 16 : 4), dp(a, 4));
-        bar.setMinimumHeight(dp(a, 46));
-        TextView t = lines(text(a, s, 14, 0xFF14171E, MEDIUM), 3);
+        bar.setMinimumHeight(dp(a, compact(a) ? 40 : 46));
+        TextView t = lines(text(a, s, 14, dark ? TEXT : 0xFF14171E, MEDIUM), 3);
         bar.addView(t, weight(1));
-        final Runnable hide = () -> { content.removeView(bar); if (undoFor == bar) { undoFor = null; undo = null; } };
+        final Runnable hide = () -> { content.removeView(bar); if (action != null) undoGone = android.os.SystemClock.uptimeMillis(); if (undoFor == bar) { undoFor = null; undo = null; } };
         if (action != null) {
             undo = () -> { hide.run(); onAction.run(); };
             undoFor = bar;
-            TextView b = text(a, keypad(a) ? action + " (8)" : action, 14, 0xFF7A4B00, BOLD);
+            TextView b = text(a, keypad(a) ? action + " (8)" : action, 14, dark ? ACCENT : 0xFF7A4B00, BOLD);
             centered(b);
             b.setMinHeight(touch(a, compact(a) ? 44 : 48));
             b.setPadding(dp(a, 12), 0, dp(a, 12), 0);
@@ -748,9 +752,13 @@ final class Ui {
             });
         });
         bar.announceForAccessibility(s);
-        int stay = action == null ? 2600 : over ? 4000 : keypad(a) ? 8000 : 5000;
+        int stay = action == null ? 2600 : keypad(a) ? 8000 : over ? 4000 : 5000;
         if (android.os.Build.VERSION.SDK_INT >= 29) stay = ((android.view.accessibility.AccessibilityManager) a.getSystemService(Context.ACCESSIBILITY_SERVICE))
                 .getRecommendedTimeoutMillis(stay, 4 /* text */ | (action == null ? 0 : 1 /* controls */));
+        else if (action != null) {
+            android.view.accessibility.AccessibilityManager am = (android.view.accessibility.AccessibilityManager) a.getSystemService(Context.ACCESSIBILITY_SERVICE);
+            if (am != null && am.isTouchExplorationEnabled()) stay = 20_000;
+        }
         bar.postDelayed(hide, stay);
     }
 

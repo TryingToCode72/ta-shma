@@ -118,6 +118,7 @@ public class Store {
      */
     private void moved(List<Show> was, List<Show> now) {
         Map<String, Show> old = new HashMap<>(), fresh = new HashMap<>();
+        JSONObject lost = lost();
         for (Show s : was) old.put(s.key(), s);
         for (Show s : now) fresh.put(s.key(), s);
         Map<String, Show> byName = new HashMap<>();
@@ -134,8 +135,22 @@ public class Store {
         }
         for (Show s : was) if (to.containsKey(s.key()) && twice.contains(name(s))) to.remove(s.key());
         for (Show s : now) if (!old.containsKey(s.key()) && barred.contains(name(s))) hidden.add(s.key());           // a blocked show doesn't come back under a new address
-        if (to.isEmpty() && barred.isEmpty()) return;
-        SharedPreferences.Editor ed = prefs.edit();
+        // gone in an earlier update, or followed on another phone under an address this one never had: they wait for a show of the same name
+        Map<String, Show> unique = new HashMap<>();
+        Set<String> several = new HashSet<>();
+        for (Show s : now) if (unique.put(name(s), s) != null) several.add(name(s));
+        List<String> waiting = new ArrayList<>();
+        for (java.util.Iterator<String> it = lost.keys(); it.hasNext(); ) waiting.add(it.next());
+        for (String k : waiting) {
+            Show n = unique.get(lost.optString(k));
+            if (fresh.containsKey(k)) { lost.remove(k); continue; }
+            if (n == null) continue;
+            if (hidden.contains(k)) { for (Show s : now) if (!old.containsKey(s.key()) && name(s).equals(lost.optString(k))) hidden.add(s.key()); }
+            else if (!several.contains(lost.optString(k))) to.put(k, n.key());
+            lost.remove(k);
+        }
+        for (Show s : was) if (!fresh.containsKey(s.key()) && !to.containsKey(s.key()) && (mine.contains(s.key()) || hidden.contains(s.key()))) try { lost.put(s.key(), name(s)); } catch (JSONException ignored) { }
+        SharedPreferences.Editor ed = prefs.edit().putString("lost", lost.toString());
         for (Map.Entry<String, String> m : to.entrySet()) {
             if (mine.remove(m.getKey())) mine.add(m.getValue());
             ed.putString("moved:" + m.getKey(), m.getValue()).remove("moved:" + m.getValue());
@@ -147,6 +162,28 @@ public class Store {
             EpisodeIndex.moved(app, m.getKey(), m.getValue());
         }
         new Library(app).moved(to, there);
+    }
+
+    private JSONObject lost() { try { return new JSONObject(prefs.getString("lost", "{}")); } catch (JSONException e) { return new JSONObject(); } }
+
+    /** Names of the followed shows, by key: in a backup, for a phone whose list has them under another address. */
+    JSONObject names() {
+        JSONObject o = new JSONObject();
+        for (Show s : myShows()) try { o.put(s.key(), name(s)); } catch (JSONException ignored) { }
+        return o;
+    }
+
+    /** After restoring a backup with such names. */
+    void adopt(JSONObject names) {
+        synchronized (Store.class) {
+            JSONObject lost = lost();
+            Set<String> mine = set(KEY_MINE);
+            for (java.util.Iterator<String> it = names.keys(); it.hasNext(); ) { String k = it.next(); if (mine.contains(k) && find("https://" + k) == null) try { lost.put(k, names.optString(k)); } catch (JSONException ignored) { } }
+            prefs.edit().putString("lost", lost.toString()).apply();
+            List<Show> now = remote();
+            if (lost.length() > 0 && !now.isEmpty()) moved(now, now);
+            changed();
+        }
     }
 
     private static String name(Show s) { return s.foldedTitle() + "/" + s.foldedAuthor(); }

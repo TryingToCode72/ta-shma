@@ -137,6 +137,8 @@ public class EpisodesActivity extends Base {
         barTint.setAlpha((int) (255 * barShown));
     }
 
+    private boolean brief;              // little room for the names of the filters
+
     private View header() {
         boolean small = Ui.compact(this);
         header = Ui.vertical(this);
@@ -149,7 +151,8 @@ public class EpisodesActivity extends Base {
         // very large words must leave room for an episode
         float big = getResources().getConfiguration().fontScale, less = small && big > 1.3f ? 1.3f / big : 1f;
         Ui.fit(title, (small ? 22 : 24) * less, (small ? 17 : 20) * less, 3);
-        author = Ui.lines(Ui.text(this, "", 14, 0xFFE4E7ED, Ui.MEDIUM), 1);
+        author = Ui.lines(Ui.text(this, "", 14, 0xFFE4E7ED, Ui.MEDIUM), !small && big > 1.3f ? 2 : 1);
+        brief = small || big > 1.3f;
         facts = Ui.lines(Ui.text(this, "", 13, 0xFFD0D4DD, Ui.REGULAR), 1);
         if (small) { Ui.cap(author, 1.3f); Ui.cap(facts, 1.3f); }
         t.addView(title);
@@ -165,7 +168,7 @@ public class EpisodesActivity extends Base {
         if (small) { Ui.cap(follow, 1.3f); Ui.cap(play, 1.3f); }
         buttons.addView(play, Ui.weight(1));
         buttons.addView(follow, Ui.margins(this, Ui.wrap(), 8, 0, 0, 0));
-        header.addView(buttons, Ui.margins(this, Ui.matchWrap(), small ? 14 : 16, small ? 9 : 16, small ? 14 : 16, 0));
+        header.addView(buttons, Ui.margins(this, Ui.matchWrap(), small ? 14 : 16, Ui.tiny(this) ? 12 : small ? 9 : 16, small ? 14 : 16, 0));
         top3.add(buttons);
 
         blurb = Ui.lines(Ui.text(this, "", 14, 0xFFD5D9E2, Ui.REGULAR), small ? 1 : 3);
@@ -191,18 +194,18 @@ public class EpisodesActivity extends Base {
         LinearLayout strip = Shelf.stripBeside(this, tools);
         for (int i = 0; i < FILTERS.length; i++) {
             final int n = i;
-            chips[i] = Ui.chip(this, (small ? BRIEF : FILTERS)[i], i == filter, v -> { filter = n; for (int j = 0; j < chips.length; j++) Ui.setChip(chips[j], j == n); if (small) downloaded(chips[3], n == 3); apply(); });
-            chips[i].setContentDescription(small && i == 1 ? "New, unplayed episodes" : FILTERS[i]);
-            if (small && i == 3) {                              // its own words would run off the small screen
+            chips[i] = Ui.chip(this, (brief ? BRIEF : FILTERS)[i], i == filter, v -> { filter = n; for (int j = 0; j < chips.length; j++) Ui.setChip(chips[j], j == n); if (brief) downloaded(chips[3], n == 3); apply(); });
+            chips[i].setContentDescription(brief && i == 1 ? "New, unplayed episodes" : FILTERS[i]);
+            if (brief && i == 3) {                              // its own words would run off the small screen
                 downloaded(chips[i], i == filter);
             }
             int air = Ui.dp(this, 11);
-            if (!small) chips[i].setPadding(air, 0, air, 0);
+            if (!brief) chips[i].setPadding(air, 0, air, 0);
             if (Ui.tiny(this)) {                                // all four beside the sort button
-                chips[i].setMinWidth(Ui.touch(this, 36));
-                if (i != 3) chips[i].setPadding(Ui.touch(this, 6), 0, Ui.touch(this, 6), 0);
+                chips[i].setMinWidth(Ui.touch(this, 40));
+                if (i != 3) chips[i].setPadding(Ui.touch(this, 8), 0, Ui.touch(this, 8), 0);
             }
-            strip.addView(chips[i], Ui.margins(this, Ui.wrap(), Ui.tiny(this) ? 4 : 6, 6, 0, 6));
+            strip.addView(chips[i], Ui.margins(this, Ui.wrap(), Ui.tiny(this) ? 0 : 6, Ui.tiny(this) ? 3 : 6, 0, Ui.tiny(this) ? 2 : 6));
         }
         seasonChip = Ui.chip(this, "All seasons", false, v -> seasons());
         seasonChip.setVisibility(View.GONE);
@@ -222,7 +225,7 @@ public class EpisodesActivity extends Base {
         d.setTint(on ? Ui.BG : Ui.TEXT);
         t.setText("");
         t.setCompoundDrawablesRelative(d, null, null, null);
-        int side = Math.max(0, (Ui.touch(this, Ui.tiny(this) ? 36 : 44) - size) / 2);
+        int side = Math.max(0, (Ui.touch(this, Ui.tiny(this) ? 40 : 44) - size) / 2);
         t.setPadding(side, 0, side, 0);
     }
 
@@ -318,7 +321,7 @@ public class EpisodesActivity extends Base {
                 !query.isEmpty() ? "Try fewer words." : "Choose All to see every episode.", null, null));
     }
 
-    private final Runnable search = this::apply;
+    private final Runnable search = () -> { apply(); if (find.hasFocus() && list.getFirstVisiblePosition() == 0) toTop(find); };
     /** Search words last looked for in the notes, and where they were found. */
     private String noted = "";
     private List<Episode> inNotes = new ArrayList<>();
@@ -393,7 +396,6 @@ public class EpisodesActivity extends Base {
         for (View v : top3) v.setVisibility(View.GONE);
         list.setSelection(0);
         header.post(() -> toTop(find));
-        find.postDelayed(() -> { if (findBox.getVisibility() == View.VISIBLE && find.getText().length() == 0) toTop(find); }, 500);       // the keyboard has taken its room by then
         find.requestFocus();
         find.postDelayed(() -> ((android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(find, 0), 100);
     }

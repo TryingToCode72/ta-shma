@@ -61,7 +61,11 @@ public class Feeds extends JobService {
     private static volatile boolean again;
 
     /** Blocking. Returns episodes that weren't known before. */
-    static List<Episode> check(final Context c) throws Exception {
+    static List<Episode> check(Context c) throws Exception { synchronized (ONE) { return look(c); } }        // two at once would each announce the same episode
+
+    private static final Object ONE = new Object();
+
+    private static List<Episode> look(final Context c) throws Exception {
         final Store store = new Store(c);
         final Library lib = new Library(c);
         Downloads.settle(c);

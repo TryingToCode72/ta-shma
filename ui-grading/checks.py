@@ -3,8 +3,8 @@
 import collections, glob, os, re, sys, xml.etree.ElementTree as ET
 from PIL import Image
 
-DENSITY = {"f21": 1.5, "phone": 1.75}
-MIN_DP = {"f21": 34, "phone": 44}
+DENSITY = {"f21": 1.5, "phone": 1.75, "atom": 1.0}
+MIN_DP = {"f21": 34, "phone": 44, "atom": 36}
 
 
 def lum(p):
@@ -38,6 +38,12 @@ def main(run):
             continue
         im = Image.open(x[:-4] + ".png").convert("RGB")
         W, H = im.size
+        if dev == "atom":                       # its pictures have black bars above and below and may be larger than the dump
+            s = W / 240
+            im = im.resize((240, round(H / s)))
+            off = max(0, (im.height - 432) // 2)
+            im = im.crop((0, off, 240, off + 432))
+            W, H = im.size
         for n in ET.parse(x).iter("node"):
             if n.get("package") != "app.kosherpods":
                 continue

@@ -167,8 +167,8 @@ final class Shelf {
             ImageLoader.load(a, e.art(), e.showTitle, art, Ui.dp(a, w));
             f.addView(art, new FrameLayout.LayoutParams(Ui.dp(a, w), Ui.dp(a, w)));
             ImageView play = badge(a, e, 32);
-            FrameLayout.LayoutParams pl = new FrameLayout.LayoutParams(Ui.dp(a, 32), Ui.dp(a, 32), Gravity.BOTTOM | Gravity.END);
-            pl.setMargins(0, 0, Ui.dp(a, 6), Ui.dp(a, 8));
+            FrameLayout.LayoutParams pl = new FrameLayout.LayoutParams(Ui.dp(a, 44), Ui.dp(a, 44), Gravity.BOTTOM | Gravity.END);
+            pl.setMargins(0, 0, 0, Ui.dp(a, 2));
             f.addView(play, pl);
             c.addView(f);
             float heard = store.played(e.audioUrl) ? 0 : Rows.heard(store, e);
@@ -198,6 +198,10 @@ final class Shelf {
         Episode e = (Episode) badge.getTag();
         Activity a = (Activity) badge.getContext();
         badge.setImageResource(Rows.isPlaying(e) ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill);
+        // the pause sign pauses; the rest of the card opens the player. A card that isn't playing is one big play button
+        if (Rows.isCurrent(e)) badge.setOnClickListener(v -> Rows.toggle(a)); else { badge.setOnClickListener(null); badge.setClickable(false); }
+        badge.setFocusable(false);
+        badge.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         View card = badge;
         while (card != null && !(card.getTag() instanceof String)) card = card.getParent() instanceof View ? (View) card.getParent() : null;
         if (card == null) return;
@@ -208,10 +212,10 @@ final class Shelf {
 
     private static ImageView badge(Activity a, Episode e, float size) {
         ImageView play = Ui.icon(a, Rows.isPlaying(e) ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, size, Ui.BG);
-        int p = Ui.dp(a, 5);
+        int air = Ui.dp(a, 6), p = air + Ui.dp(a, 5);                  // what can be touched is bigger than what is drawn
+        play.setBackground(new android.graphics.drawable.InsetDrawable(Ui.round(a, Ui.TEXT, size / 2), air));
         play.setPadding(p, p, p, p);
-        play.setBackground(Ui.round(a, Ui.TEXT, size / 2));
-        play.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(a, size), Ui.dp(a, size)));
+        play.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(a, size) + 2 * air, Ui.dp(a, size) + 2 * air));
         return play;
     }
 
@@ -231,10 +235,10 @@ final class Shelf {
             final Episode e = eps.get(i);
             if (i % per == 0) {
                 col = Ui.vertical(a);
-                row.addView(col, new LinearLayout.LayoutParams(Math.min(Ui.dp(a, 380), screen * (eps.size() <= per ? 94 : 84) / 100), ViewGroup.LayoutParams.WRAP_CONTENT));
+                row.addView(col, new LinearLayout.LayoutParams(Math.min(Ui.dp(a, 380), screen * (eps.size() <= per ? 94 : Ui.tiny(a) ? 91 : 84) / 100), ViewGroup.LayoutParams.WRAP_CONTENT));
             }
             LinearLayout c = Ui.horizontal(a);
-            c.setPadding(Ui.dp(a, 6), Ui.dp(a, 6), Ui.dp(a, 6), Ui.dp(a, 6));
+            c.setPadding(Ui.dp(a, 6), Ui.dp(a, 6), 0, Ui.dp(a, 6));
             ImageView art = Ui.art(a, 60, 6);
             ImageLoader.load(a, e.art(), e.showTitle, art, Ui.dp(a, 60));
             c.addView(art);
@@ -251,7 +255,7 @@ final class Shelf {
                 bar.set(heard);
                 t.addView(bar, Ui.margins(a, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 3)), 0, 6, 0, 0));
             }
-            c.addView(t, Ui.margins(a, Ui.weight(1), 12, 0, 10, 0));
+            c.addView(t, Ui.margins(a, Ui.weight(1), 12, 0, 4, 0));
             ImageView play = badge(a, e, 32);
             play.setTag(e);
             if (gone(a, e)) play.setAlpha(0.45f);

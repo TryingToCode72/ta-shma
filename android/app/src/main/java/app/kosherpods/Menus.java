@@ -23,21 +23,23 @@ final class Menus {
         final PlayerService p = PlayerService.get();
         final int at = Rows.isCurrent(e) && p.position() > 0 ? p.position() : store.position(e.audioUrl);
         final java.util.List<Episode> before = lib.queue();
+        final Runnable[] back = {NOTHING};
         final boolean file = done && lib.deleteWhenPlayed() && !lib.isSaved(e.audioUrl) && Downloads.state(a, e.audioUrl) == Downloads.DONE;
         if (done && Rows.isCurrent(e)) p.markPlayed();
         else {
             store.setPlayed(e.audioUrl, done);
             if (!done && Rows.isCurrent(e)) p.unmark(0);
             if (done) lib.dequeue(e.audioUrl);
-            if (file) Downloads.delete(a, e.audioUrl);
+            if (file) back[0] = Downloads.aside(a, java.util.Collections.singletonList(e));
         }
+        final Runnable requeue = lib.undoer(before);
         changed.run();
         Ui.snack(a, done ? "Marked as played" : "Marked as unplayed", "Undo", () -> {
             store.setPlayed(e.audioUrl, !done);
             if (at > 0 && done) store.setPosition(e.audioUrl, at);
             if (done && Rows.isCurrent(e)) PlayerService.get().unmark(at);
-            if (done && has(before, e) && !Rows.isCurrent(e)) lib.setQueue(before);
-            if (file && Downloads.state(a, e.audioUrl) == Downloads.NONE) Downloads.start(a, e);
+            if (done && has(before, e) && !Rows.isCurrent(e)) requeue.run();
+            back[0].run();
             changed.run();
         });
     }
@@ -50,8 +52,9 @@ final class Menus {
             else if (lib.wifiOnly() && Downloads.online(a) && !Downloads.onWifi(a)) mobile(a, e);
             else Ui.toast(a, Downloads.online(a) ? "Downloading" : "Will download when you're online");
         } else {
-            Downloads.delete(a, e.audioUrl);
-            Ui.snack(a, dl == Downloads.DONE ? "Download deleted" : "Download cancelled", "Undo", () -> Downloads.start(a, e));
+            final Runnable back = dl == Downloads.DONE ? Downloads.aside(a, java.util.Collections.singletonList(e)) : () -> Downloads.start(a, e);
+            if (dl != Downloads.DONE) Downloads.delete(a, e.audioUrl);
+            Ui.snack(a, dl == Downloads.DONE ? "Download deleted" : "Download cancelled", "Undo", () -> { back.run(); if (a instanceof Base) ((Base) a).onDownloads(); });
         }
     }
 
@@ -80,7 +83,14 @@ final class Menus {
         Sheet s = new Sheet(a).header(e.art(), e.title, e.showTitle);
         // the number keys must mean the same for every episode, so the first place is never left out
         if (Rows.isCurrent(e)) s.row(R.drawable.ic_replay, "Start from the beginning", () -> { PlayerService p = PlayerService.get(); if (p != null) { p.seekTo(0); p.keepGoing(); } });
-        else s.row(R.drawable.ic_playlist_play, "Play next", () -> { lib.enqueue(e, true); Downloads.queue(a); Ui.toast(a, "Playing next"); changed.run(); });
+        else s.row(R.drawable.ic_playlist_play, "Play next", () -> {
+            final java.util.List<Episode> before = lib.queue();
+            lib.enqueue(e, true);
+            Downloads.queue(a);
+            changed.run();
+            final Runnable back = lib.undoer(before);
+            Ui.snack(a, "Playing next", "Undo", () -> { back.run(); changed.run(); });
+        });
         s.row(queued ? R.drawable.ic_remove : R.drawable.ic_playlist_add, queued ? "Remove from Up Next" : "Add to Up Next", () -> { toggleQueue(a, e); changed.run(); });
         s.row(saved ? R.drawable.ic_favorite_fill : R.drawable.ic_favorite, saved ? "Remove from Saved" : "Save episode", () -> {
             toggleSaved(a, e);
@@ -89,6 +99,7 @@ final class Menus {
         s.row(dl == Downloads.DONE ? R.drawable.ic_delete : R.drawable.ic_download,
                 dl == Downloads.DONE ? "Delete download" : dl == Downloads.RUNNING || dl == Downloads.QUEUED ? "Cancel download" : "Download",
                 () -> { toggleDownload(a, e); changed.run(); });
+        if (Ui.compact(a) && !(a instanceof EpisodeActivity)) s.row(R.drawable.ic_description, "Episode details", () -> EpisodeActivity.open(a, e));        // in sight without scrolling
         s.row(R.drawable.ic_check_circle, done ? "Mark as unplayed" : "Mark as played", () -> played(a, e, !done, changed));
         if (a instanceof EpisodesActivity) {
             final java.util.List<Episode> older = ((EpisodesActivity) a).older(e);
@@ -122,7 +133,7 @@ final class Menus {
                 });
             }
         }
-        if (!(a instanceof EpisodeActivity)) s.row(R.drawable.ic_description, "Episode details", () -> EpisodeActivity.open(a, e));
+        if (!Ui.compact(a) && !(a instanceof EpisodeActivity)) s.row(R.drawable.ic_description, "Episode details", () -> EpisodeActivity.open(a, e));
         if (!(a instanceof EpisodesActivity)) s.row(R.drawable.ic_podcasts, "Go to show", () -> { Show sh = store.find(e.feedUrl); if (sh != null) Rows.open(a, sh); });
         if (!done && store.position(e.audioUrl) > 0 && !lib.dropped().contains(e.audioUrl)) s.row(R.drawable.ic_visibility_off, "Take off Continue listening", () -> drop(a, e, changed));
         if (has(lib.history(), e)) s.row(R.drawable.ic_history, "Remove from history", () -> {

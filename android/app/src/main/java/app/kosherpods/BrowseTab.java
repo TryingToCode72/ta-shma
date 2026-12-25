@@ -92,6 +92,8 @@ final class BrowseTab extends MainActivity.Tab {
     }
 
     private final Runnable search = this::search;
+    private String helped = "";
+    private final Runnable alone = () -> { String q = field.getText().toString().trim(); if (q.equals(this.searched) && !q.equals(this.looked) && !q.equals(helped) && field.isAttachedToWindow() && a.hasWindowFocus()) { helped = q; lookFurther(true); } };
 
     @Override View firstFocus() { return tiles.getVisibility() == View.VISIBLE ? tileBox : results; }
 
@@ -132,19 +134,21 @@ final class BrowseTab extends MainActivity.Tab {
         r.setMinimumHeight(Ui.touch(a, 48));
         r.addView(Ui.icon(a, R.drawable.ic_search, 22, Ui.SUBTLE));
         r.addView(Ui.lines(Ui.text(a, Titles.has(a) ? "Look for older episodes too" : "Look for episodes in more shows", 15, Ui.TEXT, Ui.MEDIUM), 2), Ui.margins(a, Ui.weight(1), 14, 0, 0, 0));
-        Ui.asButton(Ui.tap(r, 10, v -> lookFurther()));
+        Ui.asButton(Ui.tap(r, 10, v -> lookFurther(false)));
         Ui.rowFocus(r);
         return r;
     }
 
     /** Reads the feeds of the best matching shows that were never opened, so their episodes can be found too. */
-    private void lookFurther() {
+    private void lookFurther(final boolean quiet) {
         final String q = field.getText().toString().trim();
         looked = q;
-        land = q;
-        remember();
-        Ui.toast(a, "Looking in more shows\u2026");
-        search();
+        if (!quiet) {
+            land = q;
+            remember();
+            Ui.toast(a, "Looking in more shows\u2026");
+            search();
+        }
         final android.content.Context app = a.getApplicationContext();
         further.execute(() -> {
             Store st = new Store(app);
@@ -166,7 +170,7 @@ final class BrowseTab extends MainActivity.Tab {
                 found = l;
                 if (!all) looked = "";                // there are others to look in after these
                 search();
-                Ui.toast(a, more > 0 ? Ui.count(more, "more episode") + " found" : "Nothing more found");
+                if (!quiet) Ui.toast(a, more > 0 ? Ui.count(more, "more episode") + " found" : "Nothing more found");
             });
         });
     }
@@ -192,7 +196,13 @@ final class BrowseTab extends MainActivity.Tab {
             finder.execute(() -> {
                 if (!q.equals(searched)) return;                    // typed on
                 final List<Episode> l = EpisodeIndex.find(app, new Store(app), q, 100);
-                Net.MAIN.post(() -> { if (q.equals(searched) && !a.isFinishing() && !l.isEmpty()) { found = l; search(); } });
+                Net.MAIN.post(() -> { 
+                    if (!q.equals(searched) || a.isFinishing()) return;
+                    if (!l.isEmpty()) { found = l; search(); }
+                    // hardly anything, and the listener stopped typing: look in more shows by itself, where it costs nothing
+                    field.removeCallbacks(alone);
+                    if (l.size() < 5 && q.length() > 3 && !Base.offline && Downloads.onWifi(a)) field.postDelayed(alone, 2500);
+                });
             });
         }
         for (java.util.Iterator<Episode> it = found.iterator(); it.hasNext(); ) if (!a.store.isAllowed(it.next().feedUrl)) it.remove();      // blocked meanwhile
@@ -214,6 +224,10 @@ final class BrowseTab extends MainActivity.Tab {
         adapter.set(out);
         // the list moves on to the first thing that can be chosen, which would push the heading off the top
         if (first) { if (!out.isEmpty() && out.get(0) instanceof String && out.size() > 1) results.setSelectionFromTop(1, Ui.dp(a, 38)); else results.setSelection(0); }
+        if (first) results.post(() -> {                 // however high that heading turned out
+            View h = results.getChildAt(0);
+            if (h != null && results.getFirstVisiblePosition() == 0 && h.getTop() < results.getPaddingTop()) results.scrollListBy(h.getTop() - results.getPaddingTop());
+        });
         final int n = shows.size(), m = found.size();
         if (first) { field.removeCallbacks(say); say = () -> field.announceForAccessibility(n + m == 0 ? "Nothing found" : Ui.count(n, "show") + (m > 0 ? ", " + Ui.count(m, "episode") : "")); field.postDelayed(say, 900); }
         results.setVisibility(out.isEmpty() ? View.GONE : View.VISIBLE);
@@ -256,7 +270,13 @@ final class BrowseTab extends MainActivity.Tab {
                 c.setOnLongClickListener(v -> { forget(q); return true; });
                 row.addView(c, Ui.margins(a, Ui.wrap(), 6, 2, 2, 8));
             }
-            row.addView(Ui.iconButton(a, R.drawable.ic_delete, "Clear recent searches", 40, 20, Ui.SUBTLE, v -> { a.lib.clearSearches(); fillTiles(); }));
+            row.addView(Ui.iconButton(a, R.drawable.ic_delete, "Clear recent searches", 40, 20, Ui.SUBTLE, v -> {
+                final List<String> was = a.lib.searches();
+                a.lib.clearSearches();
+                fillTiles();
+                if (!field.isInTouchMode()) tileBox.requestFocus(View.FOCUS_DOWN);
+                Ui.snack(a, "Recent searches cleared", "Undo", () -> { a.lib.setSearches(was); fillTiles(); });
+            }));
         }
         final List<Object[]> cells = new ArrayList<>();
         List<Show> used = new ArrayList<>(a.store.popular(1));       // it's on the Popular tile

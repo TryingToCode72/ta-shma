@@ -302,14 +302,38 @@ final class Downloads {
         for (Episode e : before) if (!urls.contains(e.audioUrl)) after.add(e);
         if (after.size() < before.size()) lib.setQueue(after);
         if (lib.deleteWhenPlayed()) for (Episode e : lib.downloads()) if (urls.contains(e.audioUrl) && !lib.isSaved(e.audioUrl) && state(app, e.audioUrl) == DONE) gone.add(e);
-        if (!gone.isEmpty()) deleteAll(app, gone);
+        final Runnable files = gone.isEmpty() ? () -> { } : aside(app, gone), queue = after.size() < before.size() ? lib.undoer(before) : () -> { };
+        return () -> { queue.run(); files.run(); };
+    }
+
+    private static File aside(Context c, String audioUrl) { File k = kept(c, audioUrl); return new File(k.getParentFile(), k.getName().replace(".episode", ".aside")); }
+
+    private static final long ASIDE_MS = 150_000;        // longer than any Undo stays, also with TalkBack
+
+    /** Deletes finished downloads in a way that can be taken back at once, also without a connection: the files only go for good a little later. */
+    static Runnable aside(Context c, List<Episode> l) {
+        final Context app = c.getApplicationContext();
+        final Library lib = new Library(app);
+        final List<Episode> all = new java.util.ArrayList<>(l);
+        final java.util.Set<String> urls = new java.util.HashSet<>();
+        for (Episode e : all) {
+            urls.add(e.audioUrl);
+            File f = have(app, e.audioUrl), to = aside(app, e.audioUrl);
+            to.delete();
+            if (f.renameTo(to)) to.setLastModified(System.currentTimeMillis());
+        }
+        for (String u : urls) drop(app, u);
+        lib.removeDownloads(urls);
+        Net.MAIN.postDelayed(() -> Net.async(() -> { for (String u : urls) { File f = aside(app, u); if (System.currentTimeMillis() - f.lastModified() >= ASIDE_MS - 5000) f.delete(); } return 0; }, (n, x) -> { }), ASIDE_MS);
         return () -> {
-            if (after.size() < before.size()) {
-                List<Episode> q = new java.util.ArrayList<>(before);
-                for (Episode e : lib.queue()) { boolean in = false; for (Episode x : before) in |= x.audioUrl.equals(e.audioUrl); if (!in) q.add(e); }      // added meanwhile
-                lib.setQueue(q);
+            List<Episode> back = new java.util.ArrayList<>(), again = new java.util.ArrayList<>();
+            for (Episode e : all) {
+                File f = aside(app, e.audioUrl);
+                if (state(app, e.audioUrl) == NONE) (f.exists() && f.renameTo(kept(app, e.audioUrl)) ? back : again).add(e);
             }
-            if (!gone.isEmpty()) startAll(app, gone, (n, x) -> { });
+            lib.addDownloads(back);
+            changed();
+            if (!again.isEmpty()) startAll(app, again, (n, x) -> { });
         };
     }
 
@@ -328,6 +352,7 @@ final class Downloads {
     static void tidy(Context c) {
         List<Episode> l = new Library(c).downloads();
         File[] all = file(c, "x").getParentFile().listFiles();
+        if (all != null) for (File f : all) if (f.getName().endsWith(".aside") && Math.abs(System.currentTimeMillis() - f.lastModified()) > 2 * ASIDE_MS) f.delete();
         if (l.isEmpty() || all == null) return;
         java.util.Set<String> ours = new java.util.HashSet<>();
         for (Episode e : l) ours.add(Net.sha(e.audioUrl));

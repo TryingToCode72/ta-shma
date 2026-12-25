@@ -33,6 +33,7 @@ public class PlayerActivity extends Base {
     private LinearLayout sleepBox;
     private Line seek;
     private boolean dragging, small;
+    private ImageView more;                // amber while boost or trim silence is on
     private String said = "";              // small screen: trouble with the connection, shown in place of the show's name
     private String shownEpisode, shownBelow = "";
     private int color = Ui.CARD_HI, top;
@@ -133,7 +134,7 @@ public class PlayerActivity extends Base {
             bar.setGravity(Gravity.TOP);
             bar.addView(sq, new LinearLayout.LayoutParams(0, -1, 1));
         } else bar.addView(from, Ui.weight(1));
-        bar.addView(Ui.iconButton(this, R.drawable.ic_more_vert, "More options", box, 24, Ui.TEXT, v -> menu()));
+        bar.addView(more = Ui.iconButton(this, R.drawable.ic_more_vert, "More options", box, 24, Ui.TEXT, v -> menu()));
         if (small) first.addView(bar, Ui.margins(this, Ui.fill(), 0, 9, 0, 8));
         else {
             first.addView(bar, Ui.matchWrap());
@@ -146,7 +147,7 @@ public class PlayerActivity extends Base {
         title = Ui.lines(Ui.text(this, "", small ? 19 : 22, Ui.TEXT, Ui.BOLD), small ? 2 : 3);
         t.addView(title);
         showName = Ui.lines(Ui.text(this, "", small ? 13 : 15, 0xFFD5D9E2, Ui.REGULAR), 1);
-        Ui.asButton(Ui.tap(showName, 6, v -> openShow()));
+        Ui.asButton(Ui.tap(showName, 6, v -> line()));
         showName.setGravity(Gravity.CENTER_VERTICAL);
         showName.setMinHeight(Ui.touch(this, small ? 36 : 44));
         t.addView(showName, Ui.wrap());
@@ -376,6 +377,14 @@ public class PlayerActivity extends Base {
         else skip(by > 0 ? lib.skipFwdSec() : -lib.skipBackSec());
     }
 
+    /** The line under the title does what it says: the chapter opens the chapters, trouble is tried again, the name opens the show. */
+    private void line() {
+        PlayerService s = PlayerService.get();
+        if (small && s != null && s.error() != null) Rows.toggle(this);
+        else if (small && s != null && s.currentChapter() >= 0 && said.isEmpty()) chapters();
+        else openShow();
+    }
+
     private void openShow() {
         Episode e = episode();
         Show s = e == null ? null : store.find(e.feedUrl);
@@ -453,6 +462,16 @@ public class PlayerActivity extends Base {
         new Sheet(this).title("Keypad shortcuts").message("5  Play or pause\n4 / 6  Skip back / ahead\nHold 4 / 6  Previous / next chapter\n1 / 3  Back / ahead 2 minutes, hold for more\n2  Speed\n7  Sleep timer\n8  Volume boost\n9  Up Next\n\u2217  Trim silence\n#  Chapters\n0  Close the player\nMenu  More options\n\nIn lists\n1 / 2 / 3  Home, Browse, Library\n4 / 6  A page up / down, hold for the top / end\n7  Clear or remove\n8  Undo\n9  Up Next, hold to add an episode\n0  Player\n\u2217  Search").show();
     }
 
+    private boolean signed;
+
+    private void chapterSign(boolean on) {
+        android.graphics.drawable.Drawable d = on ? getDrawable(R.drawable.ic_format_list_bulleted).mutate() : null;
+        if (d != null) { d.setBounds(0, 0, Ui.dp(this, 15), Ui.dp(this, 15)); d.setTint(0xFFD5D9E2); }
+        showName.setCompoundDrawablePadding(Ui.dp(this, 6));
+        showName.setCompoundDrawablesRelative(d, null, null, null);
+        showName.setContentDescription(on ? "Chapter: " + showName.getText() + ", see all" : null);
+    }
+
     private void toggleBoost(PlayerService s) {
         s.setBoost(!s.boost());
         Ui.toast(this, s.boost() ? "Volume boost on for this show" : "Volume boost off for this show");
@@ -493,13 +512,17 @@ public class PlayerActivity extends Base {
         }
         from.setText(Downloads.state(this, e.audioUrl) == Downloads.DONE ? "Playing from downloads" : "Now playing");
         boolean playing = s != null && s.isPlaying(), loading = s != null && s.isPreparing();
-        Ui.setIcon(play, playing || loading ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, Ui.ON_ACCENT, playing || loading ? "Pause" : "Play");
+        Ui.setIcon(play, playing || loading ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, Ui.ON_ACCENT, loading && android.os.Build.VERSION.SDK_INT < 30 ? "Loading, pause" : playing || loading ? "Pause" : "Play");
         Ui.setIcon(pinPlay, playing || loading ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, Ui.TEXT, playing || loading ? "Pause" : "Play");
         if (android.os.Build.VERSION.SDK_INT >= 30) play.setStateDescription(loading ? "Loading" : null);
         play.setImageAlpha(loading ? 110 : 255);
         if (s != null && s.waiting()) from.setText("Waiting for connection\u2026");
         if (s != null && s.error() != null) from.setText(s.trouble());
-        said = small && s != null && (s.waiting() || s.error() != null) ? from.getText().toString() : "";
+        String word = small && s != null && (s.waiting() || s.error() != null) ? from.getText().toString() : "";
+        if (!word.isEmpty() && !word.equals(said)) title.announceForAccessibility(word);
+        said = word;
+        boolean set = s != null && (s.boost() || s.trimSilence());
+        Ui.setIcon(more, R.drawable.ic_more_vert, set ? Ui.ACCENT : Ui.TEXT, !set ? "More options" : "More options. " + (s.boost() ? "Volume boost is on. " : "") + (s.trimSilence() ? "Trim silence is on" : ""));
         showName.setTextColor(s != null && s.error() != null && small ? Ui.RED : 0xFFD5D9E2);
         from.setTextColor(s != null && s.error() != null ? Ui.RED : Ui.TEXT);
         speed.setText(Pickers.speed(s != null && s.episode() != null ? s.speed() : lib.speedFor(e.feedUrl)));
@@ -608,7 +631,7 @@ public class PlayerActivity extends Base {
         if (c != marked) { marked = c; for (int i = 0; i < marks.size(); i++) marks.get(i).setTextColor(i + marksFrom == c ? Ui.ACCENT : Ui.TEXT); }
         chapter.setVisibility(c >= 0 && !small ? View.VISIBLE : View.GONE);
         if (c >= 0) chapter.setText(s.chapters().get(c).title);
-        if (small) { String l = !said.isEmpty() ? said : c >= 0 ? s.chapters().get(c).title : e.showTitle; if (!l.contentEquals(showName.getText())) showName.setText(l); }     // no room for both
+        if (small) { String l = !said.isEmpty() ? said : c >= 0 ? s.chapters().get(c).title : e.showTitle; boolean on = said.isEmpty() && c >= 0; if (on != signed || !l.contentEquals(showName.getText())) { showName.setText(l); chapterSign(signed = on); } }     // no room for both
         String sl = s == null ? "" : s.sleepLabel();
         sleep.setImageTintList(ColorStateList.valueOf(sl.isEmpty() ? Ui.TEXT : Ui.ACCENT));
         sleepLeft.setVisibility(sl.isEmpty() ? View.GONE : View.VISIBLE);
@@ -687,7 +710,7 @@ public class PlayerActivity extends Base {
         if (code == KeyEvent.KEYCODE_7) { sleep(); return true; }
         if (s != null) {
             switch (code) {
-                case KeyEvent.KEYCODE_8: toggleBoost(s); return true;
+                case KeyEvent.KEYCODE_8: if (android.os.SystemClock.uptimeMillis() - Ui.undoGone > 1500) toggleBoost(s); return true;
                 case KeyEvent.KEYCODE_STAR: toggleTrim(); return true;
                 case KeyEvent.KEYCODE_POUND: chapters(); return true;
                 default: break;
