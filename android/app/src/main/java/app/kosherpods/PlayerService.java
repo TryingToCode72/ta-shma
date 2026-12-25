@@ -169,7 +169,72 @@ public class PlayerService extends Service {
         }
     };
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private android.media.session.MediaSession session;
+    /** One for as long as the app lives: the car and the "carry on" card hold on to it while nothing plays. */
+    private static android.media.session.MediaSession session;
+
+    /** Main thread. */
+    static android.media.session.MediaSession session(Context c) {
+        if (session != null) return session;
+        final Context app = c.getApplicationContext();
+        // hardware media keys (keypad, wired/Bluetooth headset buttons)
+        session = new android.media.session.MediaSession(app, "TaShma");
+        session.setCallback(new android.media.session.MediaSession.Callback() {
+            private boolean off() { return instance == null; }
+            @Override public void onPlay() { if (off()) BrowseService.start(app, null); else instance.keepGoing(); }
+            @Override public void onPause() { if (!off()) instance.pause(); }
+            @Override public void onStop() { if (!off()) instance.stopPlayback(); }
+            @Override public void onFastForward() { if (!off()) instance.skipForward(); }
+            @Override public void onRewind() { if (!off()) instance.skipBack(); }
+            @Override public void onSeekTo(long pos) { if (!off()) instance.seekTo((int) pos); }
+            @Override public void onSkipToNext() { if (!off()) instance.nextButton(); }
+            @Override public void onSkipToPrevious() { if (!off()) instance.skipBack(); }
+            @Override public void onPlayFromMediaId(String id, android.os.Bundle extras) { BrowseService.play(app, id); }
+            @Override public void onPlayFromSearch(String words, android.os.Bundle extras) { BrowseService.search(app, words); }
+            /** Next and Previous come here directly: the system only passes them on when it may also draw them over the 15 and 30 second buttons. */
+            @Override public boolean onMediaButtonEvent(Intent i) {
+                PlayerService s = instance;
+                if (s == null) { new HeadsetReceiver().onReceive(app, i); return true; }
+                return s.mediaButton(i) || super.onMediaButtonEvent(i);
+            }
+            @Override public void onCustomAction(String action, android.os.Bundle extras) {
+                if (off()) return;
+                if (ACTION_BACK.equals(action)) instance.skipBack();
+                else if (ACTION_SKIP.equals(action)) instance.skipForward();
+            }
+        });
+        session.setFlags(android.media.session.MediaSession.FLAG_HANDLES_MEDIA_BUTTONS
+                | android.media.session.MediaSession.FLAG_HANDLES_TRANSPORT_CONTROLS);
+        session.setMediaButtonReceiver(PendingIntent.getBroadcast(app, 8, new Intent(Intent.ACTION_MEDIA_BUTTON).setClass(app, HeadsetReceiver.class),
+                PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0)));
+        session.setPlaybackState(new android.media.session.PlaybackState.Builder()
+                .setActions(CAN).setState(android.media.session.PlaybackState.STATE_NONE, 0, 0f).build());
+        return session;
+    }
+
+    private static final long CAN = android.media.session.PlaybackState.ACTION_PLAY | android.media.session.PlaybackState.ACTION_PAUSE
+            | android.media.session.PlaybackState.ACTION_PLAY_PAUSE | android.media.session.PlaybackState.ACTION_STOP
+            | android.media.session.PlaybackState.ACTION_SEEK_TO | android.media.session.PlaybackState.ACTION_FAST_FORWARD | android.media.session.PlaybackState.ACTION_REWIND
+            | android.media.session.PlaybackState.ACTION_PLAY_FROM_MEDIA_ID | android.media.session.PlaybackState.ACTION_PLAY_FROM_SEARCH;
+
+    /** False: leave it to Android. */
+    private boolean mediaButton(Intent i) {
+        @SuppressWarnings("deprecation") android.view.KeyEvent k = i.getParcelableExtra(Intent.EXTRA_KEY_EVENT);
+        int code = k == null ? 0 : k.getKeyCode();
+        boolean down = k != null && k.getAction() == android.view.KeyEvent.ACTION_DOWN && k.getRepeatCount() == 0;
+        if (code == android.view.KeyEvent.KEYCODE_MEDIA_NEXT) { if (down) nextButton(); return true; }
+        if (code == android.view.KeyEvent.KEYCODE_MEDIA_PREVIOUS) { if (down) skipBack(); return true; }
+        if (code == android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) {               // the system would only send Play while it loads
+            if (down) { if (wantPlay && (isPlaying() || isPreparing())) pause(); else keepGoing(); }
+            return true;
+        }
+        if (code == android.view.KeyEvent.KEYCODE_HEADSETHOOK) {                  // one press: play or pause; two: next
+            if (!down) return true;
+            if (hookPending) { hookPending = false; handler.removeCallbacks(hook); nextButton(); }
+            else { hookPending = true; handler.postDelayed(hook, 350); }
+            return true;
+        }
+        return false;
+    }
 
 
     private final Runnable saver = new Runnable() {
@@ -187,46 +252,7 @@ public class PlayerService extends Service {
         lib = new Library(this);
         handler.post(ticker);
         createChannel(this);
-        // hardware media keys (keypad, wired/Bluetooth headset buttons)
-        session = new android.media.session.MediaSession(this, "TaShma");
-        session.setCallback(new android.media.session.MediaSession.Callback() {
-            @Override public void onPlay() { keepGoing(); }
-            @Override public void onPause() { pause(); }
-            @Override public void onStop() { stopPlayback(); }
-            @Override public void onFastForward() { skipForward(); }
-            @Override public void onRewind() { skipBack(); }
-            @Override public void onSeekTo(long pos) { seekTo((int) pos); }
-            @Override public void onSkipToNext() { nextButton(); }
-            @Override public void onSkipToPrevious() { skipBack(); }
-            /** Next and Previous come here directly: the system only passes them on when it may also draw them over the 15 and 30 second buttons. */
-            @Override public boolean onMediaButtonEvent(Intent i) {
-                @SuppressWarnings("deprecation") android.view.KeyEvent k = i.getParcelableExtra(Intent.EXTRA_KEY_EVENT);
-                int code = k == null ? 0 : k.getKeyCode();
-                boolean down = k != null && k.getAction() == android.view.KeyEvent.ACTION_DOWN && k.getRepeatCount() == 0;
-                if (code == android.view.KeyEvent.KEYCODE_MEDIA_NEXT) { if (down) nextButton(); return true; }
-                if (code == android.view.KeyEvent.KEYCODE_MEDIA_PREVIOUS) { if (down) skipBack(); return true; }
-                if (code == android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) {               // the system would only send Play while it loads
-                    if (down) { if (wantPlay && (isPlaying() || isPreparing())) pause(); else keepGoing(); }
-                    return true;
-                }
-                if (code == android.view.KeyEvent.KEYCODE_HEADSETHOOK) {                  // one press: play or pause; two: next
-                    if (!down) return true;
-                    if (hookPending) { hookPending = false; handler.removeCallbacks(hook); nextButton(); }
-                    else { hookPending = true; handler.postDelayed(hook, 350); }
-                    return true;
-                }
-                return super.onMediaButtonEvent(i);
-            }
-            @Override public void onCustomAction(String action, android.os.Bundle extras) {
-                if (ACTION_BACK.equals(action)) skipBack();
-                else if (ACTION_SKIP.equals(action)) skipForward();
-            }
-        });
-        session.setFlags(android.media.session.MediaSession.FLAG_HANDLES_MEDIA_BUTTONS
-                | android.media.session.MediaSession.FLAG_HANDLES_TRANSPORT_CONTROLS);
-        session.setMediaButtonReceiver(PendingIntent.getBroadcast(this, 8, new Intent(Intent.ACTION_MEDIA_BUTTON).setClass(this, HeadsetReceiver.class),
-                PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0)));
-        session.setActive(true);
+        session(this).setActive(true);
     }
 
     @Override public IBinder onBind(Intent intent) { return null; }
@@ -990,15 +1016,12 @@ public class PlayerService extends Service {
 
     private void updateSession() {
         if (session == null) return;
-        long actions = android.media.session.PlaybackState.ACTION_PLAY | android.media.session.PlaybackState.ACTION_PAUSE
-                | android.media.session.PlaybackState.ACTION_PLAY_PAUSE | android.media.session.PlaybackState.ACTION_STOP
-                | android.media.session.PlaybackState.ACTION_SEEK_TO | android.media.session.PlaybackState.ACTION_FAST_FORWARD | android.media.session.PlaybackState.ACTION_REWIND;
         int st = isPlaying() ? android.media.session.PlaybackState.STATE_PLAYING
                 : isPreparing() ? android.media.session.PlaybackState.STATE_BUFFERING
                 : episode != null ? android.media.session.PlaybackState.STATE_PAUSED
                 : android.media.session.PlaybackState.STATE_STOPPED;
         session.setPlaybackState(new android.media.session.PlaybackState.Builder()
-                .setActions(actions)
+                .setActions(CAN)
                 // Android 13+ draws these itself, so they carry the skip buttons that the notification shows on older phones
                 .addCustomAction(new android.media.session.PlaybackState.CustomAction.Builder(ACTION_BACK, "Back " + lib.skipBackSec() + " seconds", R.drawable.ic_replay).build())
                 .addCustomAction(new android.media.session.PlaybackState.CustomAction.Builder(ACTION_SKIP, "Ahead " + lib.skipFwdSec() + " seconds", R.drawable.ic_forward_media).build())
@@ -1090,7 +1113,9 @@ public class PlayerService extends Service {
         handler.removeCallbacks(hook);
         release();
         handler.removeCallbacks(ticker);
-        if (session != null) { session.setActive(false); session.release(); session = null; }
+        episode = null;
+        updateSession();
+        if (session != null) session.setActive(false);
         instance = null;
         notifyListeners();
         super.onDestroy();
