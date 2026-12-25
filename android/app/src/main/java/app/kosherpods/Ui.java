@@ -181,6 +181,15 @@ final class Ui {
         return t;
     }
 
+    /**
+     * For buttons. Not setSingleLine: that lays centred text out on an endless line and scrolls to the middle of it,
+     * and Android then draws the focus ring, which doesn't scroll along, far off the screen.
+     */
+    private static void oneLine(TextView t) {
+        t.setMaxLines(1);
+        t.setEllipsize(TextUtils.TruncateAt.END);
+    }
+
     static TextView centered(TextView t) {
         t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         t.setGravity(Gravity.CENTER);
@@ -279,8 +288,7 @@ final class Ui {
 
     private static TextView pillButton(Context c, String label, int bg, int fg, View.OnClickListener l) {
         TextView b = text(c, label, 15, fg, BOLD);
-        centered(b);
-        b.setSingleLine(true);
+        oneLine(centered(b));
         b.setBackground(round(c, bg, 24));
         b.setMinHeight(dp(c, 44));
         b.setPadding(dp(c, 20), 0, dp(c, 20), 0);
@@ -367,8 +375,7 @@ final class Ui {
     /** Filter chip: filled when chosen. */
     static TextView chip(Context c, String label, boolean on, View.OnClickListener l) {
         TextView t = text(c, label, 14, TEXT, MEDIUM);
-        centered(t);
-        t.setSingleLine(true);
+        oneLine(centered(t));
         t.setMinHeight(dp(c, compact(c) ? 42 : 48));      // the pill is drawn a little smaller than what can be touched
         t.setPadding(dp(c, 14), 0, dp(c, 14), 0);
         tap(t, 18, l);
