@@ -232,8 +232,13 @@ public class MainActivity extends Base {
         if (current < 0) return;
         tabs[current].refresh();
         if (!offline && (store.shows().isEmpty() || Sync.due(this))) sync(false);
-        if (!offline && !store.shows().isEmpty()) Titles.refresh(this);
+        if (!offline && !store.shows().isEmpty()) Titles.refresh(this, this::titled);
     }
+
+    private void titled() { if (!isFinishing() && begun) refresh(); }
+
+    /** Can the listener see this page now? */
+    boolean showing() { return showing; }
 
     @Override public void onStateChanged() { if (current >= 0) tabs[current].tick(); }
 
@@ -250,7 +255,7 @@ public class MainActivity extends Base {
         refresh();
         if (Sync.due(this)) sync(false);
         else checkFeeds();
-        if (!store.myShows().isEmpty()) Titles.refresh(this);
+        if (!store.myShows().isEmpty()) Titles.refresh(this, this::titled);
         Update.look(this, () -> { if (showing) Update.offerOnce(this); });
     }
 

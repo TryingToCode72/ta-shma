@@ -60,9 +60,9 @@ sh_ settings put system font_scale 1.8; home 6; shot 83-hugetext-home
 open_ EpisodesActivity "Behind the Bima" "" 7; shot 84-hugetext-show
 play 0 6; shot 85-hugetext-player
 sh_ settings put system font_scale 1.0
-sh_ cmd connectivity airplane-mode enable; sleep 2
+airplane enable disable; sleep 2
 open_ EpisodesActivity "Halacha Headlines" "" 5; shot 90-offline-saved
 open_ EpisodesActivity "10 Minute Sicha" "" 6; shot 91-offline-unsaved
 home 5; shot 92-offline-home
-sh_ cmd connectivity airplane-mode disable; sleep 4
+airplane disable enable; sleep 4
 fi

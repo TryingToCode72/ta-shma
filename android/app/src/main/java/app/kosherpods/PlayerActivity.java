@@ -125,7 +125,7 @@ public class PlayerActivity extends Base {
             bar.addView(sq, new LinearLayout.LayoutParams(0, -1, 1));
         } else bar.addView(from, Ui.weight(1));
         bar.addView(Ui.iconButton(this, R.drawable.ic_more_vert, "More options", box, 24, Ui.TEXT, v -> menu()));
-        if (small) first.addView(bar, Ui.margins(this, Ui.fill(), 0, 4, 0, 8));
+        if (small) first.addView(bar, Ui.margins(this, Ui.fill(), 0, 9, 0, 8));
         else {
             first.addView(bar, Ui.matchWrap());
             first.addView(sq, Ui.margins(this, Ui.fill(), 24, 16, 24, 20));
@@ -143,7 +143,11 @@ public class PlayerActivity extends Base {
         t.addView(showName, Ui.wrap());
         names.addView(t, Ui.weight(1));
         heart = Ui.iconButton(this, R.drawable.ic_favorite, "Save episode", box, 25, Ui.TEXT, v -> toggleSaved());
-        names.addView(heart, Ui.margins(this, (LinearLayout.LayoutParams) heart.getLayoutParams(), 6, 0, 0, 0));
+        LinearLayout.LayoutParams hl = Ui.margins(this, (LinearLayout.LayoutParams) heart.getLayoutParams(), 6, 0, 0, 0);
+        hl.gravity = Gravity.TOP;                 // stays put whatever the length of the title
+        hl.topMargin = -Ui.dp(this, small ? 9 : 10);
+        names.addView(heart, hl);
+        names.setClipToPadding(false);
         first.addView(names, Ui.margins(this, Ui.matchWrap(), side, 0, side - 10, 0));
 
         chapter = Ui.lines(Ui.text(this, "", 13, Ui.TEXT, Ui.MEDIUM), 1);
@@ -434,7 +438,7 @@ public class PlayerActivity extends Base {
             shownEpisode = e.audioUrl;
             title.setText(e.title);
             title.setMaxLines(2);
-            Ui.fit(title, small ? 19 : 22, small ? 17 : 19, 3);
+            Ui.fit(title, small ? 19 : 22, small ? 16 : 18, 3);
             showName.setText(e.showTitle);
             ImageLoader.load(this, e.art(), e.showTitle, art, 720, (c, b) -> {
                 color = c;

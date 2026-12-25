@@ -249,6 +249,13 @@ final class HomeTab extends MainActivity.Tab {
             if (n < 2 && e.pubMillis > week && latest.size() < 12) { latest.add(e); perShow.put(k, n + 1); }
         }
 
+        if (a.showing()) {                                    // seen now: no need to tell of these later
+            List<Episode> rest = lib.untold();
+            int had = rest.size();
+            for (java.util.Iterator<Episode> it = rest.iterator(); it.hasNext(); ) { String u = it.next().audioUrl; for (Episode e : latest) if (e.audioUrl.equals(u)) { it.remove(); break; } }
+            if (rest.size() < had) lib.setUntold(rest);
+        }
+
         // a little of the current (or last) artwork's colour behind the greeting
         Episode face = resume0(store, lib);
         if (face != null && !face.art().isEmpty()) ImageLoader.load(a, face.art(), face.showTitle, new android.widget.ImageView(a), 120,
@@ -380,20 +387,20 @@ final class HomeTab extends MainActivity.Tab {
     private void tries(List<Show> quick, Runnable changed) {
         List<Episode> l = new ArrayList<>();
         for (Episode e : tries) if (a.store.isAllowed(e.feedUrl) && !a.store.isMine(e.feedUrl) && !a.store.played(e.audioUrl) && !a.lib.notFor().contains(Store.key(e.feedUrl))) l.add(e);
-        if (l.size() >= 3) {
+        if (l.size() >= 3 && !Base.offline) {
             box.addView(Shelf.header(a, "Episodes to try", "From shows like yours", null), Shelf.gapAbove(a));
             plays.addAll(Shelf.wide(a, box, l, changed));
         }
         final android.content.Context app = a.getApplicationContext();
-        final Set<String> from = new HashSet<>();
-        for (int i = 0; i < Math.min(4, quick.size()); i++) for (Show s : a.store.like(quick.get(i), 10)) from.add(s.key());
+        final List<Show> near = new ArrayList<>(quick.subList(0, Math.min(4, quick.size())));
         final long day = System.currentTimeMillis() / 86400000L;
         final String now = day + "/" + Titles.written(app) + "/" + a.store.myShows().size();
-        if (from.isEmpty() || now.equals(triesFor)) return;
+        if (near.isEmpty() || now.equals(triesFor)) return;
         triesFor = now;
         Net.async(() -> {
             Store st = new Store(app);
-            Set<String> not = new HashSet<>();
+            Set<String> not = new HashSet<>(), from = new HashSet<>();
+            for (Show n : near) for (Show s : st.like(n, 10)) from.add(s.key());
             for (Show s : st.shows()) if (!from.contains(s.key())) not.add(s.key());
             final List<Episode> out = new ArrayList<>();
             final long since = System.currentTimeMillis() - 60L * 86400000;

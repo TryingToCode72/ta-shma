@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        device: ['f21:480x640:240', 'phone:720x1560:280']
+        device: ['f21:480x640:240', 'phone:720x1560:280', 'atom:240x432:120']
         part: [a, b]
     steps:
       - uses: actions/checkout@v4
@@ -47,7 +47,7 @@ jobs:
       - name: Photograph every screen
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ startsWith(matrix.device, 'atom') && 28 || 34 }}         # the Unihertz Atom runs Android 8.1 or 9
           target: default
           arch: x86_64
           cores: 4

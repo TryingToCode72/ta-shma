@@ -73,6 +73,22 @@ final class Ui {
         return (float) Math.sqrt(w * w + h * h);
     }
 
+    /**
+     * The Unihertz Atom: 2.45", 240 pixels wide, and it says 120 dpi while there are 200 to the inch. Words would be nine
+     * pixels high and buttons four millimetres, on a phone without keys. Read as 160 dpi they are a third larger.
+     */
+    static Context readable(Context c) {
+        android.util.DisplayMetrics m = c.getResources().getDisplayMetrics();
+        if (Math.min(m.widthPixels, m.heightPixels) > 280 || m.densityDpi >= 160) return c;
+        android.content.res.Configuration now = c.getResources().getConfiguration(), cf = new android.content.res.Configuration();
+        cf.fontScale = now.fontScale;
+        cf.densityDpi = 160;
+        cf.screenWidthDp = now.screenWidthDp * m.densityDpi / 160;
+        cf.screenHeightDp = now.screenHeightDp * m.densityDpi / 160;
+        cf.smallestScreenWidthDp = now.smallestScreenWidthDp * m.densityDpi / 160;
+        return c.createConfigurationContext(cf);
+    }
+
     /** Layout scale: spacing and artwork shrink a little on small screens. */
     static float k(Context c) {
         int w = c.getResources().getConfiguration().smallestScreenWidthDp;
@@ -99,7 +115,7 @@ final class Ui {
     }
 
     static void sawKeypad(Context c) {
-        if (Boolean.TRUE.equals(keypadSeen)) return;
+        if (Boolean.TRUE.equals(keypadSeen) || c.getSharedPreferences("kosherpods_ui", 0).getBoolean("touch", false)) return;      // the photo tour presses keys on phones that have none
         keypadSeen = true;
         c.getSharedPreferences("kosherpods_ui", 0).edit().putBoolean("keypad", true).apply();
     }
@@ -473,11 +489,22 @@ final class Ui {
 
     /** A hint shown the first few times it could help. */
     static void tip(Activity a, String key, String words, int times) {
+        if (first(a, key, times)) toast(a, words);
+    }
+
+    /** True the first few times it is asked. */
+    static boolean first(Activity a, String key, int times) {
         android.content.SharedPreferences p = a.getSharedPreferences("kosherpods_ui", 0);
         int n = p.getInt("tip:" + key, 0);
-        if (n >= times) return;
+        if (n >= times) return false;
         p.edit().putInt("tip:" + key, n + 1).apply();
-        toast(a, words);
+        return true;
+    }
+
+    /** Keeps a very short last word ("14") from standing on a line of its own. */
+    static String tied(String s) {
+        int i = s.lastIndexOf(' ');
+        return i > 0 && s.length() - i <= 4 ? s.substring(0, i) + "\u00a0" + s.substring(i + 1) : s;
     }
 
     /** The number key that chooses a chip, small in front of its words. */
@@ -497,6 +524,7 @@ final class Ui {
         oneLine(centered(t));
         t.setMinHeight(touch(c, compact(c) ? 44 : 48));      // the pill is drawn a little smaller than what can be touched
         t.setPadding(dp(c, compact(c) ? 12 : 14), 0, dp(c, compact(c) ? 12 : 14), 0);
+        t.setMinWidth(touch(c, 44));
         tap(t, 18, l);
         setChip(t, on);
         return asButton(t);
@@ -635,7 +663,7 @@ final class Ui {
     /** The arrow keys moved on: a message must not cover the highlighted row. */
     static void uncover(Activity a) {
         View bar = a.findViewById(android.R.id.content).findViewWithTag("snack"), f = a.getCurrentFocus();
-        if (bar == null || f == null) return;
+        if (bar == null || f == null || bar.hasFocus()) return;
         android.graphics.Rect x = new android.graphics.Rect(), y = new android.graphics.Rect();
         if (!bar.getGlobalVisibleRect(x) || !f.getGlobalVisibleRect(y) || !android.graphics.Rect.intersects(x, y)) return;
         bar.setVisibility(View.INVISIBLE);                 // 8 still undoes until its time is up
@@ -665,6 +693,7 @@ final class Ui {
             b.setMinHeight(touch(a, compact(a) ? 44 : 48));
             b.setPadding(dp(a, 12), 0, dp(a, 12), 0);
             tap(b, 8, v -> { hide.run(); onAction.run(); });
+            if (keypad(a)) b.setFocusable(false);             // 8 does it; the highlight would be lost with the bar
             bar.addView(asButton(b));
         }
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM);
@@ -678,23 +707,35 @@ final class Ui {
         bar.setTranslationY(dp(a, 12));
         bar.animate().alpha(1f).translationY(0).setDuration(160).start();
         if (!over) bar.post(() -> {                           // the row it is about must stay in sight
-            View f = a.getCurrentFocus();
-            android.graphics.Rect y = new android.graphics.Rect();
-            if (f == null || f.isInTouchMode() || f instanceof EditText || !f.getGlobalVisibleRect(y)) return;
-            int[] at = new int[2];
-            bar.getLocationInWindow(at);
-            int hidden = y.bottom - at[1] + dp(a, 16);
-            if (hidden <= dp(a, 16)) return;
-            for (android.view.ViewParent p = f.getParent(); p instanceof View; p = p.getParent()) {
-                if (p instanceof android.widget.ListView) { ((android.widget.ListView) p).scrollListBy(hidden); return; }
-                if (p instanceof android.widget.ScrollView) { ((android.widget.ScrollView) p).scrollBy(0, hidden); return; }
+            int hidden = hidden(a, bar);
+            if (hidden <= 0) return;
+            for (android.view.ViewParent p = a.getCurrentFocus().getParent(); p instanceof View; p = p.getParent()) {
+                if (p instanceof android.widget.ListView) { ((android.widget.ListView) p).scrollListBy(hidden + dp(a, 16)); break; }
+                if (p instanceof android.widget.ScrollView) { ((android.widget.ScrollView) p).scrollBy(0, hidden + dp(a, 16)); break; }
             }
+            bar.post(() -> {                                  // the last row can't go up any further: then the message does
+                if (hidden(a, bar) <= 0 || !bar.isAttachedToWindow()) return;
+                lp.gravity = Gravity.TOP;
+                lp.topMargin = m + bar.getRootWindowInsets().getSystemWindowInsetTop();
+                lp.bottomMargin = 0;
+                bar.setLayoutParams(lp);
+            });
         });
         bar.announceForAccessibility(s);
         int stay = action == null ? 2600 : over ? 4000 : keypad(a) ? 8000 : 5000;
         if (android.os.Build.VERSION.SDK_INT >= 29) stay = ((android.view.accessibility.AccessibilityManager) a.getSystemService(Context.ACCESSIBILITY_SERVICE))
                 .getRecommendedTimeoutMillis(stay, 4 /* text */ | (action == null ? 0 : 1 /* controls */));
         bar.postDelayed(hide, stay);
+    }
+
+    /** How far the highlighted row reaches under the message bar; 0 without a highlight. */
+    private static int hidden(Activity a, View bar) {
+        View f = a.getCurrentFocus();
+        android.graphics.Rect y = new android.graphics.Rect();
+        if (f == null || f.isInTouchMode() || f instanceof EditText || !f.getGlobalVisibleRect(y)) return 0;
+        int[] at = new int[2];
+        bar.getLocationInWindow(at);
+        return y.top > at[1] + bar.getHeight() ? 0 : y.bottom - at[1] + Math.round(bar.getTranslationY());
     }
 
     // ---- words ----

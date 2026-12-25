@@ -356,6 +356,11 @@ final class Library {
 
     void setLatest(List<Episode> l) { synchronized (Library.class) { writeList("latest", l); } }
 
+    /** New episodes found while the app was open, which nobody was told about and which weren't on the screen either. */
+    List<Episode> untold() { synchronized (Library.class) { return readList("untold"); } }
+
+    void setUntold(List<Episode> l) { synchronized (Library.class) { if (!l.isEmpty() || p.contains("untold")) writeList("untold", l); } }
+
     /** Date of the newest episode already known for a followed show, 0 if never checked. */
     long newestSeen(String feed) { return p.getLong(k(feed, "seen"), 0); }
     void setNewestSeen(String feed, long t) { p.edit().putLong(k(feed, "seen"), t).apply(); }

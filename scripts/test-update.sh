@@ -25,6 +25,10 @@ is() { if [ "$2" = "$3" ]; then echo "PASS $1"; else echo "FAIL $1: wanted '$3',
 wait_ver() { for _ in $(seq 1 30); do [ "$(ver)" = "$1" ] && return; sleep 1; done; }
 launch() { adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep "${1:-6}"; }
 
+# Android 12 and later let the app update itself without asking again; older ones ask every time
+SDK=$(adb shell getprop ro.build.version.sdk | tr -d '\r')
+confirm() { [ "$SDK" -ge 31 ] || { sleep 4; tap "Install"; }; }
+
 adb root >/dev/null; adb wait-for-device; sleep 3
 adb shell wm size 480x640; adb shell wm density 240; sleep 3
 adb install -g "$IN/old.apk" || exit 1
@@ -40,14 +44,14 @@ is "offer shown" "$(grep -c 'Update to' "$OUT/2-offer.xml")" 1
 tap "Update"; sleep 6; shot 3-android-asks
 tap "Settings"; sleep 3; shot 4-allow
 tap "Allow from this source"; sleep 2; shot 5-allowed
-tap "Update"
+if [ "$SDK" -ge 31 ]; then tap "Update"; else adb shell input keyevent KEYCODE_BACK; sleep 3; shot 6-confirm; tap "Install"; fi
 wait_ver 200; sleep 4; is "first update installed" "$(ver)" 200
 is "data kept" "$(born)" "$BORN"
 adb shell cmd statusbar expand-notifications; sleep 3; shot 7-updated; adb shell cmd statusbar collapse
 is "says it was updated" "$(grep -c 'was updated' "$OUT/7-updated.xml")" 1
 
 echo "--- a release signed with another key must be refused"
-publish 3; adb shell rm -f /data/data/$PKG/shared_prefs/kosherpods_update.xml; adb shell am force-stop $PKG; launch 10; tap "Update"; sleep 10; shot 8-wrong-key
+publish 3; adb shell rm -f /data/data/$PKG/shared_prefs/kosherpods_update.xml; adb shell am force-stop $PKG; launch 10; tap "Update"; confirm; sleep 10; shot 8-wrong-key
 is "wrong key refused" "$(ver)" 200
 
 echo "--- a damaged download must be refused"
@@ -56,7 +60,7 @@ adb shell am force-stop $PKG; adb shell rm -f /data/data/$PKG/shared_prefs/koshe
 is "damaged refused" "$(ver)" 200
 
 echo "--- second update: one press"
-publish 2; adb shell am force-stop $PKG; launch 6; tap "Update"; wait_ver 300; is "second update needs one press" "$(ver)" 300
+publish 2; adb shell am force-stop $PKG; launch 6; tap "Update"; confirm; wait_ver 300; is "second update installed" "$(ver)" 300
 adb shell am force-stop $PKG; launch 6; adb shell am start -n $PKG/.SettingsActivity; sleep 3
 for _ in 1 2 3 4 5 6; do adb shell input swipe 240 480 240 180 400; sleep 1; shot 10-settings; grep -q "app update" "$OUT/10-settings.xml" && break; done
 tap "Check for app update"; sleep 3; shot 11-newest

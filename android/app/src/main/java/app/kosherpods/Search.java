@@ -171,7 +171,7 @@ final class Search {
         }
     }
 
-    private static int find(String text, String word) {
+    static int find(String text, String word) {
         int at = text.indexOf(word);
         if (Character.isDigit(word.charAt(0)))                      // daf 2 isn't daf 12 or 23
             while (at >= 0 && (at > 0 && Character.isDigit(text.charAt(at - 1)) || at + word.length() < text.length() && Character.isDigit(text.charAt(at + word.length())))) at = text.indexOf(word, at + 1);

@@ -36,13 +36,17 @@ final class Titles {
     private static SharedPreferences marks(Context c) { return c.getApplicationContext().getSharedPreferences("kosherpods_http", Context.MODE_PRIVATE); }
 
     /** In the background, on Wi-Fi, when the copy here is a few days old. */
-    static void refresh(Context c) {
+    static void refresh(Context c) { refresh(c, () -> { }); }
+
+    /** then: on the main thread, when there was something new. */
+    static void refresh(Context c, final Runnable then) {
         final Context app = c.getApplicationContext();
         long gone = System.currentTimeMillis() - marks(app).getLong("titles_at", 0);
         boolean old = gone < 0 || gone > 7 * EVERY_MS || !has(app);           // someone who is never on Wi-Fi gets it now and then: it is under 2 MB
         if (gone >= 0 && gone < EVERY_MS && has(app) || !Downloads.online(app) || !Downloads.onWifi(app) && !(old && Downloads.canStream(app)) || !busy.compareAndSet(false, true)) return;
         Thread t = new Thread(() -> {
-            try { load(app); } catch (Throwable ignored) { } finally { busy.set(false); }
+            int was = EpisodeIndex.version;
+            try { load(app); if (EpisodeIndex.version != was) Net.MAIN.post(then); } catch (Throwable ignored) { } finally { busy.set(false); }
         }, "titles");
         t.setPriority(Thread.MIN_PRIORITY);
         t.start();
@@ -94,17 +98,21 @@ final class Titles {
 
     interface Test { boolean ok(String folded); }
 
+    interface In { boolean ok(Show s, String folded); }
+
     interface Found { void add(Episode e); }
 
     /** Blocking. Gives every episode whose title passes, in shows that are allowed and not in skip, at most per a show. */
-    static void each(Context c, Store store, Set<String> skip, Test test, int per, Found to) {
+    static void each(Context c, Store store, Set<String> skip, Test test, int per, Found to) { each(c, store, skip, (s, t) -> test.ok(t), per, to); }
+
+    static void each(Context c, Store store, Set<String> skip, In test, int per, Found to) {
         if (!has(c)) return;
         Map<String, Show> shows = new HashMap<>();
         for (Show s : store.shows()) if (!skip.contains(s.key())) shows.put(s.key(), s);
         each(file(c), shows, test, per, to);
     }
 
-    static void each(File f, Map<String, Show> shows, Test test, int per, Found to) {
+    static void each(File f, Map<String, Show> shows, In test, int per, Found to) {
         try (BufferedReader in = new BufferedReader(new InputStreamReader(new GZIPInputStream(new FileInputStream(f), 1 << 15), StandardCharsets.UTF_8), 1 << 16)) {
             Show s = null;
             int n = 0;
@@ -113,7 +121,7 @@ final class Titles {
                 if (s == null || n >= per) continue;
                 int tab = line.indexOf('\t');
                 String folded = tab < 0 ? "" : line.substring(0, tab);
-                if (folded.isEmpty() || !test.ok(folded)) continue;
+                if (folded.isEmpty() || !test.ok(s, folded)) continue;
                 String[] w = line.split("\t");
                 if (w.length != 5) continue;
                 Episode e = new Episode();

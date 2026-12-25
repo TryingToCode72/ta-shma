@@ -70,5 +70,14 @@
   "hands": 7.8,
   "sturdiness": 7.8,
   "overall": 8.1
+ },
+ {
+  "round": 8,
+  "build": "5.0, round 7 fixes, episodes to try (0631a07)",
+  "look": 7.7,
+  "features": 9.4,
+  "hands": 8.1,
+  "sturdiness": 7.6,
+  "overall": 8.2
  }
 ]

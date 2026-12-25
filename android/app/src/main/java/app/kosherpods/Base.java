@@ -97,6 +97,8 @@ abstract class Base extends Activity implements PlayerService.Listener {
         });
     }
 
+    @Override protected void attachBaseContext(android.content.Context c) { super.attachBaseContext(Ui.readable(c)); }
+
     /** Where the keypad starts on this screen. */
     protected View home() { return firstIn(content); }
 

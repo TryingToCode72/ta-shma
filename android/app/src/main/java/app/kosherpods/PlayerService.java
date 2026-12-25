@@ -535,7 +535,6 @@ public class PlayerService extends Service {
                     full = f.episodes.get(at);
                     for (int i = at + (oldest ? -1 : 1); i >= 0 && i < f.episodes.size() && next.size() < 30; i += oldest ? -1 : 1) next.add(f.episodes.get(i).withShow(s).brief());
                     marks = notesChapters(full.description);
-                    if (marks.isEmpty() && !full.chaptersUrl.isEmpty()) marks = fileChapters(app, full.chaptersUrl);
                 }
             } catch (Throwable ignored) {
             }
@@ -554,17 +553,34 @@ public class PlayerService extends Service {
                 if (!readId3 && ch.size() > chapters.size()) { chapters.clear(); chapters.addAll(ch); }
                 notifyListeners();
             });
+            if (full == null || !marks.isEmpty() || full.chaptersUrl.isEmpty()) return;
+            try {                                               // may take its time: nothing else waits for it
+                final List<Chapter> more = fileChapters(app, full.chaptersUrl);
+                handler.post(() -> { if (episode == e && !readId3 && more.size() > chapters.size()) { chapters.clear(); chapters.addAll(more); notifyListeners(); } });
+            } catch (Throwable ignored) {
+            }
         }, "lookup").start();
     }
 
     /** The podcast namespace's chapter file. */
     static List<Chapter> fileChapters(Context c, String url) throws Exception {
-        List<Chapter> out = new ArrayList<>();
         java.io.File kept = Net.cacheFile(c, "chapters", url);
-        byte[] d = null;
-        if (Downloads.online(c)) try { d = Net.get(url); Net.writeFile(kept, d); } catch (java.io.IOException ignored) { }
-        if (d == null) d = Net.readFile(kept);
-        if (d == null) return out;
+        byte[] d = Net.readFile(kept);
+        long age = System.currentTimeMillis() - kept.lastModified();
+        if (d != null && (age >= 0 && age < 86_400_000L || !Downloads.online(c))) return parseChapters(d);
+        try {
+            byte[] now = Net.get(url);
+            List<Chapter> l = parseChapters(now);               // a sign-in page of some Wi-Fi must not take its place
+            Net.writeFile(kept, now);
+            return l;
+        } catch (Exception e) {
+            if (d == null) throw e;
+            return parseChapters(d);
+        }
+    }
+
+    private static List<Chapter> parseChapters(byte[] d) throws Exception {
+        List<Chapter> out = new ArrayList<>();
         org.json.JSONArray a = new org.json.JSONObject(new String(d, "UTF-8")).getJSONArray("chapters");
         for (int i = 0; i < a.length(); i++) {
             org.json.JSONObject o = a.getJSONObject(i);

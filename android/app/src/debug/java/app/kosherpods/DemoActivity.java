@@ -50,6 +50,8 @@ public class DemoActivity extends Activity {
     }
 
     private void seed() throws Exception {
+        // the Atom has no keys, though the tour presses some
+        if (getResources().getDisplayMetrics().widthPixels <= 280) getSharedPreferences("kosherpods_ui", 0).edit().putBoolean("touch", true).commit();
         // the screenshot build carries the list this branch would publish
         try (java.io.InputStream in = getAssets().open("allowlist.json")) { new Store(this).setRemote(Net.readAll(in), null, ""); }
         catch (java.io.IOException e) { Sync.run(this); }

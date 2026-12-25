@@ -135,8 +135,11 @@ public class EpisodeListActivity extends Base {
         for (Episode e : l) { total += e.durationMs(); if (is(DOWNLOADS)) bytes += Downloads.size(this, e.audioUrl); }
         count.setText(l.isEmpty() ? "" : Ui.count(l.size(), "episode") + (is(DOWNLOADS) && bytes > 0 ? " \u00b7 " + size(bytes) + " \u00b7 " + size(getFilesDir().getUsableSpace()) + " free" : total > 0 && !is(HISTORY) ? " \u00b7 " + Ui.length(total) : ""));
         ((View) count.getParent()).setVisibility(is(HISTORY) ? View.GONE : View.VISIBLE);
+        boolean had = list.hasFocus() || playAll.isFocused();
         playAll.setVisibility(l.isEmpty() || is(HISTORY) || is(STARTED) ? View.GONE : View.VISIBLE);
-        if (empty != null) { holder.removeView(empty); empty = null; }
+        list.setFocusable(!l.isEmpty());                 // with nothing in it, it would take the highlight and show none
+        if (l.isEmpty() && empty != null) return;        // building it again would throw the highlight off its button
+        if (empty != null) { had |= empty.hasFocus(); holder.removeView(empty); empty = null; if (had) list.requestFocus(); }
         if (l.isEmpty()) {
             boolean dl = is(DOWNLOADS);
             empty = Ui.message(this, is(SAVED) ? R.drawable.ic_favorite : is(HISTORY) ? R.drawable.ic_history : dl ? R.drawable.ic_download : R.drawable.ic_podcasts,
@@ -145,6 +148,9 @@ public class EpisodeListActivity extends Base {
                             : dl ? "Downloaded episodes play without internet. Choose Download on any episode." : "New episodes from the shows you follow appear here.",
                     "Find something to play", v -> goTab(NavBar.BROWSE, false));
             holder.addView(empty);
+            final View e = empty;
+            final boolean take = had;
+            holder.post(() -> { if (!holder.isInTouchMode() && e == empty && (take || getCurrentFocus() == null)) e.requestFocus(View.FOCUS_DOWN); });
         }
     }
 
@@ -176,7 +182,9 @@ public class EpisodeListActivity extends Base {
         }
         Sheet s = new Sheet(this).title(is(SAVED) ? "Saved" : is(HISTORY) ? "History" : is(STARTED) ? "Continue listening" : is(NEW) ? "New episodes" : "Downloads");
         if (is(STARTED)) s.row(R.drawable.ic_done_all, "Mark all as played", () -> {
-            final List<Episode> marked = store.setAllPlayed(episodes, true);
+            List<Episode> begun = new ArrayList<>();         // not the next parts, which weren't started, nor what is on now
+            for (Episode e : episodes) if (!e.next && !Rows.isCurrent(e)) begun.add(e);
+            final List<Episode> marked = store.setAllPlayed(begun, true);
             final Runnable back = Downloads.played(this, marked);
             refresh();
             Ui.snack(this, Ui.count(marked.size(), "episode") + " marked as played", "Undo", () -> { store.setAllPlayed(marked, false); back.run(); refresh(); });

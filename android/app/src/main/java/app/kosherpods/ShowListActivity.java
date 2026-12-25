@@ -81,7 +81,7 @@ public class ShowListActivity extends Base {
         list = Rows.list(this);
         list.setFastScrollEnabled(topic.equals(ALL));
         final boolean pick = getIntent().getBooleanExtra("pick", false);
-        if (pick || Ui.compact(this) && Ui.keypad(this)) {
+        if (pick || Ui.compact(this) && Ui.keypad(this) && Ui.first(this, "follow", 4)) {
             android.widget.TextView hint = Ui.text(this, pick ? "Choose a show to follow it" : "Press \u25b8 to follow and more", 13, Ui.SUBTLE, Ui.REGULAR);
             hint.setPadding(Ui.edge(this), 0, Ui.edge(this), Ui.dp(this, 6));
             page.addView(hint);

@@ -192,6 +192,7 @@ public class QueueActivity extends Base {
 
     private void refresh() {
         if (list.from >= 0) return;             // mid-drag: catch up on release
+        final boolean in = list.hasFocus() || clear.isFocused();         // hiding either sends the highlight to Back
         List<Episode> l = new ArrayList<>();
         for (Episode e : lib.queue()) if (store.isAllowed(e.feedUrl)) l.add(e);
         boolean same = l.size() == adapter.items.size();
@@ -230,7 +231,7 @@ public class QueueActivity extends Base {
             lp.topMargin = now == null || Ui.compact(this) ? 0 : Ui.dp(this, 100);
             holder.addView(empty, lp);
             final View e = empty;
-            holder.post(() -> { if (!holder.isInTouchMode() && e == empty && (getCurrentFocus() == null || getCurrentFocus() == list || !getCurrentFocus().isShown() || had)) e.requestFocus(View.FOCUS_DOWN); });
+            holder.post(() -> { if (!holder.isInTouchMode() && e == empty && (getCurrentFocus() == null || getCurrentFocus() == list || !getCurrentFocus().isShown() || had || in)) e.requestFocus(View.FOCUS_DOWN); });
         }
     }
 
