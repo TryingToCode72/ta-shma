@@ -107,5 +107,14 @@
     "hands": 8.5,
     "sturdiness": 8.0,
     "overall": 8.4
+  },
+  {
+    "round": 12,
+    "build": "5.0, round 11 fixes (7902ed67)",
+    "look": 7.5,
+    "features": 9.5,
+    "hands": 8.0,
+    "sturdiness": 8.5,
+    "overall": 8.3
   }
 ]

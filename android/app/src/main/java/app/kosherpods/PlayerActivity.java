@@ -202,7 +202,7 @@ public class PlayerActivity extends Base {
         sleepBox.setPadding(0, 0, Ui.dp(this, 6), 0);
         sleep = Ui.icon(this, R.drawable.ic_bedtime, 26, Ui.TEXT);
         sleepBox.addView(sleep);
-        sleepLeft = Ui.text(this, "", 11, Ui.ACCENT, Ui.BOLD);
+        sleepLeft = Ui.cap(Ui.lines(Ui.text(this, "", 11, Ui.ACCENT, Ui.BOLD), 1), small ? 1f : 1.3f);
         sleepLeft.setVisibility(View.GONE);
         sleepBox.addView(sleepLeft);
         Ui.asButton(Ui.tap(sleepBox, 24, v -> sleep()));
@@ -263,10 +263,13 @@ public class PlayerActivity extends Base {
                 handler.removeCallbacks(keySeek);
                 handler.postDelayed(keySeek, 350);
             }
-            @Override public void onStartTrackingTouch(SeekBar sb) { handler.removeCallbacks(keySeek); keyed = false; dragging = true; }
+            private long was;
+            @Override public void onStartTrackingTouch(SeekBar sb) { was = PlayerService.get() == null ? sb.getProgress() : PlayerService.get().position(); handler.removeCallbacks(keySeek); keyed = false; dragging = true; }
             @Override public void onStopTrackingTouch(SeekBar sb) {
                 dragging = false;
                 seekTo(sb.getProgress());
+                final long back = was;
+                if (Math.abs(sb.getProgress() - back) > 60_000) Ui.snack(PlayerActivity.this, "Moved to " + Ui.time(sb.getProgress()), "Go back", () -> seekTo((int) back));       // a brush of the thumb must not cost the place
             }
         });
         onStateChanged();
@@ -637,6 +640,7 @@ public class PlayerActivity extends Base {
         sleepLeft.setVisibility(sl.isEmpty() ? View.GONE : View.VISIBLE);
         sleepLeft.setText(sl.startsWith("End") ? "End" : sl);
         int left = sl.indexOf(':') < 0 ? 0 : sl.split(":").length == 3 ? 60 * Integer.parseInt(sl.split(":")[0]) + Integer.parseInt(sl.split(":")[1]) : Integer.parseInt(sl.split(":")[0]);
+        if (small && left > 59) sleepLeft.setText(left + "m");              // hours, minutes and seconds would not fit
         String say = "Sleep timer, " + (sl.isEmpty() ? "off" : sl.startsWith("End") ? "stops after this episode" : left < 1 ? "less than a minute left" : Ui.count(left, "minute") + " left");
         if (!say.contentEquals(sleepBox.getContentDescription())) sleepBox.setContentDescription(say);
     }

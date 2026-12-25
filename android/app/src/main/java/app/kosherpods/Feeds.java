@@ -79,6 +79,7 @@ public class Feeds extends JobService {
         for (Episode e : old) if (lib.newestSeen(e.feedUrl) == 0) lib.setNewestSeen(e.feedUrl, e.pubMillis);
         final List<Episode> fresh = Collections.synchronizedList(new ArrayList<Episode>());
         final List<Episode> found = Collections.synchronizedList(new ArrayList<Episode>());
+        final java.util.Map<String, Long> dates = new java.util.concurrent.ConcurrentHashMap<>();       // written down last: stopped halfway, the next check finds the same episodes again
         final Set<String> ok = Collections.synchronizedSet(new HashSet<String>());
         final java.util.concurrent.atomic.AtomicBoolean late = new java.util.concurrent.atomic.AtomicBoolean();
         ExecutorService pool = Executors.newFixedThreadPool(3);
@@ -102,7 +103,7 @@ public class Feeds extends JobService {
                     if (seen > 0 && !store.played(e.audioUrl) && (e.pubMillis > System.currentTimeMillis() || !lib.announced(e.audioUrl)) && fresh.size() < 60) fresh.add(e.withShow(s));
                 }
                 if (seen == 0 && newest == 0) newest = 1;
-                if (newest > seen) lib.setNewestSeen(s.feedUrl, newest);
+                if (newest > seen) dates.put(s.feedUrl, newest);
             } catch (Throwable ignored) {
             }
         });
@@ -132,6 +133,7 @@ public class Feeds extends JobService {
         }
         for (String f : trimmed) trim(c, f, false);
         Downloads.queue(c);
+        for (java.util.Map.Entry<String, Long> d : dates.entrySet()) lib.setNewestSeen(d.getKey(), d.getValue());
         return out;
     }
 

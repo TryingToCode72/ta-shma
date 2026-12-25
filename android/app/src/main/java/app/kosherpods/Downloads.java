@@ -74,7 +74,15 @@ final class Downloads {
 
     private static synchronized void changed() { seenAt = 0; }
 
+    /** Written down, but not yet handed to the system: they are waiting, not lost. */
+    private static final java.util.Set<String> STARTING = java.util.Collections.synchronizedSet(new java.util.HashSet<String>());
+
     static int state(Context c, String audioUrl) {
+        int s = known(c, audioUrl);
+        return s == NONE && STARTING.contains(audioUrl) && new Library(c).isDownload(audioUrl) ? QUEUED : s;
+    }
+
+    private static int known(Context c, String audioUrl) {
         if (FINISHED.contains(audioUrl)) return DONE;
         Library lib = new Library(c);
         if (!lib.isDownload(audioUrl)) return NONE;             // the usual answer, straight from memory
@@ -162,8 +170,9 @@ final class Downloads {
             for (int i = 0; i < all.size(); i += 20) {                 // written down first, so none is lost if the app is stopped halfway
                 List<Episode> part = all.subList(i, Math.min(all.size(), i + 20));
                 java.util.Set<String> not = new java.util.HashSet<>();
+                for (Episode e : part) STARTING.add(e.audioUrl);
                 lib.addDownloads(part);
-                for (Episode e : part) if (begin(app, e, false)) n++; else not.add(e.audioUrl);
+                for (Episode e : part) try { if (begin(app, e, false)) n++; else not.add(e.audioUrl); } finally { STARTING.remove(e.audioUrl); }
                 if (!not.isEmpty()) lib.removeDownloads(not);
             }
             return n;
@@ -206,7 +215,7 @@ final class Downloads {
 
     private static boolean enqueue(Context c, Episode e, boolean anyNetwork) {
         Library lib = new Library(c);
-        int st = state(c, e.audioUrl);
+        int st = known(c, e.audioUrl);
         if (st == DONE || st == RUNNING || st == QUEUED) return true;
         DownloadManager dm = (DownloadManager) c.getSystemService(Context.DOWNLOAD_SERVICE);
         if (dm == null) return false;

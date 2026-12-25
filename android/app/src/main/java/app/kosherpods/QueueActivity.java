@@ -186,12 +186,13 @@ public class QueueActivity extends Base {
     private void more(final Episode e) {
         final int pos = adapter.items.indexOf(e);
         Sheet s = new Sheet(this).header(e.art(), e.title, e.showTitle)
-                .row(R.drawable.ic_play_arrow_fill, "Play now", () -> play(e));
-        if (pos > 0) s.row(R.drawable.ic_keyboard_arrow_up, "Move to top", () -> { List<Episode> before = lib.queue(); lib.enqueue(e, true); refresh(); moved(before); });
-        if (pos > 0) s.row(R.drawable.ic_keyboard_arrow_up, "Move up", () -> move(pos, pos - 1));
-        if (pos >= 0 && pos < adapter.items.size() - 1) s.row(R.drawable.ic_keyboard_arrow_down, "Move down", () -> move(pos, pos + 1));
-        s.row(R.drawable.ic_remove, "Remove from Up Next", () -> remove(e))
-                .row(R.drawable.ic_more_horiz, "More", () -> Menus.episode(this, e, this::refresh)).show();
+                .numbered(1).row(R.drawable.ic_play_arrow_fill, "Play now", () -> play(e));
+        // the same key does the same wherever the episode stands
+        if (pos > 0) s.numbered(2).row(R.drawable.ic_keyboard_arrow_up, "Move to top", () -> { List<Episode> before = lib.queue(); lib.enqueue(e, true); refresh(); moved(before); });
+        if (pos > 0) s.numbered(3).row(R.drawable.ic_keyboard_arrow_up, "Move up", () -> move(pos, pos - 1));
+        if (pos >= 0 && pos < adapter.items.size() - 1) s.numbered(4).row(R.drawable.ic_keyboard_arrow_down, "Move down", () -> move(pos, pos + 1));
+        s.numbered(7).row(R.drawable.ic_remove, "Remove from Up Next", () -> remove(e))
+                .numbered(9).row(R.drawable.ic_more_horiz, "More", () -> Menus.episode(this, e, this::refresh)).show();
     }
 
     private boolean tipped;
@@ -259,7 +260,7 @@ public class QueueActivity extends Base {
         for (Episode e : l) total += Math.max(0, e.durationMs() - store.position(e.audioUrl));
         count.setText(l.isEmpty() ? "" : "Next \u00b7 " + Ui.count(l.size(), "episode") + (total > 0 ? " \u00b7 " + Ui.length(total) : ""));
         if (l.size() > 1 && Ui.keypad(this) && !list.isInTouchMode() && !tipped) { tipped = true; list.postDelayed(() -> Ui.tip(this, "queue", "4 and 6 move an episode, 7 takes it out", 3), 600); }
-        if (l.size() > 1 && !Ui.keypad(this) && !tipped) { tipped = true; list.postDelayed(() -> Ui.tip(this, "queuetouch", "Swipe right to take one out, hold for more", 2), 900); }
+        if (l.size() > 1 && !Ui.keypad(this) && !tipped) { tipped = true; list.postDelayed(() -> Ui.tip(this, "queuetouch", "Hold \u2261 to move one, swipe right to take it out", 2), 900); }
         clear.setVisibility(l.isEmpty() ? View.GONE : View.VISIBLE);
 
         PlayerService p = PlayerService.get();

@@ -153,9 +153,9 @@ final class Rows {
     /** Who presents it, unless that only repeats the title. */
     static String host(Show s) { return s.author.contains("@") || s.foldedAuthor().equals(s.foldedTitle()) ? "" : s.author.replace(" -- ", " \u2013 ").replaceFirst("^([\\p{L}'-]+), (Rabbi [^,]+)$", "$2 $1"); }
 
-    private static void describe(View row, Store store, Show s) {
+    private static void describe(View row, Store store, Show s, String extra) {
         String by = host(s);
-        row.setContentDescription(s.name() + (by.isEmpty() ? "" : ", " + by) + (store.isMine(s) ? ", following" : ""));
+        row.setContentDescription(s.name() + (by.isEmpty() ? "" : ", " + by) + (extra == null || extra.equals(by) ? "" : ", " + extra) + (store.isMine(s) ? ", following" : ""));
     }
 
     /** Artwork, title, host and a follow button (tick when followed). */
@@ -191,13 +191,13 @@ final class Rows {
         ImageLoader.load(a, s.imageUrl, s.name(), h.art, Ui.dp(a, 56));
         followIcon(h.more, store.isMine(s), s);
         h.more.setOnClickListener(v -> {
-            toggleFollow(a, s, () -> { followIcon(h.more, store.isMine(s), s); describe(row, store, s); if (changed != null) changed.run(); });
+            toggleFollow(a, s, () -> { followIcon(h.more, store.isMine(s), s); describe(row, store, s, extra); if (changed != null) changed.run(); });
         });
         Ui.asButton(Ui.tap(row, 10, open));
         row.setOnLongClickListener(v -> { Menus.show(a, s, changed); return true; });
         Ui.rowFocus(row);
         keys(a, row);
-        describe(row, store, s);
+        describe(row, store, s, extra);
         return row;
     }
 
@@ -302,7 +302,8 @@ final class Rows {
         } else {
             h = new Holder();
             row = Ui.vertical(a);
-            row.setPadding(Ui.edge(a), Ui.dp(a, withShow ? 8 : 12), Ui.dp(a, 6), Ui.dp(a, withShow ? 8 : small ? 10 : 0));
+            int air = Ui.tiny(a) ? 10 : 8;
+            row.setPadding(Ui.edge(a), Ui.dp(a, withShow ? air : 12), Ui.dp(a, 6), Ui.dp(a, withShow ? air : small ? 10 : 0));
             LinearLayout top = Ui.horizontal(a);
             if (withShow) { h.art = Ui.art(a, 56, 6); top.addView(h.art); }
             LinearLayout t = Ui.vertical(a);
@@ -368,7 +369,7 @@ final class Rows {
         h.meta.setTextColor(now ? Ui.ACCENT : dl == Downloads.FAILED ? Ui.RED : Ui.SUBTLE);
         h.icon1.setVisibility(dl == Downloads.DONE ? View.VISIBLE : View.GONE);
         boolean queued = lib.inQueue(e.audioUrl);
-        h.icon2.setVisibility(queued && h.actions == null && !Ui.tiny(a) ? View.VISIBLE : View.GONE);
+        h.icon2.setVisibility(queued && h.actions == null && !(Ui.tiny(a) && withShow && dl == Downloads.DONE) ? View.VISIBLE : View.GONE);
         float f = done ? 0 : heard(store, e);
         h.bar.setVisibility(f > 0.004f ? View.VISIBLE : View.GONE);
         h.bar.set(f);

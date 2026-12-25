@@ -151,6 +151,7 @@ final class BrowseTab extends MainActivity.Tab {
         }
         final android.content.Context app = a.getApplicationContext();
         further.execute(() -> {
+            if (quiet && !q.equals(searched)) return;               // typed on
             Store st = new Store(app);
             Titles.now(app);
             java.util.LinkedHashSet<Show> in = new java.util.LinkedHashSet<>(Search.shows(st.shows(), q));
@@ -209,7 +210,7 @@ final class BrowseTab extends MainActivity.Tab {
         final int max = allEpisodes ? 100 : 5;
         List<Episode> eps = found.size() > max ? found.subList(0, max) : found;
         if (!shows.isEmpty()) out.add("Shows");
-        final int top = Ui.compact(a) ? 3 : 6;
+        final int top = Ui.compact(a) ? 2 : 6;                 // so that an episode shows without scrolling
         out.addAll(eps.isEmpty() || shows.size() <= top ? shows : shows.subList(0, top));
         if (!eps.isEmpty()) {
             out.add("Episodes");

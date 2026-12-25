@@ -21,7 +21,7 @@ final class Pickers {
     }
 
     /** Common speeds: the chips, and what key 0 steps through. */
-    static final float[] QUICK = {0.8f, 1f, 1.2f, 1.5f, 1.7f, 2f};
+    static final float[] QUICK = {0.8f, 1f, 1.25f, 1.5f, 1.75f, 2f};
 
     /** Big value with - and +, and common speeds below. Applies as you go. With reset, offers the default speed (0). */
     static void speed(final Activity a, String title, float current, boolean reset, final FloatPick cb) {
@@ -74,13 +74,15 @@ final class Pickers {
         LinearLayout box = Ui.vertical(a);
         final int[] mins = {5, 10, 15, 20, 30, 45, 60, 90};
         android.view.View thirty = null;
-        final int per = a.getResources().getConfiguration().fontScale >= 1.3f ? 2 : 4;
+        final int per = a.getResources().getConfiguration().fontScale >= 1.3f ? 2 : Ui.tiny(a) ? 3 : 4;
         for (int i = 0; i < mins.length; i += per) {
             LinearLayout row = Ui.horizontal(a);
             for (int j = i; j < i + per; j++) {
+                if (j >= mins.length) { row.addView(new android.view.View(a), Ui.margins(a, Ui.weight(1), 3, 1, 3, 1)); continue; }
                 final int m = mins[j];
                 TextView c = Ui.chip(a, m < 60 ? m + " min" : m == 60 ? "1 hr" : "1\u00bd hr", false, v -> { s.dismiss(); cb.pick(m); });
                 c.setPadding(0, 0, 0, 0);
+                if (Ui.tiny(a)) c.setMinHeight(Ui.touch(a, 50));
                 c.setContentDescription(m + " minutes");
                 Ui.keyed(c, j + 1);
                 s.key(j + 1, c);

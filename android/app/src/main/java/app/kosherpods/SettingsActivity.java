@@ -141,8 +141,8 @@ public class SettingsActivity extends Base {
         ImageView i = Ui.icon(this, icon, 22, Ui.SUBTLE);
         l.addView(i);
         LinearLayout t = Ui.vertical(this);
-        t.addView(Ui.lines(Ui.text(this, label, 16, Ui.TEXT, Ui.MEDIUM), 1));
-        if (sub != null) t.addView(Ui.lines(Ui.text(this, sub, 13, Ui.SUBTLE, Ui.REGULAR), Ui.tiny(this) ? 4 : 2), Ui.margins(this, Ui.matchWrap(), 0, 3, 0, 0));
+        t.addView(Ui.lines(Ui.text(this, label, 16, Ui.TEXT, Ui.MEDIUM), 2));
+        if (sub != null) t.addView(Ui.lines(Ui.text(this, sub, 13, Ui.SUBTLE, Ui.REGULAR), Ui.tiny(this) || getResources().getConfiguration().fontScale >= 1.15f ? 5 : 2), Ui.margins(this, Ui.matchWrap(), 0, 3, 0, 0));
         l.addView(t, Ui.margins(this, Ui.weight(1), 16, 0, 10, 0));
         box.addView(l, Ui.matchWrap());
         return l;

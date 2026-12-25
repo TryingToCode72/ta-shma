@@ -55,7 +55,7 @@ public class EpisodeListActivity extends Base {
         page.setBackground(Tint.header(color, 0.6f, Ui.dp(this, 230)));
         page.addView(topBar(name, Ui.iconButton(this, R.drawable.ic_more_vert, "More options", v -> menu())), Ui.matchWrap());
         LinearLayout tools = Ui.horizontal(this);
-        tools.setPadding(Ui.edge(this), 0, Ui.edge(this), Ui.dp(this, Ui.compact(this) ? 2 : 6));
+        tools.setPadding(Ui.edge(this), 0, Ui.edge(this), Ui.dp(this, Ui.compact(this) ? 4 : 10));
         count = Ui.text(this, "", 13, 0xFFD5D9E2, Ui.REGULAR);
         tools.addView(count, Ui.weight(1));
         tools.addView(playAll = Ui.smallPrimary(this, R.drawable.ic_play_arrow_fill, "Play all", v -> playAll()));
@@ -192,7 +192,7 @@ public class EpisodeListActivity extends Base {
                     refresh();
                     Ui.snack(this, Ui.count(marked.size(), "episode") + " marked as played", "Undo", () -> { store.setAllPlayed(marked, false); back.run(); refresh(); });
                 });
-        else if (is(HISTORY)) s.row(R.drawable.ic_delete, "Clear history", () -> Ui.confirm(this, "Clear history?", "Your place in each episode is kept.", "Clear", () -> { lib.clearHistory(); refresh(); }));
+        else if (is(HISTORY)) s.row(R.drawable.ic_bar_chart, "Your listening", () -> startActivity(new Intent(this, StatsActivity.class))).row(R.drawable.ic_delete, "Clear history", () -> Ui.confirm(this, "Clear history?", "Your place in each episode is kept.", "Clear", () -> { lib.clearHistory(); refresh(); }));
         else if (is(DOWNLOADS)) s.row(R.drawable.ic_delete, "Delete all downloads", () -> Ui.confirm(this, "Delete all downloads?", "Every downloaded episode will be removed from this phone.", "Delete",
                 () -> { Downloads.deleteAll(this, episodes); refresh(); }));
         else {
@@ -212,12 +212,12 @@ public class EpisodeListActivity extends Base {
     private void rowOptions(final Episode e) {
         final int p = episodes.indexOf(e);
         if (p < 0) { Menus.episode(this, e, this::refresh); return; }
-        Sheet s = new Sheet(this).header(e.art(), e.title, e.showTitle).row(R.drawable.ic_play_arrow_fill, "Play from here", () -> playFrom(e));
-        if (p > 0) s.row(R.drawable.ic_keyboard_arrow_up, "Move up", () -> move(p, p - 1));
-        if (p < episodes.size() - 1) s.row(R.drawable.ic_keyboard_arrow_down, "Move down", () -> move(p, p + 1));
-        if (p > 1) s.row(R.drawable.ic_keyboard_arrow_up, "Move to top", () -> move(p, 0));
-        s.row(R.drawable.ic_remove, "Take out of the playlist", () -> takeOut(e))
-                .row(R.drawable.ic_more_horiz, "More", () -> Menus.episode(this, e, this::refresh)).show();
+        Sheet s = new Sheet(this).header(e.art(), e.title, e.showTitle).numbered(1).row(R.drawable.ic_play_arrow_fill, "Play from here", () -> playFrom(e));
+        if (p > 0) s.numbered(2).row(R.drawable.ic_keyboard_arrow_up, "Move to top", () -> move(p, 0));
+        if (p > 0) s.numbered(3).row(R.drawable.ic_keyboard_arrow_up, "Move up", () -> move(p, p - 1));
+        if (p < episodes.size() - 1) s.numbered(4).row(R.drawable.ic_keyboard_arrow_down, "Move down", () -> move(p, p + 1));
+        s.numbered(7).row(R.drawable.ic_remove, "Take out of the playlist", () -> takeOut(e))
+                .numbered(9).row(R.drawable.ic_more_horiz, "More", () -> Menus.episode(this, e, this::refresh)).show();
     }
 
     private void move(int from, int to) {

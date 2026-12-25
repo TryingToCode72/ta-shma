@@ -199,7 +199,7 @@ public class Store {
         synchronized (Store.class) {
             List<Show> was = remote();
             if (!Net.writeFile(new File(app.getFilesDir(), REMOTE_FILE), json)) return false;   // keep the old list and try again later
-            if (!was.isEmpty()) moved(was, parsed);
+            if (!was.isEmpty() || lost().length() > 0) moved(was.isEmpty() ? parsed : was, parsed);
             remoteCache = parsed;
             changed();
             prefs.edit().putLong(KEY_LAST_SYNC, System.currentTimeMillis()).putString(KEY_LIST_UPDATED, updated).apply();

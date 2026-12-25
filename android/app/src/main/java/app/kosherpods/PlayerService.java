@@ -155,6 +155,8 @@ public class PlayerService extends Service {
     private boolean inOrder;         // later holds the ones that come after, not the ones before
     private String error;
     private boolean byItself;        // this episode was started by the one before it ending
+    private final List<Episode> skipped = new ArrayList<>();         // taken from Up Next, but their host had trouble: they go to its end
+    private void putBack() { for (Episode x : skipped) if (!(episode != null && episode.audioUrl.equals(x.audioUrl)) && !lib.inQueue(x.audioUrl) && !store.played(x.audioUrl)) lib.enqueue(x, false); skipped.clear(); }
     private int misses;              // episodes in a row that wouldn't play
     private float speed = 1.0f;
     private Store store;
@@ -409,6 +411,7 @@ public class PlayerService extends Service {
                     prepared = true;
                     preparing = false;
                     misses = 0;
+                    if (!skipped.isEmpty()) putBack();
                     long d = mp.getDuration();
                     int pos = store.position(episode.audioUrl);
                     int intro = lib.introSec(show.feedUrl) * 1000;
@@ -466,6 +469,8 @@ public class PlayerService extends Service {
                 if (!network && auto && misses < 3 && Downloads.online(PlayerService.this)) {       // nobody may be looking: a dead episode must not end the listening
                     misses++;
                     Episode bad = episode;
+                    int code = ex.getCause() instanceof androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException ? ((androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException) ex.getCause()).responseCode : 0;
+                    if (code != 0 && code != 404 && code != 410) skipped.add(bad);           // trouble that may pass
                     if (next()) { byItself = true; Ui.toast(PlayerService.this, "Skipped \u201c" + bad.title + "\u201d, which couldn't be played"); return; }
                 }
                 if (network && was && (waitingSince == 0 || System.currentTimeMillis() - waitingSince < 10 * 60_000L)) {
@@ -480,6 +485,7 @@ public class PlayerService extends Service {
                 } else {
                     waitingSince = 0;
                     stayAwake(false);
+                    putBack();
                     error = network || !Downloads.online(PlayerService.this) ? "Couldn't play. Check your connection and try again" : "This episode can't be played. Its file may have been removed";
                 }
                 updateNotification();

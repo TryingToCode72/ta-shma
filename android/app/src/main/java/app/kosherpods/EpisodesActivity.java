@@ -143,7 +143,7 @@ public class EpisodesActivity extends Base {
         boolean small = Ui.compact(this);
         header = Ui.vertical(this);
         LinearLayout row = Ui.horizontal(this);
-        row.setPadding(Ui.edge(this), 0, Ui.edge(this), 0);
+        row.setPadding(Ui.edge(this), Ui.tiny(this) ? Ui.dp(this, 9) : 0, Ui.edge(this), 0);
         art = Ui.art(this, small ? 78 : 128, 8);
         row.addView(art);
         LinearLayout t = Ui.vertical(this);
@@ -172,11 +172,11 @@ public class EpisodesActivity extends Base {
         top3.add(buttons);
 
         blurb = Ui.lines(Ui.text(this, "", 14, 0xFFD5D9E2, Ui.REGULAR), small ? 1 : 3);
-        blurb.setPadding(Ui.edge(this), Ui.dp(this, small ? 6 : 8), Ui.edge(this), Ui.dp(this, small ? 6 : 8));
+        blurb.setPadding(Ui.edge(this) - Ui.dp(this, 8), Ui.dp(this, small ? 6 : 8), Ui.edge(this) - Ui.dp(this, 8), Ui.dp(this, small ? 6 : 8));
         if (small) { play.setTextSize(Ui.size(this, 15)); Ui.cap(play, 1.3f); }
         play.setPadding(Ui.dp(this, 12), 0, Ui.dp(this, 12), 0);
         Ui.tap(blurb, 8, v -> about());
-        header.addView(blurb, Ui.margins(this, Ui.matchWrap(), 0, 6, 0, 0));
+        header.addView(blurb, Ui.margins(this, Ui.matchWrap(), 8, 6, 8, 0));
 
         find = Ui.field(this, "Search this show");
         findBox = Ui.searchBox(this, find);

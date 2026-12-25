@@ -243,7 +243,7 @@ final class Shelf {
             ImageLoader.load(a, e.art(), e.showTitle, art, Ui.dp(a, 60));
             c.addView(art);
             LinearLayout t = Ui.vertical(a);
-            if (!e.showTitle.isEmpty()) t.addView(Ui.lines(Ui.text(a, e.showTitle, 12, Ui.SUBTLE, Ui.REGULAR), 1), Ui.margins(a, Ui.matchWrap(), 0, 0, 0, 2));
+            if (!e.showTitle.isEmpty() && !(small && a.getResources().getConfiguration().fontScale >= 1.5f)) t.addView(Ui.lines(Ui.text(a, e.showTitle, 12, Ui.SUBTLE, Ui.REGULAR), 1), Ui.margins(a, Ui.matchWrap(), 0, 0, 0, 2));
             t.addView(Ui.lines(Ui.text(a, e.title, 14, Rows.isCurrent(e) ? Ui.ACCENT : Ui.TEXT, Ui.MEDIUM), 2));
             float heard = store.played(e.audioUrl) ? 0 : Rows.heard(store, e);
             String m = Rows.meta(a, store, e, heard <= 0.004f);

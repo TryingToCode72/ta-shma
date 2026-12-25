@@ -25,7 +25,10 @@ final class Menus {
         final java.util.List<Episode> before = lib.queue();
         final Runnable[] back = {NOTHING};
         final boolean file = done && lib.deleteWhenPlayed() && !lib.isSaved(e.audioUrl) && Downloads.state(a, e.audioUrl) == Downloads.DONE;
-        if (done && Rows.isCurrent(e)) p.markPlayed();
+        if (done && Rows.isCurrent(e)) {
+            if (file) back[0] = Downloads.aside(a, java.util.Collections.singletonList(e));         // before the player deletes it
+            p.markPlayed();
+        }
         else {
             store.setPlayed(e.audioUrl, done);
             if (!done && Rows.isCurrent(e)) p.unmark(0);
@@ -178,7 +181,7 @@ final class Menus {
     static void share(final Activity a, final Episode e, final long fromMs) {
         Net.async(() -> e.link.isEmpty() && e.cut ? Notes.full(a, e) : e, (x, err) -> {
             if (a.isFinishing()) return;
-            share(a, e.title + " \u2013 " + e.showTitle + (fromMs > 0 ? " (from " + Ui.time(fromMs) + ")" : ""), fromMs > 0 ? e.audioUrl.replaceFirst("#.*", "") + "#t=" + fromMs / 1000 : e.link.isEmpty() ? e.audioUrl : e.link);        // browsers start the audio there
+            share(a, e.title + " \u2013 " + e.showTitle + (fromMs > 0 && e.link.isEmpty() ? " (from " + Ui.time(fromMs) + ")" : ""), fromMs > 0 ? (e.link.isEmpty() ? "" : e.link + "\nFrom " + Ui.time(fromMs) + ": ") + e.audioUrl.replaceFirst("#.*", "") + "#t=" + fromMs / 1000 : e.link.isEmpty() ? e.audioUrl : e.link);        // browsers start the audio there
         });
     }
 

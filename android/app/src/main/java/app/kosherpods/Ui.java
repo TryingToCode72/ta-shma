@@ -524,7 +524,17 @@ final class Ui {
             if (he < 0 && c >= 0x5d0 && c <= 0x5ea) he = i;
             else if (en < 0 && (c >= 'A' && c <= 'Z' || c >= 'a' && c <= 'z')) en = i;
         }
-        return he < 0 || en < 0 || he < en ? s : HEBREW.matcher(s).replaceAll("$0\u200f");
+        return he < 0 || en < 0 || he < en ? s : HEBREW.matcher(android.os.Build.VERSION.SDK_INT < 29 ? turned(s) : s).replaceAll("$0\u200f");
+    }
+
+    private static final java.util.regex.Pattern NUMBER = java.util.regex.Pattern.compile("(?<=[\\u0590-\\u05ff] )\\d[\\d.,-]*(?<=\\d)(?![\\w])");
+
+    /** Android 9 and older put a number on the wrong side once the title takes two lines: written backwards and marked so, it stays in the line's own order. */
+    private static String turned(String s) {
+        java.util.regex.Matcher m = NUMBER.matcher(s);
+        StringBuffer b = new StringBuffer();
+        while (m.find()) m.appendReplacement(b, "\u202e" + new StringBuilder(m.group()).reverse() + "\u202c");
+        return m.appendTail(b).toString();
     }
 
     /** Keeps a very short last word ("14") from standing on a line of its own. */
@@ -751,7 +761,7 @@ final class Ui {
                 bar.setLayoutParams(lp);
             });
         });
-        bar.announceForAccessibility(s);
+        bar.announceForAccessibility(action == null ? s : s + ". " + action + (keypad(a) ? ": press 8" : " is at the " + (over ? "top" : "bottom")));
         int stay = action == null ? 2600 : keypad(a) ? 8000 : over ? 4000 : 5000;
         if (android.os.Build.VERSION.SDK_INT >= 29) stay = ((android.view.accessibility.AccessibilityManager) a.getSystemService(Context.ACCESSIBILITY_SERVICE))
                 .getRecommendedTimeoutMillis(stay, 4 /* text */ | (action == null ? 0 : 1 /* controls */));
