@@ -95,7 +95,7 @@ public class DemoActivity extends Activity {
         int heard = 9200;
         for (Show s : new Store(this).myShows()) if (heard > 900) { lib.addListening(0, s.feedUrl); getSharedPreferences("kosherpods_stats", MODE_PRIVATE).edit().putInt("show:" + new java.text.SimpleDateFormat("yyyyMM", java.util.Locale.US).format(new java.util.Date()) + ":" + s.key(), heard).commit(); heard = heard * 2 / 3; }
         p.commit();
-        if (Ui.compact(this)) getSharedPreferences("kosherpods_ui", MODE_PRIVATE).edit().putBoolean("keypad", true).commit();       // as after the first key press on an F21
+        if (Ui.compact(this) && getResources().getDisplayMetrics().widthPixels > 280) getSharedPreferences("kosherpods_ui", MODE_PRIVATE).edit().putBoolean("keypad", true).commit();       // as after the first key press on an F21
     }
 
     private void play(final int n) {
