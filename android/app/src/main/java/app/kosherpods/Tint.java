@@ -24,6 +24,7 @@ final class Tint {
         int[] px = new int[24 * 24];
         s.getPixels(px, 0, 24, 0, 0, 24, 24);
         float[] weight = new float[12], hueX = new float[12], hueY = new float[12], sat = new float[12], val = new float[12];
+        int[] many = new int[12];
         float[] hsv = new float[3];
         for (int p : px) {
             Color.colorToHSV(p, hsv);
@@ -31,6 +32,7 @@ final class Tint {
             if (hsv[1] < 0.15f || hsv[2] < 0.12f) continue;
             int bin = Math.min(11, (int) (hsv[0] / 30f));
             weight[bin] += w;
+            many[bin]++;
             hueX[bin] += w * (float) Math.cos(Math.toRadians(hsv[0]));
             hueY[bin] += w * (float) Math.sin(Math.toRadians(hsv[0]));
             sat[bin] += w * hsv[1];
@@ -41,8 +43,9 @@ final class Tint {
         if (weight[best] < 6f) return 0xFF3A4152;             // black-and-white art: neutral slate
         if (muddy(hueX[best], hueY[best])) {                  // skin, wood, orange and yellow go brown when dark: prefer another strong colour in the art
             int second = -1;
-            for (int i = 0; i < 12; i++) if (!muddy(hueX[i], hueY[i]) && weight[i] > weight[best] * 0.2f && weight[i] > 6f && (second < 0 || weight[i] > weight[second])) second = i;
+            for (int i = 0; i < 12; i++) if (!muddy(hueX[i], hueY[i]) && many[i] >= 58 && weight[i] > weight[best] * 0.2f && weight[i] > 6f && (second < 0 || weight[i] > weight[second])) second = i;
             if (second >= 0) best = second;
+            else if (many[best] < 144) return 0xFF3A4152;     // a face or a banner, not the colour of the picture
         }
         float h = (float) Math.toDegrees(Math.atan2(hueY[best], hueX[best]));
         return safe(h < 0 ? h + 360 : h, sat[best] / weight[best]);
@@ -55,8 +58,8 @@ final class Tint {
 
     /** Same hue, brought to a brightness where white text has at least 5.5:1 contrast. */
     private static int safe(float hue, float sat) {
-        // dark yellow turns olive: lean towards deep gold
-        if (hue > 38 && hue < 75) { hue = 40; sat = Math.max(sat, 0.68f); }
+        // dark yellow turns olive: lean towards a quiet bronze
+        if (hue > 38 && hue < 75) { hue = 36; sat = Math.min(sat, 0.5f); }
         else if (hue >= 14 && hue <= 38) sat = Math.min(sat, 0.5f);           // a quiet brown
         else if (hue >= 75 && hue < 100) { hue = 105; sat = Math.min(sat, 0.5f); }
         float v = 0.62f;

@@ -183,7 +183,7 @@ final class Rows {
             row.addView(h.more, new LinearLayout.LayoutParams(Ui.touch(a, 48), ViewGroup.LayoutParams.MATCH_PARENT));
             row.setTag(h);
         }
-        h.title.setText(s.name());
+        h.title.setText(Ui.tied(s.name()));
         String by = host(s);
         String sub = extra != null ? extra : by;
         h.sub.setText(sub);

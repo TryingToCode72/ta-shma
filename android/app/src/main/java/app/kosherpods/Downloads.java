@@ -194,9 +194,15 @@ final class Downloads {
         if (show == null) return false;
         if (e.restored && !EpisodeIndex.contains(c, show, e.audioUrl)) try { FeedParser.load(c, show.feedUrl); } catch (Exception ignored) { }
         if (e.restored && !EpisodeIndex.contains(c, show, e.audioUrl)) return false;       // from a backup file: only what is really in the feed
-        if (!e.chaptersUrl.isEmpty()) Net.async(() -> PlayerService.fileChapters(c.getApplicationContext(), e.chaptersUrl), (l, x) -> { });        // kept for listening offline
-        synchronized (Downloads.class) { return enqueue(c, e, anyNetwork); }
+        boolean had = state(c, e.audioUrl) == DONE, ok;
+        synchronized (Downloads.class) { ok = enqueue(c, e, anyNetwork); }
+        if (ok && !had && !e.chaptersUrl.isEmpty()) CHAPTERS.execute(() -> { try { PlayerService.fileChapters(c.getApplicationContext(), e.chaptersUrl); } catch (Throwable ignored) { } });        // kept for listening offline
+        return ok;
     }
+
+    /** One at a time and out of everyone's way; its thread goes when it has nothing to do. */
+    private static final java.util.concurrent.ThreadPoolExecutor CHAPTERS = new java.util.concurrent.ThreadPoolExecutor(1, 1, 20, java.util.concurrent.TimeUnit.SECONDS, new java.util.concurrent.LinkedBlockingQueue<>());
+    static { CHAPTERS.allowCoreThreadTimeOut(true); }
 
     private static boolean enqueue(Context c, Episode e, boolean anyNetwork) {
         Library lib = new Library(c);
@@ -244,7 +250,7 @@ final class Downloads {
     /** Episodes whose address changed: their finished files go along. One that is playing keeps its file until it is done. */
     static void renamed(Context c, java.util.Map<String, String> to) {
         Library lib = new Library(c);
-        for (java.util.Map.Entry<String, String> m : lib.moving().entrySet()) if (to.containsKey(m.getValue())) lib.setMoving(m.getKey(), to.get(m.getValue()));      // moved again before the first move was done
+        for (java.util.Map.Entry<String, String> m : lib.moving().entrySet()) if (to.containsKey(m.getValue())) lib.setMoving(m.getKey(), m.getKey().equals(to.get(m.getValue())) ? null : to.get(m.getValue()));      // moved again before the first move was done
         move(c, to);
     }
 
@@ -255,6 +261,8 @@ final class Downloads {
         String busy = on == null ? "" : on.audioUrl;
         for (java.util.Map.Entry<String, String> m : to.entrySet()) {
             String was = m.getKey(), is = m.getValue();
+            if (was.equals(is)) continue;
+            if (lib.moving().containsKey(is)) lib.setMoving(is, null);          // back where it was
             lib.setMoving(was, null);
             Episode e = null;
             for (Episode x : lib.downloads()) if (x.audioUrl.equals(was)) e = Episode.fromJson(x.toJson());
@@ -296,7 +304,11 @@ final class Downloads {
         if (lib.deleteWhenPlayed()) for (Episode e : lib.downloads()) if (urls.contains(e.audioUrl) && !lib.isSaved(e.audioUrl) && state(app, e.audioUrl) == DONE) gone.add(e);
         if (!gone.isEmpty()) deleteAll(app, gone);
         return () -> {
-            if (after.size() < before.size()) lib.setQueue(before);
+            if (after.size() < before.size()) {
+                List<Episode> q = new java.util.ArrayList<>(before);
+                for (Episode e : lib.queue()) { boolean in = false; for (Episode x : before) in |= x.audioUrl.equals(e.audioUrl); if (!in) q.add(e); }      // added meanwhile
+                lib.setQueue(q);
+            }
             if (!gone.isEmpty()) startAll(app, gone, (n, x) -> { });
         };
     }

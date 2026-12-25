@@ -108,25 +108,42 @@ final class EpisodeIndex {
         final List<Episode> hits = new ArrayList<>();
         final Map<Episode, Integer> score = new java.util.IdentityHashMap<>();
         final String q = Search.fold(query);
+        if (q.length() < 2) return hits;
+        final String[] words = q.split(" ");
         final long now = System.currentTimeMillis();
         final java.util.Set<String> once = new java.util.HashSet<>();
         final Titles.Found rate = e -> {
             if (!once.add(e.audioUrl)) return;
             String t = " " + e.folded() + " ";
-            int n = t.equals(" " + q + " ") ? 8 : t.startsWith(" " + q + " ") ? 6 : t.contains(" " + q + " ") ? 4 : 0;
+            int n = 0;
+            if (Search.all(e.folded(), words)) n = t.equals(" " + q + " ") ? 8 : t.startsWith(" " + q + " ") ? 6 : t.contains(" " + q + " ") ? 4 : 0;
+            else if (!Search.all(e.folded(), words)) n -= 3;              // partly from the show's name
             if (store.isMine(e.feedUrl)) n += 3;
             long days = (now - e.pubMillis) / 86400000L;
             n += days < 14 ? 3 : days < 90 ? 2 : days < 400 ? 1 : 0;
             score.put(e, n);
             hits.add(e);
         };
+        // some words may be the show's: "elefant temurah 5". At least one has to be the episode's own
+        final Show[] of = new Show[1];
+        final boolean[] named = new boolean[words.length];
+        final Titles.In both = (s, title) -> {
+            if (of[0] != s) { of[0] = s; for (int i = 0; i < words.length; i++) named[i] = Search.find(s.folded(), words[i]) >= 0; }
+            boolean own = false;
+            for (int i = 0; i < words.length; i++) {
+                if (own && named[i]) continue;
+                if (Search.find(title, words[i]) >= 0) own = true;
+                else if (!named[i]) return false;
+            }
+            return own;
+        };
         java.util.Set<String> done = new java.util.HashSet<>();
         for (Show s : indexed(c, store)) {
             if (fresh(c, store, s)) done.add(s.key());
-            for (Episode e : Search.episodes(read(c, s), query, 200)) rate.add(e);
+            int n = 0;
+            for (Episode e : read(c, s)) if (n < 200 && both.ok(s, e.folded())) { rate.add(e); n++; }
         }
-        final String[] words = q.split(" ");
-        if (q.length() > 1) Titles.each(c, store, done, f -> Search.all(f, words), 25, rate);
+        Titles.each(c, store, done, both, 25, rate);
         Collections.sort(hits, (x, y) -> { int d = score.get(y) - score.get(x); return d != 0 ? d : Long.compare(y.pubMillis, x.pubMillis); });
         return hits.size() > max ? new ArrayList<>(hits.subList(0, max)) : hits;
     }

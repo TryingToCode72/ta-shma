@@ -159,6 +159,7 @@ public class EpisodesActivity extends Base {
         LinearLayout buttons = Ui.horizontal(this);
         play = Ui.primary(this, "Play", v -> playBest());
         follow = Ui.button(this, "Follow", v -> Rows.toggleFollow(this, show, () -> { updateHeader(); }));
+        if (small) Ui.cap(follow, 1.3f);
         buttons.addView(play, Ui.weight(1));
         buttons.addView(follow, Ui.margins(this, Ui.wrap(), 8, 0, 0, 0));
         header.addView(buttons, Ui.margins(this, Ui.matchWrap(), small ? 14 : 16, small ? 9 : 16, small ? 14 : 16, 0));
@@ -166,7 +167,7 @@ public class EpisodesActivity extends Base {
 
         blurb = Ui.lines(Ui.text(this, "", 14, 0xFFD5D9E2, Ui.REGULAR), small ? 1 : 3);
         blurb.setPadding(Ui.edge(this), Ui.dp(this, small ? 6 : 8), Ui.edge(this), Ui.dp(this, small ? 6 : 8));
-        if (small) play.setTextSize(Ui.size(this, 15));
+        if (small) { play.setTextSize(Ui.size(this, 15)); Ui.cap(play, 1.3f); }
         play.setPadding(Ui.dp(this, 12), 0, Ui.dp(this, 12), 0);
         Ui.tap(blurb, 8, v -> about());
         header.addView(blurb, Ui.margins(this, Ui.matchWrap(), 0, 6, 0, 0));
@@ -299,6 +300,7 @@ public class EpisodesActivity extends Base {
         boolean same = out.size() == adapter.items.size();
         for (int i = 0; same && i < out.size(); i++) same = out.get(i) == adapter.items.get(i);
         if (same) adapter.rebind(list); else adapter.set(out);
+        list.setFocusable(!out.isEmpty());          // with only the header in it, it would take the highlight and show none
         updateHeader();
         if (loading || all.isEmpty()) return;
         state.removeAllViews();

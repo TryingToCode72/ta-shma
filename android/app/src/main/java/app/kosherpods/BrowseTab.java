@@ -141,6 +141,7 @@ final class BrowseTab extends MainActivity.Tab {
     private void lookFurther() {
         final String q = field.getText().toString().trim();
         looked = q;
+        land = q;
         remember();
         Ui.toast(a, "Looking in more shows\u2026");
         search();

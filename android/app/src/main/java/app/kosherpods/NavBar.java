@@ -31,14 +31,14 @@ final class NavBar extends LinearLayout {
             if (small) Ui.cap(labels[i], 1.15f);          // three tabs side by side have no room for more
             if (small && Ui.keypad(a)) {
                 TextView key = Ui.keycap(a, String.valueOf(i + 1));
-                t.addView(key, Ui.margins(a, (LinearLayout.LayoutParams) key.getLayoutParams(), 6, 0, 0, 0));
+                t.addView(key, Ui.margins(a, (LinearLayout.LayoutParams) key.getLayoutParams(), 4, 0, 0, 0));
             }
-            t.addView(labels[i], small ? Ui.margins(a, Ui.wrap(), 6, 0, 0, 0) : Ui.margins(a, Ui.wrap(), 0, 4, 0, 0));
+            t.addView(labels[i], small ? Ui.margins(a, Ui.wrap(), 4, 0, 0, 0) : Ui.margins(a, Ui.wrap(), 0, 4, 0, 0));
             t.setContentDescription(NAMES[i]);
             Ui.asButton(t);
             Ui.tap(t, 12, v -> a.goTab(n, false));
             tabs[i] = t;
-            addView(t, new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, 1));
+            addView(t, new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1));
         }
         select(current);
     }

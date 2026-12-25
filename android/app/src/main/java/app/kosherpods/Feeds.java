@@ -41,7 +41,11 @@ public class Feeds extends JobService {
             boolean more = true;
             while (more) {
                 again = false;
-                try { check(app); } catch (Throwable ignored) { }
+                try {
+                    List<Episode> fresh = check(app);
+                    Library lib = new Library(app);
+                    if (!fresh.isEmpty()) lib.join("untold", fresh.size() > 30 ? fresh.subList(0, 30) : fresh);           // Home strikes off what it shows; the next check tells the rest
+                } catch (Throwable ignored) { }
                 synchronized (WAITING) {
                     for (Runnable r : WAITING) Net.MAIN.post(r);
                     more = again;
@@ -113,6 +117,7 @@ public class Feeds extends JobService {
         for (int i = 0; i < out.size(); i++) {                          // oldest first, so they keep their order in Up Next
             Episode e = out.get(out.size() - 1 - i);
             int where = lib.autoQueue(e.feedUrl);
+            if (where > 0 && !lib.inQueue(e.audioUrl)) e.auto = true;
             if (where > 0 && !lib.inQueue(e.audioUrl)) lib.enqueue(e.brief(), where == 1);
         }
         Set<String> trimmed = new HashSet<>();
@@ -137,7 +142,9 @@ public class Feeds extends JobService {
         int keep = lib.keepNewest(feed);
         List<Episode> mine = new ArrayList<>(), out = new ArrayList<>();
         if (keep <= 0) return out;
-        for (Episode e : lib.downloads()) if (Store.key(e.feedUrl).equals(Store.key(feed)) && !lib.isSaved(e.audioUrl) && (all || e.auto && !lib.inQueue(e.audioUrl) && store.position(e.audioUrl) <= 0)) mine.add(e);
+        Set<String> wanted = new HashSet<>();               // lined up by hand, or by a setting that asks for the files
+        for (Episode e : lib.queue()) if (!e.auto || lib.downloadQueue()) wanted.add(e.audioUrl);
+        for (Episode e : lib.downloads()) if (Store.key(e.feedUrl).equals(Store.key(feed)) && !lib.isSaved(e.audioUrl) && (all || e.auto && !wanted.contains(e.audioUrl) && store.position(e.audioUrl) <= 0)) mine.add(e);
         Collections.sort(mine, (a, b) -> Long.compare(b.pubMillis, a.pubMillis));
         for (int i = keep; i < mine.size(); i++) if (!Rows.isCurrent(mine.get(i))) out.add(mine.get(i));
         return out;
@@ -161,7 +168,14 @@ public class Feeds extends JobService {
                 Net.MAIN.post(PlayerService::dropIfNotAllowed);
                 Titles.refresh(this);
                 List<Episode> fresh = check(this);
-                if (new Library(this).newEpisodeAlerts()) notifyNew(fresh);
+                Library lib = new Library(this);
+                Store store = new Store(this);
+                List<Episode> tell = new ArrayList<>(fresh);
+                Set<String> once = new HashSet<>();
+                for (Episode e : fresh) once.add(e.audioUrl);
+                for (Episode e : lib.untold()) if (once.add(e.audioUrl) && store.isMine(e.feedUrl) && !store.played(e.audioUrl) && store.position(e.audioUrl) <= 0 && e.pubMillis > System.currentTimeMillis() - 3 * 86_400_000L) tell.add(e);
+                lib.setUntold(new ArrayList<Episode>());
+                if (lib.newEpisodeAlerts()) notifyNew(tell);
             } catch (Throwable ignored) {
             }
             jobFinished(params, false);
