@@ -102,8 +102,10 @@ final class BrowseTab extends MainActivity.Tab {
         field.removeCallbacks(search);
         search();
         keyboard(false);
-        results.requestFocus();
+        land = results.getVisibility() == View.VISIBLE && results.requestFocus() ? "" : q.trim();
     }
+
+    private String land = "";      // words whose first result takes the highlight once there is one
 
     void focusSearch() {
         field.requestFocus();
@@ -205,7 +207,8 @@ final class BrowseTab extends MainActivity.Tab {
         }
         if (!eps.isEmpty() && shows.size() > top) { out.add("More shows"); out.addAll(shows.subList(top, shows.size())); }
         if (q.length() > 2 && !q.equals(looked) && !Base.offline) out.add(LOOK);
-        boolean first = !q.equals(drawn) || !results.hasFocus() && results.getFirstVisiblePosition() == 0 && results.getChildCount() > 0 && results.getChildAt(0).getTop() >= 0;      // a heading may have come in above
+        final boolean bare = adapter.items.size() == 1 && LOOK.equals(adapter.items.get(0));       // that row was only first for want of anything better
+        boolean first = !q.equals(drawn) || bare || !results.hasFocus() && results.getFirstVisiblePosition() == 0 && results.getChildCount() > 0 && results.getChildAt(0).getTop() >= 0;      // a heading may have come in above
         drawn = q;
         adapter.set(out);
         // the list moves on to the first thing that can be chosen, which would push the heading off the top
@@ -216,8 +219,11 @@ final class BrowseTab extends MainActivity.Tab {
         if (out.isEmpty() || out.size() == 1 && out.get(0).equals(LOOK)) {
             none = Ui.message(a, R.drawable.ic_search, "Nothing for \u201c" + q + "\u201d",
                     "Only allowed shows can be found here. Try another spelling, or part of the name.", null, null);
-            below.addView(none, new FrameLayout.LayoutParams(-1, -2));
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-1, -2);
+            lp.topMargin = out.isEmpty() ? 0 : Ui.touch(a, 48);
+            below.addView(none, lp);
         }
+        if (q.equals(land) && !out.isEmpty()) { land = ""; results.post(() -> results.requestFocus()); }
     }
 
     private void forget(final String q) {

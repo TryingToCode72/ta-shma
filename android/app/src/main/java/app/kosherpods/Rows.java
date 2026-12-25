@@ -151,7 +151,7 @@ final class Rows {
     // ---- shows ----
 
     /** Who presents it, unless that only repeats the title. */
-    static String host(Show s) { return s.author.contains("@") || s.foldedAuthor().equals(s.foldedTitle()) ? "" : s.author; }
+    static String host(Show s) { return s.author.contains("@") || s.foldedAuthor().equals(s.foldedTitle()) ? "" : s.author.replace(" -- ", " \u2013 ").replaceFirst("^([\\p{L}'-]+), (Rabbi [^,]+)$", "$2 $1"); }
 
     private static void describe(View row, Store store, Show s) {
         String by = host(s);

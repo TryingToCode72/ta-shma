@@ -93,8 +93,9 @@ final class Menus {
             final java.util.List<Episode> older = ((EpisodesActivity) a).older(e);
             if (!older.isEmpty()) s.row(R.drawable.ic_done_all, "Mark all older ones as played", () -> {
                 final java.util.List<Episode> marked = store.setAllPlayed(older, true);
+                final Runnable back = Downloads.played(a, marked);
                 changed.run();
-                Ui.snack(a, Ui.count(marked.size(), "episode") + " marked as played", "Undo", () -> { store.setAllPlayed(marked, false); changed.run(); });
+                Ui.snack(a, Ui.count(marked.size(), "episode") + " marked as played", "Undo", () -> { store.setAllPlayed(marked, false); back.run(); changed.run(); });
             });
         }
         if (Downloads.waitsForWifi(a, e.audioUrl)) s.row(R.drawable.ic_download, "Download now on mobile data", () -> { Downloads.now(a, e); Ui.toast(a, "Downloading"); changed.run(); });

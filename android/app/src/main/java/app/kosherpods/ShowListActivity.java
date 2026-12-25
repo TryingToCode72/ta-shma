@@ -41,10 +41,11 @@ public class ShowListActivity extends Base {
         LinearLayout page = Ui.vertical(this);
         page.setBackground(Tint.header(color, 0.6f, Ui.dp(this, 230)));
         View sort = Ui.iconButton(this, R.drawable.ic_sort, "Sort", v -> sort());
-        page.addView(topBar(name, topic.equals(ALL) ? new View[]{glass(), Ui.iconButton(this, R.drawable.ic_sort, "Jump to a letter", v -> letters())} : new View[]{glass(), sort}), Ui.matchWrap());
+        page.addView(topBar(name, topic.equals(ALL) ? new View[]{glass = glass(), Ui.iconButton(this, R.drawable.ic_sort, "Jump to a letter", v -> letters())} : new View[]{glass = glass(), sort}), Ui.matchWrap());
         find = Ui.field(this, "Search " + (topic.equals(ALL) ? "all shows" : topic.equals(MINE) ? "your shows" : "in " + name));
         findBox = Ui.searchBox(this, find);
         findBox.setVisibility(getIntent().getBooleanExtra("find", false) ? View.VISIBLE : View.GONE);
+        if (findBox.getVisibility() == View.VISIBLE) glass.setVisibility(View.GONE);
         page.addView(findBox, Ui.margins(this, Ui.matchWrap(), 16, 2, 16, 6));
         find.addTextChangedListener(new android.text.TextWatcher() {
             @Override public void beforeTextChanged(CharSequence x, int a, int c, int d) { }
@@ -116,6 +117,8 @@ public class ShowListActivity extends Base {
     private java.util.regex.Pattern only;
     private final Runnable refill = this::fill;
 
+    private View glass;              // gone while the box is open: one magnifier is enough
+
     private View glass() { return Ui.iconButton(this, R.drawable.ic_search, "Search in this list", v -> openFind()); }
 
     private void keyboard(boolean on) {
@@ -125,6 +128,7 @@ public class ShowListActivity extends Base {
 
     private void openFind() {
         findBox.setVisibility(View.VISIBLE);
+        glass.setVisibility(View.GONE);
         find.requestFocus();
         find.postDelayed(() -> keyboard(true), 120);
     }
@@ -139,7 +143,7 @@ public class ShowListActivity extends Base {
     @Override public void onBackPressed() {
         if (findBox.getVisibility() != View.VISIBLE || getIntent().getBooleanExtra("find", false) && find.length() == 0) { super.onBackPressed(); return; }
         find.setText("");
-        if (!getIntent().getBooleanExtra("find", false)) findBox.setVisibility(View.GONE);
+        if (!getIntent().getBooleanExtra("find", false)) { findBox.setVisibility(View.GONE); glass.setVisibility(View.VISIBLE); }
         fill();
         list.requestFocus();
     }

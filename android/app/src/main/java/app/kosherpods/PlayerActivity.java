@@ -98,7 +98,7 @@ public class PlayerActivity extends Base {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         small = Ui.compact(this);
-        scroll = new ScrollView(this);
+        scroll = new Ui.Page(this);
         scroll.setVerticalScrollBarEnabled(false);
         scroll.setFocusable(false);
         scroll.setFillViewport(true);
@@ -176,7 +176,7 @@ public class PlayerActivity extends Base {
         speed.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
         speed.setPadding(Ui.dp(this, 8), 0, 0, 0);
         Ui.asButton(Ui.tap(speed, 24, v -> speed()));
-        controls.addView(speed, new LinearLayout.LayoutParams(0, Ui.dp(this, 48), 1));
+        controls.addView(speed, new LinearLayout.LayoutParams(0, Ui.touch(this, 48), 1));
         addWeighted(controls, skipButton(false));
         play = Ui.iconButton(this, R.drawable.ic_play_arrow_fill, "Play", small ? 58 : 72, small ? 36 : 44, Ui.ON_ACCENT, v -> mini().toggle());
         play.setBackground(Ui.round(this, Ui.ACCENT, 36));
@@ -193,7 +193,7 @@ public class PlayerActivity extends Base {
         sleepBox.addView(sleepLeft);
         Ui.asButton(Ui.tap(sleepBox, 24, v -> sleep()));
         sleepBox.setContentDescription("Sleep timer");
-        controls.addView(sleepBox, new LinearLayout.LayoutParams(0, Ui.dp(this, 48), 1));
+        controls.addView(sleepBox, new LinearLayout.LayoutParams(0, Ui.touch(this, 48), 1));
         first.addView(controls, Ui.margins(this, Ui.matchWrap(), side - 8, small ? 2 : 14, side - 8, small ? 6 : 18));
 
         // Up Next, chapters, notes
@@ -291,7 +291,7 @@ public class PlayerActivity extends Base {
         FrameLayout f = new FrameLayout(this);
         ImageView i = Ui.icon(this, R.drawable.ic_replay, small ? 34 : 40, Ui.TEXT);
         if (ahead) i.setScaleX(-1f);
-        int box = Ui.dp(this, small ? 46 : 54);
+        int box = Math.max(Ui.dp(this, small ? 46 : 54), Ui.touch(this, 48));
         f.addView(i, new FrameLayout.LayoutParams(Ui.dp(this, small ? 34 : 40), Ui.dp(this, small ? 34 : 40), Gravity.CENTER));
         TextView n = Ui.text(this, String.valueOf(sec), sec > 99 ? 8 : 11, Ui.TEXT, Ui.BOLD);
         n.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, Ui.dp(this, small ? 9.5f : 11));
@@ -433,7 +433,8 @@ public class PlayerActivity extends Base {
         if (!e.audioUrl.equals(shownEpisode)) {
             shownEpisode = e.audioUrl;
             title.setText(e.title);
-            Ui.fit(title, small ? 19 : 22, small ? 17 : 19);
+            title.setMaxLines(2);
+            Ui.fit(title, small ? 19 : 22, small ? 17 : 19, 3);
             showName.setText(e.showTitle);
             ImageLoader.load(this, e.art(), e.showTitle, art, 720, (c, b) -> {
                 color = c;

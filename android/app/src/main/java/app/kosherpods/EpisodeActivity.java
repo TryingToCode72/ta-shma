@@ -26,6 +26,11 @@ public class EpisodeActivity extends Base {
         a.startActivity(new Intent(a, EpisodeActivity.class).putExtra("episode", e.brief().toJson().toString()));
     }
 
+    private ScrollView sc;
+
+    /** At the top the keypad starts on Play, not on the show's name above it. */
+    @Override protected View home() { return sc == null || play == null ? null : sc.getScrollY() < Ui.dp(this, 40) ? play : super.home(); }
+
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         try { e = Episode.fromJson(new org.json.JSONObject(getIntent().getStringExtra("episode"))); } catch (Exception ex) { finish(); return; }
@@ -37,7 +42,7 @@ public class EpisodeActivity extends Base {
         LinearLayout bar0;
         page.addView(bar0 = topBar(e.title, Ui.iconButton(this, R.drawable.ic_share, "Share", v -> Menus.share(this, e, 0)),
                 Ui.iconButton(this, R.drawable.ic_more_vert, "More options", v -> menu())), Ui.matchWrap());
-        ScrollView sc = new ScrollView(this);
+        sc = new ScrollView(this);
         sc.setVerticalScrollBarEnabled(false);
         sc.setFocusable(false);
         LinearLayout box = Ui.vertical(this);
@@ -49,11 +54,12 @@ public class EpisodeActivity extends Base {
         sc.setOnScrollChangeListener((v, x, y, ox, oy) -> barTitle.setAlpha(Math.max(0f, Math.min(1f, (y - title.getBottom()) / (float) Ui.dp(this, 24) + 1))));
 
         LinearLayout row = Ui.horizontal(this);
+        row.setGravity(android.view.Gravity.TOP);
         ImageView art = Ui.art(this, small ? 72 : 96, 8);
         row.addView(art);
         LinearLayout t = Ui.vertical(this);
-        title = Ui.lines(Ui.text(this, e.title, small ? 16 : 20, Ui.TEXT, Ui.BOLD), 4);
-        Ui.fit(title, small ? 16 : 20, small ? 16 : 18);
+        title = Ui.lines(Ui.text(this, e.title, small ? 17 : 20, Ui.TEXT, Ui.BOLD), 4);
+        Ui.fit(title, small ? 17 : 20, small ? 16 : 18);
         if (android.os.Build.VERSION.SDK_INT >= 28) title.setAccessibilityHeading(true);
         t.addView(title);
         TextView by = Ui.lines(Ui.text(this, show.name(), 14, 0xFFE4E7ED, Ui.MEDIUM), 1);
@@ -67,6 +73,7 @@ public class EpisodeActivity extends Base {
         meta = Ui.text(this, "", 13, 0xFFD5D9E2, Ui.REGULAR);
         head.addView(meta, Ui.margins(this, Ui.matchWrap(), small ? 14 : 16, small ? 0 : 4, small ? 14 : 16, 0));
         bar = new Ui.Bar(this);
+        bar.fill = Ui.HEARD;
         head.addView(bar, Ui.margins(this, new LinearLayout.LayoutParams(-1, Ui.dp(this, 3)), small ? 14 : 16, 8, small ? 14 : 16, 0));
 
         LinearLayout buttons = Ui.horizontal(this);
@@ -99,7 +106,8 @@ public class EpisodeActivity extends Base {
     /** Chapters, so a part can be chosen before anything plays. */
     private void fillChapters() {
         final String file = e.chaptersUrl, words = e.description;
-        Net.async(() -> { List<PlayerService.Chapter> l = PlayerService.notesChapters(words); return l.isEmpty() && !file.isEmpty() ? PlayerService.fileChapters(file) : l; }, (l, err) -> {
+        final android.content.Context app = getApplicationContext();
+        Net.async(() -> { List<PlayerService.Chapter> l = PlayerService.notesChapters(words); return l.isEmpty() && !file.isEmpty() ? PlayerService.fileChapters(app, file) : l; }, (l, err) -> {
             if (l == null || l.isEmpty() || isDestroyed() || marks.getChildCount() > 0) return;
             marks.addView(Shelf.header(this, "Chapters", null, null));
             chapters(l, Math.min(l.size(), l.size() <= 7 ? 7 : 5));

@@ -88,22 +88,30 @@ public class PlayerService extends Service {
 
     /** "Mark as played" was taken back, or it was marked unplayed, while it is loaded. */
     void unmark(int at) {
-        finished = false;
-        outroDone = false;
-        if (mp != null && prepared) mp.seekTo(Math.max(0, at));
+        if (finished) {                          // not when it is being heard a second time
+            finished = false;
+            outroDone = false;
+            wantPlay = false;
+            if (mp != null && prepared) {
+                mp.pause();                      // at the end it still means to play, and would start aloud
+                if (local && Downloads.local(this, episode.audioUrl) == null) prepared = false;          // its file went with it: Play opens it again
+                else mp.seekTo(Math.max(0, at));
+            }
+        }
         notifyListeners();
     }
 
     /** The audio of what is loaded moved to another address: go on under the new one. */
     static void renamed(java.util.Map<String, String> to) {
         PlayerService s = instance;
-        String n = s == null || s.episode == null ? null : to.get(s.episode.audioUrl);
+        if (s == null) return;
+        for (Episode e : s.later) if (to.containsKey(e.audioUrl)) e.audioUrl = to.get(e.audioUrl);
+        String n = s.episode == null ? null : to.get(s.episode.audioUrl);
         if (n == null) return;
         // the store has carried its place over already; only what plays now knows better
         boolean live = s.prepared && s.mp != null && !s.finished;
         s.episode.audioUrl = n;
         if (live) s.savePosition();
-        for (Episode e : s.later) if (to.containsKey(e.audioUrl)) e.audioUrl = to.get(e.audioUrl);
         if (to.containsKey(anyway)) anyway = n;
         if (to.containsKey(patient)) patient = n;
         s.notifyListeners();
@@ -321,9 +329,10 @@ public class PlayerService extends Service {
         try { return json == null ? null : Episode.fromJson(new org.json.JSONObject(json)); } catch (org.json.JSONException e) { return null; }
     }
 
-    private void start(Show s, Episode e) {
+    private void start(Show s, Episode given) {
         if (!store.isAllowed(s.feedUrl)) { stopPlayback(); return; }
-        leave();
+        leave(given.audioUrl);
+        final Episode e = Episode.fromJson(given.toJson());          // its own copy: the lists hold on to theirs, and this one's address may change
         countListening();
         release();
         stayAwake(true);
@@ -526,7 +535,7 @@ public class PlayerService extends Service {
                     full = f.episodes.get(at);
                     for (int i = at + (oldest ? -1 : 1); i >= 0 && i < f.episodes.size() && next.size() < 30; i += oldest ? -1 : 1) next.add(f.episodes.get(i).withShow(s).brief());
                     marks = notesChapters(full.description);
-                    if (marks.isEmpty() && !full.chaptersUrl.isEmpty()) marks = fileChapters(full.chaptersUrl);
+                    if (marks.isEmpty() && !full.chaptersUrl.isEmpty()) marks = fileChapters(app, full.chaptersUrl);
                 }
             } catch (Throwable ignored) {
             }
@@ -549,9 +558,14 @@ public class PlayerService extends Service {
     }
 
     /** The podcast namespace's chapter file. */
-    static List<Chapter> fileChapters(String url) throws Exception {
+    static List<Chapter> fileChapters(Context c, String url) throws Exception {
         List<Chapter> out = new ArrayList<>();
-        org.json.JSONArray a = new org.json.JSONObject(new String(Net.get(url), "UTF-8")).getJSONArray("chapters");
+        java.io.File kept = Net.cacheFile(c, "chapters", url);
+        byte[] d = null;
+        if (Downloads.online(c)) try { d = Net.get(url); Net.writeFile(kept, d); } catch (java.io.IOException ignored) { }
+        if (d == null) d = Net.readFile(kept);
+        if (d == null) return out;
+        org.json.JSONArray a = new org.json.JSONObject(new String(d, "UTF-8")).getJSONArray("chapters");
         for (int i = 0; i < a.length(); i++) {
             org.json.JSONObject o = a.getJSONObject(i);
             if (o.optBoolean("toc", true)) out.add(new Chapter((long) (o.getDouble("startTime") * 1000), o.optString("title", "Chapter " + (i + 1))));
@@ -698,7 +712,7 @@ public class PlayerService extends Service {
         store.setPlayed(done.audioUrl, true);
         finished = true;                 // don't write a position back over "played"
         handler.removeCallbacks(saver);
-        if (lib.deleteWhenPlayed() && !lib.isSaved(done.audioUrl) && Downloads.state(this, done.audioUrl) == Downloads.DONE) Downloads.delete(this, done.audioUrl);
+        Downloads.played(this, done.audioUrl);
         lib.dequeue(done.audioUrl);
         Episode on = null;
         if (inOrder) for (Episode x : later) if (on == null && !store.played(x.audioUrl)) on = x;
@@ -747,7 +761,8 @@ public class PlayerService extends Service {
         if (sleepAt > 0 && System.currentTimeMillis() >= sleepAt) {
             sleepAt = 0;
             pause();
-        }
+            if (mp != null) mp.setVolume(1f);
+        } else if (sleepAt > 0 && mp != null) mp.setVolume(Math.min(1f, Math.max(0.05f, (sleepAt - System.currentTimeMillis()) / 20000f)));        // fades out over the last 20 seconds
         if (isPlaying() && show != null) {
             heardSeconds++;
             int outro = lib.outroSec(show.feedUrl) * 1000;
@@ -760,11 +775,12 @@ public class PlayerService extends Service {
     void setSleep(int minutes) {
         sleepAtEnd = minutes < 0;
         sleepAt = minutes > 0 ? System.currentTimeMillis() + minutes * 60000L : 0;
+        if (mp != null) mp.setVolume(1f);
         notifyListeners();
     }
 
     void addSleep(int minutes) {
-        if (sleepAt > 0) { sleepAt += minutes * 60000L; notifyListeners(); } else setSleep(minutes);
+        if (sleepAt > 0) { sleepAt += minutes * 60000L; if (mp != null) mp.setVolume(1f); notifyListeners(); } else setSleep(minutes);
     }
 
     /** "", "End of episode", or minutes:seconds left. */
@@ -902,14 +918,21 @@ public class PlayerService extends Service {
     }
 
     /** Going on to something else. With only the goodbyes left, this one counts as played. */
-    private void leave() {
+    private void leave(String next) {
         savePosition();
         int d = duration();
-        if (episode != null && !finished && d > 0 && position() > 0 && d - position() < Math.min(60_000, d * 3L / 100)) { store.setPlayed(episode.audioUrl, true); lib.finishedOne(); }
+        if (episode == null || finished || d <= 0 || position() <= 0 || d - position() >= Math.min(60_000, d * 3L / 100) || episode.audioUrl.equals(next)) return;
+        store.setPlayed(episode.audioUrl, true);
+        lib.finishedOne();
+        lib.dequeue(episode.audioUrl);
+        Downloads.played(this, episode.audioUrl);
+        Episode on = null;
+        if (inOrder) for (Episode x : later) if (on == null && !store.played(x.audioUrl)) on = x;
+        lib.setNextUp(episode.feedUrl, on);
     }
 
     void stopPlayback() {
-        leave();
+        leave(null);
         countListening();
         stayAwake(false);
         release();

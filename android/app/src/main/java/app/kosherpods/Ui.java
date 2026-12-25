@@ -370,7 +370,7 @@ final class Ui {
     /** A label with a small glyph before it, for the main Play button. */
     static CharSequence withIcon(TextView t, int res, String label) {
         Drawable d = t.getContext().getDrawable(res).mutate();
-        int s = dp(t.getContext(), 22);
+        int s = dp(t.getContext(), res == R.drawable.ic_play_arrow_fill || res == R.drawable.ic_pause_fill ? 26 : 22);        // these two leave more air around them
         d.setBounds(0, 0, s, s);
         d.setTint(t.getCurrentTextColor());
         android.text.SpannableString x = new android.text.SpannableString("\u25b6 " + label);
@@ -485,8 +485,8 @@ final class Ui {
         if (!compact(t.getContext()) || !keypad(t.getContext())) return;
         String k = digit + "\u2002";
         android.text.SpannableString x = new android.text.SpannableString(k + t.getText());
-        x.setSpan(new android.text.style.RelativeSizeSpan(0.72f), 0, k.length(), 0);
-        x.setSpan(new android.text.style.ForegroundColorSpan(0xFF8D95A5), 0, k.length(), 0);
+        x.setSpan(new android.text.style.RelativeSizeSpan(0.85f), 0, k.length(), 0);
+        x.setSpan(new android.text.style.ForegroundColorSpan(SUBTLE), 0, k.length(), 0);
         if (t.getContentDescription() == null) t.setContentDescription(t.getText());
         t.setText(x);
     }
@@ -677,6 +677,19 @@ final class Ui {
         bar.setAlpha(0f);
         bar.setTranslationY(dp(a, 12));
         bar.animate().alpha(1f).translationY(0).setDuration(160).start();
+        if (!over) bar.post(() -> {                           // the row it is about must stay in sight
+            View f = a.getCurrentFocus();
+            android.graphics.Rect y = new android.graphics.Rect();
+            if (f == null || f.isInTouchMode() || f instanceof EditText || !f.getGlobalVisibleRect(y)) return;
+            int[] at = new int[2];
+            bar.getLocationInWindow(at);
+            int hidden = y.bottom - at[1] + dp(a, 16);
+            if (hidden <= dp(a, 16)) return;
+            for (android.view.ViewParent p = f.getParent(); p instanceof View; p = p.getParent()) {
+                if (p instanceof android.widget.ListView) { ((android.widget.ListView) p).scrollListBy(hidden); return; }
+                if (p instanceof android.widget.ScrollView) { ((android.widget.ScrollView) p).scrollBy(0, hidden); return; }
+            }
+        });
         bar.announceForAccessibility(s);
         int stay = action == null ? 2600 : over ? 4000 : keypad(a) ? 8000 : 5000;
         if (android.os.Build.VERSION.SDK_INT >= 29) stay = ((android.view.accessibility.AccessibilityManager) a.getSystemService(Context.ACCESSIBILITY_SERVICE))
