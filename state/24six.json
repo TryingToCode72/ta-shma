@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-24T14:57:38.964064+00:00",
+ "last_run": "2026-12-25T14:52:40.087397+00:00",
  "last_scan": "2026-12-12T23:10:00.490697+00:00",
  "orgs": {
   "Agudath Israel": [],
@@ -194,7 +194,7 @@
     "url": "https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4993001/variant/32114"
    },
    {
-    "author": "Chabad.org: Chana Margulies",
+    "author": "Chabad.org: Chana Vigler",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/67/af/4b/67af4bac-f3fa-162e-cdb5-8a4e13768cc6/mza_292799938449222330.png/600x600bb.jpg",
     "title": "Our 613",
     "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/29119"
@@ -398,12 +398,6 @@
     "url": "https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/5918689/variant/31835"
    },
    {
-    "author": "Chabad of Tidewater - Rabbi Levi Brashevitzky",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/71/c0/11/71c01138-e7b2-b223-7b67-3ee3cb55992a/mza_8559183553865701374.jpg/600x600bb.jpg",
-    "title": "Torah - Verse-A-Day",
-    "url": "https://anchor.fm/s/10f6e1648/podcast/rss"
-   },
-   {
     "author": "Chabad Monteverde - Kolel Torà Roma",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/68/3e/49/683e49d6-8b52-ad45-bf2e-8b9eb2e085c1/mza_7650640063518355689.jpg/600x600bb.jpg",
     "title": "TorahCast con Rav Shalom",
@@ -465,7 +459,7 @@
   "Hidabroot": [
    {
     "author": "HidabrootTV",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/16/21/7a/16217ae8-bcd9-b2c1-d4e8-9200d2df42bc/mza_4559353635100531268.jpg/600x600bb.jpg",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/23/f4/63/23f4634a-ff19-b8c7-4bbc-afe48e934f60/mza_12117743743811031862.jpg/600x600bb.jpg",
     "title": "הידברות | Hidabroot",
     "url": "https://anchor.fm/s/66848c4c/podcast/rss"
    }
@@ -518,6 +512,12 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/6c/04/d7/6c04d7cd-af0e-be32-7a00-d6e0ebc45517/mza_6883233144212871277.jpg/600x600bb.jpg",
     "title": "Compassion coaching with Rabbi Elimelech Friedman",
     "url": "https://rss.jewishpodcasts.fm:443/rss/473"
+   },
+   {
+    "author": "JewishPodcasts.fm",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/20/59/20/2059201d-ca1a-12e1-028f-096635113601/mza_17388158534194111691.jpg/600x600bb.jpg",
+    "title": "Connecting to the Parsha with Rabbi Rubin",
+    "url": "https://rss.jewishpodcasts.fm:443/rss/285"
    },
    {
     "author": "JewishPodcasts.fm",
@@ -599,6 +599,12 @@
    },
    {
     "author": "JewishPodcasts.fm",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/fd/1b/33/fd1b3306-648e-69e7-5bc7-ab662e94c39a/mza_15105314643835200909.jpg/600x600bb.jpg",
+    "title": "It's Genius",
+    "url": "https://rss.jewishpodcasts.fm:443/rss/484"
+   },
+   {
+    "author": "JewishPodcasts.fm",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/c0/d8/fb/c0d8fb9a-2246-e4a4-37c5-1980df627fc1/mza_963046463329699204.jpg/600x600bb.jpg",
     "title": "Jewish Stories and More!",
     "url": "https://rss.jewishpodcasts.fm:443/rss/544"
@@ -614,6 +620,12 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ca/d7/96/cad79600-9709-296b-2742-069b0b506a28/mza_2911854471137086201.jpg/600x600bb.jpg",
     "title": "KOLOT with Rabbi Hillel Kapenstein",
     "url": "https://rss.jewishpodcasts.fm:443/rss/437"
+   },
+   {
+    "author": "JewishPodcasts.fm",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/82/36/00/82360063-8202-164c-1c88-8d80f2a8ddd8/mza_10279642669776929138.jpg/600x600bb.jpg",
+    "title": "Let's Kvetch",
+    "url": "https://rss.jewishpodcasts.fm/rss/822"
    },
    {
     "author": "JewishPodcasts.fm",
@@ -770,12 +782,6 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/82/08/9f/82089fe3-ec32-dc2e-390d-706899d84799/mza_6981374017667011988.jpg/600x600bb.jpg",
     "title": "Rav Chaim Soloveitchik - Chidushei HaRambam",
     "url": "https://rss.jewishpodcasts.fm:443/rss/483"
-   },
-   {
-    "author": "JewishPodcasts.fm",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/d3/13/40/d3134099-4a60-53e7-057b-494cd1da8b16/mza_9276836729110931246.jpg/600x600bb.jpg",
-    "title": "Rav Dov Kahan Weekly Chovos Halevavos Shiur",
-    "url": "https://rss.jewishpodcasts.fm/rss/920"
    },
    {
     "author": "JewishPodcasts.fm",
@@ -1022,12 +1028,6 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/93/3c/5c/933c5c06-b23d-6aa9-1ee6-73c97e7637e5/mza_800410026085996739.jpeg/600x600bb.jpg",
     "title": "Tobi's Parsha Podcast",
     "url": "https://rss.jewishpodcasts.fm:443/rss/213"
-   },
-   {
-    "author": "JewishPodcasts.fm",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e8/69/a2/e869a2ec-78be-ab39-c670-122d5a631cef/mza_16393313640608230653.jpg/600x600bb.jpg",
-    "title": "Torah Today",
-    "url": "https://torahtoday.jewishpodcasts.org/feed/podcast"
    },
    {
     "author": "JewishPodcasts.fm",
