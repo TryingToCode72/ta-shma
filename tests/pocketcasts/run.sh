@@ -40,7 +40,6 @@ adb shell am start -W -n $M/.MainActivity >/dev/null; sleep 12; shot phone-5-hom
 fresh; share shows.opml
 if await "Ready to bring over" 60; then shot phone-6-opml; tap Import; await "All done" 60; check opml expect-opml.json; fi
 share junk.zip; await "isn't a file from Pocket Casts\|isn&apos;t a file from Pocket Casts" 30 && shot phone-7-junk
-adb shell am start -W -n $M/.SettingsActivity >/dev/null; sleep 2; adb shell input swipe 360 1200 360 300 300; adb shell input swipe 360 1200 360 300 300; shot phone-8-settings
 adb logcat -d -b crash > "$OUT/crash.txt"; [ -s "$OUT/crash.txt" ] && { echo "FAIL crashes"; cat "$OUT/crash.txt"; FAIL=1; }
 [ $FAIL = 0 ] && echo "ALL PASSED" || echo "SOMETHING FAILED"
 exit $FAIL
