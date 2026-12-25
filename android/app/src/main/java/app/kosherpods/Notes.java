@@ -82,7 +82,7 @@ final class Notes {
             t.removeSpan(u);
             if (!url.startsWith("http") && !url.startsWith("mailto:")) continue;
             links.add(url);
-            t.setSpan(new Tap(() -> link(a, url)), from, to, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+            t.setSpan(new Tap(() -> link(a, url), false), from, to, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         for (android.text.style.BulletSpan u : t.getSpans(0, t.length(), android.text.style.BulletSpan.class)) {
             int from = t.getSpanStart(u), to = t.getSpanEnd(u);
@@ -93,7 +93,7 @@ final class Notes {
         while (m.find()) if (t.getSpans(m.start(), m.end(), Tap.class).length == 0) {
             final String url = m.group();
             links.add(url);
-            t.setSpan(new Tap(() -> link(a, url)), m.start(), m.end(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+            t.setSpan(new Tap(() -> link(a, url), false), m.start(), m.end(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         final List<Long> times = new ArrayList<>();
         m = TIME.matcher(t);
@@ -103,7 +103,7 @@ final class Notes {
             final long ms = s * 1000;
             if (e.durationMs() > 0 && ms > e.durationMs()) continue;            // a time of day, not a place in the episode
             times.add(ms);
-            t.setSpan(new Tap(() -> jump(a, e, ms)), m.start(), m.end(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+            t.setSpan(new Tap(() -> jump(a, e, ms), true), m.start(), m.end(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         TextView v = Ui.text(a, "", 15, 0xFFD5D9E2, Ui.REGULAR);
         v.setText(t);
@@ -129,11 +129,13 @@ final class Notes {
     private static final class Tap extends ClickableSpan {
         private final Runnable r;
 
-        Tap(Runnable r) { this.r = r; }
+        private final boolean time;          // amber plays; a link is only underlined
+
+        Tap(Runnable r, boolean time) { this.r = r; this.time = time; }
 
         @Override public void onClick(View v) { tapped = android.os.SystemClock.uptimeMillis(); r.run(); }
 
-        @Override public void updateDrawState(TextPaint p) { p.setColor(Ui.ACCENT); }
+        @Override public void updateDrawState(TextPaint p) { p.setColor(time ? Ui.ACCENT : Ui.TEXT); p.setUnderlineText(!time); }
     }
 
     private static void choose(Activity a, Episode e, List<Long> times, Set<String> links) {

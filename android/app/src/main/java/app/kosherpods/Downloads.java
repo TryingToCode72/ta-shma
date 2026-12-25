@@ -194,6 +194,11 @@ final class Downloads {
         if (show == null) return false;
         if (e.restored && !EpisodeIndex.contains(c, show, e.audioUrl)) try { FeedParser.load(c, show.feedUrl); } catch (Exception ignored) { }
         if (e.restored && !EpisodeIndex.contains(c, show, e.audioUrl)) return false;       // from a backup file: only what is really in the feed
+        if (!e.chaptersUrl.isEmpty()) Net.async(() -> PlayerService.fileChapters(c.getApplicationContext(), e.chaptersUrl), (l, x) -> { });        // kept for listening offline
+        synchronized (Downloads.class) { return enqueue(c, e, anyNetwork); }
+    }
+
+    private static boolean enqueue(Context c, Episode e, boolean anyNetwork) {
         Library lib = new Library(c);
         int st = state(c, e.audioUrl);
         if (st == DONE || st == RUNNING || st == QUEUED) return true;
@@ -239,24 +244,67 @@ final class Downloads {
     /** Episodes whose address changed: their finished files go along. One that is playing keeps its file until it is done. */
     static void renamed(Context c, java.util.Map<String, String> to) {
         Library lib = new Library(c);
+        for (java.util.Map.Entry<String, String> m : lib.moving().entrySet()) if (to.containsKey(m.getValue())) lib.setMoving(m.getKey(), to.get(m.getValue()));      // moved again before the first move was done
+        move(c, to);
+    }
+
+    private static void move(Context c, java.util.Map<String, String> to) {
+        Library lib = new Library(c);
         PlayerService s = PlayerService.get();
-        String busy = s == null || s.episode() == null ? "" : s.episode().audioUrl;
+        Episode on = s == null ? null : s.episode();
+        String busy = on == null ? "" : on.audioUrl;
         for (java.util.Map.Entry<String, String> m : to.entrySet()) {
-            String was = m.getKey();
+            String was = m.getKey(), is = m.getValue();
             lib.setMoving(was, null);
-            if (!lib.isDownload(was)) continue;
-            if (was.equals(busy) || m.getValue().equals(busy) || state(c, was) != DONE) { lib.setMoving(was, m.getValue()); continue; }        // later, then
-            if (!kept(c, was).renameTo(kept(c, m.getValue()))) continue;
-            FINISHED.remove(was);
-            SIZES.remove(was);
-            lib.renameDownload(was, m.getValue());
+            Episode e = null;
+            for (Episode x : lib.downloads()) if (x.audioUrl.equals(was)) e = Episode.fromJson(x.toJson());
+            if (e == null) continue;
+            int st = state(c, was);
+            if (was.equals(busy) || is.equals(busy) || st == RUNNING) { lib.setMoving(was, is); continue; }        // later, then
+            if (lib.isDownload(is)) { delete(c, was); continue; }
+            if (st == DONE) {
+                if (!kept(c, was).renameTo(kept(c, is))) continue;
+                FINISHED.remove(was);
+                SIZES.remove(was);
+                lib.renameDownload(was, is);
+            } else {                                            // nothing will come from the old address any more
+                drop(c, was);
+                lib.renameDownload(was, is);
+                e.audioUrl = is;
+                begin(c, e, false);
+            }
         }
+    }
+
+    /** Its file may go now, if that is what the listener wants. Also when it is still kept under an address it had before. */
+    static void played(Context c, String audioUrl) {
+        Library lib = new Library(c);
+        if (!lib.deleteWhenPlayed() || lib.isSaved(audioUrl)) return;
+        if (state(c, audioUrl) == DONE) delete(c, audioUrl);
+        for (java.util.Map.Entry<String, String> m : lib.moving().entrySet()) if (m.getValue().equals(audioUrl) && state(c, m.getKey()) == DONE) { delete(c, m.getKey()); lib.setMoving(m.getKey(), null); }
+    }
+
+    /** Many marked as played at once: out of Up Next, and their files deleted if that is wanted. Gives what takes it back. */
+    static Runnable played(Context c, List<Episode> l) {
+        final Context app = c.getApplicationContext();
+        final Library lib = new Library(app);
+        java.util.Set<String> urls = new java.util.HashSet<>();
+        for (Episode e : l) if (!Rows.isCurrent(e)) urls.add(e.audioUrl);
+        final List<Episode> before = lib.queue(), after = new java.util.ArrayList<>(), gone = new java.util.ArrayList<>();
+        for (Episode e : before) if (!urls.contains(e.audioUrl)) after.add(e);
+        if (after.size() < before.size()) lib.setQueue(after);
+        if (lib.deleteWhenPlayed()) for (Episode e : lib.downloads()) if (urls.contains(e.audioUrl) && !lib.isSaved(e.audioUrl) && state(app, e.audioUrl) == DONE) gone.add(e);
+        if (!gone.isEmpty()) deleteAll(app, gone);
+        return () -> {
+            if (after.size() < before.size()) lib.setQueue(before);
+            if (!gone.isEmpty()) startAll(app, gone, (n, x) -> { });
+        };
     }
 
     /** Finishes the moves that had to wait. */
     static void settle(Context c) {
         java.util.Map<String, String> m = new Library(c).moving();
-        if (!m.isEmpty()) renamed(c, m);
+        if (!m.isEmpty()) move(c, m);
     }
 
     static void settleSoon(Context c) {

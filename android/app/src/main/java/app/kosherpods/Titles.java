@@ -119,8 +119,8 @@ final class Titles {
                 Episode e = new Episode();
                 e.title = w[3];
                 e.audioUrl = w[4];
-                e.pubMillis = Long.parseLong(w[1]) * 60_000L;
-                e.duration = w[2].equals("0") ? "" : FeedParser.formatDuration(w[2]);
+                try { e.pubMillis = Long.parseLong(w[1]) * 60_000L; } catch (NumberFormatException x) { continue; }          // one bad line
+                e.duration = w[2].equals("0") ? "" : FeedParser.formatDuration(w[2].trim());
                 e.cut = true;                                  // Notes.full() finds the rest
                 e.folded(folded);
                 to.add(e.withShow(s));

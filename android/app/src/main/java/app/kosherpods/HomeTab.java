@@ -291,6 +291,7 @@ final class HomeTab extends MainActivity.Tab {
         }
 
         today(changed);
+        tries(quick, changed);
 
         // suggestions from the topics of the shows listened to most recently
         Set<String> usedTopics = new HashSet<>();
@@ -363,7 +364,45 @@ final class HomeTab extends MainActivity.Tab {
             return out;
         }, (found, err) -> {
             if (found == null) return;
+            boolean same = found.size() == about.size();
+            for (int i = 0; same && i < found.size(); i++) same = found.get(i).audioUrl.equals(about.get(i).audioUrl);
             about = found;
+            if (same) return;
+            aboutVersion++;
+            if (!a.isFinishing() && !picking) a.refresh();
+        });
+    }
+
+    /** One recent episode each from shows like the ones listened to, new ones every day. */
+    private static List<Episode> tries = new ArrayList<>();
+    private static String triesFor = "";
+
+    private void tries(List<Show> quick, Runnable changed) {
+        List<Episode> l = new ArrayList<>();
+        for (Episode e : tries) if (a.store.isAllowed(e.feedUrl) && !a.store.isMine(e.feedUrl) && !a.store.played(e.audioUrl) && !a.lib.notFor().contains(Store.key(e.feedUrl))) l.add(e);
+        if (l.size() >= 3) {
+            box.addView(Shelf.header(a, "Episodes to try", "From shows like yours", null), Shelf.gapAbove(a));
+            plays.addAll(Shelf.wide(a, box, l, changed));
+        }
+        final android.content.Context app = a.getApplicationContext();
+        final Set<String> from = new HashSet<>();
+        for (int i = 0; i < Math.min(4, quick.size()); i++) for (Show s : a.store.like(quick.get(i), 10)) from.add(s.key());
+        final long day = System.currentTimeMillis() / 86400000L;
+        final String now = day + "/" + Titles.written(app) + "/" + a.store.myShows().size();
+        if (from.isEmpty() || now.equals(triesFor)) return;
+        triesFor = now;
+        Net.async(() -> {
+            Store st = new Store(app);
+            Set<String> not = new HashSet<>();
+            for (Show s : st.shows()) if (!from.contains(s.key())) not.add(s.key());
+            final List<Episode> out = new ArrayList<>();
+            final long since = System.currentTimeMillis() - 60L * 86400000;
+            Titles.each(app, st, not, t -> true, 1, e -> { if (e.pubMillis > since && !st.played(e.audioUrl) && st.position(e.audioUrl) <= 0) out.add(e); });
+            Collections.shuffle(out, new java.util.Random(day));
+            return out.size() > 9 ? new ArrayList<>(out.subList(0, 9)) : out;
+        }, (found, err) -> {
+            if (found == null || found.isEmpty()) return;
+            tries = found;
             aboutVersion++;
             if (!a.isFinishing() && !picking) a.refresh();
         });

@@ -222,6 +222,7 @@ abstract class Base extends Activity implements PlayerService.Listener {
     private boolean page(View v, boolean down) {
         if (v == null || v.getVisibility() != View.VISIBLE) return false;
         if (v instanceof android.widget.ListView) {
+            if (!v.hasFocus()) { View f = firstIn(v); if (f != null) f.requestFocus(); }          // it turns the page only from one of its rows
             v.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, down ? KeyEvent.KEYCODE_PAGE_DOWN : KeyEvent.KEYCODE_PAGE_UP));
             return true;
         }

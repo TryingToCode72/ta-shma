@@ -115,13 +115,13 @@ public class Feeds extends JobService {
             int where = lib.autoQueue(e.feedUrl);
             if (where > 0 && !lib.inQueue(e.audioUrl)) lib.enqueue(e.brief(), where == 1);
         }
-        Downloads.queue(c);
         Set<String> trimmed = new HashSet<>();
         for (Episode e : out) if (lib.autoDownload(e.feedUrl) && Downloads.state(c, e.audioUrl) == Downloads.NONE) {
             e.auto = true;
             if (Downloads.start(c, e)) trimmed.add(e.feedUrl);
         }
         for (String f : trimmed) trim(c, f, false);
+        Downloads.queue(c);
         return out;
     }
 
@@ -133,10 +133,11 @@ public class Feeds extends JobService {
     /** What that would delete. all: also the ones they chose to download themselves. */
     static List<Episode> extra(Context c, String feed, boolean all) {
         Library lib = new Library(c);
+        Store store = new Store(c);
         int keep = lib.keepNewest(feed);
         List<Episode> mine = new ArrayList<>(), out = new ArrayList<>();
         if (keep <= 0) return out;
-        for (Episode e : lib.downloads()) if (Store.key(e.feedUrl).equals(Store.key(feed)) && !lib.isSaved(e.audioUrl) && (all || e.auto)) mine.add(e);
+        for (Episode e : lib.downloads()) if (Store.key(e.feedUrl).equals(Store.key(feed)) && !lib.isSaved(e.audioUrl) && (all || e.auto && !lib.inQueue(e.audioUrl) && store.position(e.audioUrl) <= 0)) mine.add(e);
         Collections.sort(mine, (a, b) -> Long.compare(b.pubMillis, a.pubMillis));
         for (int i = keep; i < mine.size(); i++) if (!Rows.isCurrent(mine.get(i))) out.add(mine.get(i));
         return out;

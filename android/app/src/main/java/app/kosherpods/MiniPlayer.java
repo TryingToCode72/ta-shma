@@ -6,6 +6,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -80,7 +81,17 @@ final class MiniPlayer implements PlayerService.Listener {
         row.addView(t, Ui.margins(a, Ui.weight(1), 10, air, 4, air));
         float box = small ? 38 : 48;
         back = Ui.iconButton(a, R.drawable.ic_replay, "Skip back", box, 24, Ui.TEXT, v -> { PlayerService s = PlayerService.get(); if (s != null) s.skipBack(); });
-        if (!small) row.addView(back);
+        if (!small) {                                                        // with its seconds inside, as in the full player
+            FrameLayout f = new FrameLayout(a);
+            f.addView(back);
+            TextView n = Ui.text(a, String.valueOf(new Library(a).skipBackSec()), 7, Ui.TEXT, Ui.BOLD);
+            n.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, Ui.dp(a, 7.5f));
+            n.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            FrameLayout.LayoutParams nl = new FrameLayout.LayoutParams(-2, -2, android.view.Gravity.CENTER);
+            nl.topMargin = Ui.dp(a, 2);
+            f.addView(n, nl);
+            row.addView(f, new LinearLayout.LayoutParams(-2, -2));
+        }
         toggle = Ui.iconButton(a, R.drawable.ic_play_arrow_fill, "Play", box, 28, Ui.TEXT, v -> toggle());
         if (small) {                                                         // as tall as the bar, so it is easy to hit
             int side = Ui.dp(a, 13);
@@ -107,10 +118,12 @@ final class MiniPlayer implements PlayerService.Listener {
 
     static Episode last(Activity a) {
         Store store = new Store(a);
-        List<Episode> h = new Library(a).history();
-        if (h.isEmpty()) return null;
-        Episode e = h.get(0);
-        return store.played(e.audioUrl) || store.position(e.audioUrl) <= 0 || !store.isAllowed(e.feedUrl) ? null : e;
+        Library lib = new Library(a);
+        List<Episode> h = lib.history();
+        Episode e = h.isEmpty() ? null : h.get(0);
+        if (e != null && !store.played(e.audioUrl) && store.isAllowed(e.feedUrl)) return e;
+        for (Episode q : lib.queue()) if (store.isAllowed(q.feedUrl)) return q;          // that one was finished: what was lined up after it
+        return null;
     }
 
     void toggle() {

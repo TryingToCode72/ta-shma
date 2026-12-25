@@ -17,7 +17,7 @@ import java.util.List;
 
 /** Show page: artwork, follow, play, filters and every episode. */
 public class EpisodesActivity extends Base {
-    private static final String[] FILTERS = {"All", "Unplayed", "In progress", "Downloaded"}, BRIEF = {"All", "New", "Started", "Downloaded"};
+    private static final String[] FILTERS = {"All", "Unplayed", "Started", "Downloaded"}, BRIEF = {"All", "New", "Started", "Downloaded"};
     private Show show;
     private final List<Episode> all = new ArrayList<>();
     private String about = "";
@@ -188,7 +188,7 @@ public class EpisodesActivity extends Base {
         for (int i = 0; i < FILTERS.length; i++) {
             final int n = i;
             chips[i] = Ui.chip(this, (small ? BRIEF : FILTERS)[i], i == filter, v -> { filter = n; for (int j = 0; j < chips.length; j++) Ui.setChip(chips[j], j == n); if (small) downloaded(chips[3], n == 3); apply(); });
-            chips[i].setContentDescription(small && i > 0 && i < 3 ? BRIEF[i] + ", " + FILTERS[i].toLowerCase(java.util.Locale.ROOT) + " episodes" : FILTERS[i]);
+            chips[i].setContentDescription(small && i == 1 ? "New, unplayed episodes" : FILTERS[i]);
             if (small && i == 3) {                              // its own words would run off the small screen
                 downloaded(chips[i], i == filter);
             }
@@ -302,7 +302,7 @@ public class EpisodesActivity extends Base {
         updateHeader();
         if (loading || all.isEmpty()) return;
         state.removeAllViews();
-        if (out.isEmpty()) state.addView(Ui.message(this, R.drawable.ic_filter_list, !query.isEmpty() ? "No episode matches" : filter == 3 ? "No downloads from this show" : filter == 2 ? "Nothing in progress" : "All caught up",
+        if (out.isEmpty()) state.addView(Ui.message(this, R.drawable.ic_filter_list, !query.isEmpty() ? "No episode matches" : filter == 3 ? "No downloads from this show" : filter == 2 ? "Nothing started" : "All caught up",
                 !query.isEmpty() ? "Try fewer words." : "Choose All to see every episode.", null, null));
     }
 
@@ -414,6 +414,7 @@ public class EpisodesActivity extends Base {
         View f = getCurrentFocus();
         boolean inside = header.hasFocus();
         if (inside) {
+            if (down && f == find && !query.isEmpty() && !adapter.items.isEmpty()) return toFirstRow();         // straight to what was found, as in Browse
             View to = android.view.FocusFinder.getInstance().findNextFocus(header, f, down ? View.FOCUS_DOWN : View.FOCUS_UP);
             if (to != null && to != f) {
                 if (down && to.getParent() != null && isChip(to)) to = chips[filter];
@@ -442,6 +443,7 @@ public class EpisodesActivity extends Base {
         if (adapter != null && e.getAction() == android.view.KeyEvent.ACTION_DOWN && !list.isInTouchMode()) {
             if ((c == android.view.KeyEvent.KEYCODE_DPAD_DOWN || c == android.view.KeyEvent.KEYCODE_DPAD_UP) && walkHeader(c == android.view.KeyEvent.KEYCODE_DPAD_DOWN)) {
                 if (!(getCurrentFocus() instanceof EditText)) hideKeyboard();
+                list.post(() -> Ui.uncover(this));
                 return true;
             }
         }
@@ -512,8 +514,9 @@ public class EpisodesActivity extends Base {
                 .row(R.drawable.ic_done_all, "Mark all as played", () -> Ui.confirm(this, "Mark all as played?", "Every episode of this show will be marked as played.", "Mark played",
                         () -> {
                             final List<Episode> marked = store.setAllPlayed(all, true);
+                            final Runnable back = Downloads.played(this, marked);
                             apply();
-                            Ui.snack(this, Ui.count(marked.size(), "episode") + " marked as played", "Undo", () -> { store.setAllPlayed(marked, false); apply(); });
+                            Ui.snack(this, Ui.count(marked.size(), "episode") + " marked as played", "Undo", () -> { store.setAllPlayed(marked, false); back.run(); apply(); });
                         }))
                 .row(R.drawable.ic_format_list_bulleted, "More like this", () -> { if (show.topics.isEmpty()) Ui.toast(this, "Nothing similar yet"); else ShowListActivity.open(this, show.topics.get(0)); });
         Menus.host(this, m, show);

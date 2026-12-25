@@ -34,7 +34,7 @@ public class Show {
         return key;
     }
 
-    String name() { return title.isEmpty() ? feedUrl : title; }
+    String name() { return title.isEmpty() ? feedUrl : title.replace(" -- ", " \u2013 "); }
 
     /** Title and host, normalised for search. */
     String folded() {
