@@ -46,7 +46,7 @@ public class StatsActivity extends Base {
         int today = Calendar.getInstance().get(Calendar.DAY_OF_MONTH), month = 0, streak = 0;
         for (int i = 0; i < today; i++) month += days[days.length - 1 - i];
         for (int i = days.length - 1 - (days[days.length - 1] < 60 ? 1 : 0); i >= 0 && days[i] >= 60; i--) streak++;
-        final String[][] facts = {{month < 60 ? "0 min" : Ui.brief(month * 1000L), "this month"}, {String.valueOf(lib.finishedThisMonth()), "finished"}, {String.valueOf(streak), streak == 1 ? "day in a row" : "days in a row"}};
+        final String[][] facts = {{month < 60 ? "0 min" : Ui.length(month * 1000L), "this month"}, {String.valueOf(lib.finishedThisMonth()), "finished"}, {String.valueOf(streak), streak == 1 ? "day in a row" : "days in a row"}};
         LinearLayout row = Ui.horizontal(this);
         for (String[] f : facts) {
             LinearLayout c = Ui.vertical(this);

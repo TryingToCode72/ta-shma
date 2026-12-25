@@ -66,6 +66,7 @@ public class EpisodeListActivity extends Base {
                 count.setVisibility(View.GONE);
                 tools.removeView(playAll);
                 tools.addView(playAll);
+                playAll.setMinHeight(Ui.dp(this, 36));
                 tools.setPadding(0, 0, Ui.edge(this), Ui.dp(this, 4));
             }
             final TextView[] c = new TextView[2];
@@ -85,7 +86,7 @@ public class EpisodeListActivity extends Base {
                     return v;
                 }
                 TextView t = Ui.section(EpisodeListActivity.this, (String) o);          // a day in History
-                t.setPadding(Ui.edge(EpisodeListActivity.this), Ui.dp(EpisodeListActivity.this, pos == 0 ? 2 : 16), 0, Ui.dp(EpisodeListActivity.this, 4));
+                t.setPadding(Ui.edge(EpisodeListActivity.this), Ui.dp(EpisodeListActivity.this, pos == 0 ? 10 : 16), 0, Ui.dp(EpisodeListActivity.this, 4));
                 return t;
             }
             @Override String id(Object o) { return o instanceof Episode ? ((Episode) o).audioUrl : (String) o; }
@@ -99,7 +100,7 @@ public class EpisodeListActivity extends Base {
         list.requestFocus();
     }
 
-    private View playAll;
+    private TextView playAll;
 
     private List<Episode> load() {
         List<Episode> in = is(SAVED) ? lib.saved() : is(HISTORY) ? lib.history() : playlist() != null ? lib.playlist(playlist()) : is(NEW) ? lib.latest() : lib.downloads(), out = new ArrayList<>();
@@ -134,6 +135,7 @@ public class EpisodeListActivity extends Base {
         long total = 0, bytes = 0;
         for (Episode e : l) { total += e.durationMs(); if (is(DOWNLOADS)) bytes += Downloads.size(this, e.audioUrl); }
         count.setText(l.isEmpty() ? "" : Ui.count(l.size(), "episode") + (is(DOWNLOADS) && bytes > 0 ? " \u00b7 " + size(bytes) + " \u00b7 " + size(getFilesDir().getUsableSpace()) + " free" : total > 0 && !is(HISTORY) ? " \u00b7 " + Ui.length(total) : ""));
+        ((View) count.getParent()).setVisibility(is(HISTORY) ? View.GONE : View.VISIBLE);
         playAll.setVisibility(l.isEmpty() || is(HISTORY) ? View.GONE : View.VISIBLE);
         if (empty != null) { holder.removeView(empty); empty = null; }
         if (l.isEmpty()) {

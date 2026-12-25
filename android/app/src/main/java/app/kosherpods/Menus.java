@@ -9,8 +9,10 @@ final class Menus {
 
     static void toggleQueue(Activity a, Episode e) {
         Library lib = new Library(a);
-        if (lib.inQueue(e.audioUrl)) { lib.dequeue(e.audioUrl); Ui.toast(a, "Removed from Up Next"); }
-        else { lib.enqueue(e, false); Ui.toast(a, "Added to Up Next"); }
+        final java.util.List<Episode> before = lib.queue();
+        final boolean was = lib.inQueue(e.audioUrl);
+        if (was) lib.dequeue(e.audioUrl); else lib.enqueue(e, false);
+        Ui.snack(a, was ? "Removed from Up Next" : "Added to Up Next", "Undo", () -> { lib.setQueue(before); if (a instanceof Base) ((Base) a).onDownloads(); });
     }
 
     static void toggleDownload(final Activity a, final Episode e) {

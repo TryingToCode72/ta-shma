@@ -23,24 +23,29 @@ final class NavBar extends LinearLayout {
             final int n = i;
             LinearLayout t = small ? Ui.horizontal(a) : Ui.vertical(a);
             t.setGravity(Gravity.CENTER);
-            t.setMinimumHeight(Ui.dp(a, small ? 46 : 58));
+            t.setMinimumHeight(small ? Ui.touch(a, 44) : Ui.dp(a, 58));
             icons[i] = Ui.icon(a, OFF[i], small ? 20 : 24, Ui.SUBTLE);
             t.addView(icons[i]);
             labels[i] = Ui.text(a, NAMES[i], 12, Ui.SUBTLE, Ui.MEDIUM);
             labels[i].setMaxLines(1);
-            float big = a.getResources().getConfiguration().fontScale;
-            if (small && big > 1.3f) labels[i].setTextSize(12 * 1.3f / big);          // three tabs side by side have no room for more
+            if (small) Ui.cap(labels[i], 1.15f);          // three tabs side by side have no room for more
             if (small && Ui.keypad(a)) {
                 TextView key = Ui.keycap(a, String.valueOf(i + 1));
                 t.addView(key, Ui.margins(a, (LinearLayout.LayoutParams) key.getLayoutParams(), 6, 0, 0, 0));
             }
             t.addView(labels[i], small ? Ui.margins(a, Ui.wrap(), 6, 0, 0, 0) : Ui.margins(a, Ui.wrap(), 0, 4, 0, 0));
-            t.setContentDescription(NAMES[i] + " tab");
+            t.setContentDescription(NAMES[i]);
+            Ui.asButton(t);
             Ui.tap(t, 12, v -> a.goTab(n, false));
             tabs[i] = t;
-            addView(t, Ui.weight(1));
+            addView(t, new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, 1));
         }
         select(current);
+    }
+
+    @Override public void onInitializeAccessibilityNodeInfo(android.view.accessibility.AccessibilityNodeInfo i) {
+        super.onInitializeAccessibilityNodeInfo(i);
+        i.setCollectionInfo(android.view.accessibility.AccessibilityNodeInfo.CollectionInfo.obtain(1, 3, false, android.view.accessibility.AccessibilityNodeInfo.CollectionInfo.SELECTION_MODE_SINGLE));
     }
 
     void select(int current) {

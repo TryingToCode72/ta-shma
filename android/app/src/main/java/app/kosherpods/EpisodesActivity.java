@@ -17,7 +17,7 @@ import java.util.List;
 
 /** Show page: artwork, follow, play, filters and every episode. */
 public class EpisodesActivity extends Base {
-    private static final String[] FILTERS = {"All", "Unplayed", "In progress", "Downloaded"};
+    private static final String[] FILTERS = {"All", "Unplayed", "In progress", "Downloaded"}, BRIEF = {"All", "New", "Started", "Downloaded"};
     private Show show;
     private final List<Episode> all = new ArrayList<>();
     private String about = "";
@@ -39,7 +39,10 @@ public class EpisodesActivity extends Base {
     private EditText find;
     private FrameLayout findBox;
     private int color = Ui.CARD_HI, top;
-    private boolean loading;
+    private boolean loading, tried;
+    private LinearLayout tools;
+
+    @Override protected boolean saysOffline() { return all.isEmpty() && tried && !loading; }
 
     @Override protected View home() { return adapter == null ? null : list.getFirstVisiblePosition() == 0 && header.getTop() + play.getHeight() > 0 && play.isShown() ? play : firstIn(list); }
 
@@ -90,7 +93,7 @@ public class EpisodesActivity extends Base {
                 barShown = gone;
                 barTint.setAlpha((int) (255 * gone));
                 barTitle.setAlpha(gone);
-                barFade.setAlpha(gone);
+                barFade.setAlpha(list.isInTouchMode() ? gone : 0f);         // not over the row the keypad has just chosen
             }
         });
         frame(stack, true, !Ui.compact(this));
@@ -136,7 +139,16 @@ public class EpisodesActivity extends Base {
         art = Ui.art(this, small ? 78 : 128, 8);
         row.addView(art);
         LinearLayout t = Ui.vertical(this);
-        title = Ui.lines(Ui.text(this, show.name(), small ? 19 : 24, Ui.TEXT, Ui.BOLD), 3);
+        title = Ui.lines(Ui.text(this, show.name(), small ? 22 : 24, Ui.TEXT, Ui.BOLD), 3);
+        title.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {       // long names step down a size
+            @Override public boolean onPreDraw() {
+                if (title.getWidth() == 0) return true;
+                title.getViewTreeObserver().removeOnPreDrawListener(this);
+                if (title.getLineCount() <= 2) return true;
+                title.setTextSize(Ui.size(EpisodesActivity.this, small ? 17 : 20));
+                return false;
+            }
+        });
         author = Ui.lines(Ui.text(this, "", 14, 0xFFE4E7ED, Ui.MEDIUM), 1);
         facts = Ui.lines(Ui.text(this, "", 13, 0xFFD0D4DD, Ui.REGULAR), 1);
         t.addView(title);
@@ -172,12 +184,13 @@ public class EpisodesActivity extends Base {
         });
         header.addView(findBox, Ui.margins(this, Ui.matchWrap(), 16, 6, 16, 4));
 
-        LinearLayout tools = Ui.horizontal(this);          // the sort button stays put at the right while the chips scroll
+        tools = Ui.horizontal(this);          // the sort button stays put at the right while the chips scroll
         header.addView(tools, Ui.matchWrap());
         LinearLayout strip = Shelf.stripBeside(this, tools);
         for (int i = 0; i < FILTERS.length; i++) {
             final int n = i;
-            chips[i] = Ui.chip(this, FILTERS[i], i == filter, v -> { filter = n; for (int j = 0; j < chips.length; j++) Ui.setChip(chips[j], j == n); apply(); });
+            chips[i] = Ui.chip(this, (small ? BRIEF : FILTERS)[i], i == filter, v -> { filter = n; for (int j = 0; j < chips.length; j++) Ui.setChip(chips[j], j == n); apply(); });
+            chips[i].setContentDescription(FILTERS[i]);
             strip.addView(chips[i], Ui.margins(this, Ui.wrap(), i == 0 ? 6 : 8, 6, 0, 6));
         }
         seasonChip = Ui.chip(this, "All seasons", false, v -> seasons());
@@ -195,8 +208,9 @@ public class EpisodesActivity extends Base {
     private void updateHeader() {
         boolean mine = store.isMine(show);
         follow.setText(mine ? "Following" : "Follow");
-        follow.setBackground(Ui.round(this, mine ? 0x33FFFFFF : 0x4DFFFFFF, 24));
-        title.setText(show.name());
+        follow.setBackground(Ui.round(this, 0x33FFFFFF, 24));
+        follow.setContentDescription((mine ? "Unfollow " : "Follow ") + show.name());
+        if (!show.name().contentEquals(title.getText())) title.setText(show.name());
         String by = Rows.host(show);
         author.setText(by);
         author.setVisibility(by.isEmpty() ? View.GONE : View.VISIBLE);
@@ -206,9 +220,19 @@ public class EpisodesActivity extends Base {
         blurb.setText(about);
         blurb.setVisibility(Ui.compact(this) || about.isEmpty() || findBox.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
         Episode e = best();
+        tools.setVisibility(all.isEmpty() && !loading ? View.GONE : View.VISIBLE);
+        showStrip();
+        if (e == null && !loading && tried) {
+            play.setText(Ui.withIcon(play, R.drawable.ic_sync, "Try again"));
+            play.setContentDescription("Try again");
+            return;
+        }
         final String label = e == null ? "Play" : Rows.isPlaying(e) ? "Pause" : (store.position(e.audioUrl) > 0 ? "Resume" : lib.oldestFirst(show.feedUrl) ? "Play next" : "Play latest");
         long left = e != null && label.equals("Resume") && e.durationMs() > 0 ? (long) (e.durationMs() * (1 - Rows.heard(store, e))) : 0;
-        play.setText(Ui.withIcon(play, label.equals("Pause") ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, label + (left > 60000 ? " \u00b7 " + Ui.brief(left) + " left" : "")));
+        String all = label + (left > 60000 ? " \u00b7 " + Ui.length(left) + " left" : "");
+        int room = play.getWidth() - play.getPaddingLeft() - play.getPaddingRight() - Ui.dp(this, 28);
+        if (room > 0 ? play.getPaint().measureText(all) > room : getResources().getConfiguration().fontScale > 1.2f) all = label;        // large text: the word matters more than the time
+        play.setText(Ui.withIcon(play, label.equals("Pause") ? R.drawable.ic_pause_fill : R.drawable.ic_play_arrow_fill, all));
         play.setContentDescription(e == null ? "Play" : label + ": " + e.title);
     }
 
@@ -226,7 +250,7 @@ public class EpisodesActivity extends Base {
 
     private void playBest() {
         Episode e = best();
-        if (e == null) return;
+        if (e == null) { if (!loading) load(); return; }
         if (Rows.isCurrent(e)) PlayerService.get().toggle(); else Rows.play(this, e);
     }
 
@@ -472,6 +496,7 @@ public class EpisodesActivity extends Base {
     private void load() {
         if (loading) return;
         loading = true;
+        updateHeader();
         state.removeAllViews();
         if (all.isEmpty()) state.addView(Rows.skeleton(this, 5, false), Ui.matchWrap());
         // show the saved copy at once, then the fresh one
@@ -481,10 +506,12 @@ public class EpisodesActivity extends Base {
             Net.async(() -> folded(FeedParser.load(this, show.feedUrl)), (g, err) -> {
                 if (isFinishing()) return;
                 loading = false;
+                tried = true;
                 state.removeAllViews();
                 if (g == null) {
                     if (all.isEmpty()) state.addView(Ui.message(this, R.drawable.ic_cloud_off, "Couldn't load episodes",
-                            "Check your connection and try again.", "Try again", v -> load()));
+                            offline ? "You're offline. They'll appear here once there is a connection." : "Check your connection and try again.", null, null));
+                    updateHeader();
                     return;
                 }
                 take(g);

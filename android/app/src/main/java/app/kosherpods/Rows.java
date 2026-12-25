@@ -1,6 +1,7 @@
 package app.kosherpods;
 
 import android.app.Activity;
+import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
@@ -45,7 +46,7 @@ final class Rows {
     }
 
     static ListView list(Activity a) {
-        ListView l = new ListView(a);
+        ListView l = new Steady(a);
         l.setDivider(null);
         l.setSelector(new android.graphics.drawable.ColorDrawable(0));
         l.setItemsCanFocus(true);
@@ -54,6 +55,74 @@ final class Rows {
         l.setPadding(0, 0, 0, Ui.dp(a, 16));
         l.setOverScrollMode(View.OVER_SCROLL_NEVER);
         return l;
+    }
+
+    /** A ListView takes the focus from what is in its header every time its rows change. This one gives it back. */
+    static class Steady extends ListView {
+        Steady(Context c) { super(c); }
+
+        @Override protected void layoutChildren() {
+            View f = isInTouchMode() ? null : findFocus(), top = f;
+            while (top != null && top != this && top.getParent() != this) top = (View) top.getParent();
+            boolean head = top != null && top != this && getPositionForView(top) < getHeaderViewsCount();
+            super.layoutChildren();
+            if (head && !f.isFocused() && f.isShown() && f.isAttachedToWindow()) f.requestFocus();
+        }
+    }
+
+    /** Drag a row to the right to do something with it: the sign for it comes in from the left. */
+    static void swipe(final View row, final int icon, final Runnable act) {
+        final Context c = row.getContext();
+        final int far = Ui.dp(c, 84), size = Ui.dp(c, 24), slop = android.view.ViewConfiguration.get(c).getScaledTouchSlop();
+        row.scrollTo(0, 0);
+        row.getOverlay().clear();
+        row.setOnTouchListener(new View.OnTouchListener() {
+            private float x = Float.MAX_VALUE, y;
+            private boolean on, past;
+            private android.graphics.drawable.Drawable sign;
+
+            @Override public boolean onTouch(View v, android.view.MotionEvent e) {
+                float dx = e.getRawX() - x, dy = Math.abs(e.getRawY() - y);
+                switch (e.getActionMasked()) {
+                    case android.view.MotionEvent.ACTION_DOWN: x = e.getRawX(); y = e.getRawY(); on = past = false; return false;
+                    case android.view.MotionEvent.ACTION_MOVE:
+                        if (!on && dx > slop * 1.5f && dx > 2 * dy) {
+                            on = true;
+                            v.getParent().requestDisallowInterceptTouchEvent(true);
+                            v.cancelLongPress();
+                            v.setPressed(false);
+                            sign = c.getDrawable(icon).mutate();
+                            int t = (v.getHeight() - size) / 2;
+                            sign.setBounds(-size - Ui.dp(c, 20), t, -Ui.dp(c, 20), t + size);
+                            sign.setTint(Ui.SUBTLE);
+                            v.getOverlay().add(sign);
+                        }
+                        if (!on) return false;
+                        v.scrollTo(-(int) Math.max(0, dx < far ? dx : far + (dx - far) / 3), 0);
+                        if (past != dx > far) {
+                            past = !past;
+                            sign.setTint(past ? Ui.ACCENT : Ui.SUBTLE);
+                            if (past) v.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK);
+                        }
+                        return true;
+                    case android.view.MotionEvent.ACTION_UP:
+                    case android.view.MotionEvent.ACTION_CANCEL: {
+                        if (!on) return false;
+                        on = false;
+                        final boolean yes = past && e.getActionMasked() == android.view.MotionEvent.ACTION_UP;
+                        final android.graphics.drawable.Drawable d = sign;
+                        android.animation.ObjectAnimator back = android.animation.ObjectAnimator.ofInt(v, "scrollX", 0);
+                        back.setDuration(160);
+                        back.addListener(new android.animation.AnimatorListenerAdapter() {
+                            @Override public void onAnimationEnd(android.animation.Animator an) { v.getOverlay().remove(d); if (yes) act.run(); }
+                        });
+                        back.start();
+                        return true;
+                    }
+                    default: return on;
+                }
+            }
+        });
     }
 
     static final class Holder {
@@ -70,7 +139,7 @@ final class Rows {
             if (e.getAction() == android.view.KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) v.performLongClick();
             return true;
         });
-        row.setOnFocusChangeListener((v, on) -> { if (on && !v.isInTouchMode() && Ui.keypad(a)) Ui.tip(a, "row", "Press \u25b8 for more options", 2); });
+        row.setOnFocusChangeListener((v, on) -> { if (on && !v.isInTouchMode() && Ui.keypad(a)) v.postDelayed(() -> { if (v.isFocused() && v.hasWindowFocus()) Ui.tip(a, "row", "Press \u25b8 for more options", 2); }, 1500); });
     }
 
     // ---- shows ----
@@ -118,7 +187,7 @@ final class Rows {
         h.more.setOnClickListener(v -> {
             toggleFollow(a, s, () -> { followIcon(h.more, store.isMine(s), s); describe(row, store, s); if (changed != null) changed.run(); });
         });
-        Ui.tap(row, 10, open);
+        Ui.asButton(Ui.tap(row, 10, open));
         row.setOnLongClickListener(v -> { Menus.show(a, s, changed); return true; });
         Ui.rowFocus(row);
         keys(a, row);
@@ -240,7 +309,7 @@ final class Rows {
                 h.more = Ui.iconButton(a, R.drawable.ic_more_vert, "More options", 42, 22, Ui.SUBTLE, null);
                 h.more.setFocusable(false);
                 h.more.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);      // the row offers the same
-                top.addView(h.more, new LinearLayout.LayoutParams(Ui.dp(a, small ? 48 : 42), small ? ViewGroup.LayoutParams.MATCH_PARENT : Ui.dp(a, 48)));       // tall, so it is easy to hit
+                top.addView(h.more, new LinearLayout.LayoutParams(Ui.touch(a, 48), small ? ViewGroup.LayoutParams.MATCH_PARENT : Ui.dp(a, 48)));       // tall, so it is easy to hit
             } else {
                 h.actions = Ui.horizontal(a);
                 h.actions.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
@@ -266,6 +335,7 @@ final class Rows {
         String m = metaOverride != null ? metaOverride : now && small ? meta(store, e, "") : withShow && small ? meta(store, e, Ui.day(a, e.pubMillis)) : meta(a, store, e, h.actions == null);        // on the small screen the time must fit
         int dl = Downloads.state(a, e.audioUrl);
         if (dl == Downloads.RUNNING || dl == Downloads.QUEUED || dl == Downloads.FAILED) m = Downloads.label(a, e.audioUrl) + (m.isEmpty() ? "" : " \u00b7 " + m);
+        else if (Base.offline && dl != Downloads.DONE) m = "Not downloaded" + (m.isEmpty() ? "" : " \u00b7 " + m);
         if (now) m = (isPlaying(e) ? "Playing" : "Paused") + (m.isEmpty() ? "" : " \u00b7 " + m);
         h.meta.setText(m);
         h.meta.setTextColor(now ? Ui.ACCENT : dl == Downloads.FAILED ? Ui.RED : Ui.SUBTLE);
@@ -275,7 +345,11 @@ final class Rows {
         float f = done ? 0 : heard(store, e);
         h.bar.setVisibility(f > 0.004f ? View.VISIBLE : View.GONE);
         h.bar.set(f);
-        row.setAlpha(Base.offline && dl != Downloads.DONE ? 0.5f : 1f);           // can't be played now
+        boolean off = Base.offline && dl != Downloads.DONE;                         // can't be played now: quieter, but still easy to read
+        for (View v : new View[]{h.art, h.icon1, h.icon2, h.more, h.actions, h.bar}) if (v != null) v.setAlpha(off ? 0.45f : 1f);
+        for (View v : new View[]{h.title, h.sub, h.about, h.meta}) if (v.getParent() != h.actions || h.actions == null) v.setAlpha(off ? 0.72f : 1f);
+        row.setTag(R.id.episode, e);
+        swipe(row, queued ? R.drawable.ic_remove : R.drawable.ic_playlist_add, () -> { Menus.toggleQueue(a, e); changed.run(); });
         if (h.more != null) h.more.setOnClickListener(v -> Menus.episode(a, e, changed));
         if (h.actions != null) actions(a, h, e, dl, queued, changed);
         // where the row has its own play button, the rest of it opens the episode, as in Spotify
@@ -293,6 +367,7 @@ final class Rows {
         row.setAccessibilityDelegate(new View.AccessibilityDelegate() {
             @Override public void onInitializeAccessibilityNodeInfo(View v, android.view.accessibility.AccessibilityNodeInfo i) {
                 super.onInitializeAccessibilityNodeInfo(v, i);
+                i.setClassName("android.widget.Button");
                 i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.a11y_queue, queued ? "Remove from Up Next" : "Add to Up Next"));
                 if (!isCurrent(e)) i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.a11y_play, "Play"));
                 i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.a11y_save, new Library(a).isSaved(e.audioUrl) ? "Remove from Saved" : "Save episode"));

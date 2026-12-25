@@ -59,6 +59,9 @@ public class MainActivity extends Base {
             });
         }
 
+/** MENU means something of the tab's own just now. */
+        boolean ownMenu() { return false; }
+
         static boolean focusOn(android.view.ViewGroup box, CharSequence was) {
             if (was == null || was.length() == 0) return false;
             java.util.ArrayList<View> hits = new java.util.ArrayList<>();
@@ -125,7 +128,16 @@ public class MainActivity extends Base {
         }
     }
 
-    @Override protected View home() { return current < 0 ? null : firstIn(tabs[current].view); }
+    /** The tab's own starting point while that is on the screen, not the buttons beside the greeting. */
+    @Override protected View home() {
+        if (current < 0) return null;
+        View f = tabs[current].firstFocus();
+        if (f == null) return firstIn(tabs[current].view);
+        if (f instanceof android.widget.ListView) return firstIn(f);
+        android.graphics.Rect r = new android.graphics.Rect();
+        for (View c : f.getFocusables(View.FOCUS_DOWN)) if (c.isShown() && c.getHeight() > 0 && c.getGlobalVisibleRect(r) && r.height() >= c.getHeight()) return c;
+        return firstIn(tabs[current].view);
+    }
 
     @Override protected int tab() { return NavBar.HOME; }
 
@@ -192,8 +204,14 @@ public class MainActivity extends Base {
             requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 7);
     }
 
+    /** New episodes are being looked for. */
+    boolean feeding;
+
     void checkFeeds() {
-        if (Feeds.due(this) && !store.myShows().isEmpty()) Feeds.refresh(this, () -> { if (!isFinishing() && current >= 0) tabs[current].refresh(); });
+        if (feeding || !Feeds.due(this) || store.myShows().isEmpty()) return;
+        feeding = true;
+        if (current == NavBar.HOME) tabs[current].refresh();
+        Feeds.refresh(this, () -> { feeding = false; if (!isFinishing() && current >= 0) tabs[current].refresh(); });
     }
 
     @Override protected void onConnection() {
@@ -219,7 +237,10 @@ public class MainActivity extends Base {
     }
 
     @Override protected void menu() {
-        if (!begun) return; tabs[current].menu(); }
+        if (begun) tabs[current].menu();
+    }
+
+    @Override protected boolean rowMenu() { return begun && !tabs[current].ownMenu() && super.rowMenu(); }
 
     @SuppressWarnings("deprecation")
     @Override public void onBackPressed() {

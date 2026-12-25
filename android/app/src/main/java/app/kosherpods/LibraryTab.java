@@ -127,7 +127,7 @@ final class LibraryTab extends MainActivity.Tab {
         LinearLayout tools = Ui.horizontal(a);
         tools.setPadding(Ui.edge(a) - Ui.dp(a, 8), Ui.dp(a, 10), Ui.dp(a, 6), 0);
         LinearLayout sb = Ui.horizontal(a);
-        sb.setMinimumHeight(Ui.dp(a, Ui.compact(a) ? 40 : 48));
+        sb.setMinimumHeight(Ui.touch(a, Ui.compact(a) ? 44 : 48));
         sb.setPadding(Ui.dp(a, 8), 0, Ui.dp(a, 12), 0);
         sb.addView(Ui.icon(a, R.drawable.ic_sort, 20, Ui.TEXT));
         sb.addView(Ui.text(a, SORTS[sort], 14, Ui.TEXT, Ui.MEDIUM), Ui.margins(a, Ui.wrap(), 8, 0, 0, 0));

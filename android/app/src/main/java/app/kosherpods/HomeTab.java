@@ -103,7 +103,7 @@ final class HomeTab extends MainActivity.Tab {
         playing = p != null && p.episode() != null ? p.episode().audioUrl : "";
         // while picking shows on the first run the page stays put: following one only changes its tick
         String now = picking() ? "picking" + a.store.shows().size() + loading()
-                : Store.version + "/" + Store.progressVersion + "/" + Library.version + "/" + loading() + "/" + places() + Base.offline + "/" + greeting() + "/" + playing;
+                : Store.version + "/" + Store.progressVersion + "/" + Library.version + "/" + loading() + "/" + places() + Base.offline + a.feeding + "/" + greeting() + "/" + playing;
         if (now.equals(shown)) { badges(); done(); return; }
         shown = now;
         final Runnable back = keep(scroll, box, a.getCurrentFocus() == null || !settled);
@@ -162,7 +162,13 @@ final class HomeTab extends MainActivity.Tab {
     private boolean settled;       // the first real screenful has been drawn
     private View first;
 
-    @Override View firstFocus() { return first != null && first.getParent() != null ? first : box; }
+    @Override View firstFocus() {
+        if (first != null && first.getParent() != null && !first.getFocusables(View.FOCUS_DOWN).isEmpty()) return first;
+        for (int i = 1; i < box.getChildCount(); i++) if (!box.getChildAt(i).getFocusables(View.FOCUS_DOWN).isEmpty()) return box.getChildAt(i);
+        return box;
+    }
+
+    @Override boolean ownMenu() { return picking; }
 
     @Override void tick() {
         if (scroll == null) return;
@@ -218,7 +224,7 @@ final class HomeTab extends MainActivity.Tab {
             if (s != null && store.isMine(s) && !quick.contains(s)) quick.add(s);
         }
         for (Show s : mine) if (!quick.contains(s)) quick.add(s);
-        int cols = 2, max = Ui.compact(a) ? 4 : 6;
+        int cols = Ui.compact(a) && a.getResources().getConfiguration().fontScale >= 1.5f ? 1 : 2, max = Ui.compact(a) ? 4 : 6;
         first = Shelf.grid(a, box, Math.min(max, quick.size()), cols, 8, i -> Shelf.shortcut(a, quick.get(i), fresh.contains(quick.get(i).key()), changed));
 
         List<Episode> resume = unfinished(store, lib, 10);
@@ -242,6 +248,9 @@ final class HomeTab extends MainActivity.Tab {
         if (!latest.isEmpty()) {
             box.addView(Shelf.header(a, "New episodes", null, v -> EpisodeListActivity.open(a, EpisodeListActivity.NEW)), Shelf.gapAbove(a));
             plays.addAll(Shelf.wide(a, box, latest, changed));
+        } else if (a.feeding && !Base.offline) {                  // holds the place, so the page doesn't jump when they arrive
+            box.addView(Shelf.header(a, "New episodes", null, null), Shelf.gapAbove(a));
+            box.addView(Rows.skeleton(a, Ui.compact(a) ? 1 : 3, true));
         }
 
         // suggestions from the topics of the shows listened to most recently
@@ -255,7 +264,7 @@ final class HomeTab extends MainActivity.Tab {
                 List<Show> like = pick(made == 0 ? store.like(s, 30) : store.inTopic(t), used, 12);
                 if (like.size() < 4) continue;
                 final Topics.Topic topic = Topics.byId(t);
-                box.addView(Shelf.header(a, made == 0 ? "More like " + s.name() : topic.name, made == 0 ? topic.name : "Because you follow " + s.name(),
+                box.addView(Shelf.header(a, topic.name, (made == 0 ? "More like " : "Because you follow ") + s.name(),
                         v -> ShowListActivity.open(a, t)), Shelf.gapAbove(a));
                 Shelf.shows(a, box, like, changed);
                 made++;

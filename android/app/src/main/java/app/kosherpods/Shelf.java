@@ -124,7 +124,7 @@ final class Shelf {
         int p = Ui.dp(a, 6);
         c.setPadding(p, p, p, p);
         c.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(a, w) + 2 * p, ViewGroup.LayoutParams.WRAP_CONTENT));
-        return Ui.tap(c, 12, l);
+        return Ui.asButton(Ui.tap(c, 12, l));
     }
 
     private static float cardWidth(Activity a) { return Ui.compact(a) ? 104 : 148; }
@@ -175,6 +175,7 @@ final class Shelf {
             String m = Rows.meta(a, store, e, heard <= 0.004f);
             c.addView(Ui.lines(Ui.text(a, m, 12, Ui.SUBTLE, Ui.REGULAR), 1), Ui.margins(a, Ui.matchWrap(), 0, 3, 0, 0));
             c.setTag("ep:" + e.audioUrl);
+            c.setTag(R.id.episode, e);
             c.setOnLongClickListener(v -> { Menus.episode(a, e, changed); return true; });
             row.addView(c);
             play.setTag(e);
@@ -245,8 +246,9 @@ final class Shelf {
             play.setTag(e);
             badges.add(play);
             c.addView(play);
-            Ui.tap(c, 8, v -> Rows.playOrOpen(a, e));
+            Ui.asButton(Ui.tap(c, 8, v -> Rows.playOrOpen(a, e)));
             c.setTag("ep:" + e.audioUrl);
+            c.setTag(R.id.episode, e);
             c.setOnLongClickListener(v -> { Menus.episode(a, e, changed); return true; });
             speak(play);
             col.addView(c, Ui.matchWrap());
@@ -277,19 +279,19 @@ final class Shelf {
         LinearLayout c = Ui.horizontal(a);
         c.setBackground(Ui.round(a, 0x1FFFFFFF, 8));
         Ui.roundCorners(a, c, 8);
-        int h = Ui.compact(a) ? 46 : 56;
+        int h = Ui.compact(a) ? Ui.touch(a, 44) : Ui.dp(a, 56);
         ImageView art = new ImageView(a);
         art.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        ImageLoader.load(a, s.imageUrl, s.name(), art, Ui.dp(a, h));
-        c.addView(art, new LinearLayout.LayoutParams(Ui.dp(a, h), Ui.dp(a, h)));
-        TextView t = Ui.lines(Ui.text(a, s.name(), 13, Ui.TEXT, Ui.BOLD), 2);
+        ImageLoader.load(a, s.imageUrl, s.name(), art, h);
+        c.addView(art, new LinearLayout.LayoutParams(h, h));
+        TextView t = Ui.cap(Ui.lines(Ui.text(a, s.name(), 13, Ui.TEXT, Ui.BOLD), 2), 1.3f);
         c.addView(t, Ui.margins(a, Ui.weight(1), 8, 0, 6, 0));
         if (fresh) {
             View dot = new View(a);
             dot.setBackground(Ui.round(a, Ui.ACCENT, 4));
             c.addView(dot, Ui.margins(a, new LinearLayout.LayoutParams(Ui.dp(a, 7), Ui.dp(a, 7)), 0, 0, 8, 0));
         }
-        Ui.tap(c, 6, v -> Rows.open(a, s));
+        Ui.asButton(Ui.tap(c, 6, v -> Rows.open(a, s)));
         c.setOnLongClickListener(v -> { Menus.show(a, s, changed); return true; });
         c.setContentDescription(s.name() + (fresh ? ", new episode" : ""));
         return c;
@@ -321,7 +323,7 @@ final class Shelf {
         t.addView(n, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         t.addView(Ui.text(a, Ui.count(count, "show"), 12, 0xF2FFFFFF, Ui.REGULAR), Ui.margins(a, Ui.wrap(), 0, 4, 0, 0));
         f.addView(t);
-        Ui.tap(f, 8, l);
+        Ui.asButton(Ui.tap(f, 8, l));
         f.setForeground(Ui.focusOver(a, 8));
         f.setContentDescription(name + ", " + Ui.count(count, "show"));
         return f;

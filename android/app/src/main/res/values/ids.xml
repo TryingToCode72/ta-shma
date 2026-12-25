@@ -7,4 +7,5 @@
     <item type="id" name="a11y_play" />
     <item type="id" name="a11y_save" />
     <item type="id" name="a11y_more" />
+    <item type="id" name="episode" />
 </resources>

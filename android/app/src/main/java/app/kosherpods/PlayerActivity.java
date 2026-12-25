@@ -33,6 +33,7 @@ public class PlayerActivity extends Base {
     private LinearLayout sleepBox;
     private Line seek;
     private boolean dragging, small;
+    private String said = "";              // small screen: trouble with the connection, shown in place of the show's name
     private String shownEpisode, shownBelow = "";
     private int color = Ui.CARD_HI, top;
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -106,7 +107,7 @@ public class PlayerActivity extends Base {
         first = Ui.vertical(this);
         all.addView(first, new LinearLayout.LayoutParams(-1, -2));
 
-        // top bar
+        // top bar. On the small screen the artwork rises between its two buttons, which leaves it a good deal bigger
         LinearLayout bar = Ui.horizontal(this);
         bar.setPadding(Ui.dp(this, 4), 0, Ui.dp(this, 4), 0);
         float box = small ? 42 : 48;
@@ -114,21 +115,26 @@ public class PlayerActivity extends Base {
         from = Ui.lines(Ui.text(this, "", 13, Ui.TEXT, Ui.MEDIUM), 1);
         Ui.centered(from);
         from.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        bar.addView(from, Ui.weight(1));
-        bar.addView(Ui.iconButton(this, R.drawable.ic_more_vert, "More options", box, 24, Ui.TEXT, v -> menu()));
-        first.addView(bar, Ui.matchWrap());
-
         Square sq = new Square(this);
         art = new ImageView(this);
         art.setScaleType(ImageView.ScaleType.CENTER_CROP);
         Ui.roundCorners(this, art, small ? 8 : 12);
         sq.addView(art, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
-        first.addView(sq, Ui.margins(this, Ui.fill(), small ? 14 : 24, small ? 4 : 16, small ? 14 : 24, small ? 8 : 20));
+        if (small) {
+            bar.setGravity(Gravity.TOP);
+            bar.addView(sq, new LinearLayout.LayoutParams(0, -1, 1));
+        } else bar.addView(from, Ui.weight(1));
+        bar.addView(Ui.iconButton(this, R.drawable.ic_more_vert, "More options", box, 24, Ui.TEXT, v -> menu()));
+        if (small) first.addView(bar, Ui.margins(this, Ui.fill(), 0, 4, 0, 8));
+        else {
+            first.addView(bar, Ui.matchWrap());
+            first.addView(sq, Ui.margins(this, Ui.fill(), 24, 16, 24, 20));
+        }
 
         int side = small ? 14 : 24;
         LinearLayout names = Ui.horizontal(this);
         LinearLayout t = Ui.vertical(this);
-        title = Ui.lines(Ui.text(this, "", small ? 16 : 20, Ui.TEXT, Ui.BOLD), small ? 2 : 3);
+        title = Ui.lines(Ui.text(this, "", small ? 19 : 22, Ui.TEXT, Ui.BOLD), small ? 2 : 3);
         t.addView(title);
         showName = Ui.lines(Ui.text(this, "", small ? 13 : 15, 0xFFD5D9E2, Ui.REGULAR), 1);
         Ui.tap(showName, 6, v -> openShow());
@@ -152,13 +158,14 @@ public class PlayerActivity extends Base {
         seek = new Line(this);
         seek.setKeyProgressIncrement(15000);
         seek.setContentDescription("Position in episode");
-        first.addView(seek, Ui.margins(this, Ui.matchWrap(), side - 8, small ? 0 : 8, side - 8, 0));
         LinearLayout times = Ui.horizontal(this);
+        if (!small) first.addView(seek, Ui.margins(this, Ui.matchWrap(), side - 8, 8, side - 8, 0));
         elapsed = Ui.text(this, "0:00", 12, 0xFFE4E7ED, Ui.MEDIUM);
         remaining = Ui.text(this, "", 12, 0xFFE4E7ED, Ui.MEDIUM);
         elapsed.setFontFeatureSettings("tnum");
         remaining.setFontFeatureSettings("tnum");
-        times.addView(elapsed, Ui.weight(1));
+        times.addView(elapsed, small ? Ui.wrap() : Ui.weight(1));
+        if (small) times.addView(seek, Ui.margins(this, Ui.weight(1), 2, 0, 2, 0));       // on one line with the times
         times.addView(remaining);
         first.addView(times, Ui.margins(this, Ui.matchWrap(), side, 0, side, 0));
 
@@ -400,7 +407,7 @@ public class PlayerActivity extends Base {
     }
 
     private void keys() {
-        new Sheet(this).title("Keypad shortcuts").message("5  Play or pause\n4 / 6  Skip back / ahead\nHold 4 / 6  Previous / next chapter\n1 / 3  Back / ahead 2 minutes, hold for more\n2  Speed\n0  Next common speed\n7  Sleep timer\n8  Volume boost\n9  Up Next\n\u2217  Trim silence\n#  Chapters\nMenu  More options").show();
+        new Sheet(this).title("Keypad shortcuts").message("5  Play or pause\n4 / 6  Skip back / ahead\nHold 4 / 6  Previous / next chapter\n1 / 3  Back / ahead 2 minutes, hold for more\n2  Speed\n7  Sleep timer\n8  Volume boost\n9  Up Next\n\u2217  Trim silence\n#  Chapters\n0  Close the player\nMenu  More options\n\nIn lists\n1 / 2 / 3  Home, Browse, Library\n4 / 6  A page up / down, hold for the top / end\n7  Clear or remove\n8  Undo\n9  Up Next, hold to add an episode\n0  Player\n\u2217  Search").show();
     }
 
     private void toggleTrim() {
@@ -438,6 +445,8 @@ public class PlayerActivity extends Base {
         play.setImageAlpha(loading ? 110 : 255);
         if (s != null && s.waiting()) from.setText("Waiting for connection\u2026");
         if (s != null && s.error() != null) from.setText("Couldn't play. Check your connection and try again");
+        said = small && s != null && (s.waiting() || s.error() != null) ? from.getText().toString() : "";
+        showName.setTextColor(s != null && s.error() != null && small ? Ui.RED : 0xFFD5D9E2);
         from.setTextColor(s != null && s.error() != null ? Ui.RED : Ui.TEXT);
         speed.setText(Pickers.speed(s != null && s.episode() != null ? s.speed() : lib.speedFor(e.feedUrl)));
         speed.setContentDescription("Speed " + speed.getText());
@@ -525,7 +534,7 @@ public class PlayerActivity extends Base {
         int c = s == null ? -1 : s.currentChapter();
         chapter.setVisibility(c >= 0 && !small ? View.VISIBLE : View.GONE);
         if (c >= 0) chapter.setText(s.chapters().get(c).title);
-        if (small) { String l = c >= 0 ? s.chapters().get(c).title : e.showTitle; if (!l.contentEquals(showName.getText())) showName.setText(l); }     // no room for both
+        if (small) { String l = !said.isEmpty() ? said : c >= 0 ? s.chapters().get(c).title : e.showTitle; if (!l.contentEquals(showName.getText())) showName.setText(l); }     // no room for both
         String sl = s == null ? "" : s.sleepLabel();
         sleep.setImageTintList(ColorStateList.valueOf(sl.isEmpty() ? Ui.TEXT : Ui.ACCENT));
         sleepLeft.setVisibility(sl.isEmpty() ? View.GONE : View.VISIBLE);
@@ -589,12 +598,13 @@ public class PlayerActivity extends Base {
         return super.dispatchTouchEvent(e);
     }
 
-    /** Keypad: 5 play/pause, 4/6 skip, 1/3 two minutes, 2 speed, 7 sleep, 8 boost, 9 Up Next, 0 next speed, * trim, # chapters. */
+    /** Keypad: 5 play/pause, 4/6 skip, 1/3 two minutes, 2 speed, 7 sleep, 8 boost, 9 Up Next, 0 close, * trim, # chapters. */
     @Override public boolean onKeyDown(int code, KeyEvent e) {
         PlayerService s = PlayerService.get();
         if (code == KeyEvent.KEYCODE_5 || code == KeyEvent.KEYCODE_SPACE) { mini().toggle(); return true; }
-        if (code == KeyEvent.KEYCODE_9) { startActivity(new Intent(this, QueueActivity.class)); return true; }
-        if (code == KeyEvent.KEYCODE_MENU) { menu(); return true; }
+        if (code == KeyEvent.KEYCODE_9) { if (e.getRepeatCount() == 0) startActivity(new Intent(this, QueueActivity.class)); return true; }
+        if (code == KeyEvent.KEYCODE_MENU) { if (!rowMenu()) menu(); return true; }
+        if (code == KeyEvent.KEYCODE_0) { if (android.os.SystemClock.uptimeMillis() - opened >= 700) finish(); return true; }       // the key that opened it
         if (code == KeyEvent.KEYCODE_4 || code == KeyEvent.KEYCODE_6) { if (e.getRepeatCount() == 0) e.startTracking(); return true; }   // acts on release; held = chapter
         if (code == KeyEvent.KEYCODE_1) { if (seek.getMax() > 1000) hold(-1, e.getRepeatCount()); else skip(-120); return true; }
         if (code == KeyEvent.KEYCODE_3) { if (seek.getMax() > 1000) hold(1, e.getRepeatCount()); else skip(120); return true; }
@@ -603,7 +613,6 @@ public class PlayerActivity extends Base {
         if (s != null) {
             switch (code) {
                 case KeyEvent.KEYCODE_8: s.setBoost(!s.boost()); Ui.toast(this, s.boost() ? "Volume boost on" : "Volume boost off"); return true;
-                case KeyEvent.KEYCODE_0: if (android.os.SystemClock.uptimeMillis() - opened < 700) return true; Ui.toast(this, "Speed " + Pickers.speed(s.cycleSpeed())); onStateChanged(); return true;
                 case KeyEvent.KEYCODE_STAR: toggleTrim(); return true;
                 case KeyEvent.KEYCODE_POUND: chapters(); return true;
                 default: break;

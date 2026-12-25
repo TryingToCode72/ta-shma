@@ -9,7 +9,6 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ListView;
 import android.widget.TextView;
 
 import java.util.ArrayList;
@@ -27,7 +26,7 @@ public class QueueActivity extends Base {
     private String shownNow = "";
 
     /** ListView whose rows can be dragged by the handle at the right edge. */
-    private final class DragList extends ListView {
+    private final class DragList extends Rows.Steady {
         private int from = -1;
         private View lifted;
 
@@ -114,6 +113,7 @@ public class QueueActivity extends Base {
                 grip.setClickable(false);
                 ((Rows.Holder) v.getTag()).icon2.setVisibility(View.GONE);
                 v.setOnClickListener(x -> play(e));
+                Rows.swipe(v, R.drawable.ic_remove, () -> remove(e));
                 v.setOnLongClickListener(x -> { more(e); return true; });
                 v.setAccessibilityDelegate(new View.AccessibilityDelegate() {
                     @Override public void onInitializeAccessibilityNodeInfo(View h, android.view.accessibility.AccessibilityNodeInfo i) {

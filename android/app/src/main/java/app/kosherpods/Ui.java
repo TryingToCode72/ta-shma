@@ -168,6 +168,13 @@ final class Ui {
         return t;
     }
 
+    /** Lets the system's large text make this at most max times bigger, where there is no room for more. */
+    static TextView cap(TextView t, float max) {
+        float big = t.getResources().getConfiguration().fontScale;
+        if (big > max) t.setTextSize(TypedValue.COMPLEX_UNIT_PX, t.getTextSize() * max / big);
+        return t;
+    }
+
     /** Headlines shrink with the screen; small print never does. */
     static float size(Context c, float sp) {
         float s = sp * Math.max(0.85f, k(c));
@@ -178,6 +185,8 @@ final class Ui {
         if (max == 1) t.setSingleLine(true); else t.setMaxLines(max);
         t.setEllipsize(TextUtils.TruncateAt.END);
         if (max > 1) t.setLineSpacing(0, 1.12f);
+        t.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_SIMPLE);          // a cut-off title should use its lines to the end
+        t.setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_NONE);
         return t;
     }
 
@@ -204,7 +213,7 @@ final class Ui {
     }
 
     static TextView section(Context c, String s) {
-        TextView t = text(c, s, 20, TEXT, BOLD);
+        TextView t = text(c, s, compact(c) ? 18 : 20, TEXT, BOLD);
         t.setLetterSpacing(-0.01f);
         if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
         return lines(t, 1);
@@ -262,7 +271,8 @@ final class Ui {
     static ImageView iconButton(Context c, int res, String desc, float boxDp, float glyphDp, int color, View.OnClickListener l) {
         if (!compact(c)) boxDp = Math.max(boxDp, 48);
         ImageView v = icon(c, res, boxDp, color);
-        int p = dp(c, (boxDp - glyphDp) / 2);
+        int box = Math.max(dp(c, boxDp), touch(c, 44)), p = (box - dp(c, glyphDp)) / 2;
+        v.setLayoutParams(new LinearLayout.LayoutParams(box, box));
         v.setPadding(p, p, p, p);
         v.setContentDescription(desc);
         tap(v, boxDp / 2, l);
@@ -290,10 +300,10 @@ final class Ui {
         TextView b = text(c, label, 15, fg, BOLD);
         oneLine(centered(b));
         b.setBackground(round(c, bg, 24));
-        b.setMinHeight(dp(c, 44));
+        b.setMinHeight(Math.max(dp(c, 44), touch(c, 44)));
         b.setPadding(dp(c, 20), 0, dp(c, 20), 0);
         tap(b, 24, l);
-        if (bg == ACCENT) b.setForeground(focusOn(c, 24));
+        b.setForeground(bg == ACCENT ? focusOn(c, 24) : focusOver(c, 24));
         return asButton(b);
     }
 
@@ -410,11 +420,22 @@ final class Ui {
         toast(a, words);
     }
 
+    /** The number key that chooses a chip, small in front of its words. */
+    static void keyed(TextView t, int digit) {
+        if (!compact(t.getContext()) || !keypad(t.getContext())) return;
+        String k = digit + "\u2002";
+        android.text.SpannableString x = new android.text.SpannableString(k + t.getText());
+        x.setSpan(new android.text.style.RelativeSizeSpan(0.72f), 0, k.length(), 0);
+        x.setSpan(new android.text.style.ForegroundColorSpan(0xFF8D95A5), 0, k.length(), 0);
+        if (t.getContentDescription() == null) t.setContentDescription(t.getText());
+        t.setText(x);
+    }
+
     /** Filter chip: filled when chosen. */
     static TextView chip(Context c, String label, boolean on, View.OnClickListener l) {
         TextView t = text(c, label, 14, TEXT, MEDIUM);
         oneLine(centered(t));
-        t.setMinHeight(dp(c, compact(c) ? 42 : 48));      // the pill is drawn a little smaller than what can be touched
+        t.setMinHeight(touch(c, compact(c) ? 44 : 48));      // the pill is drawn a little smaller than what can be touched
         t.setPadding(dp(c, 14), 0, dp(c, 14), 0);
         tap(t, 18, l);
         setChip(t, on);
@@ -423,7 +444,7 @@ final class Ui {
 
     static void setChip(TextView t, boolean on) {
         Context c = t.getContext();
-        int in = dp(c, compact(c) ? 3 : 6);
+        int in = dp(c, compact(c) ? 5 : 6);
         int l = t.getPaddingLeft(), r = t.getPaddingRight();
         t.setBackground(new android.graphics.drawable.InsetDrawable(round(c, on ? TEXT : 0x24FFFFFF, 18), 0, in, 0, in));
         t.setPadding(l, 0, r, 0);              // an inset background brings padding of its own
@@ -509,11 +530,11 @@ final class Ui {
     static LinearLayout message(Context c, int icon, String title, String body, String action, View.OnClickListener l) {
         LinearLayout box = vertical(c);
         box.setGravity(Gravity.CENTER_HORIZONTAL);
-        box.setPadding(dp(c, 32), dp(c, compact(c) ? 20 : 48), dp(c, 32), dp(c, 24));
-        box.addView(icon(c, icon, compact(c) ? 36 : 48, SUBTLE));
+        box.setPadding(dp(c, compact(c) ? 20 : 32), dp(c, compact(c) ? 12 : 48), dp(c, compact(c) ? 20 : 32), dp(c, compact(c) ? 12 : 24));
+        box.addView(icon(c, icon, compact(c) ? 30 : 48, SUBTLE));
         TextView t = text(c, title, 18, TEXT, BOLD);
         centered(t);
-        box.addView(t, margins(c, matchWrap(), 0, 12, 0, 0));
+        box.addView(t, margins(c, matchWrap(), 0, compact(c) ? 8 : 12, 0, 0));
         TextView b = text(c, body, 14, SUBTLE, REGULAR);
         centered(b);
         b.setLineSpacing(0, 1.2f);
@@ -589,13 +610,12 @@ final class Ui {
         return String.format(Locale.US, "%d:%02d", m, sec);
     }
 
-    /** "1 hr 12 min", "23 min", "40 sec". */
+    /** "1h 12m", "23 min", "40 sec". */
     static String length(long ms) {
         long m = Math.round(ms / 60000.0);
         if (ms <= 0) return "";
         if (m < 1) return (ms / 1000) + " sec";
-        if (m < 60) return m + " min";
-        return (m / 60) + " hr" + (m % 60 == 0 ? "" : " " + (m % 60) + " min");
+        return m < 60 ? m + " min" : (m / 60) + "h" + (m % 60 == 0 ? "" : " " + (m % 60) + "m");
     }
 
     /** "Today", "Yesterday", "Tue", "Dec 5", "Dec 5, 2023". */
@@ -608,12 +628,6 @@ final class Ui {
         b.setTimeInMillis(t);
         if (now - t < 6 * DateUtils.DAY_IN_MILLIS) return new java.text.SimpleDateFormat("EEEE", Locale.US).format(b.getTime());
         return new java.text.SimpleDateFormat(a.get(java.util.Calendar.YEAR) == b.get(java.util.Calendar.YEAR) ? "MMM d" : "MMM d, yyyy", Locale.US).format(b.getTime());
-    }
-
-    /** "4h 47m", where there is little room. */
-    static String brief(long ms) {
-        long m = Math.round(ms / 60000.0);
-        return m < 60 ? m + " min" : (m / 60) + "h" + (m % 60 == 0 ? "" : " " + (m % 60) + "m");
     }
 
     static String count(int n, String one) { return String.format(Locale.US, "%,d %s%s", n, one, n == 1 ? "" : "s"); }

@@ -34,7 +34,8 @@ final class BrowseTab extends MainActivity.Tab {
                 return v;
             }
             String t = (String) o;
-            return Shelf.header(a, t, null, t.equals(LOOK) ? v -> lookFurther() : t.startsWith(MORE) ? v -> { allEpisodes = true; remember(); search(); } : null);
+            if (t.equals(LOOK)) return look();
+            return Shelf.header(a, t, null, t.startsWith(MORE) ? v -> { allEpisodes = true; remember(); search(); } : null);
         }
         @Override String id(Object o) { return o instanceof Show ? "s" + ((Show) o).key() : o instanceof Episode ? "e" + ((Episode) o).audioUrl : (String) o; }
         @Override public boolean isEnabled(int i) { return super.isEnabled(i) || i < items.size() && items.get(i) instanceof String && (((String) items.get(i)).startsWith(MORE) || items.get(i).equals(LOOK)); }
@@ -116,6 +117,17 @@ final class BrowseTab extends MainActivity.Tab {
     private static final String MORE = "See all ", LOOK = "Look in more shows";
     private String looked = "";
 
+    private View look() {
+        LinearLayout r = Ui.horizontal(a);
+        r.setPadding(Ui.edge(a), 0, Ui.edge(a), 0);
+        r.setMinimumHeight(Ui.touch(a, 48));
+        r.addView(Ui.icon(a, R.drawable.ic_search, 22, Ui.SUBTLE));
+        r.addView(Ui.lines(Ui.text(a, "Look for episodes in more shows", 15, Ui.TEXT, Ui.MEDIUM), 2), Ui.margins(a, Ui.weight(1), 14, 0, 0, 0));
+        Ui.asButton(Ui.tap(r, 10, v -> lookFurther()));
+        Ui.rowFocus(r);
+        return r;
+    }
+
     /** Reads the feeds of the best matching shows that were never opened, so their episodes can be found too. */
     private void lookFurther() {
         final String q = field.getText().toString().trim();
@@ -172,7 +184,7 @@ final class BrowseTab extends MainActivity.Tab {
         for (java.util.Iterator<Episode> it = found.iterator(); it.hasNext(); ) if (!a.store.isAllowed(it.next().feedUrl)) it.remove();      // blocked meanwhile
         final int max = allEpisodes ? 100 : 5;
         List<Episode> eps = found.size() > max ? found.subList(0, max) : found;
-        if (!shows.isEmpty() && !eps.isEmpty()) out.add("Shows");
+        if (!shows.isEmpty()) out.add("Shows");
         out.addAll(eps.isEmpty() || shows.size() <= 6 ? shows : shows.subList(0, 6));
         if (!eps.isEmpty()) {
             out.add("Episodes");

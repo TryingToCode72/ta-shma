@@ -66,7 +66,7 @@ public class AddShowActivity extends Base {
                 View v = Rows.show(AddShowActivity.this, convert, s, null, x -> review(s.feedUrl, s), null);
                 boolean ok = store.isAllowed(s.feedUrl);
                 Rows.Holder h = (Rows.Holder) v.getTag();
-                Ui.setIcon(h.more, ok ? R.drawable.ic_check_circle_fill : R.drawable.ic_add_circle, ok ? Ui.GREEN : Ui.SUBTLE, ok ? "Already allowed" : "Review " + s.name());
+                Ui.setIcon(h.more, ok ? R.drawable.ic_check_circle_fill : R.drawable.ic_add_circle, ok ? Ui.TEXT : Ui.SUBTLE, ok ? "Already allowed" : "Review " + s.name());
                 h.more.setOnClickListener(x -> review(s.feedUrl, s));
                 v.setLongClickable(false);
                 return v;

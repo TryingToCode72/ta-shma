@@ -47,7 +47,7 @@ final class Sheet {
         g.bottomMargin = Ui.dp(a, 6);
         box.addView(grip, g);
         body = Ui.vertical(a);
-        body.setPadding(0, 0, 0, Ui.dp(a, 10));
+        body.setPadding(0, Ui.dp(a, 4), 0, Ui.dp(a, 10));
         scroll = new MaxScroll(a);
         scroll.addView(body);
     }
@@ -160,6 +160,15 @@ final class Sheet {
         return this;
     }
 
+    /** Number keys given out by hand, for sheets where buttons as well as rows have one. */
+    private java.util.Map<Integer, View> keys;
+    private int digit = -1;
+
+    Sheet key(int n, View v) { if (keys == null) keys = new java.util.HashMap<>(); keys.put(n, v); return this; }
+
+    /** The key of the next row. */
+    Sheet numbered(int n) { digit = n; return key(n, null); }
+
     Sheet row(int icon, String label, Runnable r) { return row(icon, label, null, false, r); }
 
     /** value is small text on the right; on draws the row in amber with a tick. */
@@ -175,11 +184,15 @@ final class Sheet {
         l.addView(t, Ui.margins(a, Ui.weight(1), icon != 0 ? 16 : 0, 0, 8, 0));
         if (value != null) l.addView(Ui.text(a, value, 13, Ui.SUBTLE, Ui.REGULAR));
         if (on) l.addView(Ui.icon(a, R.drawable.ic_check, 20, Ui.ACCENT));
-        if (rows.size() < 9 && Ui.compact(a) && Ui.keypad(a)) {
-            TextView key = Ui.keycap(a, String.valueOf(rows.size() + 1));
+        int n = keys == null ? rows.size() < 9 ? rows.size() + 1 : -1 : digit;
+        if (n >= 0 && Ui.compact(a) && Ui.keypad(a)) {
+            TextView key = Ui.keycap(a, String.valueOf(n));
             l.addView(key, Ui.margins(a, (LinearLayout.LayoutParams) key.getLayoutParams(), 12, 0, 0, 0));
         }
-        Ui.tap(l, 10, v -> { d.dismiss(); r.run(); });
+        if (keys != null && digit >= 0) keys.put(digit, l);
+        digit = -1;
+        Ui.asButton(Ui.tap(l, 10, v -> { d.dismiss(); r.run(); }));
+        Ui.rowFocus(l);
         l.setSelected(on);
         body.addView(l, Ui.matchWrap());
         rows.add(l);
@@ -216,6 +229,11 @@ final class Sheet {
         d.setCanceledOnTouchOutside(true);
         d.setOnKeyListener((dd, code, e) -> {
             if (e.getAction() != KeyEvent.ACTION_DOWN || d.getCurrentFocus() instanceof android.widget.EditText) return false;
+            if (keys != null && code >= KeyEvent.KEYCODE_0 && code <= KeyEvent.KEYCODE_9) {
+                View v = keys.get(code - KeyEvent.KEYCODE_0);
+                if (v != null && e.getRepeatCount() == 0) v.performClick();
+                return true;
+            }
             int n = code - KeyEvent.KEYCODE_1;
             if (n >= 0 && n < 9 && e.getRepeatCount() > 0) return true;       // still held from the screen before
             if (n >= 0 && n < 9 && n < rows.size()) { rows.get(n).performClick(); return true; }

@@ -39,13 +39,25 @@ final class MiniPlayer implements PlayerService.Listener {
             if (s != null && s.error() != null) s.toggle(); else open();
         });
         card.setOnTouchListener(new View.OnTouchListener() {                 // a swipe up opens the player too
-            private float y;
+            private float x, y;
             @Override public boolean onTouch(View v, android.view.MotionEvent e) {
-                if (e.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) y = e.getRawY();
+                if (e.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) { x = e.getRawX(); y = e.getRawY(); }
                 else if (e.getActionMasked() == android.view.MotionEvent.ACTION_UP && y - e.getRawY() > Ui.dp(a, 24)) { v.setPressed(false); open(); return true; }
+                else if (e.getActionMasked() == android.view.MotionEvent.ACTION_UP && Math.abs(e.getRawX() - x) > Ui.dp(a, 48)) {         // sideways: skip
+                    PlayerService s = PlayerService.get();
+                    v.setPressed(false);
+                    if (s != null && s.episode() != null) {
+                        boolean on = e.getRawX() > x;
+                        if (on) s.skipForward(); else s.skipBack();
+                        Library l = new Library(a);
+                        Ui.toast(a, on ? "Ahead " + l.skipFwdSec() + " seconds" : "Back " + l.skipBackSec() + " seconds");
+                    }
+                    return true;
+                }
                 return false;
             }
         });
+        Ui.asButton(card);
         LinearLayout row = Ui.horizontal(a);
         row.setPadding(Ui.dp(a, 8), 0, small ? 0 : Ui.dp(a, 4), 0);
         int air = small ? 5 : 8;

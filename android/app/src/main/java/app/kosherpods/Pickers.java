@@ -49,16 +49,20 @@ final class Pickers {
         step.addView(big);
         step.addView(plus);
         box.addView(step, Ui.matchWrap());
-        LinearLayout row = Ui.horizontal(a);
+        final Sheet s = new Sheet(a).title(title);
+        final int per = Ui.compact(a) && Ui.keypad(a) ? 3 : 6;
+        LinearLayout row = null;
         for (int i = 0; i < common.length; i++) {
+            if (i % per == 0) box.addView(row = Ui.horizontal(a), Ui.margins(a, Ui.matchWrap(), 0, i == 0 ? 10 : 0, 0, 0));
             final float c = common[i];
             chips[i] = Ui.chip(a, speed(c), Math.abs(c - current) < 0.01f, v1 -> set.pick(c));
             chips[i].setPadding(0, 0, 0, 0);
-            row.addView(chips[i], Ui.margins(a, Ui.weight(1), 3, 14, 3, 4));
+            Ui.keyed(chips[i], i + 1);
+            s.key(i + 1, chips[i]);
+            row.addView(chips[i], Ui.margins(a, Ui.weight(1), 3, 1, 3, 1));
         }
-        box.addView(row, Ui.matchWrap());
-        Sheet s = new Sheet(a).title(title).view(box);
-        if (reset) s.row(R.drawable.ic_replay, "Use the default speed", () -> cb.pick(0));
+        s.view(box);
+        if (reset) s.numbered(7).row(R.drawable.ic_replay, "Use the default speed", () -> cb.pick(0));
         s.focus(plus).show();
     }
 
@@ -77,14 +81,16 @@ final class Pickers {
                 TextView c = Ui.chip(a, m < 60 ? m + " min" : m == 60 ? "1 hr" : "1\u00bd hr", false, v -> { s.dismiss(); cb.pick(m); });
                 c.setPadding(0, 0, 0, 0);
                 c.setContentDescription(m + " minutes");
+                Ui.keyed(c, j + 1);
+                s.key(j + 1, c);
                 row.addView(c, Ui.margins(a, Ui.weight(1), 3, 1, 3, 1));
                 if (m == 30) thirty = c;
             }
             box.addView(row, Ui.matchWrap());
         }
-        if (!running.isEmpty()) s.row(R.drawable.ic_close, "Turn off timer", () -> cb.pick(0));
+        if (!running.isEmpty()) s.numbered(0).row(R.drawable.ic_close, "Turn off timer", () -> cb.pick(0));
         if (running.contains(":")) s.row(R.drawable.ic_add, "Add 5 minutes", () -> cb.pick(ADD_FIVE));
-        s.row(R.drawable.ic_skip_next_fill, "End of this episode", () -> cb.pick(-1));
+        s.numbered(9).row(R.drawable.ic_skip_next_fill, "End of this episode", () -> cb.pick(-1));
         s.view(box);
         if (running.isEmpty() && thirty != null) s.focus(thirty);
         s.show();

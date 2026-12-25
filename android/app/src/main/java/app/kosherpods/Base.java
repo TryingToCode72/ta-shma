@@ -29,9 +29,14 @@ abstract class Base extends Activity implements PlayerService.Listener {
         boolean off = !Downloads.online(this);
         boolean changed = off != offline;
         offline = off;
-        if (strip != null) strip.setVisibility(off ? View.VISIBLE : View.GONE);
         if (changed) onConnection();
+        showStrip();
     }
+
+    /** The page itself already says that there is no connection. */
+    protected boolean saysOffline() { return false; }
+
+    protected final void showStrip() { if (strip != null) strip.setVisibility(offline && !saysOffline() ? View.VISIBLE : View.GONE); }
 
     /** The connection came or went. */
     protected void onConnection() { onDownloads(); }
@@ -63,11 +68,11 @@ abstract class Base extends Activity implements PlayerService.Listener {
         if (withMini) {
             strip = Ui.text(this, "You're offline  \u00b7  See downloads", 13, Ui.TEXT, Ui.MEDIUM);
             Ui.centered(strip);
-            strip.setBackgroundColor(0xFF3A4152);
-            strip.setMinHeight(Ui.dp(this, Ui.compact(this) ? 32 : 40));
-            Ui.asButton(Ui.tap(strip, 0, v -> EpisodeListActivity.open(this, EpisodeListActivity.DOWNLOADS)));
+            strip.setBackground(Ui.round(this, Ui.CARD_HI, 10));
+            strip.setMinHeight(Ui.dp(this, Ui.compact(this) ? 28 : 40));
+            Ui.asButton(Ui.tap(strip, 10, v -> EpisodeListActivity.open(this, EpisodeListActivity.DOWNLOADS)));
             strip.setVisibility(offline ? View.VISIBLE : View.GONE);
-            root.addView(strip, Ui.matchWrap());
+            root.addView(strip, Ui.margins(this, Ui.matchWrap(), 8, 2, 8, 2));
             mini = new MiniPlayer(this);
             root.addView(mini.view, Ui.matchWrap());
         }
@@ -136,7 +141,7 @@ abstract class Base extends Activity implements PlayerService.Listener {
         LinearLayout bar = Ui.horizontal(this);
         bar.setPadding(Ui.dp(this, 4), Ui.dp(this, 2), Ui.dp(this, 4), Ui.dp(this, 2));
         bar.addView(Ui.iconButton(this, R.drawable.ic_arrow_back, "Back", v -> finish()));
-        TextView t = Ui.lines(Ui.text(this, title, 20, Ui.TEXT, Ui.BOLD), 1);
+        TextView t = Ui.lines(Ui.text(this, title, Ui.compact(this) ? 18 : 20, Ui.TEXT, Ui.BOLD), 1);
         if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
         bar.addView(t, Ui.margins(this, Ui.weight(1), 6, 0, 6, 0));
         for (View v : buttons) bar.addView(v);
@@ -207,7 +212,7 @@ abstract class Base extends Activity implements PlayerService.Listener {
     }
 
     /** Keys that may be held down. */
-    protected boolean repeats(int code) { return code == KeyEvent.KEYCODE_4 || code == KeyEvent.KEYCODE_6; }
+    protected boolean repeats(int code) { return code == KeyEvent.KEYCODE_4 || code == KeyEvent.KEYCODE_6 || code == KeyEvent.KEYCODE_9; }
 
     /** 4 and 6: a screenful up or down in long lists. */
     private boolean page(View v, boolean down) {
@@ -222,6 +227,54 @@ abstract class Base extends Activity implements PlayerService.Listener {
         return false;
     }
 
+    /** 4 and 6 held down: to the very top or the end. */
+    private boolean end(View v, final boolean down) {
+        if (v == null || v.getVisibility() != View.VISIBLE || v instanceof android.widget.HorizontalScrollView) return false;
+        if (v instanceof android.widget.ListView) {
+            final android.widget.ListView l = (android.widget.ListView) v;
+            l.setSelection(down ? l.getCount() - 1 : 0);
+            l.post(() -> {
+                if (!down) { focusHome(); return; }
+                for (int i = l.getChildCount() - 1; i >= 0; i--) if (l.getChildAt(i).requestFocus()) return;
+            });
+            return true;
+        }
+        if (v instanceof android.widget.ScrollView) {
+            final android.widget.ScrollView sc = (android.widget.ScrollView) v;
+            sc.fullScroll(down ? View.FOCUS_DOWN : View.FOCUS_UP);
+            return true;
+        }
+        if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) if (end(((ViewGroup) v).getChildAt(i), down)) return true;
+        return false;
+    }
+
+    /** The episode of the highlighted row or card. */
+    private Episode chosen() {
+        View f = getCurrentFocus();
+        return f != null && f.getTag(R.id.episode) instanceof Episode ? (Episode) f.getTag(R.id.episode) : null;
+    }
+
+    /** 9 held down on an episode adds it to Up Next, or takes it out. */
+    @Override public boolean onKeyLongPress(int code, KeyEvent e) {
+        Episode ep = code == KeyEvent.KEYCODE_9 ? chosen() : null;
+        if (ep == null) return super.onKeyLongPress(code, e);
+        Menus.toggleQueue(this, ep);
+        onDownloads();
+        return true;
+    }
+
+    @Override public boolean onKeyUp(int code, KeyEvent e) {
+        if (code != KeyEvent.KEYCODE_9 || !e.isTracking() || e.isCanceled()) return super.onKeyUp(code, e);
+        startActivity(new Intent(this, QueueActivity.class).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT));
+        return true;
+    }
+
+    /** MENU on something that has a menu of its own opens that one. */
+    protected boolean rowMenu() {
+        View f = getCurrentFocus();
+        return f != null && !f.isInTouchMode() && f.isLongClickable() && f.performLongClick();
+    }
+
     /** Works on every list screen: * search, 5 play/pause, 0 player, MENU more. */
     @Override public boolean onKeyDown(int code, KeyEvent e) {
         if (getCurrentFocus() instanceof EditText) return super.onKeyDown(code, e);
@@ -232,11 +285,12 @@ abstract class Base extends Activity implements PlayerService.Listener {
             case KeyEvent.KEYCODE_1: goTab(NavBar.HOME, false); return true;
             case KeyEvent.KEYCODE_2: goTab(NavBar.BROWSE, false); return true;
             case KeyEvent.KEYCODE_3: goTab(NavBar.LIBRARY, false); return true;
-            case KeyEvent.KEYCODE_9: startActivity(new Intent(this, QueueActivity.class).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)); return true;
+            case KeyEvent.KEYCODE_9: if (e.getRepeatCount() == 0) e.startTracking(); return true;          // acts when let go
             case KeyEvent.KEYCODE_POUND: updateList(); return true;
-            case KeyEvent.KEYCODE_4: page(content, false); return true;
-            case KeyEvent.KEYCODE_6: page(content, true); return true;
-            case KeyEvent.KEYCODE_MENU: menu(); return true;
+            case KeyEvent.KEYCODE_4: case KeyEvent.KEYCODE_6:
+                if (e.getRepeatCount() == 0) page(content, code == KeyEvent.KEYCODE_6); else if (e.getRepeatCount() == 1) end(content, code == KeyEvent.KEYCODE_6);
+                return true;
+            case KeyEvent.KEYCODE_MENU: if (!rowMenu()) menu(); return true;
             default: return super.onKeyDown(code, e);
         }
     }
