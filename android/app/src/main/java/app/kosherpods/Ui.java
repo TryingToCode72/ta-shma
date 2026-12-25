@@ -209,7 +209,7 @@ final class Ui {
         TextView t = text(c, s, compact(c) ? 24 : 28, TEXT, BOLD);
         t.setLetterSpacing(-0.015f);
         if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
-        return t;
+        return cap(t, 1.35f);
     }
 
     static TextView section(Context c, String s) {
@@ -436,7 +436,7 @@ final class Ui {
         TextView t = text(c, label, 14, TEXT, MEDIUM);
         oneLine(centered(t));
         t.setMinHeight(touch(c, compact(c) ? 44 : 48));      // the pill is drawn a little smaller than what can be touched
-        t.setPadding(dp(c, 14), 0, dp(c, 14), 0);
+        t.setPadding(dp(c, compact(c) ? 12 : 14), 0, dp(c, compact(c) ? 12 : 14), 0);
         tap(t, 18, l);
         setChip(t, on);
         return asButton(t);

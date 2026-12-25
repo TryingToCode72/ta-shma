@@ -66,6 +66,8 @@ final class MiniPlayer implements PlayerService.Listener {
         LinearLayout t = Ui.vertical(a);
         title = Ui.lines(Ui.text(a, "", 14, Ui.TEXT, Ui.BOLD), 1);
         sub = Ui.lines(Ui.text(a, "", 12, 0xFFD5D9E2, Ui.REGULAR), 1);
+        Ui.cap(title, 1.3f);
+        Ui.cap(sub, 1.3f);
         t.addView(title);
         t.addView(sub, Ui.margins(a, Ui.matchWrap(), 0, 2, 0, 0));
         row.addView(t, Ui.margins(a, Ui.weight(1), 10, air, 4, air));

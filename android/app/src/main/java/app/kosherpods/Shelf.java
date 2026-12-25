@@ -26,6 +26,7 @@ final class Shelf {
             h.addView(Ui.icon(a, R.drawable.ic_chevron_right, 24, Ui.SUBTLE));
             h.setMinimumHeight(Ui.touch(a, Ui.compact(a) ? 40 : 48));
             Ui.asButton(Ui.tap(h, 8, seeAll)).setContentDescription(title + ", see all");
+            Ui.rowFocus(h);
         }
         return h;
     }
