@@ -1,0 +1,10 @@
+127.0.0.1 - - [25/Dec/2026 13:44:27] code 404, message File not found
+127.0.0.1 - - [25/Dec/2026 13:44:27] "GET /releases/latest/download/update.json HTTP/1.1" 404 -
+127.0.0.1 - - [25/Dec/2026 13:44:39] "GET /releases/latest/download/update.json HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:44:51] "GET /releases/download/build-1/TaShma.apk HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:45:23] "GET /releases/latest/download/update.json HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:45:35] "GET /releases/download/build-3/TaShma.apk HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:45:52] "GET /releases/latest/download/update.json HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:46:03] "GET /releases/download/build-2/TaShma.apk HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:46:18] "GET /releases/download/build-2/TaShma.apk HTTP/1.1" 200 -
+127.0.0.1 - - [25/Dec/2026 13:46:48] "GET /releases/latest/download/update.json HTTP/1.1" 200 -
