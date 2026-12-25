@@ -37,7 +37,7 @@ swipe_up; shot 41-show-scrolled
 open_ EpisodesActivity "18Forty" "" 8; shot 42-show-noart
 key KEYCODE_MENU; sleep 2; shot 43-show-menu; key KEYCODE_BACK
 key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; sleep 1; shot 44-show-keypad-focus
-sh_ input keyevent --longpress KEYCODE_DPAD_CENTER; sleep 2; shot 45-episode-menu; tap_text "Episode details" 5 || { swipe_up; tap_text "Episode details" 5; }; shot 46-episode
+if [ "$DEV" = atom ]; then sh_ input swipe 90 330 90 330 1200; else sh_ input keyevent --longpress KEYCODE_DPAD_CENTER; fi; sleep 2; shot 45-episode-menu; tap_text "Episode details" 5 || { swipe_up; tap_text "Episode details" 5; }; shot 46-episode
 swipe_up; shot 47-episode-notes
 # what the keypad ring does: up a scrolled page, on a page just opened, and after OK in Continue listening
 open_ EpisodesActivity "Behind the Bima" "" 8; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN; sleep 1; shot 57-show-chips-focus; key KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_DOWN KEYCODE_DPAD_UP KEYCODE_DPAD_UP KEYCODE_DPAD_UP; sleep 1; shot 48-show-back-up
