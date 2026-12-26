@@ -38,7 +38,7 @@ to drop one, add its feed to `blocked.json`.
 | Daily Tanya with Rabbi Paltiel | Chabad | https://anchor.fm/s/5525f94/podcast/rss |
 | Hayom Yom with Rabbi Manis Friedman | Chabad.org: Manis Friedman | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/23072/ |
 | Hayom Yom with Rabbi Yosef Katzman | Chabad.org: Yosef Katzman | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/32300 |
-| In-Depth Rambam Insights | Chabad.org: Eli Nosson Silberberg | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31404 |
+| In-Depth Rambam Insights | Chabad.org: Eli Silberstein | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31404 |
 | Insights from Chabad House Bowery | Chabad House Bowery | https://anchor.fm/s/e3493ac/podcast/rss |
 | Jewish Stories Podcast | Chabad.org: Rabbi Shlomo Yosef Zevin | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4231258/variant/23041 |
 | Lamplighters | Lubavitch International - Machne Israel | https://rss.buzzsprout.com/1736449.rss |
@@ -118,7 +118,7 @@ to drop one, add its feed to `blocked.json`.
 |---|---|---|
 | הידברות | Hidabroot | HidabrootTV | https://anchor.fm/s/66848c4c/podcast/rss |
 
-## JewishPodcasts.fm (100)
+## JewishPodcasts.fm (98)
 
 | Show | Publisher | Feed |
 |---|---|---|
@@ -160,7 +160,6 @@ to drop one, add its feed to `blocked.json`.
 | Parsha Shiur by R' Chaim Ozer Geldzahler | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/937 |
 | Parsha with Rabbi David Bibi | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/405 |
 | Pirkei Avot  (Ethics of Our Fathers) | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/883 |
-| Practical Parenting with Yael Bertram | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/843 |
 | Questions and Answers with Rabbi Yossi Paltiel | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/537 |
 | Rabbi Aaron L Raskin | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/142 |
 | Rabbi Avi Wiesenfeld | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/250 |
@@ -188,7 +187,6 @@ to drop one, add its feed to `blocked.json`.
 | Sparks of History | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/471 |
 | Standing in Two Worlds with Doctor Sam Juni | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/290 |
 | Stories You Should Know by Rabbi Andrew Brenner | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/462 |
-| TachlisTalks: Growth-oriented Torah messages | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/115 |
 | Talkline With Zev Brenner Podcast on The Talkline Network | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/280 |
 | Tea&Tehillim | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/12 |
 | Tefilah Today | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/765 |

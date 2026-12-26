@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-25T14:52:40.087397+00:00",
+ "last_run": "2026-12-26T14:16:16.293838+00:00",
  "last_scan": "2026-12-12T23:10:00.490697+00:00",
  "orgs": {
   "Agudath Israel": [],
@@ -104,7 +104,7 @@
     "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/32300"
    },
    {
-    "author": "Chabad.org: Eli Nosson Silberberg",
+    "author": "Chabad.org: Eli Silberstein",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/3c/c1/8f/3cc18fe6-5369-3101-6b0e-a970d5d25461/mza_736934474475276792.png/600x600bb.jpg",
     "title": "In-Depth Rambam Insights",
     "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31404"
@@ -695,12 +695,6 @@
    },
    {
     "author": "JewishPodcasts.fm",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/57/b2/ff/57b2ffab-5097-f191-9a10-f7f44a22e307/mza_16902778533178912621.jpg/600x600bb.jpg",
-    "title": "Practical Parenting with Yael Bertram",
-    "url": "https://rss.jewishpodcasts.fm/rss/843"
-   },
-   {
-    "author": "JewishPodcasts.fm",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/39/e1/4c/39e14c7c-85cb-e8cc-753a-f4a3396dc3e1/mza_1701674157631776167.jpg/600x600bb.jpg",
     "title": "Questions and Answers with Rabbi Yossi Paltiel",
     "url": "https://rss.jewishpodcasts.fm:443/rss/537"
@@ -860,12 +854,6 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/98/98/73/98987391-bd6e-00e8-7af9-4ad0fdf6214c/mza_7322545620168120257.jpg/600x600bb.jpg",
     "title": "Stories You Should Know by Rabbi Andrew Brenner",
     "url": "https://rss.jewishpodcasts.fm:443/rss/462"
-   },
-   {
-    "author": "JewishPodcasts.fm",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/e3/7e/b4/e37eb454-b4de-f2af-01be-1b66bbece606/mza_17313608633215923397.jpg/600x600bb.jpg",
-    "title": "TachlisTalks: Growth-oriented Torah messages",
-    "url": "https://rss.jewishpodcasts.fm:443/rss/115"
    },
    {
     "author": "JewishPodcasts.fm",
