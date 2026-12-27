@@ -6242,7 +6242,7 @@
    "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/23072/"
   },
   {
-   "author": "Chabad.org: Eli Silberstein",
+   "author": "Chabad.org: Eli Nosson Silberberg",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/3c/c1/8f/3cc18fe6-5369-3101-6b0e-a970d5d25461/mza_736934474475276792.png/600x600bb.jpg",
    "prevetted": false,
    "source": "org:Chabad.org / JLI",
@@ -6346,7 +6346,7 @@
    "url": "https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4993001/variant/32114"
   },
   {
-   "author": "Chabad.org: Chana Vigler",
+   "author": "Chabad.org: Rachel Jacobs",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/67/af/4b/67af4bac-f3fa-162e-cdb5-8a4e13768cc6/mza_292799938449222330.png/600x600bb.jpg",
    "prevetted": false,
    "source": "org:Chabad.org / JLI",
@@ -6602,6 +6602,14 @@
    "url": "https://anchor.fm/s/5582f6b8/podcast/rss"
   },
   {
+   "author": "Chabad Lubawitsch Niedersachsen",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ac/8e/61/ac8e611e-4a5c-a23f-62ec-775d79161f24/mza_4133865510425702561.png/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:Chabad.org / JLI",
+   "title": "Toraunterricht mit Rabbiner Benjamin Wolff sel.A.",
+   "url": "https://media.rss.com/toraunterricht-mit-rabbiner-benjamin-wolff-sel-a/feed.xml"
+  },
+  {
    "author": "Chabad.org: Gila Lowell",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/f0/54/79/f05479c2-2ce2-e261-22a9-ecf1d2ce5a69/mza_2394708495777230239.png/600x600bb.jpg",
    "prevetted": false,
@@ -6712,6 +6720,14 @@
    "source": "org:JewishPodcasts.fm",
    "title": "Breslov Torah - R' Nasan Maimon",
    "url": "https://rss.jewishpodcasts.fm:443/rss/645"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/75/1a/d0/751ad067-75c5-fc9d-4fd3-4b585d684b9d/mza_10103124740755519157.png/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:JewishPodcasts.fm",
+   "title": "Chumash Rashi In Yiddish",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/615"
   },
   {
    "author": "JewishPodcasts.fm",
@@ -7059,6 +7075,14 @@
   },
   {
    "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/51/88/c3/5188c33a-c187-14e9-cc9a-b1be578a55e8/mza_13188759101124389195.jpg/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:JewishPodcasts.fm",
+   "title": "Shiurim Lectures Podcasts of Hayye Torah Ins.",
+   "url": "https://rss.jewishpodcasts.fm/rss/912"
+  },
+  {
+   "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/36/a0/53/36a053d2-7dfa-a367-4caf-8b81bdc4bcad/mza_18402928362556720455.png/600x600bb.jpg",
    "prevetted": false,
    "source": "org:JewishPodcasts.fm",
@@ -7163,14 +7187,6 @@
   },
   {
    "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/1f/28/9d/1f289df1-4c8c-40dd-fbc1-7e093fc79669/mza_2181525747844243200.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:JewishPodcasts.fm",
-   "title": "The Jewish Spotlight with Rabbi Tuvia Teldon",
-   "url": "https://rss.jewishpodcasts.fm:443/rss/317"
-  },
-  {
-   "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/c7/c5/89/c7c58994-2e01-3262-9be9-65a20f2571f7/mza_13556482281006243840.jpg/600x600bb.jpg",
    "prevetted": false,
    "source": "org:JewishPodcasts.fm",
@@ -7248,14 +7264,6 @@
    "source": "org:JewishPodcasts.fm",
    "title": "This Week in Torah by Charlie Harary",
    "url": "https://rss.jewishpodcasts.fm:443/rss/376"
-  },
-  {
-   "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/93/3c/5c/933c5c06-b23d-6aa9-1ee6-73c97e7637e5/mza_800410026085996739.jpeg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:JewishPodcasts.fm",
-   "title": "Tobi's Parsha Podcast",
-   "url": "https://rss.jewishpodcasts.fm:443/rss/213"
   },
   {
    "author": "JewishPodcasts.fm",
@@ -11806,14 +11814,6 @@
    "image": "",
    "prevetted": false,
    "source": "list",
-   "title": "Shiurim Lectures Podcasts of Hayye Torah Ins.",
-   "url": "https://rss.jewishpodcasts.fm/rss/912"
-  },
-  {
-   "author": "JewishPodcasts.fm",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
    "title": "Torah On One Foot",
    "url": "https://rss.jewishpodcasts.fm:443/rss/223"
   },
@@ -11922,5 +11922,5 @@
    "url": "https://media.rss.com/philadelphia-community-kollel-mishna-yomi/feed.xml"
   }
  ],
- "updated": "2026-12-26T14:16:16+00:00"
+ "updated": "2026-12-27T14:37:56+00:00"
 }

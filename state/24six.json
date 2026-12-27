@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-26T14:16:16.293838+00:00",
+ "last_run": "2026-12-27T14:37:56.638310+00:00",
  "last_scan": "2026-12-12T23:10:00.490697+00:00",
  "orgs": {
   "Agudath Israel": [],
@@ -104,7 +104,7 @@
     "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/32300"
    },
    {
-    "author": "Chabad.org: Eli Silberstein",
+    "author": "Chabad.org: Eli Nosson Silberberg",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/3c/c1/8f/3cc18fe6-5369-3101-6b0e-a970d5d25461/mza_736934474475276792.png/600x600bb.jpg",
     "title": "In-Depth Rambam Insights",
     "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31404"
@@ -194,7 +194,7 @@
     "url": "https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4993001/variant/32114"
    },
    {
-    "author": "Chabad.org: Chana Vigler",
+    "author": "Chabad.org: Rachel Jacobs",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/67/af/4b/67af4bac-f3fa-162e-cdb5-8a4e13768cc6/mza_292799938449222330.png/600x600bb.jpg",
     "title": "Our 613",
     "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/29119"
@@ -404,6 +404,12 @@
     "url": "https://anchor.fm/s/5582f6b8/podcast/rss"
    },
    {
+    "author": "Chabad Lubawitsch Niedersachsen",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ac/8e/61/ac8e611e-4a5c-a23f-62ec-775d79161f24/mza_4133865510425702561.png/600x600bb.jpg",
+    "title": "Toraunterricht mit Rabbiner Benjamin Wolff sel.A.",
+    "url": "https://media.rss.com/toraunterricht-mit-rabbiner-benjamin-wolff-sel-a/feed.xml"
+   },
+   {
     "author": "Chabad.org: Gila Lowell",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/f0/54/79/f05479c2-2ce2-e261-22a9-ecf1d2ce5a69/mza_2394708495777230239.png/600x600bb.jpg",
     "title": "Trei Asar: The Twelve Minor Prophets",
@@ -506,6 +512,12 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/f3/0f/4f/f30f4fa4-8df7-ee98-c899-90a6be67a0db/mza_10475565712006307242.jpg/600x600bb.jpg",
     "title": "Breslov Torah - R' Nasan Maimon",
     "url": "https://rss.jewishpodcasts.fm:443/rss/645"
+   },
+   {
+    "author": "JewishPodcasts.fm",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/75/1a/d0/751ad067-75c5-fc9d-4fd3-4b585d684b9d/mza_10103124740755519157.png/600x600bb.jpg",
+    "title": "Chumash Rashi In Yiddish",
+    "url": "https://rss.jewishpodcasts.fm:443/rss/615"
    },
    {
     "author": "JewishPodcasts.fm",
@@ -833,6 +845,12 @@
    },
    {
     "author": "JewishPodcasts.fm",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/51/88/c3/5188c33a-c187-14e9-cc9a-b1be578a55e8/mza_13188759101124389195.jpg/600x600bb.jpg",
+    "title": "Shiurim Lectures Podcasts of Hayye Torah Ins.",
+    "url": "https://rss.jewishpodcasts.fm/rss/912"
+   },
+   {
+    "author": "JewishPodcasts.fm",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/36/a0/53/36a053d2-7dfa-a367-4caf-8b81bdc4bcad/mza_18402928362556720455.png/600x600bb.jpg",
     "title": "Shiurim To Inspire",
     "url": "https://rss.jewishpodcasts.fm:443/rss/535"
@@ -914,12 +932,6 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a9/ab/90/a9ab9065-e91a-53aa-4c63-76a6731cf34e/mza_16183952457383010099.jpg/600x600bb.jpg",
     "title": "The Inner Edge Podcast",
     "url": "https://rss.jewishpodcasts.fm/rss/824"
-   },
-   {
-    "author": "JewishPodcasts.fm",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/1f/28/9d/1f289df1-4c8c-40dd-fbc1-7e093fc79669/mza_2181525747844243200.jpg/600x600bb.jpg",
-    "title": "The Jewish Spotlight with Rabbi Tuvia Teldon",
-    "url": "https://rss.jewishpodcasts.fm:443/rss/317"
    },
    {
     "author": "JewishPodcasts.fm",
@@ -1010,12 +1022,6 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/4e/76/8a/4e768ade-1399-eb09-cbed-64c00b5c760c/mza_13019437461231011563.jpg/600x600bb.jpg",
     "title": "TO TORAH - Rabbi Steinhauers shiurim",
     "url": "https://rss.jewishpodcasts.fm:443/rss/256"
-   },
-   {
-    "author": "JewishPodcasts.fm",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/93/3c/5c/933c5c06-b23d-6aa9-1ee6-73c97e7637e5/mza_800410026085996739.jpeg/600x600bb.jpg",
-    "title": "Tobi's Parsha Podcast",
-    "url": "https://rss.jewishpodcasts.fm:443/rss/213"
    },
    {
     "author": "JewishPodcasts.fm",
@@ -2343,12 +2349,6 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/97/d5/db/97d5db95-8445-654a-a53d-2ca2c587f0f7/mza_10316759421458520310.jpg/600x600bb.jpg",
     "title": "Rabbi Yaakov Wolbe Podcast Collection",
     "url": "https://feeds.transistor.fm/ywcollection"
-   },
-   {
-    "author": "TORCH",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/8f/b8/c5/8fb8c51c-43cf-0272-0344-0a8a56c72b55/mza_6456085559836075719.jpg/600x600bb.jpg",
-    "title": "The Average Rabbi",
-    "url": "https://feeds.transistor.fm/the-average-rabbi"
    },
    {
     "author": "TORCH",
