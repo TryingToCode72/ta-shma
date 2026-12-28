@@ -38,7 +38,7 @@ to drop one, add its feed to `blocked.json`.
 | Daily Tanya with Rabbi Paltiel | Chabad | https://anchor.fm/s/5525f94/podcast/rss |
 | Hayom Yom with Rabbi Manis Friedman | Chabad.org: Manis Friedman | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/23072/ |
 | Hayom Yom with Rabbi Yosef Katzman | Chabad.org: Yosef Katzman | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/32300 |
-| In-Depth Rambam Insights | Chabad.org: Eli Nosson Silberberg | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31404 |
+| In-Depth Rambam Insights | Chabad.org: Eliyahu Kaminetzky | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31404 |
 | Insights from Chabad House Bowery | Chabad House Bowery | https://anchor.fm/s/e3493ac/podcast/rss |
 | Jewish Stories Podcast | Chabad.org: Rabbi Shlomo Yosef Zevin | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4231258/variant/23041 |
 | Lamplighters | Lubavitch International - Machne Israel | https://rss.buzzsprout.com/1736449.rss |
@@ -53,7 +53,7 @@ to drop one, add its feed to `blocked.json`.
 | Mitzvas HaAmanas Elokus | Chabad.org: Yitzchok Kaufmann | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/6550931/variant/32451 |
 | Ordinary People, Extraordinary Stories | Chabad.org: Chana Weisberg | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/5107014/variant/24145 |
 | Ordinary People, Extraordinary Stories | Chabad.org: Chana Weisberg | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4993001/variant/32114 |
-| Our 613 | Chabad.org: Rachel Jacobs | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/29119 |
+| Our 613 | Chabad.org: Chana Vigler | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/29119 |
 | Parsha & the Weekly Story | Chabad.org: Zalman Tiechtel | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/5543837/variant/31369 |
 | Parshah With Rabbi Gordon | Chabad.org: Yehoshua B. Gordon | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/chumash/variant/21297 |
 | Parshah With Rabbi Gordon | Chabad.org: Yehoshua B. Gordon | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/chumash/variant/21298 |
@@ -119,7 +119,7 @@ to drop one, add its feed to `blocked.json`.
 |---|---|---|
 | הידברות | Hidabroot | HidabrootTV | https://anchor.fm/s/66848c4c/podcast/rss |
 
-## JewishPodcasts.fm (98)
+## JewishPodcasts.fm (97)
 
 | Show | Publisher | Feed |
 |---|---|---|
@@ -176,7 +176,6 @@ to drop one, add its feed to `blocked.json`.
 | Rabbi Uri Yehuda Greenspan - 1st Seder Bais Medrash | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/396 |
 | Rabbi Zvi Zimmerman's Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/247 |
 | Rav Chaim Soloveitchik - Chidushei HaRambam | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/483 |
-| Rav Moshe-The Art of Psak with Rabbi Aryeh Klapper | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/367 |
 | Rav Weinfeld on Parshah | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/454 |
 | REAL Bitachon Series - Shaar HaBitachon | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/861 |
 | Rebbe's Mussar Stories | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/410 |
@@ -484,7 +483,7 @@ to drop one, add its feed to `blocked.json`.
 |---|---|---|
 | Rabbi Shlomo Freifeld | Shor Yoshuv | https://feeds.redcircle.com/f64e5c14-fec5-4b13-98c7-35aae6e9d2fb |
 
-## TORCH (25)
+## TORCH (26)
 
 | Show | Publisher | Feed |
 |---|---|---|
@@ -502,6 +501,7 @@ to drop one, add its feed to `blocked.json`.
 | Prayer Podcast · Rabbi Aryeh Wolbe | TORCH | https://feeds.transistor.fm/prayer-podcast |
 | Rabbi Aryeh Wolbe Podcast Collection | TORCH | https://feeds.transistor.fm/rabbi-aryeh-wolbe-podcast-collection |
 | Rabbi Yaakov Wolbe Podcast Collection | TORCH | https://feeds.transistor.fm/ywcollection |
+| The Average Rabbi | TORCH | https://feeds.transistor.fm/the-average-rabbi |
 | The Ethics Podcast - With Rabbi Yaakov Wolbe | TORCH | https://feeds.transistor.fm/the-ethics-podcast-with-rabbi-yaakov-wolbe |
 | The Jewish History Podcast - With Rabbi Yaakov Wolbe | TORCH | http://rabbiwolbe.com/feed/history/ |
 | The Mitzvah Podcast - With Rabbi Yaakov Wolbe | TORCH | http://rabbiwolbe.com/feed/mitzvah/ |

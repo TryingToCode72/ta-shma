@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-27T14:37:56.638310+00:00",
+ "last_run": "2026-12-28T17:51:26.538685+00:00",
  "last_scan": "2026-12-12T23:10:00.490697+00:00",
  "orgs": {
   "Agudath Israel": [],
@@ -104,7 +104,7 @@
     "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/32300"
    },
    {
-    "author": "Chabad.org: Eli Nosson Silberberg",
+    "author": "Chabad.org: Eliyahu Kaminetzky",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/3c/c1/8f/3cc18fe6-5369-3101-6b0e-a970d5d25461/mza_736934474475276792.png/600x600bb.jpg",
     "title": "In-Depth Rambam Insights",
     "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31404"
@@ -194,7 +194,7 @@
     "url": "https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4993001/variant/32114"
    },
    {
-    "author": "Chabad.org: Rachel Jacobs",
+    "author": "Chabad.org: Chana Vigler",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/67/af/4b/67af4bac-f3fa-162e-cdb5-8a4e13768cc6/mza_292799938449222330.png/600x600bb.jpg",
     "title": "Our 613",
     "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/29119"
@@ -575,7 +575,7 @@
    },
    {
     "author": "JewishPodcasts.fm",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts114/v4/c0/7b/ca/c07bcafc-f867-bfdd-88a2-e8140a9109b2/mza_5741481384459692492.jpg/600x600bb.jpg",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/PodcastContent221/v4/1b/a8/7a/1ba87a03-cc08-2aa6-aa63-01f4132e8029/AIS_12760290151278321676.jpg/600x600bb.jpg",
     "title": "Deepening Our Relationship with Hashem with Naomi Shulman",
     "url": "https://rss.jewishpodcasts.fm:443/rss/270"
    },
@@ -788,12 +788,6 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/82/08/9f/82089fe3-ec32-dc2e-390d-706899d84799/mza_6981374017667011988.jpg/600x600bb.jpg",
     "title": "Rav Chaim Soloveitchik - Chidushei HaRambam",
     "url": "https://rss.jewishpodcasts.fm:443/rss/483"
-   },
-   {
-    "author": "JewishPodcasts.fm",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/36/e0/e1/36e0e190-0fbe-3b94-2399-7eb1466318ec/mza_179661288022449231.jpg/600x600bb.jpg",
-    "title": "Rav Moshe-The Art of Psak with Rabbi Aryeh Klapper",
-    "url": "https://rss.jewishpodcasts.fm:443/rss/367"
    },
    {
     "author": "JewishPodcasts.fm",
@@ -2349,6 +2343,12 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/97/d5/db/97d5db95-8445-654a-a53d-2ca2c587f0f7/mza_10316759421458520310.jpg/600x600bb.jpg",
     "title": "Rabbi Yaakov Wolbe Podcast Collection",
     "url": "https://feeds.transistor.fm/ywcollection"
+   },
+   {
+    "author": "TORCH",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/8f/b8/c5/8fb8c51c-43cf-0272-0344-0a8a56c72b55/mza_6456085559836075719.jpg/600x600bb.jpg",
+    "title": "The Average Rabbi",
+    "url": "https://feeds.transistor.fm/the-average-rabbi"
    },
    {
     "author": "TORCH",
