@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-28T17:51:26.538685+00:00",
+ "last_run": "2026-12-29T15:53:18.955843+00:00",
  "last_scan": "2026-12-12T23:10:00.490697+00:00",
  "orgs": {
   "Agudath Israel": [],
@@ -194,7 +194,7 @@
     "url": "https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4993001/variant/32114"
    },
    {
-    "author": "Chabad.org: Chana Vigler",
+    "author": "Chabad.org: Esther Hecht",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/67/af/4b/67af4bac-f3fa-162e-cdb5-8a4e13768cc6/mza_292799938449222330.png/600x600bb.jpg",
     "title": "Our 613",
     "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/29119"
@@ -485,12 +485,6 @@
    },
    {
     "author": "JewishPodcasts.fm",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/f7/bb/79/f7bb7972-d295-2bc4-050e-53bfad052a75/mza_17924088344248782342.jpg/600x600bb.jpg",
-    "title": "A Shot of Shabbos with Rabbi Shmuel Bernath",
-    "url": "https://rss.jewishpodcasts.fm:443/rss/622"
-   },
-   {
-    "author": "JewishPodcasts.fm",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/90/9f/b6/909fb696-6574-04e3-704e-46dc30902f0d/mza_15893670828090929847.jpg/600x600bb.jpg",
     "title": "Accessing Your Best Self with Devorah Vale",
     "url": "https://rss.jewishpodcasts.fm:443/rss/180"
@@ -767,12 +761,6 @@
    },
    {
     "author": "JewishPodcasts.fm",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts123/v4/97/da/b8/97dab8e5-dbc8-e015-9c8d-a6389ded4639/mza_9615912856516261328.jpg/600x600bb.jpg",
-    "title": "Rabbi Shay Tahan",
-    "url": "https://rss.jewishpodcasts.fm:443/rss/426"
-   },
-   {
-    "author": "JewishPodcasts.fm",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/35/b7/0b/35b70ba0-c334-0420-fae6-5e3c019bfa7a/mza_16830432810630532242.jpg/600x600bb.jpg",
     "title": "Rabbi Uri Yehuda Greenspan - 1st Seder Bais Medrash",
     "url": "https://rss.jewishpodcasts.fm:443/rss/396"
@@ -836,6 +824,12 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/4e/86/58/4e8658ef-dea0-246a-0d1f-1c77205a76dd/mza_2287439517815029096.jpg/600x600bb.jpg",
     "title": "Shabbos with the Belzer Rebbes",
     "url": "https://rss.jewishpodcasts.fm/rss/930"
+   },
+   {
+    "author": "JewishPodcasts.fm",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/4f/38/96/4f3896c0-c4a2-b224-a8b0-5c2ac37243db/mza_9701733355450202089.jpg/600x600bb.jpg",
+    "title": "Shidduchim - Mine or Hashems?  Rav Chaim Kanievsky on Shidduchim",
+    "url": "https://rss.jewishpodcasts.fm/rss/871"
    },
    {
     "author": "JewishPodcasts.fm",
@@ -941,7 +935,7 @@
    },
    {
     "author": "JewishPodcasts.fm",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/2e/bc/5c/2ebc5c49-06ff-9f63-9e54-f2a970c65f8b/mza_2964065069885860879.jpg/600x600bb.jpg",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/68/a0/73/68a073d9-a499-7610-c60b-3dbe8d0fb88f/mza_6226690126218495575.jpg/600x600bb.jpg",
     "title": "The Oraysa Podcast",
     "url": "https://rss.jewishpodcasts.fm:443/rss/504"
    },
@@ -989,12 +983,6 @@
    },
    {
     "author": "JewishPodcasts.fm",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts114/v4/f4/7f/3d/f47f3d0f-a39d-608c-dcef-d65e4383d1a2/mza_2790955998191817542.jpg/600x600bb.jpg",
-    "title": "The Six Constant Mitzvos with Miriam Goldberg",
-    "url": "https://rss.jewishpodcasts.fm:443/rss/135"
-   },
-   {
-    "author": "JewishPodcasts.fm",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/4c/9e/3d/4c9e3d67-4ffa-32f2-af1c-b4acd4fb3192/mza_11485178250617069421.jpg/600x600bb.jpg",
     "title": "The Torah thru Traffic Minute",
     "url": "https://rss.jewishpodcasts.fm:443/rss/629"
@@ -1007,6 +995,12 @@
    },
    {
     "author": "JewishPodcasts.fm",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/c2/ea/47/c2ea473e-2570-f600-b9e9-07af33cf526d/mza_835984392586471627.jpeg/600x600bb.jpg",
+    "title": "Think Smart. Act Smart.  A Shidduch Podcast powered by PartnersInShidduchim.com",
+    "url": "https://rss.jewishpodcasts.fm:443/rss/172"
+   },
+   {
+    "author": "JewishPodcasts.fm",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/4b/19/9a/4b199a97-de63-8509-bf01-1703fba1183c/mza_12497625634045378893.jpg/600x600bb.jpg",
     "title": "This Week in Torah by Charlie Harary",
     "url": "https://rss.jewishpodcasts.fm:443/rss/376"
@@ -1016,6 +1010,12 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/4e/76/8a/4e768ade-1399-eb09-cbed-64c00b5c760c/mza_13019437461231011563.jpg/600x600bb.jpg",
     "title": "TO TORAH - Rabbi Steinhauers shiurim",
     "url": "https://rss.jewishpodcasts.fm:443/rss/256"
+   },
+   {
+    "author": "JewishPodcasts.fm",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e8/69/a2/e869a2ec-78be-ab39-c670-122d5a631cef/mza_16393313640608230653.jpg/600x600bb.jpg",
+    "title": "Torah Today",
+    "url": "https://torahtoday.jewishpodcasts.org/feed/podcast"
    },
    {
     "author": "JewishPodcasts.fm",

@@ -1,5 +1,5 @@
 {
- "count": 1489,
+ "count": 1490,
  "shows": [
   {
    "author": "Project Likkutei Sichos",
@@ -6346,7 +6346,7 @@
    "url": "https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4993001/variant/32114"
   },
   {
-   "author": "Chabad.org: Chana Vigler",
+   "author": "Chabad.org: Esther Hecht",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/67/af/4b/67af4bac-f3fa-162e-cdb5-8a4e13768cc6/mza_292799938449222330.png/600x600bb.jpg",
    "prevetted": false,
    "source": "org:Chabad.org / JLI",
@@ -6995,14 +6995,6 @@
   },
   {
    "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts123/v4/97/da/b8/97dab8e5-dbc8-e015-9c8d-a6389ded4639/mza_9615912856516261328.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:JewishPodcasts.fm",
-   "title": "Rabbi Shay Tahan",
-   "url": "https://rss.jewishpodcasts.fm:443/rss/426"
-  },
-  {
-   "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/af/22/61/af22615c-a9a7-0606-92b4-5976545354ea/mza_2069200510166932529.jpg/600x600bb.jpg",
    "prevetted": false,
    "source": "org:JewishPodcasts.fm",
@@ -7064,6 +7056,14 @@
    "source": "org:JewishPodcasts.fm",
    "title": "Shabbos with the Belzer Rebbes",
    "url": "https://rss.jewishpodcasts.fm/rss/930"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/4f/38/96/4f3896c0-c4a2-b224-a8b0-5c2ac37243db/mza_9701733355450202089.jpg/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:JewishPodcasts.fm",
+   "title": "Shidduchim - Mine or Hashems?  Rav Chaim Kanievsky on Shidduchim",
+   "url": "https://rss.jewishpodcasts.fm/rss/871"
   },
   {
    "author": "JewishPodcasts.fm",
@@ -7235,14 +7235,6 @@
   },
   {
    "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts114/v4/f4/7f/3d/f47f3d0f-a39d-608c-dcef-d65e4383d1a2/mza_2790955998191817542.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:JewishPodcasts.fm",
-   "title": "The Six Constant Mitzvos with Miriam Goldberg",
-   "url": "https://rss.jewishpodcasts.fm:443/rss/135"
-  },
-  {
-   "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts114/v4/8c/90/0f/8c900f1a-1568-4866-a72c-6b505351a226/mza_17083203871352356644.jpg/600x600bb.jpg",
    "prevetted": false,
    "source": "org:JewishPodcasts.fm",
@@ -7251,11 +7243,27 @@
   },
   {
    "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/c2/ea/47/c2ea473e-2570-f600-b9e9-07af33cf526d/mza_835984392586471627.jpeg/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:JewishPodcasts.fm",
+   "title": "Think Smart. Act Smart.  A Shidduch Podcast powered by PartnersInShidduchim.com",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/172"
+  },
+  {
+   "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/4b/19/9a/4b199a97-de63-8509-bf01-1703fba1183c/mza_12497625634045378893.jpg/600x600bb.jpg",
    "prevetted": false,
    "source": "org:JewishPodcasts.fm",
    "title": "This Week in Torah by Charlie Harary",
    "url": "https://rss.jewishpodcasts.fm:443/rss/376"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e8/69/a2/e869a2ec-78be-ab39-c670-122d5a631cef/mza_16393313640608230653.jpg/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:JewishPodcasts.fm",
+   "title": "Torah Today",
+   "url": "https://torahtoday.jewishpodcasts.org/feed/podcast"
   },
   {
    "author": "JewishPodcasts.fm",
@@ -10058,6 +10066,14 @@
    "url": "https://rss.jewishpodcasts.fm:443/rss/257"
   },
   {
+   "author": "JewishPodcasts.fm",
+   "image": "",
+   "prevetted": false,
+   "source": "list",
+   "title": "Rabbi Shay Tahan",
+   "url": "https://rss.jewishpodcasts.fm:443/rss/426"
+  },
+  {
    "author": "Kollel Toras Chaim",
    "image": "",
    "prevetted": false,
@@ -10208,14 +10224,6 @@
    "source": "list",
    "title": "Exploring Tanya with Rav Shlomo Katz",
    "url": "https://feeds.transistor.fm/the-alter-rebbes-tanya-w-rav-shlomo-katz"
-  },
-  {
-   "author": "JewishPodcasts.fm",
-   "image": "",
-   "prevetted": false,
-   "source": "list",
-   "title": "Shidduchim - Mine or Hashems?  Rav Chaim Kanievsky on Shidduchim",
-   "url": "https://rss.jewishpodcasts.fm/rss/871"
   },
   {
    "author": "Rav Shlomo Katz",
@@ -11914,5 +11922,5 @@
    "url": "https://media.rss.com/philadelphia-community-kollel-mishna-yomi/feed.xml"
   }
  ],
- "updated": "2026-12-28T17:51:26+00:00"
+ "updated": "2026-12-29T15:53:18+00:00"
 }
