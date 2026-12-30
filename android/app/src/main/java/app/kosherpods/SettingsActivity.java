@@ -52,6 +52,8 @@ public class SettingsActivity extends Base {
         flag(R.drawable.ic_history, "Step back after a break", "Resume a few seconds earlier, to pick up the thread", lib.stepBack(), lib::setStepBack);
         flag(R.drawable.ic_graphic_eq, "Trim silence", "Shorten long pauses. The player sets it for one show", lib.trimSilence(), on -> { lib.setTrimSilence(on); PlayerService s = PlayerService.get(); if (s != null) s.settle(); });
         flag(R.drawable.ic_volume_up, "Volume boost", "Make quiet recordings louder. The player sets it for one show", lib.boost(), on -> { lib.setBoost(on); PlayerService s = PlayerService.get(); if (s != null) s.settle(); });
+        if (!Awake.allowed(this)) value(Awake.limited(this) ? R.drawable.ic_error : R.drawable.ic_bolt, "Play with the screen off",
+                Awake.limited(this) ? "This phone's battery settings stop Ta Shma in the background. Choose this to change them" : "If playing stops by itself, choose this to let Ta Shma run in the background", () -> Awake.allow(this));
         head("Downloads and data");
         flag(R.drawable.ic_wifi, "Wi-Fi only", "Don't use mobile data for downloads", lib.wifiOnly(), on -> { lib.setWifiOnly(on); Downloads.requeue(this); });
         flag(R.drawable.ic_signal, "Play on mobile data", "Off: away from Wi-Fi only downloads play", lib.streamMobile(), on -> { lib.setStreamMobile(on); PlayerService.mobileChanged(); });

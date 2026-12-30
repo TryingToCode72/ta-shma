@@ -2,6 +2,7 @@
 # emulators can share the work.
 M=app.kosherpods
 seed
+if [ "${PART:-}" = c ]; then source "$(dirname "$0")/background.sh"; fi
 if [ "${PART:-a}" = a ]; then
 sh_ "run-as $M sh -c 'cp shared_prefs/kosherpods.xml /data/data/$M/keep.xml'"      # followed shows, put back after the first-run shot
 sh_ am force-stop $M; sh_ "run-as $M sh -c 'sed -i /mine/,/set.$/d shared_prefs/kosherpods.xml; rm -f shared_prefs/kosherpods_library.xml.bak'"

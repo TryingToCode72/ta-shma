@@ -240,10 +240,13 @@ public class PlayerService extends Service {
     }
 
 
+    private static boolean watching;
+
     private final Runnable saver = new Runnable() {
         @Override public void run() {
             if (mp != null && prepared && episode != null && !finished) store.setPlace(episode.audioUrl, (int) mp.getCurrentPosition());
             if (heardSeconds >= 60) countListening();
+            if (isPlaying()) Awake.playing(PlayerService.this);
             handler.postDelayed(this, 5000);
         }
     };
@@ -254,6 +257,12 @@ public class PlayerService extends Service {
         store = new Store(this);
         lib = new Library(this);
         handler.post(ticker);
+        if (!watching) {
+            watching = true;
+            final Thread.UncaughtExceptionHandler then = Thread.getDefaultUncaughtExceptionHandler();
+            final Context app = getApplicationContext();
+            Thread.setDefaultUncaughtExceptionHandler((t, e) -> { try { Awake.crashed(app); } catch (Throwable ignored) { } if (then != null) then.uncaughtException(t, e); });
+        }
         createChannel(this);
         session(this).setActive(true);
     }
@@ -1069,6 +1078,7 @@ public class PlayerService extends Service {
         updateSession();
         String w = episode == null ? "" : episode.audioUrl + isPlaying();
         if (!w.equals(onWidget)) { onWidget = w; Widget.update(this); BrowseService.changed(); }
+        if (!wantPlay || !isPlaying() && !isPreparing()) Awake.stopped(this);
         for (Listener l : new ArrayList<>(LISTENERS)) l.onStateChanged();
     }
 
@@ -1135,6 +1145,7 @@ public class PlayerService extends Service {
     }
 
     @Override public void onDestroy() {
+        boolean cut = wantPlay && isPlaying();          // nobody asked for this
         putBack();
         savePosition();
         countListening();
@@ -1147,6 +1158,7 @@ public class PlayerService extends Service {
         if (session != null) session.setActive(false);
         instance = null;
         notifyListeners();
+        if (cut) Awake.playing(this);
         super.onDestroy();
     }
 }
