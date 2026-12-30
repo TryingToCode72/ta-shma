@@ -1,0 +1,30 @@
+Applications Graphics Acceleration Info:
+Uptime: 209044 Realtime: 209044
+
+** Graphics info for pid 3290 [app.kosherpods] **
+
+Stats since: 32424386098ns
+Total frames rendered: 706
+Janky frames: 140 (19.83%)
+50th percentile: 6ms
+90th percentile: 24ms
+95th percentile: 57ms
+99th percentile: 200ms
+Number Missed Vsync: 7
+Number High input latency: 336
+Number Slow UI thread: 14
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 21
+Number Frame deadline missed: 28
+HISTOGRAM: 5ms=329 6ms=94 7ms=60 8ms=22 9ms=29 10ms=8 11ms=8 12ms=4 13ms=3 14ms=3 15ms=3 16ms=3 17ms=5 18ms=6 19ms=6 20ms=4 21ms=12 22ms=17 23ms=16 24ms=8 25ms=6 26ms=7 27ms=3 28ms=0 29ms=2 30ms=2 31ms=3 32ms=0 34ms=1 36ms=3 38ms=0 40ms=0 42ms=1 44ms=0 46ms=1 48ms=1 53ms=0 57ms=1 61ms=1 65ms=4 69ms=2 73ms=1 77ms=0 81ms=2 85ms=1 89ms=3 93ms=2 97ms=1 101ms=0 105ms=0 109ms=0 113ms=0 117ms=0 121ms=2 125ms=0 129ms=3 133ms=0 150ms=5 200ms=3 250ms=1 300ms=0 350ms=1 400ms=2 450ms=1 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+Font Cache (CPU):
+  Size: 99.89 kB 
+  Glyph Count: 68 
+CPU Caches:
+  Shadows: 1.29 KB (1 entry)
+GPU Caches:
+  Other:
+    Buffer Object: 63.00 KB (2 entries)
+  Image:
+    Texture: 454.68 KB (12 entries)
+  Scratch:
