@@ -1,0 +1,25 @@
+cold start TotalTime: 587
+cold start TotalTime: 436
+cold start TotalTime: 472
+scrolling home: Total frames rendered: 224;Janky frames: 7 (3.12%);50th: 16ms;90th: 22ms;95th: 23ms;99th: 42ms;Slow UI thread: 0;Slow bitmap uploads: 0;Slow issue draw commands: 7;50th gpu: 14ms;90th gpu: 19ms;95th gpu: 19ms;99th gpu: 21ms;
+scrolling browse: Total frames rendered: 98;Janky frames: 12 (12.24%);50th: 16ms;90th: 34ms;95th: 150ms;99th: 250ms;Slow UI thread: 2;Slow bitmap uploads: 0;Slow issue draw commands: 12;50th gpu: 14ms;90th gpu: 22ms;95th gpu: 4950ms;99th gpu: 4950ms;
+scrolling library: Total frames rendered: 125;Janky frames: 21 (16.80%);50th: 16ms;90th: 16ms;95th: 16ms;99th: 16ms;Slow UI thread: 0;Slow bitmap uploads: 0;Slow issue draw commands: 21;50th gpu: 14ms;90th gpu: 16ms;95th gpu: 16ms;99th gpu: 16ms;
+scrolling a show: Total frames rendered: 306;Janky frames: 7 (2.29%);50th: 16ms;90th: 19ms;95th: 21ms;99th: 26ms;Slow UI thread: 0;Slow bitmap uploads: 0;Slow issue draw commands: 7;50th gpu: 15ms;90th gpu: 16ms;95th gpu: 19ms;99th gpu: 4950ms;
+scrolling all shows: Total frames rendered: 303;Janky frames: 11 (3.63%);50th: 16ms;90th: 24ms;95th: 27ms;99th: 34ms;Slow UI thread: 0;Slow bitmap uploads: 0;Slow issue draw commands: 8;50th gpu: 15ms;90th gpu: 20ms;95th gpu: 21ms;99th gpu: 4950ms;
+memory while playing:  TOTAL 98803 88680 640 0 219516 127762 60677 63041
+PASS another app in front: 20012 ms in 24 s
+PASS screen off: 24995 ms in 24 s
+doze: IDLE
+PASS deep sleep: 45009 ms in 45 s
+PASS battery saver: 25001 ms in 24 s
+ended by the phone, alive: []
+PASS limited by the listener (expected to stop): 20013 ms in 24 s
+alive: [3336] service: 1
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="times" value="1" />
+    <long name="at" value="373282" />
+    <int name="boot" value="1" />
+    <long name="asked" value="1798640904391" />
+    <string name="version">5.0</string>
+</map>
