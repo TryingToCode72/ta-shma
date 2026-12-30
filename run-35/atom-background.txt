@@ -1,0 +1,24 @@
+cold start TotalTime: 450
+cold start TotalTime: 436
+cold start TotalTime: 477
+memory while playing:  TOTAL 72493 63448 1048 0 60911 42174 18736
+PASS another app in front: 25013 ms in 24 s
+PASS screen off: 25007 ms in 24 s
+doze: ACTIVE
+PASS deep sleep: 45015 ms in 45 s
+PASS battery saver: 20013 ms in 24 s
+ended by the phone, alive: []
+PASS limited by the listener (expected to stop): 25155 ms in 24 s
+alive: [3678] service: 1
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="times" value="1" />
+    <long name="at" value="248281" />
+    <int name="boot" value="1" />
+    <long name="asked" value="1798638788105" />
+    <string name="version">5.0</string>
+</map>
+paused at 1958251, service: 1
+after 12 minutes, alive: [3678] service: 1
+PASS Play on the headset after a long pause: 20002 ms in 20 s
+service: 1
