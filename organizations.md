@@ -38,7 +38,7 @@ to drop one, add its feed to `blocked.json`.
 | Daily Tanya with Rabbi Paltiel | Chabad | https://anchor.fm/s/5525f94/podcast/rss |
 | Hayom Yom with Rabbi Manis Friedman | Chabad.org: Manis Friedman | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/23072/ |
 | Hayom Yom with Rabbi Yosef Katzman | Chabad.org: Yosef Katzman | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/32300 |
-| In-Depth Rambam Insights | Chabad.org: Eliyahu Kaminetzky | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31404 |
+| In-Depth Rambam Insights | Chabad.org: Eli Nosson Silberberg | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31404 |
 | Insights from Chabad House Bowery | Chabad House Bowery | https://anchor.fm/s/e3493ac/podcast/rss |
 | Jewish Stories Podcast | Chabad.org: Rabbi Shlomo Yosef Zevin | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4231258/variant/23041 |
 | Lamplighters | Lubavitch International - Machne Israel | https://rss.buzzsprout.com/1736449.rss |
@@ -53,7 +53,7 @@ to drop one, add its feed to `blocked.json`.
 | Mitzvas HaAmanas Elokus | Chabad.org: Yitzchok Kaufmann | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/6550931/variant/32451 |
 | Ordinary People, Extraordinary Stories | Chabad.org: Chana Weisberg | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/5107014/variant/24145 |
 | Ordinary People, Extraordinary Stories | Chabad.org: Chana Weisberg | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4993001/variant/32114 |
-| Our 613 | Chabad.org: Esther Hecht | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/29119 |
+| Our 613 | Chabad.org: Chana Margulies | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/29119 |
 | Parsha & the Weekly Story | Chabad.org: Zalman Tiechtel | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/5543837/variant/31369 |
 | Parshah With Rabbi Gordon | Chabad.org: Yehoshua B. Gordon | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/chumash/variant/21297 |
 | Parshah With Rabbi Gordon | Chabad.org: Yehoshua B. Gordon | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/chumash/variant/21298 |
@@ -127,6 +127,7 @@ to drop one, add its feed to `blocked.json`.
 | A Daily Dose of Rebbe Nachman - By Breslov Research Institute | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/548 |
 | Accessing Your Best Self with Devorah Vale | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/180 |
 | As Heard from Rabbi Avigdor Miller ZTL - by Rabbi Sam Gindi | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/438 |
+| Balanced Torah Living with Adam Rubin | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/255 |
 | Book of Psalms - A Deep Look Inside Each Tehillim | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/880 |
 | Breslov Torah - R' Nasan Maimon | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/645 |
 | Chumash Rashi In Yiddish | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/615 |
@@ -161,7 +162,6 @@ to drop one, add its feed to `blocked.json`.
 | Parsha Shiur by R' Chaim Ozer Geldzahler | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/937 |
 | Parsha with Rabbi David Bibi | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/405 |
 | Pirkei Avot  (Ethics of Our Fathers) | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/883 |
-| Questions and Answers with Rabbi Yossi Paltiel | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/537 |
 | Rabbi Aaron L Raskin | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/142 |
 | Rabbi Avi Wiesenfeld | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/250 |
 | Rabbi Daniel Glatstein Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/222 |
@@ -268,7 +268,7 @@ to drop one, add its feed to `blocked.json`.
 | 8MinDaf by R’ Eli Stefansky | 8MinDaf by MDY | https://anchor.fm/s/127f25a8/podcast/rss |
 | Daf Yomi with R’ Eli Stefansky (MDY) | Mercaz Daf Yomi | https://anchor.fm/s/12958564/podcast/rss |
 
-## Mishpacha (95)
+## Mishpacha (96)
 
 | Show | Publisher | Feed |
 |---|---|---|
@@ -289,6 +289,7 @@ to drop one, add its feed to `blocked.json`.
 | אזמר בשבחין | משפחה פודקאסט | https://feed.podbean.com/azamerbishvachin/feed.xml |
 | אחד בדור | משפחה פודקאסט | https://feed.podbean.com/mishpachaechadbedor/feed.xml |
 | אימהות על אמת | משפחה פודקאסט | https://feed.podbean.com/imahotalemet/feed.xml |
+| אימהות על אמת | משפחה פודקאסט | https://feed.podbean.com/imahutalemet/feed.xml |
 | אישה עובדת | משפחה פודקאסט | https://feed.podbean.com/mishpachaishaovedet/feed.xml |
 | אליטוב ובלום | ללא צנזורה | משפחה פודקאסט | https://feed.podbean.com/lelotzenzura/feed.xml |
 | אליטוב פינת בלום | משפחה פודקאסט | https://feed.podbean.com/mishpachahebrew/feed.xml |
