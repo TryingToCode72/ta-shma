@@ -1,0 +1,4 @@
+feeds Counter({'ok': 1487, 'dead': 3})
+audio hosts 69 Counter({'ok': 140})
+image hosts 68 Counter({'ok': 106, 'dead': 1})
+IMAGE dead  | Parshah With Rabbi Gordon | /media/images/ | curl: (3) URL rejected: No host part in the URL
