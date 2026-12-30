@@ -1,5 +1,5 @@
 {
- "count": 1490,
+ "count": 1491,
  "shows": [
   {
    "about": "Enjoy a 10 minute overview of the entire Sicha. Great for a quick review, or even to learn the main points of the Sicha quickly. Following the learning cycle of Project Likkutei Sichos",
@@ -10202,16 +10202,6 @@
    "url": "https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/5918689/variant/31835"
   },
   {
-   "about": "Study and connect with the richness of the Torah with one verse a day from the daily Torah section. Delving into the layers, meaning and personal timely messages.",
-   "author": "Chabad of Tidewater - Rabbi Levi Brashevitzky",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/71/c0/11/71c01138-e7b2-b223-7b67-3ee3cb55992a/mza_8559183553865701374.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:Chabad.org / JLI",
-   "title": "Torah - Verse-A-Day",
-   "topics": [],
-   "url": "https://anchor.fm/s/10f6e1648/podcast/rss"
-  },
-  {
    "about": "Pensieri & Lezioni con Rav Shalom",
    "author": "Chabad Monteverde - Kolel Torà Roma",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/68/3e/49/683e49d6-8b52-ad45-bf2e-8b9eb2e085c1/mza_7650640063518355689.jpg/600x600bb.jpg",
@@ -10222,6 +10212,15 @@
     "news"
    ],
    "url": "https://anchor.fm/s/5582f6b8/podcast/rss"
+  },
+  {
+   "author": "Chabad Lubawitsch Niedersachsen",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ac/8e/61/ac8e611e-4a5c-a23f-62ec-775d79161f24/mza_4133865510425702561.png/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:Chabad.org / JLI",
+   "title": "Toraunterricht mit Rabbiner Benjamin Wolff sel.A.",
+   "topics": [],
+   "url": "https://media.rss.com/toraunterricht-mit-rabbiner-benjamin-wolff-sel-a/feed.xml"
   },
   {
    "author": "Chabad.org: Gila Lowell",
@@ -10305,7 +10304,7 @@
   },
   {
    "author": "HidabrootTV",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/16/21/7a/16217ae8-bcd9-b2c1-d4e8-9200d2df42bc/mza_4559353635100531268.jpg/600x600bb.jpg",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/23/f4/63/23f4634a-ff19-b8c7-4bbc-afe48e934f60/mza_12117743743811031862.jpg/600x600bb.jpg",
    "prevetted": false,
    "source": "org:Hidabroot",
    "title": "הידברות | Hidabroot",
@@ -10360,6 +10359,15 @@
    "url": "https://rss.jewishpodcasts.fm:443/rss/438"
   },
   {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/69/bb/09/69bb09c5-c3fb-37db-2e17-65fb8234116f/mza_4647182967947253424.jpeg/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:JewishPodcasts.fm",
+   "title": "Balanced Torah Living with Adam Rubin",
+   "topics": [],
+   "url": "https://rss.jewishpodcasts.fm:443/rss/255"
+  },
+  {
    "about": "14 Facts About the Book of Psalms 1. Tehillim Is Also Known as Psalms Tehillim , a book slim in size but towering in importance, has a special place in the Jewish library. Its Hebrew name, Tehillim (ת",
    "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/8a/d6/70/8ad67008-ef8f-9e38-22eb-054b3451108c/mza_1862850326584575097.jpg/600x600bb.jpg",
@@ -10387,12 +10395,34 @@
   },
   {
    "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/75/1a/d0/751ad067-75c5-fc9d-4fd3-4b585d684b9d/mza_10103124740755519157.png/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:JewishPodcasts.fm",
+   "title": "Chumash Rashi In Yiddish",
+   "topics": [
+    "parsha"
+   ],
+   "url": "https://rss.jewishpodcasts.fm:443/rss/615"
+  },
+  {
+   "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/6c/04/d7/6c04d7cd-af0e-be32-7a00-d6e0ebc45517/mza_6883233144212871277.jpg/600x600bb.jpg",
    "prevetted": false,
    "source": "org:JewishPodcasts.fm",
    "title": "Compassion coaching with Rabbi Elimelech Friedman",
    "topics": [],
    "url": "https://rss.jewishpodcasts.fm:443/rss/473"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/20/59/20/2059201d-ca1a-12e1-028f-096635113601/mza_17388158534194111691.jpg/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:JewishPodcasts.fm",
+   "title": "Connecting to the Parsha with Rabbi Rubin",
+   "topics": [
+    "parsha"
+   ],
+   "url": "https://rss.jewishpodcasts.fm:443/rss/285"
   },
   {
    "about": "Learn the Daf with the Key Meforshim topics related to the Daf and Shas Suguiyas",
@@ -10467,7 +10497,7 @@
   },
   {
    "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts114/v4/c0/7b/ca/c07bcafc-f867-bfdd-88a2-e8140a9109b2/mza_5741481384459692492.jpg/600x600bb.jpg",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/PodcastContent221/v4/1b/a8/7a/1ba87a03-cc08-2aa6-aa63-01f4132e8029/AIS_12760290151278321676.jpg/600x600bb.jpg",
    "prevetted": false,
    "source": "org:JewishPodcasts.fm",
    "title": "Deepening Our Relationship with Hashem with Naomi Shulman",
@@ -10516,6 +10546,15 @@
   },
   {
    "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/fd/1b/33/fd1b3306-648e-69e7-5bc7-ab662e94c39a/mza_15105314643835200909.jpg/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:JewishPodcasts.fm",
+   "title": "It's Genius",
+   "topics": [],
+   "url": "https://rss.jewishpodcasts.fm:443/rss/484"
+  },
+  {
+   "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/c0/d8/fb/c0d8fb9a-2246-e4a4-37c5-1980df627fc1/mza_963046463329699204.jpg/600x600bb.jpg",
    "prevetted": false,
    "source": "org:JewishPodcasts.fm",
@@ -10544,6 +10583,15 @@
     "business"
    ],
    "url": "https://rss.jewishpodcasts.fm:443/rss/437"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/82/36/00/82360063-8202-164c-1c88-8d80f2a8ddd8/mza_10279642669776929138.jpg/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:JewishPodcasts.fm",
+   "title": "Let's Kvetch",
+   "topics": [],
+   "url": "https://rss.jewishpodcasts.fm/rss/822"
   },
   {
    "about": "Jewish foundational concepts with Kabbalistic ideas and messages. Mussar and Emunah. Understanding not just what we need to do, but why we need to do it. Deep understanding of the stories in Tanach. U",
@@ -10627,26 +10675,6 @@
     "mussar"
    ],
    "url": "https://rss.jewishpodcasts.fm/rss/883"
-  },
-  {
-   "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/57/b2/ff/57b2ffab-5097-f191-9a10-f7f44a22e307/mza_16902778533178912621.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:JewishPodcasts.fm",
-   "title": "Practical Parenting with Yael Bertram",
-   "topics": [
-    "family"
-   ],
-   "url": "https://rss.jewishpodcasts.fm/rss/843"
-  },
-  {
-   "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/39/e1/4c/39e14c7c-85cb-e8cc-753a-f4a3396dc3e1/mza_1701674157631776167.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:JewishPodcasts.fm",
-   "title": "Questions and Answers with Rabbi Yossi Paltiel",
-   "topics": [],
-   "url": "https://rss.jewishpodcasts.fm:443/rss/537"
   },
   {
    "about": "Rabbi Aaron L. Raskin is a world-renowned spiritual leader and author who inspires his community with his ethical and spiritual guidance.",
@@ -10735,19 +10763,6 @@
    "url": "https://rss.jewishpodcasts.fm:443/rss/650"
   },
   {
-   "about": "Welcome to Virtual Yeshiva with Rabbi Shay Tahan! Rabbi Shay Tahan runs a very busy Bet Horaha where he helps people with their halachic questions via phone, text,emails or other means, he is very exp",
-   "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts123/v4/97/da/b8/97dab8e5-dbc8-e015-9c8d-a6389ded4639/mza_9615912856516261328.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "rank": 251,
-   "source": "org:JewishPodcasts.fm",
-   "title": "Rabbi Shay Tahan",
-   "topics": [
-    "halacha"
-   ],
-   "url": "https://rss.jewishpodcasts.fm:443/rss/426"
-  },
-  {
    "about": "Shiurim",
    "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/af/22/61/af22615c-a9a7-0606-92b4-5976545354ea/mza_2069200510166932529.jpg/600x600bb.jpg",
@@ -10772,28 +10787,6 @@
     "halacha"
    ],
    "url": "https://rss.jewishpodcasts.fm:443/rss/483"
-  },
-  {
-   "about": "Rav Dov Kahan Weekly Chovos Halevavos Shiur",
-   "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/d3/13/40/d3134099-4a60-53e7-057b-494cd1da8b16/mza_9276836729110931246.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "rank": 261,
-   "source": "org:JewishPodcasts.fm",
-   "title": "Rav Dov Kahan Weekly Chovos Halevavos Shiur",
-   "topics": [
-    "mussar"
-   ],
-   "url": "https://rss.jewishpodcasts.fm/rss/920"
-  },
-  {
-   "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/36/e0/e1/36e0e190-0fbe-3b94-2399-7eb1466318ec/mza_179661288022449231.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:JewishPodcasts.fm",
-   "title": "Rav Moshe-The Art of Psak with Rabbi Aryeh Klapper",
-   "topics": [],
-   "url": "https://rss.jewishpodcasts.fm:443/rss/367"
   },
   {
    "about": "Website: TrustHashem.Org 🛟📌🚦Learn how to place your trust only in Hashem and rely on His management of your affairs.🌏⏰️🌀 Have Bitachon Questions? Email us bitachon@trustHashem.org with feedback or que",
@@ -10866,6 +10859,31 @@
    "url": "https://rss.jewishpodcasts.fm/rss/930"
   },
   {
+   "about": "Shidduchim. Whether we are “in the parashah” ourselves, or it is our children, grandchildren, friends, or neighbors — we all know people searching for their zivug, awaiting the “Kriyas Yam Suf” that w",
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/4f/38/96/4f3896c0-c4a2-b224-a8b0-5c2ac37243db/mza_9701733355450202089.jpg/600x600bb.jpg",
+   "prevetted": false,
+   "rank": 287,
+   "source": "org:JewishPodcasts.fm",
+   "title": "Shidduchim - Mine or Hashems?  Rav Chaim Kanievsky on Shidduchim",
+   "topics": [
+    "parsha",
+    "family"
+   ],
+   "url": "https://rss.jewishpodcasts.fm/rss/871"
+  },
+  {
+   "about": "Incredible Shiurim Torah Classes from Great Rabbis. For dedication opportunities contact info@hayyetora.com. Www.hayyetora.com",
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/51/88/c3/5188c33a-c187-14e9-cc9a-b1be578a55e8/mza_13188759101124389195.jpg/600x600bb.jpg",
+   "prevetted": false,
+   "rank": 572,
+   "source": "org:JewishPodcasts.fm",
+   "title": "Shiurim Lectures Podcasts of Hayye Torah Ins.",
+   "topics": [],
+   "url": "https://rss.jewishpodcasts.fm/rss/912"
+  },
+  {
    "about": "Shiurim To Inspire",
    "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/36/a0/53/36a053d2-7dfa-a367-4caf-8b81bdc4bcad/mza_18402928362556720455.png/600x600bb.jpg",
@@ -10909,19 +10927,6 @@
     "interviews"
    ],
    "url": "https://rss.jewishpodcasts.fm:443/rss/462"
-  },
-  {
-   "about": "Growth-oriented Torah messages",
-   "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/e3/7e/b4/e37eb454-b4de-f2af-01be-1b66bbece606/mza_17313608633215923397.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "rank": 153,
-   "source": "org:JewishPodcasts.fm",
-   "title": "TachlisTalks: Growth-oriented Torah messages",
-   "topics": [
-    "mussar"
-   ],
-   "url": "https://rss.jewishpodcasts.fm:443/rss/115"
   },
   {
    "author": "JewishPodcasts.fm",
@@ -11019,19 +11024,6 @@
    "url": "https://rss.jewishpodcasts.fm/rss/824"
   },
   {
-   "about": "Rabbi Teldon is the Regional Director of the 38 Chabad Centers across Long Island. He has been doing interviews of interesting people on all types of interesting topics for the past 20 years. Enjoy an",
-   "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/1f/28/9d/1f289df1-4c8c-40dd-fbc1-7e093fc79669/mza_2181525747844243200.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:JewishPodcasts.fm",
-   "title": "The Jewish Spotlight with Rabbi Tuvia Teldon",
-   "topics": [
-    "chassidus",
-    "interviews"
-   ],
-   "url": "https://rss.jewishpodcasts.fm:443/rss/317"
-  },
-  {
    "about": "This podcast has been created by Rav Dovid Hekmatjah Braum to spread the light & wisdom of our Holy Torah !",
    "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/c7/c5/89/c7c58994-2e01-3262-9be9-65a20f2571f7/mza_13556482281006243840.jpg/600x600bb.jpg",
@@ -11112,15 +11104,6 @@
    "url": "https://rss.jewishpodcasts.fm/rss/164"
   },
   {
-   "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts114/v4/f4/7f/3d/f47f3d0f-a39d-608c-dcef-d65e4383d1a2/mza_2790955998191817542.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:JewishPodcasts.fm",
-   "title": "The Six Constant Mitzvos with Miriam Goldberg",
-   "topics": [],
-   "url": "https://rss.jewishpodcasts.fm:443/rss/135"
-  },
-  {
    "about": "Zichru is a new memory-based program designed to help Daf Yomi participants retain the Daf for the long term. We use Simanim, the Torah's prescribed method for making a kinyan on one's learning, to re",
    "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts114/v4/8c/90/0f/8c900f1a-1568-4866-a72c-6b505351a226/mza_17083203871352356644.jpg/600x600bb.jpg",
@@ -11135,23 +11118,21 @@
   },
   {
    "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/c2/ea/47/c2ea473e-2570-f600-b9e9-07af33cf526d/mza_835984392586471627.jpeg/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:JewishPodcasts.fm",
+   "title": "Think Smart. Act Smart.  A Shidduch Podcast powered by PartnersInShidduchim.com",
+   "topics": [],
+   "url": "https://rss.jewishpodcasts.fm:443/rss/172"
+  },
+  {
+   "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/4b/19/9a/4b199a97-de63-8509-bf01-1703fba1183c/mza_12497625634045378893.jpg/600x600bb.jpg",
    "prevetted": false,
    "source": "org:JewishPodcasts.fm",
    "title": "This Week in Torah by Charlie Harary",
    "topics": [],
    "url": "https://rss.jewishpodcasts.fm:443/rss/376"
-  },
-  {
-   "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/93/3c/5c/933c5c06-b23d-6aa9-1ee6-73c97e7637e5/mza_800410026085996739.jpeg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:JewishPodcasts.fm",
-   "title": "Tobi's Parsha Podcast",
-   "topics": [
-    "parsha"
-   ],
-   "url": "https://rss.jewishpodcasts.fm:443/rss/213"
   },
   {
    "about": "Torah Today",
@@ -11456,6 +11437,17 @@
     "hebrew"
    ],
    "url": "https://feed.podbean.com/imahotalemet/feed.xml"
+  },
+  {
+   "author": "משפחה פודקאסט",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ae/e2/e4/aee2e423-f4d8-132b-7f2b-ca42f2377510/mza_6038592507936362511.jpeg/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:Mishpacha",
+   "title": "אימהות על אמת",
+   "topics": [
+    "hebrew"
+   ],
+   "url": "https://feed.podbean.com/imahutalemet/feed.xml"
   },
   {
    "author": "משפחה פודקאסט",
@@ -12612,7 +12604,7 @@
   {
    "about": "YUTORAH: -- Recent Shiurim",
    "author": "Yeshiva University",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/37/9f/c0/379fc0f1-4cac-213b-8a58-3f0fb394d6d5/mza_17763408512152009805.jpg/600x600bb.jpg",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/PodcastContent221/v4/4e/a9/d7/4ea9d7a5-be5f-e92d-b7fa-e96a886fb9d7/AIS_13090341513800810220.jpg/600x600bb.jpg",
    "prevetted": false,
    "source": "org:YU",
    "title": "YUTORAH:  -- Recent Shiurim",
@@ -14474,6 +14466,19 @@
    "url": "https://anchor.fm/s/10f48890/podcast/rss"
   },
   {
+   "about": "Growth-oriented Torah messages",
+   "author": "Rabbi Yitzchok Preis",
+   "image": "https://s3.jewishpodcasts.fm/img/202/1595683922987__tachlis_talks_2.jpg",
+   "prevetted": false,
+   "rank": 153,
+   "source": "list",
+   "title": "TachlisTalks",
+   "topics": [
+    "mussar"
+   ],
+   "url": "https://rss.jewishpodcasts.fm:443/rss/115"
+  },
+  {
    "about": "Weekly parsha",
    "author": "Rabbi Benjamin Yudin",
    "image": "https://s3.amazonaws.com/files.nachumsegal.com/prod/public/album_art/27.jpg",
@@ -15056,6 +15061,19 @@
    "url": "https://rss.jewishpodcasts.fm:443/rss/257"
   },
   {
+   "about": "Welcome to Virtual Yeshiva with Rabbi Shay Tahan! Rabbi Shay Tahan runs a very busy Bet Horaha where he helps people with their halachic questions via phone, text,emails or other means, he is very exp",
+   "author": "JewishPodcasts.fm",
+   "image": "https://s3.jewishpodcasts.fm/img/2/1633026243716.jpg",
+   "prevetted": false,
+   "rank": 251,
+   "source": "list",
+   "title": "Rabbi Shay Tahan",
+   "topics": [
+    "halacha"
+   ],
+   "url": "https://rss.jewishpodcasts.fm:443/rss/426"
+  },
+  {
    "about": "Rabbi Moshe Chaim of Yeshiva Aish HaTorah is an expert Jewish educator, specializing in teaching about happiness, personal development, and many deep aspects of the mystical Torah. Kollel Toras Chaim",
    "author": "Kollel Toras Chaim",
    "image": "https://artwork.captivate.fm/3056462c-162f-426a-a46c-2ede0dce1d41/Likutei-Cafe-R-Moshe-Chaim-Eade-3000x3000.jpg",
@@ -15120,6 +15138,19 @@
     "halacha"
    ],
    "url": "https://rss.jewishpodcasts.fm:443/rss/597"
+  },
+  {
+   "about": "Rav Dov Kahan Weekly Chovos Halevavos Shiur",
+   "author": "JewishPodcasts.fm",
+   "image": "https://s3.jewishpodcasts.fm/img/2485/1781808696174.jpg",
+   "prevetted": false,
+   "rank": 261,
+   "source": "list",
+   "title": "Rav Dov Kahan Weekly Chovos Halevavos Shiur",
+   "topics": [
+    "mussar"
+   ],
+   "url": "https://rss.jewishpodcasts.fm/rss/920"
   },
   {
    "about": "Reb Nosson of Breslov, the beloved disciple of Rebbe Nachman, carried his Rebbe’s light into the world with boundless devotion. Through his writings, prayers, and letters, we are given a path to live",
@@ -15289,20 +15320,6 @@
     "chassidus"
    ],
    "url": "https://feeds.transistor.fm/the-alter-rebbes-tanya-w-rav-shlomo-katz"
-  },
-  {
-   "about": "Shidduchim. Whether we are “in the parashah” ourselves, or it is our children, grandchildren, friends, or neighbors — we all know people searching for their zivug, awaiting the “Kriyas Yam Suf” that w",
-   "author": "JewishPodcasts.fm",
-   "image": "https://s3.jewishpodcasts.fm/img/2/1760711161602.jpg",
-   "prevetted": false,
-   "rank": 287,
-   "source": "list",
-   "title": "Shidduchim - Mine or Hashems?  Rav Chaim Kanievsky on Shidduchim",
-   "topics": [
-    "parsha",
-    "family"
-   ],
-   "url": "https://rss.jewishpodcasts.fm/rss/871"
   },
   {
    "about": "A series of shiurim series to help prepare ourselves to meet the King. New insights on the pnimiut of these important days.",
@@ -17923,17 +17940,6 @@
    "url": "https://anchor.fm/s/10c1a4570/podcast/rss"
   },
   {
-   "about": "Incredible Shiurim Torah Classes from Great Rabbis. For dedication opportunities contact info@hayyetora.com. Www.hayyetora.com",
-   "author": "JewishPodcasts.fm",
-   "image": "https://s3.jewishpodcasts.fm/img/2471/1777054202714.jpg",
-   "prevetted": false,
-   "rank": 572,
-   "source": "list",
-   "title": "Shiurim Lectures Podcasts of Hayye Torah Ins.",
-   "topics": [],
-   "url": "https://rss.jewishpodcasts.fm/rss/912"
-  },
-  {
    "about": "by Rabbi Nachman Simon A Podcast that summarizes the weekly Torah portion or Holiday in just one minute.",
    "author": "JewishPodcasts.fm",
    "image": "https://s3.jewishpodcasts.fm/img/407/1604683223958__1604419619263__Torah_on_One_Foot_Podcast_Logo-13.png",
@@ -18120,5 +18126,5 @@
    "url": "https://media.rss.com/philadelphia-community-kollel-mishna-yomi/feed.xml"
   }
  ],
- "updated": "2026-12-24T14:57:38+00:00"
+ "updated": "2026-12-30T13:50:39+00:00"
 }
