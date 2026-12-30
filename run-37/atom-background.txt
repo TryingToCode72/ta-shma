@@ -1,0 +1,25 @@
+cold start TotalTime: 588
+cold start TotalTime: 543
+cold start TotalTime: 581
+scrolling home: Total frames rendered: 235;Janky frames: 40 (17.02%);50th: 5ms;90th: 21ms;95th: 22ms;99th: 69ms;Slow UI thread: 0;Slow bitmap uploads: 0;Slow issue draw commands: 2;
+scrolling browse: Total frames rendered: 84;Janky frames: 35 (41.67%);50th: 8ms;90th: 22ms;95th: 93ms;99th: 300ms;Slow UI thread: 0;Slow bitmap uploads: 0;Slow issue draw commands: 6;
+scrolling library: Total frames rendered: 94;Janky frames: 6 (6.38%);50th: 5ms;90th: 8ms;95th: 22ms;99th: 150ms;Slow UI thread: 0;Slow bitmap uploads: 0;Slow issue draw commands: 2;
+scrolling a show: Total frames rendered: 302;Janky frames: 0 (0.00%);50th: 5ms;90th: 6ms;95th: 7ms;99th: 7ms;Slow UI thread: 0;Slow bitmap uploads: 0;Slow issue draw commands: 0;
+scrolling all shows: Total frames rendered: 305;Janky frames: 0 (0.00%);50th: 6ms;90th: 8ms;95th: 8ms;99th: 9ms;Slow UI thread: 0;Slow bitmap uploads: 0;Slow issue draw commands: 0;
+memory while playing:  TOTAL 78157 68772 900 0 77545 48974 28570
+PASS another app in front: 25015 ms in 24 s
+PASS screen off: 25007 ms in 24 s
+doze: IDLE
+PASS deep sleep: 45014 ms in 45 s
+PASS battery saver: 25012 ms in 24 s
+ended by the phone, alive: []
+PASS limited by the listener (expected to stop): 25190 ms in 24 s
+alive: [4139] service: 1
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="times" value="1" />
+    <long name="at" value="344009" />
+    <int name="boot" value="1" />
+    <long name="asked" value="1798642016128" />
+    <string name="version">5.1</string>
+</map>
