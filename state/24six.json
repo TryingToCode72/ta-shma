@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-29T15:53:18.955843+00:00",
+ "last_run": "2026-12-30T13:50:39.325404+00:00",
  "last_scan": "2026-12-12T23:10:00.490697+00:00",
  "orgs": {
   "Agudath Israel": [],
@@ -104,7 +104,7 @@
     "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/32300"
    },
    {
-    "author": "Chabad.org: Eliyahu Kaminetzky",
+    "author": "Chabad.org: Eli Nosson Silberberg",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/3c/c1/8f/3cc18fe6-5369-3101-6b0e-a970d5d25461/mza_736934474475276792.png/600x600bb.jpg",
     "title": "In-Depth Rambam Insights",
     "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31404"
@@ -194,7 +194,7 @@
     "url": "https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4993001/variant/32114"
    },
    {
-    "author": "Chabad.org: Esther Hecht",
+    "author": "Chabad.org: Chana Margulies",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/67/af/4b/67af4bac-f3fa-162e-cdb5-8a4e13768cc6/mza_292799938449222330.png/600x600bb.jpg",
     "title": "Our 613",
     "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/29119"
@@ -497,6 +497,12 @@
    },
    {
     "author": "JewishPodcasts.fm",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/69/bb/09/69bb09c5-c3fb-37db-2e17-65fb8234116f/mza_4647182967947253424.jpeg/600x600bb.jpg",
+    "title": "Balanced Torah Living with Adam Rubin",
+    "url": "https://rss.jewishpodcasts.fm:443/rss/255"
+   },
+   {
+    "author": "JewishPodcasts.fm",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/8a/d6/70/8ad67008-ef8f-9e38-22eb-054b3451108c/mza_1862850326584575097.jpg/600x600bb.jpg",
     "title": "Book of Psalms - A Deep Look Inside Each Tehillim",
     "url": "https://rss.jewishpodcasts.fm/rss/880"
@@ -698,12 +704,6 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e3/f7/78/e3f77895-729c-c7b7-6842-0d6eafa38a72/mza_4965781671203184213.jpg/600x600bb.jpg",
     "title": "Pirkei Avot  (Ethics of Our Fathers)",
     "url": "https://rss.jewishpodcasts.fm/rss/883"
-   },
-   {
-    "author": "JewishPodcasts.fm",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/39/e1/4c/39e14c7c-85cb-e8cc-753a-f4a3396dc3e1/mza_1701674157631776167.jpg/600x600bb.jpg",
-    "title": "Questions and Answers with Rabbi Yossi Paltiel",
-    "url": "https://rss.jewishpodcasts.fm:443/rss/537"
    },
    {
     "author": "JewishPodcasts.fm",
@@ -1297,6 +1297,12 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/01/71/5f/01715f3c-f3bb-15c5-46a0-fcf150753b83/mza_8022625114279039725.jpeg/600x600bb.jpg",
     "title": "אימהות על אמת",
     "url": "https://feed.podbean.com/imahotalemet/feed.xml"
+   },
+   {
+    "author": "משפחה פודקאסט",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/ae/e2/e4/aee2e423-f4d8-132b-7f2b-ca42f2377510/mza_6038592507936362511.jpeg/600x600bb.jpg",
+    "title": "אימהות על אמת",
+    "url": "https://feed.podbean.com/imahutalemet/feed.xml"
    },
    {
     "author": "משפחה פודקאסט",
@@ -2663,7 +2669,7 @@
    },
    {
     "author": "Yeshiva University",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/37/9f/c0/379fc0f1-4cac-213b-8a58-3f0fb394d6d5/mza_17763408512152009805.jpg/600x600bb.jpg",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/PodcastContent221/v4/4e/a9/d7/4ea9d7a5-be5f-e92d-b7fa-e96a886fb9d7/AIS_13090341513800810220.jpg/600x600bb.jpg",
     "title": "YUTORAH:  -- Recent Shiurim",
     "url": "https://www.yutorah.org/rss/RecentAudioShiurim?teacherID=80273&organizationId=301"
    },
