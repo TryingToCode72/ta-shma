@@ -8,7 +8,7 @@ android {
         minSdk 23
         targetSdk 35
         versionCode Integer.parseInt(System.getenv('VERSION_CODE') ?: '7')
-        versionName '4.2'
+        versionName '5.0' + (System.getenv('VERSION_SUFFIX') ?: '')
     }
     signingConfigs {
         release {
@@ -38,5 +38,6 @@ dependencies {
     def media3 = '1.5.1'
     implementation "androidx.media3:media3-exoplayer:$media3"
     implementation "androidx.media3:media3-common:$media3"
+    implementation "androidx.media3:media3-datasource:$media3"
     implementation "androidx.media3:media3-extractor:$media3"
 }

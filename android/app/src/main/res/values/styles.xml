@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="TaShma" parent="android:Theme.Material">
+    <style name="TaShma" parent="android:Theme.Material.NoActionBar">
         <item name="android:colorPrimary">@color/bg</item>
         <item name="android:colorPrimaryDark">@color/bg</item>
         <item name="android:colorAccent">@color/accent</item>
@@ -8,20 +8,16 @@
         <item name="android:navigationBarColor">@color/bg</item>
         <item name="android:statusBarColor">@color/bg</item>
         <item name="android:textColorPrimary">@color/text</item>
-        <item name="android:actionBarStyle">@style/TaShma.Bar</item>
-        <item name="android:alertDialogTheme">@style/TaShma.Dialog</item>
     </style>
-    <style name="TaShma.Bar" parent="android:Widget.Material.ActionBar.Solid">
-        <item name="android:background">@color/bg</item>
-        <item name="android:elevation">0dp</item>
-        <item name="android:titleTextStyle">@style/TaShma.BarTitle</item>
-    </style>
-    <style name="TaShma.BarTitle" parent="android:TextAppearance.Material.Widget.ActionBar.Title">
-        <item name="android:textColor">@color/text</item>
-        <item name="android:textStyle">bold</item>
-    </style>
-    <style name="TaShma.Dialog" parent="android:Theme.Material.Dialog.Alert">
+    <style name="TaShma.Sheet" parent="android:Theme.Material.Dialog">
         <item name="android:colorAccent">@color/accent</item>
-        <item name="android:background">@color/card</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowMinWidthMajor">0dp</item>
+        <item name="android:windowMinWidthMinor">0dp</item>
+        <item name="android:windowAnimationStyle">@style/TaShma.SheetMotion</item>
+    </style>
+    <style name="TaShma.SheetMotion">
+        <item name="android:windowEnterAnimation">@anim/up_in</item>
+        <item name="android:windowExitAnimation">@anim/down_out</item>
     </style>
 </resources>

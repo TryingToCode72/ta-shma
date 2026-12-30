@@ -21,6 +21,8 @@ Standard library only, so the GitHub job needs no installs.
 import argparse, csv, datetime, difflib, html, json, os, re, sys, time, unicodedata
 import urllib.error, urllib.parse, urllib.request
 
+import enrich
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state", "24six.json")
 UA = "TaShmaAllowlistBot/1.0 (+https://github.com)"
@@ -341,6 +343,8 @@ def build(state):
     for m in manual:
         add({"url": m["url"], "title": m.get("title", ""), "author": m.get("author", ""),
              "image": m.get("image", ""), "source": "list", "prevetted": False})
+    enrich.fetch_images(out, 400)
+    enrich.apply(out)              # topics, descriptions and artwork for the app's Browse screen
     save(os.path.join(ROOT, "allowlist.json"),
          {"updated": now().isoformat(timespec="seconds"), "count": len(out), "shows": out})
 

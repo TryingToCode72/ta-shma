@@ -22,9 +22,11 @@ final class FeedParser {
         String title = "";
         String author = "";
         String imageUrl = "";
-        String description = "";
+        String description = "", link = "";
         final List<Episode> episodes = new ArrayList<>();
         boolean fromCache;
+        boolean broken;          // ended in the middle of something unreadable
+        boolean serial;          // meant to be heard in order
     }
 
     private static final String ITUNES = "http://www.itunes.com/dtds/podcast-1.0.dtd";
@@ -33,9 +35,24 @@ final class FeedParser {
     static Feed load(Context c, String feedUrl) throws Exception {
         File cache = Net.cacheFile(c, "feeds", Store.normalize(feedUrl));
         try {
-            byte[] data = Net.get(Store.normalize(feedUrl));
+            android.content.SharedPreferences marks = c.getApplicationContext().getSharedPreferences("kosherpods_http", Context.MODE_PRIVATE);
+            String k = Store.key(feedUrl);
+            String[] m = cache.exists() ? new String[]{marks.getString("e:" + k, null), marks.getString("m:" + k, null)} : new String[2];
+            byte[] data = Net.get(Store.normalize(feedUrl), m);
+            if (data == null) {                              // nothing new since last time
+                byte[] old = Net.readFile(cache);
+                if (old != null) return parse(old);
+                data = Net.get(Store.normalize(feedUrl));
+                m = new String[2];
+            }
             Feed f = parse(data);
-            Net.writeFile(cache, data);
+            if (f.broken) {                                  // what was saved before may hold more
+                byte[] old = Net.readFile(cache);
+                Feed was = old == null ? null : parse(old);
+                if (was != null && was.episodes.size() > f.episodes.size()) { was.fromCache = true; return was; }
+            }
+            if (Net.writeFile(cache, data)) marks.edit().putString("e:" + k, m[0]).putString("m:" + k, m[1]).apply();
+            EpisodeIndex.write(c, feedUrl, f.episodes);
             return f;
         } catch (Exception e) {
             byte[] old = Net.readFile(cache);
@@ -46,9 +63,16 @@ final class FeedParser {
         }
     }
 
+    /** The last saved copy, or null. */
+    static Feed cached(Context c, String feedUrl) throws Exception {
+        byte[] old = Net.readFile(Net.cacheFile(c, "feeds", Store.normalize(feedUrl)));
+        return old == null ? null : parse(old);
+    }
+
     static Feed parse(byte[] data) throws Exception {
         XmlPullParser p = Xml.newPullParser();
         p.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, true);
+        try { p.setFeature("http://xmlpull.org/v1/doc/features.html#relaxed", true); } catch (Exception ignored) { }       // a stray & is no reason to give up
         p.setInput(new ByteArrayInputStream(data), null);
         Feed feed = new Feed();
         Episode ep = null;
@@ -70,6 +94,9 @@ final class FeedParser {
                     }
                 } else if ("image".equals(name) && ep == null && (ns == null || ns.isEmpty())) {
                     inImage = true;
+                } else if ("chapters".equals(name) && ep != null) {
+                    String url = p.getAttributeValue(null, "url");
+                    if (url != null) ep.chaptersUrl = url.trim();
                 } else if ("enclosure".equals(name) && ep != null) {
                     String url = p.getAttributeValue(null, "url");
                     if (url != null && ep.audioUrl.isEmpty()) ep.audioUrl = url.trim();
@@ -78,13 +105,17 @@ final class FeedParser {
                     String text = null;
                     if ("title".equals(name) || "pubDate".equals(name) || "author".equals(name)
                             || "duration".equals(name) || "description".equals(name)
-                            || "summary".equals(name) || "url".equals(name) || "encoded".equals(name)) {
+                            || "summary".equals(name) || "url".equals(name) || "encoded".equals(name) || "link".equals(name) || "season".equals(name) || "episode".equals(name) || "type".equals(name) || "guid".equals(name)) {
                         text = safeText(p);
                     }
                     if (text != null) {
                         text = text.trim();
                         if (ep != null) {
                             if ("title".equals(name) && (ns == null || ns.isEmpty())) ep.title = text;
+                            else if ("link".equals(name) && text.startsWith("http")) ep.link = text;
+                            else if ("guid".equals(name)) ep.guid = text;
+                            else if ("season".equals(name)) ep.season = number(text);
+                            else if ("episode".equals(name)) ep.number = number(text);
                             else if ("pubDate".equals(name)) { ep.pubDate = text; ep.pubMillis = parseDate(text); }
                             else if ("duration".equals(name)) ep.duration = formatDuration(text);
                             else if (("description".equals(name) || "summary".equals(name) || "encoded".equals(name))
@@ -93,6 +124,8 @@ final class FeedParser {
                             if ("url".equals(name) && feed.imageUrl.isEmpty()) feed.imageUrl = text;
                         } else {
                             if ("title".equals(name) && feed.title.isEmpty()) feed.title = text;
+                            else if ("type".equals(name)) feed.serial = text.equalsIgnoreCase("serial");
+                            else if ("link".equals(name) && text.startsWith("http") && feed.link.isEmpty()) feed.link = text;
                             else if ("author".equals(name) && ITUNES.equals(ns)) feed.author = text;
                             else if (("description".equals(name) || "summary".equals(name)) && feed.description.isEmpty())
                                 feed.description = text;
@@ -110,7 +143,7 @@ final class FeedParser {
                     inImage = false;
                 }
             }
-            ev = p.next();
+            try { ev = p.next(); } catch (Exception e) { if (feed.episodes.isEmpty()) throw e; feed.broken = true; break; }
         }
         if (!sawRss) throw new Exception("That link is not a podcast RSS feed");
         Collections.sort(feed.episodes, new Comparator<Episode>() {
@@ -118,6 +151,8 @@ final class FeedParser {
         });
         return feed;
     }
+
+    private static int number(String s) { try { return Math.max(0, Integer.parseInt(s)); } catch (NumberFormatException e) { return 0; } }
 
     private static String safeText(XmlPullParser p) {
         try {

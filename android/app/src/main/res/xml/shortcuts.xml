@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="resume" android:icon="@drawable/ic_play_arrow_fill" android:shortcutShortLabel="@string/go_resume">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.kosherpods" android:targetClass="app.kosherpods.MainActivity">
+            <extra android:name="go" android:value="resume" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="new" android:icon="@drawable/ic_podcasts" android:shortcutShortLabel="@string/go_new">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.kosherpods" android:targetClass="app.kosherpods.MainActivity">
+            <extra android:name="go" android:value="new" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="downloads" android:icon="@drawable/ic_download" android:shortcutShortLabel="@string/go_downloads">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.kosherpods" android:targetClass="app.kosherpods.MainActivity">
+            <extra android:name="go" android:value="downloads" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="search" android:icon="@drawable/ic_search" android:shortcutShortLabel="@string/go_search">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.kosherpods" android:targetClass="app.kosherpods.MainActivity">
+            <extra android:name="go" android:value="search" />
+        </intent>
+    </shortcut>
+</shortcuts>

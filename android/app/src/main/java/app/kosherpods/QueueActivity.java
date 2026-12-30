@@ -1,225 +1,324 @@
 package app.kosherpods;
 
-import android.app.Activity;
-import android.app.AlertDialog;
-import android.content.DialogInterface;
-import android.content.Intent;
+import android.content.Context;
 import android.os.Bundle;
-import android.os.Handler;
-import android.text.TextUtils;
-import android.view.Gravity;
 import android.view.KeyEvent;
-import android.view.Menu;
-import android.view.MenuItem;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.AdapterView;
-import android.widget.BaseAdapter;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ListView;
 import android.widget.TextView;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/** Up Next queue. DownloadsActivity reuses it for downloaded episodes. */
-public class QueueActivity extends Activity implements PlayerService.Listener {
-    protected Library lib;
-    protected Store store;
-    protected final List<Episode> items = new ArrayList<>();
-    private BaseAdapter adapter;
-    private TextView empty, count;
-    private ListView list;
-    private MiniPlayer mini;
-    private final Handler handler = new Handler();
-    private final Runnable poll = new Runnable() {
-        @Override public void run() { if (adapter != null) adapter.notifyDataSetChanged(); handler.postDelayed(this, 2000); }
-    };
+/** Up Next: what's playing, then the queue. Drag the handles, or press 4 / 6 on a keypad, to reorder. */
+public class QueueActivity extends Base {
+    static final int COLOR = 0xFF25767A;
+    private DragList list;
+    private Rows.Adapter<Episode> adapter;
+    private LinearLayout nowBox;
+    private FrameLayout holder;
+    private View empty;
+    private TextView count, clear;
+    private String shownNow = "";
 
-    protected boolean downloadsMode() { return false; }
+    /** ListView whose rows can be dragged by the handle at the right edge. */
+    private final class DragList extends Rows.Steady {
+        private int from = -1;
+        private View lifted;
 
-    protected String heading() { return "Up Next"; }
+        DragList(Context c) { super(c); }
 
-    protected String emptyText() {
-        return "Nothing queued.\n\nOn any episode, press and hold (or long-press OK) and choose “Play next” or “Add to Up Next”.";
+        private int handle() { return Ui.touch(getContext(), 48) + Ui.dp(getContext(), 6); }        // the column of the handles, with the margin beside it
+
+        @Override public boolean onInterceptTouchEvent(MotionEvent e) {
+            switch (e.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    removeCallbacks(grab);
+                    downY = e.getY();
+                    at = e.getX() > getWidth() - handle() ? pointToPosition((int) e.getX(), (int) e.getY()) - getHeaderViewsCount() : -1;
+                    from = -1;
+                    drop();
+                    if (super.onInterceptTouchEvent(e)) return true;              // still rolling: this touch only stops it
+                    if (at >= 0 && at < adapter.items.size()) postDelayed(grab, 140);
+                    return false;
+                case MotionEvent.ACTION_MOVE:
+                    if (from >= 0) return true;
+                    if (Math.abs(e.getY() - downY) > android.view.ViewConfiguration.get(getContext()).getScaledTouchSlop()) removeCallbacks(grab);       // scrolling with the thumb at the edge
+                    break;
+                case MotionEvent.ACTION_UP:
+                case MotionEvent.ACTION_CANCEL:
+                    removeCallbacks(grab);
+                    if (from >= 0) { from = -1; drop(); return true; }              // picked up and put down again
+                    break;
+                default: break;
+            }
+            return super.onInterceptTouchEvent(e);
+        }
+
+        // a row being swiped keeps the finger to itself
+        @Override public void requestDisallowInterceptTouchEvent(boolean no) { if (no) removeCallbacks(grab); super.requestDisallowInterceptTouchEvent(no); }
+
+        private float downY;
+        private int at = -1;
+        /** A moment's hold picks the row up. */
+        private final Runnable grab = () -> {
+            if (at < 0 || at >= adapter.items.size()) return;
+            from = at;
+            was = lib.queue();
+            View v = getChildAt(from + getHeaderViewsCount() - getFirstVisiblePosition());
+            if (v != null) { v.cancelLongPress(); v.setPressed(false); }
+            performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
+            lift();
+        };
+        private List<Episode> was;
+
+        private void lift() {
+            drop();
+            View v = getChildAt(from + getHeaderViewsCount() - getFirstVisiblePosition());
+            if (v != null) { lifted = v; v.setBackgroundColor(Ui.CARD_HI); }
+        }
+
+        private void drop() { if (lifted != null) lifted.setBackground(null); lifted = null; }
+
+        @Override public boolean onTouchEvent(MotionEvent e) {
+            if (from < 0) { removeCallbacks(grab); return super.onTouchEvent(e); }
+            switch (e.getActionMasked()) {
+                case MotionEvent.ACTION_MOVE: {
+                    int y = (int) e.getY(), edge = Ui.dp(getContext(), 40);
+                    if (y < edge) smoothScrollBy(-edge / 2, 40);
+                    else if (y > getHeight() - edge) smoothScrollBy(edge / 2, 40);
+                    int p = pointToPosition(getWidth() / 2, y) - getHeaderViewsCount();
+                    if (p >= 0 && p < adapter.items.size() && p != from) {
+                        drop();
+                        adapter.items.add(p, adapter.items.remove(from));
+                        from = p;
+                        adapter.notifyDataSetChanged();
+                        post(this::lift);
+                    }
+                    return true;
+                }
+                case MotionEvent.ACTION_UP:
+                case MotionEvent.ACTION_CANCEL:
+                    from = -1;
+                    drop();
+                    // only the order comes from the screen: an episode that started playing meanwhile stays out
+                    List<Episode> live = lib.queue(), out = new ArrayList<>();
+                    for (Episode x : adapter.items) for (Episode y : live) if (y.audioUrl.equals(x.audioUrl)) out.add(y);
+                    for (Episode y : live) if (!out.contains(y)) out.add(y);
+                    boolean same = out.size() == live.size();
+                    for (int i = 0; same && i < out.size(); i++) same = out.get(i).audioUrl.equals(live.get(i).audioUrl);
+                    if (!same) lib.setQueue(out);
+                    refresh();
+                    if (!same) moved(was);
+                    return true;
+                default: return true;
+            }
+        }
     }
 
-    protected List<Episode> load() { return lib.queue(); }
+    @Override protected int tab() { return NavBar.LIBRARY; }
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        lib = new Library(this);
-        store = new Store(this);
-        setTitle("");
-        getActionBar().setDisplayHomeAsUpEnabled(true);
-        getActionBar().setElevation(0);
-        LinearLayout root = Ui.vertical(this, 0);
-        LinearLayout head = Ui.vertical(this, 0);
-        head.setPadding(Ui.dp(this, 18), 0, Ui.dp(this, 18), Ui.dp(this, 8));
-        count = Ui.label(this, "");
-        head.addView(count);
-        head.addView(Ui.heading(this, heading()));
-        root.addView(head, Ui.matchWrap());
-        empty = Ui.text(this, emptyText(), 15, Ui.SUBTLE, false);
-        empty.setGravity(Gravity.CENTER);
-        int ep = Ui.dp(this, 28);
-        empty.setPadding(ep, ep, ep, ep);
-        root.addView(empty, Ui.matchWrap());
-        list = new ListView(this);
-        Ui.styleList(this, list);
-        root.addView(list, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
-        mini = new MiniPlayer(this);
-        root.addView(mini.view, Ui.matchWrap());
-        setContentView(root);
-
-        adapter = new BaseAdapter() {
-            @Override public int getCount() { return items.size(); }
-            @Override public Object getItem(int i) { return items.get(i); }
-            @Override public long getItemId(int i) { return i; }
-            @Override public View getView(int i, View convert, ViewGroup parent) { return row(convert, items.get(i), i); }
+        LinearLayout page = Ui.vertical(this);
+        clear = Ui.textButton(this, "Clear", v -> clear());
+        View more = Ui.iconButton(this, R.drawable.ic_more_vert, "More options", v -> menu());
+        page.addView(Ui.tiny(this) ? topBar("Up Next", more) : topBar("Up Next", clear, more), Ui.matchWrap());        // the smallest screen has it in the menu, away from a slip of the thumb
+        holder = new FrameLayout(this);
+        list = new DragList(this);
+        list.setDivider(null);
+        list.setSelector(new android.graphics.drawable.ColorDrawable(0));
+        list.setItemsCanFocus(true);
+        list.setVerticalScrollBarEnabled(false);
+        list.setClipToPadding(false);
+        list.setPadding(0, 0, 0, Ui.dp(this, 16));
+        LinearLayout h = Ui.vertical(this);
+        nowBox = Ui.vertical(this);
+        h.addView(nowBox, Ui.matchWrap());
+        count = Ui.lines(Ui.text(this, "", 13, 0xFFD5D9E2, Ui.MEDIUM), 1);
+        count.setPadding(Ui.edge(this), Ui.dp(this, 12), Ui.edge(this), Ui.dp(this, 6));
+        h.addView(count);
+        list.addHeaderView(h, null, false);
+        adapter = new Rows.Adapter<Episode>() {
+            @Override View row(View convert, final Episode e, final int pos) {
+                View v = Rows.episode(QueueActivity.this, convert, e, true, null, () -> refresh());
+                ImageView grip = ((Rows.Holder) v.getTag()).more;
+                Ui.setIcon(grip, R.drawable.ic_drag_handle, Ui.SUBTLE, "Drag to move");
+                grip.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);      // hold for Move up and Move down
+                grip.setFocusable(false);
+                grip.setOnClickListener(x -> more(e));          // a tap that was meant to drag must not start the episode
+                ((Rows.Holder) v.getTag()).icon2.setVisibility(View.GONE);
+                v.setOnClickListener(x -> play(e));
+                Rows.swipe(v, R.drawable.ic_remove, () -> remove(e));
+                v.setOnLongClickListener(x -> { more(e); return true; });
+                v.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+                    @Override public void onInitializeAccessibilityNodeInfo(View h, android.view.accessibility.AccessibilityNodeInfo i) {
+                        super.onInitializeAccessibilityNodeInfo(h, i);
+                        i.setClassName("android.widget.Button");
+                        if (pos > 0) i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.a11y_up, "Move up"));
+                        if (pos < adapter.items.size() - 1) i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.a11y_down, "Move down"));
+                        i.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.a11y_queue, "Remove from Up Next"));
+                    }
+                    @Override public boolean performAccessibilityAction(View h, int action, Bundle b) {
+                        if (action == R.id.a11y_up || action == R.id.a11y_down) { move(pos, action == R.id.a11y_up ? pos - 1 : pos + 1); return true; }
+                        if (action == R.id.a11y_queue) { remove(e); return true; }
+                        return super.performAccessibilityAction(h, action, b);
+                    }
+                });
+                return v;
+            }
+            @Override String id(Episode e) { return e.audioUrl; }
         };
         list.setAdapter(adapter);
-        list.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            @Override public void onItemClick(AdapterView<?> a, View v, int pos, long id) { play(items.get(pos)); }
-        });
-        list.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
-            @Override public boolean onItemLongClick(AdapterView<?> a, View v, int pos, long id) { menu(pos); return true; }
-        });
+        holder.addView(list);
+        page.addView(holder, Ui.fill());
+        page.setBackground(Tint.header(COLOR, 0.6f, Ui.dp(this, 230)));
+        frame(page, true, !Ui.compact(this));
+        refresh();
         list.requestFocus();
     }
 
-    private void play(Episode e) {
-        Show s = store.find(e.feedUrl);
-        if (s == null) { Ui.toast(this, "That show is no longer allowed."); return; }
-        if (!downloadsMode()) lib.dequeue(e.audioUrl);
-        PlayerService.play(this, s, e);
-        startActivity(new Intent(this, PlayerActivity.class));
+    private void play(Episode e) { Rows.play(this, e); }
+
+    private void more(final Episode e) {
+        final int pos = adapter.items.indexOf(e);
+        Sheet s = new Sheet(this).header(e.art(), e.title, e.showTitle)
+                .numbered(1).row(R.drawable.ic_play_arrow_fill, "Play now", () -> play(e));
+        // the same key does the same wherever the episode stands
+        if (pos > 0) s.numbered(2).row(R.drawable.ic_vertical_align_top, "Move to top", () -> { List<Episode> before = lib.queue(); lib.enqueue(e, true); refresh(); moved(before); });
+        if (pos > 0) s.numbered(4).row(R.drawable.ic_keyboard_arrow_up, "Move up", () -> move(pos, pos - 1));
+        if (pos >= 0 && pos < adapter.items.size() - 1) s.numbered(6).row(R.drawable.ic_keyboard_arrow_down, "Move down", () -> move(pos, pos + 1));
+        s.numbered(7).row(R.drawable.ic_remove, "Remove from Up Next", () -> remove(e))
+                .numbered(9).row(R.drawable.ic_more_horiz, "More", () -> Menus.episode(this, e, this::refresh)).show();
     }
 
-    protected void menu(final int pos) {
-        final Episode e = items.get(pos);
-        String[] opts = downloadsMode()
-                ? new String[]{"Play", "Add to Up Next", "Delete download"}
-                : new String[]{"Play now", "Move up", "Move down", "Move to top", "Remove from Up Next"};
-        new AlertDialog.Builder(this).setTitle(e.title).setItems(opts, new DialogInterface.OnClickListener() {
-            @Override public void onClick(DialogInterface d, int w) {
-                if (downloadsMode()) {
-                    if (w == 0) play(e);
-                    else if (w == 1) { lib.enqueue(e, false); Ui.toast(QueueActivity.this, "Added to Up Next"); }
-                    else Downloads.delete(QueueActivity.this, e.audioUrl);
-                } else {
-                    if (w == 0) play(e);
-                    else if (w == 1) lib.move(pos, pos - 1);
-                    else if (w == 2) lib.move(pos, pos + 1);
-                    else if (w == 3) lib.move(pos, 0);
-                    else lib.dequeue(e.audioUrl);
-                }
-                refresh();
-            }
-        }).show();
+    private boolean tipped;
+
+    private void move(int from, int to) {
+        if (to < 0 || to >= adapter.items.size()) return;
+        List<Episode> before = lib.queue();
+        lib.move(adapter.items.get(from).audioUrl, adapter.items.get(to).audioUrl, to > from);
+        refresh();
+        list.announceForAccessibility("Moved to " + (to + 1) + " of " + adapter.items.size());
+        Ui.follow(list, to + list.getHeaderViewsCount());
+        moved(before);
     }
 
-    /** Keypad: 2 / 8 move the selected item up / down; 0 removes it. */
-    @Override public boolean onKeyDown(int code, KeyEvent ev) {
-        int pos = list.getSelectedItemPosition();
-        if (!downloadsMode() && pos >= 0 && pos < items.size()) {
-            if (code == KeyEvent.KEYCODE_2 && pos > 0) { lib.move(pos, pos - 1); refresh(); list.setSelection(pos - 1); return true; }
-            if (code == KeyEvent.KEYCODE_8 && pos < items.size() - 1) { lib.move(pos, pos + 1); refresh(); list.setSelection(pos + 1); return true; }
-            if (code == KeyEvent.KEYCODE_0) { lib.dequeue(items.get(pos).audioUrl); refresh(); return true; }
-        }
-        return super.onKeyDown(code, ev);
+    private List<Episode> start;
+    private long movedAt;
+
+    /** Several moves one after the other are undone together. */
+    private void moved(List<Episode> before) {
+        long now = android.os.SystemClock.uptimeMillis();
+        if (start == null || now - movedAt > 5000) start = before;
+        movedAt = now;
+        final Runnable back = lib.undoer(start);
+        Ui.snack(this, "Moved", "Undo", () -> { start = null; back.run(); refresh(); });
     }
 
-    private View row(View convert, Episode e, int i) {
-        LinearLayout frame;
-        ImageView img;
-        TextView show, title, meta;
-        if (convert instanceof LinearLayout && convert.getTag() instanceof Object[]) {
-            frame = (LinearLayout) convert;
-            Object[] h = (Object[]) frame.getTag();
-            img = (ImageView) h[0]; show = (TextView) h[1]; title = (TextView) h[2]; meta = (TextView) h[3];
-        } else {
-            LinearLayout card = Ui.card(this, false);
-            img = new ImageView(this);
-            img.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            Ui.roundCorners(this, img, 10);
-            int size = Ui.dp(this, 48);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(size, size);
-            lp.rightMargin = Ui.dp(this, 12);
-            card.addView(img, lp);
-            LinearLayout t = Ui.vertical(this, 0);
-            show = Ui.label(this, "");
-            show.setSingleLine(true);
-            show.setEllipsize(TextUtils.TruncateAt.END);
-            title = Ui.text(this, "", 15, Ui.TEXT, true);
-            title.setMaxLines(2);
-            title.setEllipsize(TextUtils.TruncateAt.END);
-            meta = Ui.text(this, "", 12, Ui.SUBTLE, false);
-            t.addView(show);
-            t.addView(title);
-            t.addView(meta);
-            card.addView(t, Ui.weight(1));
-            frame = Ui.rowFrame(this, card);
-            frame.setTag(new Object[]{img, show, title, meta});
-        }
-        show.setText((downloadsMode() ? "" : (i + 1) + "  ·  ") + e.showTitle.toUpperCase(java.util.Locale.ROOT));
-        title.setText(e.title);
-        String m = e.duration;
-        String dl = Downloads.label(this, e.audioUrl);
-        if (!dl.isEmpty()) m = m.isEmpty() ? dl : m + "  ·  " + dl;
-        meta.setText(m);
-        ImageLoader.load(this, !e.imageUrl.isEmpty() ? e.imageUrl : e.showImage, img, Ui.dp(this, 48));
-        return frame;
+    private void remove(final Episode e) {
+        final List<Episode> before = lib.queue();
+        start = null;
+        lib.dequeue(e.audioUrl);
+        refresh();
+        final Runnable back = lib.undoer(before);
+        Ui.snack(this, "Removed from Up Next", "Undo", () -> { back.run(); refresh(); });
     }
 
-    protected void refresh() {
-        items.clear();
-        for (Episode e : load()) if (store.isAllowed(e.feedUrl)) items.add(e);
-        adapter.notifyDataSetChanged();
-        empty.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
+    @Override protected void menu() {
+        new Sheet(this).title("Up Next")
+                .row(R.drawable.ic_download, "Download all", () -> Downloads.startAll(this, new ArrayList<>(adapter.items), (n, e) -> { if (isFinishing()) return; refresh(); Ui.toast(this, "Downloading " + Ui.count(n == null ? 0 : n, "episode")); }))
+                .row(R.drawable.ic_downloading, "Always download Up Next", lib.downloadQueue() ? "On" : "Off", false, () -> {
+                    lib.setDownloadQueue(!lib.downloadQueue());
+                    Downloads.queue(this);
+                    Ui.toast(this, lib.downloadQueue() ? "Episodes in Up Next will download by themselves" : "Off");
+                })
+                .row(R.drawable.ic_library_music, "Save as a playlist", () -> Ui.ask(this, "New playlist", "Name", "", "Save", name -> { lib.setPlaylist(lib.newPlaylist(name), new ArrayList<>(adapter.items)); Ui.toast(this, "Saved as " + name); }))
+                .row(R.drawable.ic_delete, "Clear Up Next", this::clear).show();
+    }
+
+    private void clear() {
+        final List<Episode> before = lib.queue();
+        start = null;
+        lib.setQueue(new ArrayList<>());
+        refresh();
+        final Runnable back = lib.undoer(before);
+        Ui.snack(this, "Up Next cleared", "Undo", () -> { back.run(); refresh(); });
+    }
+
+    private void refresh() {
+        if (list.from >= 0) return;             // mid-drag: catch up on release
+        final boolean in = list.hasFocus() || clear.isFocused();         // hiding either sends the highlight to Back
+        List<Episode> l = new ArrayList<>();
+        for (Episode e : lib.queue()) if (store.isAllowed(e.feedUrl)) l.add(e);
+        boolean same = l.size() == adapter.items.size();
+        for (int i = 0; same && i < l.size(); i++) same = l.get(i).audioUrl.equals(adapter.items.get(i).audioUrl);
+        if (same) adapter.rebind(list); else adapter.set(l);
         long total = 0;
-        for (Episode e : items) total += e.durationMs();
-        count.setText(items.size() + (items.size() == 1 ? " EPISODE" : " EPISODES") + (total > 0 ? "  ·  " + Ui.time(total) : ""));
+        for (Episode e : l) total += Math.max(0, e.durationMs() - store.position(e.audioUrl));
+        count.setText(l.isEmpty() ? "" : "Next \u00b7 " + Ui.count(l.size(), "episode") + (total > 0 ? " \u00b7 " + Ui.length(total) : ""));
+        if (l.size() > 1 && Ui.keypad(this) && !list.isInTouchMode() && !tipped) { tipped = true; list.postDelayed(() -> Ui.tip(this, "queue", "4 and 6 move an episode, 7 takes it out", 3), 600); }
+        if (l.size() > 1 && !Ui.keypad(this) && !tipped) { tipped = true; list.postDelayed(() -> Ui.tip(this, "queuetouch", "Hold \u2261 to move one, swipe right to take it out", 2), 900); }
+        clear.setVisibility(l.isEmpty() ? View.GONE : View.VISIBLE);
+
+        PlayerService p = PlayerService.get();
+        final Episode now = p == null ? null : p.episode();
+        String key = now == null ? "" : now.audioUrl + p.isPlaying();
+        boolean moved = !key.equals(shownNow);
+        if (moved) {
+            shownNow = key;
+            nowBox.removeAllViews();
+            if (now != null && !Ui.compact(this)) {              // on the small screen the bar at the bottom says it
+                TextView t = Ui.text(this, "Now playing", 13, Ui.SUBTLE, Ui.MEDIUM);
+                t.setPadding(Ui.edge(this), Ui.dp(this, 4), Ui.edge(this), Ui.dp(this, 2));
+                nowBox.addView(t);
+                nowBox.addView(Rows.episode(this, null, now, true, null, this::refresh));
+            }
+        }
+        // a list with nothing in it would still take the keypad's highlight, and show none
+        list.setVisibility(l.isEmpty() && nowBox.getChildCount() == 0 ? View.GONE : View.VISIBLE);
+        list.setFocusable(!l.isEmpty() || nowBox.getChildCount() > 0);
+        if (l.isEmpty() && empty != null && !moved) return;
+        boolean had = empty != null && empty.hasFocus();
+        if (empty != null) { holder.removeView(empty); empty = null; if (had && !l.isEmpty()) list.requestFocus(); }
+        if (l.isEmpty()) {
+            empty = Ui.message(this, R.drawable.ic_queue_music, "Nothing up next", "Choose \u201cAdd to Up Next\u201d on any episode and it will play after this one.",
+                    "Find episodes", v -> goTab(NavBar.HOME, false));
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-1, -2);
+            lp.topMargin = now == null || Ui.compact(this) ? 0 : Ui.dp(this, 100);
+            holder.addView(empty, lp);
+            final View e = empty;
+            holder.post(() -> { if (!holder.isInTouchMode() && e == empty && (getCurrentFocus() == null || getCurrentFocus() == list || !getCurrentFocus().isShown() || had || in)) e.requestFocus(View.FOCUS_DOWN); });
+        }
     }
 
     @Override public void onStateChanged() { refresh(); }
 
-    @Override protected void onResume() {
-        super.onResume();
-        refresh();
-        mini.attach();
-        PlayerService.addListener(this);
-        handler.post(poll);
+    @Override protected void onResume() { super.onResume(); refresh(); }
+
+    private int focused() {
+        View v = list.getFocusedChild();
+        int p = v == null ? -1 : list.getPositionForView(v) - list.getHeaderViewsCount();
+        return p >= 0 && p < adapter.items.size() ? p : -1;
     }
 
-    @Override protected void onPause() {
-        mini.detach();
-        PlayerService.removeListener(this);
-        handler.removeCallbacks(poll);
-        super.onPause();
-    }
-
-    @Override public boolean onCreateOptionsMenu(Menu m) {
-        m.add(0, 1, 0, downloadsMode() ? "Delete all downloads" : "Clear Up Next");
-        return true;
-    }
-
-    @Override public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == 1) {
-            Ui.confirm(this, downloadsMode() ? "Delete all downloads?" : "Clear Up Next?",
-                    downloadsMode() ? "Every downloaded episode will be removed from this phone." : "All queued episodes will be removed.",
-                    downloadsMode() ? "Delete" : "Clear", new Runnable() {
-                        @Override public void run() {
-                            if (downloadsMode()) for (Episode e : new ArrayList<>(items)) Downloads.delete(QueueActivity.this, e.audioUrl);
-                            else lib.setQueue(new ArrayList<Episode>());
-                            refresh();
-                        }
-                    });
-            return true;
+    /** Keypad: 4 / 6 move the highlighted episode up / down, 7 removes it. */
+    @Override public boolean onKeyDown(int code, KeyEvent ev) {
+        final int p = focused();
+        if (p >= 0) {
+            int to = code == KeyEvent.KEYCODE_4 ? p - 1 : code == KeyEvent.KEYCODE_6 ? p + 1 : -1;
+            if (to >= 0 && to < adapter.items.size()) {
+                move(p, to);
+                final int row = to + list.getHeaderViewsCount();
+                list.post(() -> { View v = list.getChildAt(row - list.getFirstVisiblePosition()); if (v != null) v.requestFocus(); });
+                return true;
+            }
+            if (code == KeyEvent.KEYCODE_7) { remove(adapter.items.get(p)); return true; }
         }
-        return super.onOptionsItemSelected(item);
+        return super.onKeyDown(code, ev);
     }
-
-    @Override public boolean onNavigateUp() { finish(); return true; }
 }
