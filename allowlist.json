@@ -1,5 +1,5 @@
 {
- "count": 1491,
+ "count": 1492,
  "shows": [
   {
    "about": "Enjoy a 10 minute overview of the entire Sicha. Great for a quick review, or even to learn the main points of the Sicha quickly. Following the learning cycle of Project Likkutei Sichos",
@@ -10677,6 +10677,15 @@
    "url": "https://rss.jewishpodcasts.fm/rss/883"
   },
   {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/39/e1/4c/39e14c7c-85cb-e8cc-753a-f4a3396dc3e1/mza_1701674157631776167.jpg/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:JewishPodcasts.fm",
+   "title": "Questions and Answers with Rabbi Yossi Paltiel",
+   "topics": [],
+   "url": "https://rss.jewishpodcasts.fm:443/rss/537"
+  },
+  {
    "about": "Rabbi Aaron L. Raskin is a world-renowned spiritual leader and author who inspires his community with his ethical and spiritual guidance.",
    "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/a8/4d/93/a84d931e-b1b5-ee36-9e42-2e7a44e7ae3e/mza_10210376723530234322.jpg/600x600bb.jpg",
@@ -10761,6 +10770,19 @@
     "parsha"
    ],
    "url": "https://rss.jewishpodcasts.fm:443/rss/650"
+  },
+  {
+   "about": "Welcome to Virtual Yeshiva with Rabbi Shay Tahan! Rabbi Shay Tahan runs a very busy Bet Horaha where he helps people with their halachic questions via phone, text,emails or other means, he is very exp",
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts123/v4/97/da/b8/97dab8e5-dbc8-e015-9c8d-a6389ded4639/mza_9615912856516261328.jpg/600x600bb.jpg",
+   "prevetted": false,
+   "rank": 251,
+   "source": "org:JewishPodcasts.fm",
+   "title": "Rabbi Shay Tahan",
+   "topics": [
+    "halacha"
+   ],
+   "url": "https://rss.jewishpodcasts.fm:443/rss/426"
   },
   {
    "about": "Shiurim",
@@ -15061,19 +15083,6 @@
    "url": "https://rss.jewishpodcasts.fm:443/rss/257"
   },
   {
-   "about": "Welcome to Virtual Yeshiva with Rabbi Shay Tahan! Rabbi Shay Tahan runs a very busy Bet Horaha where he helps people with their halachic questions via phone, text,emails or other means, he is very exp",
-   "author": "JewishPodcasts.fm",
-   "image": "https://s3.jewishpodcasts.fm/img/2/1633026243716.jpg",
-   "prevetted": false,
-   "rank": 251,
-   "source": "list",
-   "title": "Rabbi Shay Tahan",
-   "topics": [
-    "halacha"
-   ],
-   "url": "https://rss.jewishpodcasts.fm:443/rss/426"
-  },
-  {
    "about": "Rabbi Moshe Chaim of Yeshiva Aish HaTorah is an expert Jewish educator, specializing in teaching about happiness, personal development, and many deep aspects of the mystical Torah. Kollel Toras Chaim",
    "author": "Kollel Toras Chaim",
    "image": "https://artwork.captivate.fm/3056462c-162f-426a-a46c-2ede0dce1d41/Likutei-Cafe-R-Moshe-Chaim-Eade-3000x3000.jpg",
@@ -18126,5 +18135,5 @@
    "url": "https://media.rss.com/philadelphia-community-kollel-mishna-yomi/feed.xml"
   }
  ],
- "updated": "2026-12-30T13:50:39+00:00"
+ "updated": "2026-12-30T15:11:46+00:00"
 }

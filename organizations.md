@@ -119,7 +119,7 @@ to drop one, add its feed to `blocked.json`.
 |---|---|---|
 | הידברות | Hidabroot | HidabrootTV | https://anchor.fm/s/66848c4c/podcast/rss |
 
-## JewishPodcasts.fm (97)
+## JewishPodcasts.fm (99)
 
 | Show | Publisher | Feed |
 |---|---|---|
@@ -162,6 +162,7 @@ to drop one, add its feed to `blocked.json`.
 | Parsha Shiur by R' Chaim Ozer Geldzahler | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/937 |
 | Parsha with Rabbi David Bibi | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/405 |
 | Pirkei Avot  (Ethics of Our Fathers) | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/883 |
+| Questions and Answers with Rabbi Yossi Paltiel | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/537 |
 | Rabbi Aaron L Raskin | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/142 |
 | Rabbi Avi Wiesenfeld | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/250 |
 | Rabbi Daniel Glatstein Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/222 |
@@ -171,6 +172,7 @@ to drop one, add its feed to `blocked.json`.
 | Rabbi Nachman's Stories - By Breslov Research Institute | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/563 |
 | Rabbi Ozer Yonah Kushner ZTL Shiurim | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/512 |
 | Rabbi Roizman Thursday Night Shiur | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/650 |
+| Rabbi Shay Tahan | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/426 |
 | Rabbi Uri Yehuda Greenspan - 1st Seder Bais Medrash | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/396 |
 | Rabbi Zvi Zimmerman's Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/247 |
 | Rav Chaim Soloveitchik - Chidushei HaRambam | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/483 |
