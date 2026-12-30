@@ -1,0 +1,26 @@
+name: Android 9 reach
+on: { push: { branches: ['probe/android9-hosts'] } }
+permissions: { contents: write }
+jobs:
+  reach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 28
+          target: default
+          arch: x86_64
+          script: adb pull /system/etc/security/cacerts roots9
+      - run: |
+          for f in roots9/*; do openssl x509 -in "$f"; done > old.pem
+          grep -c BEGIN old.pem
+          python3 probe/hosts.py
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan r; git rm -rfq --cached .; git add -f result.txt old.pem; git commit -qm result
+          git push -qf origin HEAD:refs/heads/probe/android9-result
