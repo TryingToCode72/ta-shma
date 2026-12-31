@@ -18,12 +18,15 @@ concurrency:
 jobs:
   shots:
     runs-on: ubuntu-latest
-    timeout-minutes: 28
+    timeout-minutes: ${{ matrix.part == 'c' && 40 || 28 }}
     strategy:
       fail-fast: false
       matrix:
         device: ['f21:480x640:240', 'phone:720x1560:280', 'atom:240x432:120']
         part: [a, b]
+        include:            # playing with the screen off, long pauses, battery saving
+          - { device: 'atom:240x432:120', part: c }
+          - { device: 'f21:480x640:240', part: c }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -50,7 +53,7 @@ jobs:
           api-level: ${{ startsWith(matrix.device, 'atom') && 28 || 34 }}         # the Unihertz Atom runs Android 8.1 or 9
           target: default
           arch: x86_64
-          cores: 4
+          cores: ${{ matrix.part == 'c' && 2 || 4 }}          # the background part also measures speed, on a slower machine
           ram-size: 4096M
           script: DEVICE=${{ matrix.device }} PART=${{ matrix.part }} bash ui-grading/capture.sh android/app/build/outputs/apk/debug/app-debug.apk shots ui-grading/tour.sh
       - name: Store screenshots

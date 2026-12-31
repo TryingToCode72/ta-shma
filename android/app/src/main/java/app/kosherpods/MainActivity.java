@@ -272,7 +272,7 @@ public class MainActivity extends Base {
         if (Sync.due(this)) sync(false);
         else checkFeeds();
         if (!store.myShows().isEmpty()) Titles.refresh(this, this::titled);
-        Update.look(this, () -> { if (showing) Update.offerOnce(this); });
+        if (!Awake.offer(this)) Update.look(this, () -> { if (showing) Update.offerOnce(this); });
     }
 
     @Override protected void menu() {

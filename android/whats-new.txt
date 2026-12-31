@@ -1,7 +1,3 @@
-• A new look, with Home, Browse and Library
-• Search the newest episodes of every allowed show
-• Browse by topic
-• Bring your shows and places over from Pocket Casts
-• The app now updates itself
-• Bigger words and buttons on very small phones
-• Carry on from Android's quick settings after closing the app
+• Tuned for Android 9
+• If the phone's battery saving ends an episode, Ta Shma tells you and shows the switch that prevents it
+• New in Settings: Play with the screen off
