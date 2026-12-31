@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-30T15:11:46.497283+00:00",
+ "last_run": "2026-12-31T15:24:12.305121+00:00",
  "last_scan": "2026-12-12T23:10:00.490697+00:00",
  "orgs": {
   "Agudath Israel": [],
@@ -104,7 +104,7 @@
     "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/32300"
    },
    {
-    "author": "Chabad.org: Eli Nosson Silberberg",
+    "author": "Chabad.org: Eliyahu Kaminetzky",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/3c/c1/8f/3cc18fe6-5369-3101-6b0e-a970d5d25461/mza_736934474475276792.png/600x600bb.jpg",
     "title": "In-Depth Rambam Insights",
     "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31404"
@@ -194,7 +194,7 @@
     "url": "https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4993001/variant/32114"
    },
    {
-    "author": "Chabad.org: Chana Margulies",
+    "author": "Chabad.org: Chana Vigler",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/67/af/4b/67af4bac-f3fa-162e-cdb5-8a4e13768cc6/mza_292799938449222330.png/600x600bb.jpg",
     "title": "Our 613",
     "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/29119"
@@ -450,6 +450,12 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/a6/12/f6/a612f6ef-2289-0e68-1399-d3a55d9e43c2/mza_9303853456530611633.jpg/600x600bb.jpg",
     "title": "קער א וועלט",
     "url": "https://anchor.fm/s/11a2d4e64/podcast/rss"
+   },
+   {
+    "author": "chabad show",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/48/25/e9/4825e99f-6979-71b2-a9d8-6abda44863da/mza_4112253331231013391.jpg/600x600bb.jpg",
+    "title": "תמים במעשיו",
+    "url": "https://anchor.fm/s/10568b07c/podcast/rss"
    }
   ],
   "Chazaq": [
@@ -575,6 +581,12 @@
    },
    {
     "author": "JewishPodcasts.fm",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/95/82/55/9582550c-59ef-e4f6-d800-3e89548fd175/mza_518155693465133650.jpeg/600x600bb.jpg",
+    "title": "Daily Holy Story  by Rabbi Eli Ben Haim",
+    "url": "https://rss.jewishpodcasts.fm:443/rss/267"
+   },
+   {
+    "author": "JewishPodcasts.fm",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/PodcastContent221/v4/1b/a8/7a/1ba87a03-cc08-2aa6-aa63-01f4132e8029/AIS_12760290151278321676.jpg/600x600bb.jpg",
     "title": "Deepening Our Relationship with Hashem with Naomi Shulman",
     "url": "https://rss.jewishpodcasts.fm:443/rss/270"
@@ -596,12 +608,6 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts124/v4/77/c9/47/77c947eb-6296-8142-163f-d514596d7554/mza_3678926637632409825.jpg/600x600bb.jpg",
     "title": "Hebrew Bible to the World",
     "url": "https://rss.jewishpodcasts.fm:443/rss/157"
-   },
-   {
-    "author": "JewishPodcasts.fm",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/d4/89/32/d48932ef-e7e9-f3ab-4415-1db085303d14/mza_189529847456326689.jpg/600x600bb.jpg",
-    "title": "INSPIRATIONAL SPIRITUAL TIDBITS  BY RABBI YAAKOV SINGER",
-    "url": "https://rss.jewishpodcasts.fm:443/rss/647"
    },
    {
     "author": "JewishPodcasts.fm",
@@ -707,12 +713,6 @@
    },
    {
     "author": "JewishPodcasts.fm",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/39/e1/4c/39e14c7c-85cb-e8cc-753a-f4a3396dc3e1/mza_1701674157631776167.jpg/600x600bb.jpg",
-    "title": "Questions and Answers with Rabbi Yossi Paltiel",
-    "url": "https://rss.jewishpodcasts.fm:443/rss/537"
-   },
-   {
-    "author": "JewishPodcasts.fm",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/a8/4d/93/a84d931e-b1b5-ee36-9e42-2e7a44e7ae3e/mza_10210376723530234322.jpg/600x600bb.jpg",
     "title": "Rabbi Aaron L Raskin",
     "url": "https://rss.jewishpodcasts.fm:443/rss/142"
@@ -755,12 +755,6 @@
    },
    {
     "author": "JewishPodcasts.fm",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/87/9c/3f/879c3fc9-35f7-e4ba-fe18-498d4c7820d2/mza_2103882398639891110.jpg/600x600bb.jpg",
-    "title": "Rabbi Ozer Yonah Kushner ZTL Shiurim",
-    "url": "https://rss.jewishpodcasts.fm:443/rss/512"
-   },
-   {
-    "author": "JewishPodcasts.fm",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/c1/7c/33/c17c3370-6508-d8e9-3976-ea904bb9bb07/mza_7784831602515142511.jpg/600x600bb.jpg",
     "title": "Rabbi Roizman Thursday Night Shiur",
     "url": "https://rss.jewishpodcasts.fm:443/rss/650"
@@ -785,12 +779,6 @@
    },
    {
     "author": "JewishPodcasts.fm",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/82/08/9f/82089fe3-ec32-dc2e-390d-706899d84799/mza_6981374017667011988.jpg/600x600bb.jpg",
-    "title": "Rav Chaim Soloveitchik - Chidushei HaRambam",
-    "url": "https://rss.jewishpodcasts.fm:443/rss/483"
-   },
-   {
-    "author": "JewishPodcasts.fm",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/8c/df/2e/8cdf2e1f-4823-278d-cbfd-45edabce7cbc/mza_14181617221210012350.jpg/600x600bb.jpg",
     "title": "Rav Weinfeld on Parshah",
     "url": "https://rss.jewishpodcasts.fm:443/rss/454"
@@ -806,6 +794,12 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/3f/ed/92/3fed9268-99a0-c3ed-7ef8-680260840e81/mza_2688971384715046883.jpg/600x600bb.jpg",
     "title": "Rebbe's Mussar Stories",
     "url": "https://rss.jewishpodcasts.fm:443/rss/410"
+   },
+   {
+    "author": "JewishPodcasts.fm",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/60/f2/34/60f234cd-444f-ea0c-2195-d2ccbe7cad0d/mza_8395756344744312299.jpg/600x600bb.jpg",
+    "title": "Right For America With Cindy Grosz",
+    "url": "https://rss.jewishpodcasts.fm:443/rss/316"
    },
    {
     "author": "JewishPodcasts.fm",
@@ -923,12 +917,6 @@
    },
    {
     "author": "JewishPodcasts.fm",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/9a/41/08/9a4108d2-28d5-fcb4-7e83-c588fb5d1f59/mza_7435242363698079080.jpg/600x600bb.jpg",
-    "title": "THE DEFINITIVE RAP",
-    "url": "https://rss.jewishpodcasts.fm:443/rss/179"
-   },
-   {
-    "author": "JewishPodcasts.fm",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a9/ab/90/a9ab9065-e91a-53aa-4c63-76a6731cf34e/mza_16183952457383010099.jpg/600x600bb.jpg",
     "title": "The Inner Edge Podcast",
     "url": "https://rss.jewishpodcasts.fm/rss/824"
@@ -968,6 +956,12 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts114/v4/97/c6/dd/97c6dd83-fae8-8495-6d94-4e3ada0041a3/mza_16192743453994229014.jpg/600x600bb.jpg",
     "title": "The Rabbi Berel Wein Podcast",
     "url": "https://rss.jewishpodcasts.fm:443/rss/277"
+   },
+   {
+    "author": "JewishPodcasts.fm",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/28/08/40/280840e8-99da-86b8-a8ff-d412af9f768b/mza_6653109976607175375.jpg/600x600bb.jpg",
+    "title": "The Rabbi Palacci Podcast",
+    "url": "https://rss.jewishpodcasts.fm:443/rss/374"
    },
    {
     "author": "JewishPodcasts.fm",
@@ -1013,15 +1007,15 @@
    },
    {
     "author": "JewishPodcasts.fm",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/4b/19/9a/4b199a97-de63-8509-bf01-1703fba1183c/mza_12497625634045378893.jpg/600x600bb.jpg",
-    "title": "This Week in Torah by Charlie Harary",
-    "url": "https://rss.jewishpodcasts.fm:443/rss/376"
-   },
-   {
-    "author": "JewishPodcasts.fm",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/4e/76/8a/4e768ade-1399-eb09-cbed-64c00b5c760c/mza_13019437461231011563.jpg/600x600bb.jpg",
     "title": "TO TORAH - Rabbi Steinhauers shiurim",
     "url": "https://rss.jewishpodcasts.fm:443/rss/256"
+   },
+   {
+    "author": "JewishPodcasts.fm",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/83/59/e2/8359e248-3a4b-7334-4061-dddb1da445dc/mza_16591526730357948941.jpg/600x600bb.jpg",
+    "title": "Torah Lifeskills",
+    "url": "https://rss.jewishpodcasts.fm:443/rss/425"
    },
    {
     "author": "JewishPodcasts.fm",

@@ -1,5 +1,5 @@
 {
- "count": 1492,
+ "count": 1491,
  "shows": [
   {
    "about": "Enjoy a 10 minute overview of the entire Sicha. Great for a quick review, or even to learn the main points of the Sicha quickly. Following the learning cycle of Project Likkutei Sichos",
@@ -9674,7 +9674,7 @@
   },
   {
    "about": "Learn a halacha of Rambam in-depth from a variety of noted Torah scholars, who delve deeper into words of the Rambam to understand them in the context of the other sources and commentaries.",
-   "author": "Chabad.org: Eli Nosson Silberberg",
+   "author": "Chabad.org: Eliyahu Kaminetzky",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/3c/c1/8f/3cc18fe6-5369-3101-6b0e-a970d5d25461/mza_736934474475276792.png/600x600bb.jpg",
    "prevetted": false,
    "rank": 557,
@@ -9824,7 +9824,7 @@
   },
   {
    "about": "The 613 mitzvos",
-   "author": "Chabad.org: Chana Margulies",
+   "author": "Chabad.org: Chana Vigler",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/67/af/4b/67af4bac-f3fa-162e-cdb5-8a4e13768cc6/mza_292799938449222330.png/600x600bb.jpg",
    "prevetted": false,
    "rank": 126,
@@ -10294,6 +10294,17 @@
    "url": "https://anchor.fm/s/11a2d4e64/podcast/rss"
   },
   {
+   "author": "chabad show",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/48/25/e9/4825e99f-6979-71b2-a9d8-6abda44863da/mza_4112253331231013391.jpg/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:Chabad.org / JLI",
+   "title": "תמים במעשיו",
+   "topics": [
+    "hebrew"
+   ],
+   "url": "https://anchor.fm/s/10568b07c/podcast/rss"
+  },
+  {
    "author": "CHAZAQ Organization",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/48/3f/ba/483fbaa2-3cd1-148c-704f-ffe362b8183f/mza_5040014543706398366.jpg/600x600bb.jpg",
    "prevetted": false,
@@ -10497,6 +10508,15 @@
   },
   {
    "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/95/82/55/9582550c-59ef-e4f6-d800-3e89548fd175/mza_518155693465133650.jpeg/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:JewishPodcasts.fm",
+   "title": "Daily Holy Story  by Rabbi Eli Ben Haim",
+   "topics": [],
+   "url": "https://rss.jewishpodcasts.fm:443/rss/267"
+  },
+  {
+   "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/PodcastContent221/v4/1b/a8/7a/1ba87a03-cc08-2aa6-aa63-01f4132e8029/AIS_12760290151278321676.jpg/600x600bb.jpg",
    "prevetted": false,
    "source": "org:JewishPodcasts.fm",
@@ -10521,17 +10541,6 @@
    "title": "Hebrew Bible to the World",
    "topics": [],
    "url": "https://rss.jewishpodcasts.fm:443/rss/157"
-  },
-  {
-   "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/d4/89/32/d48932ef-e7e9-f3ab-4415-1db085303d14/mza_189529847456326689.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:JewishPodcasts.fm",
-   "title": "INSPIRATIONAL SPIRITUAL TIDBITS  BY RABBI YAAKOV SINGER",
-   "topics": [
-    "mussar"
-   ],
-   "url": "https://rss.jewishpodcasts.fm:443/rss/647"
   },
   {
    "about": "“We are raising a generation of young people who are very observant but not very religious.” (HaRav A. Feldman shlit”a) For many of us, young and old, the disconnect is palpable. We have access to vas",
@@ -10677,15 +10686,6 @@
    "url": "https://rss.jewishpodcasts.fm/rss/883"
   },
   {
-   "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/39/e1/4c/39e14c7c-85cb-e8cc-753a-f4a3396dc3e1/mza_1701674157631776167.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:JewishPodcasts.fm",
-   "title": "Questions and Answers with Rabbi Yossi Paltiel",
-   "topics": [],
-   "url": "https://rss.jewishpodcasts.fm:443/rss/537"
-  },
-  {
    "about": "Rabbi Aaron L. Raskin is a world-renowned spiritual leader and author who inspires his community with his ethical and spiritual guidance.",
    "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/a8/4d/93/a84d931e-b1b5-ee36-9e42-2e7a44e7ae3e/mza_10210376723530234322.jpg/600x600bb.jpg",
@@ -10750,15 +10750,6 @@
    "url": "https://rss.jewishpodcasts.fm:443/rss/563"
   },
   {
-   "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/87/9c/3f/879c3fc9-35f7-e4ba-fe18-498d4c7820d2/mza_2103882398639891110.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:JewishPodcasts.fm",
-   "title": "Rabbi Ozer Yonah Kushner ZTL Shiurim",
-   "topics": [],
-   "url": "https://rss.jewishpodcasts.fm:443/rss/512"
-  },
-  {
    "about": "Meaningful thoughts on the parsha and current events from Rav Shafir Roizman, Rabbi of Ohr Hatorah of Phoenix and Phoenix Community Kollel.",
    "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/c1/7c/33/c17c3370-6508-d8e9-3976-ea904bb9bb07/mza_7784831602515142511.jpg/600x600bb.jpg",
@@ -10796,21 +10787,6 @@
    "url": "https://rss.jewishpodcasts.fm:443/rss/247"
   },
   {
-   "about": "Rav Chaim Soloveitchik was one of the greatest Talmudic commentators of all time. His works are studied in-depth in all yeshivot today and he is widely considered the father of modern Talmudic analysi",
-   "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/82/08/9f/82089fe3-ec32-dc2e-390d-706899d84799/mza_6981374017667011988.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "rank": 511,
-   "source": "org:JewishPodcasts.fm",
-   "title": "Rav Chaim Soloveitchik - Chidushei HaRambam",
-   "topics": [
-    "mishna",
-    "daf",
-    "halacha"
-   ],
-   "url": "https://rss.jewishpodcasts.fm:443/rss/483"
-  },
-  {
    "about": "Website: TrustHashem.Org 🛟📌🚦Learn how to place your trust only in Hashem and rely on His management of your affairs.🌏⏰️🌀 Have Bitachon Questions? Email us bitachon@trustHashem.org with feedback or que",
    "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/6c/87/fe/6c87fea2-e31e-db5c-bacc-14bb04b85578/mza_10527526865957666104.jpg/600x600bb.jpg",
@@ -10821,6 +10797,15 @@
     "mussar"
    ],
    "url": "https://rss.jewishpodcasts.fm/rss/861"
+  },
+  {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/60/f2/34/60f234cd-444f-ea0c-2195-d2ccbe7cad0d/mza_8395756344744312299.jpg/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:JewishPodcasts.fm",
+   "title": "Right For America With Cindy Grosz",
+   "topics": [],
+   "url": "https://rss.jewishpodcasts.fm:443/rss/316"
   },
   {
    "author": "JewishPodcasts.fm",
@@ -11029,15 +11014,6 @@
   },
   {
    "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/9a/41/08/9a4108d2-28d5-fcb4-7e83-c588fb5d1f59/mza_7435242363698079080.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:JewishPodcasts.fm",
-   "title": "THE DEFINITIVE RAP",
-   "topics": [],
-   "url": "https://rss.jewishpodcasts.fm:443/rss/179"
-  },
-  {
-   "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a9/ab/90/a9ab9065-e91a-53aa-4c63-76a6731cf34e/mza_16183952457383010099.jpg/600x600bb.jpg",
    "prevetted": false,
    "source": "org:JewishPodcasts.fm",
@@ -11086,6 +11062,17 @@
     "mussar"
    ],
    "url": "https://rss.jewishpodcasts.fm/rss/876"
+  },
+  {
+   "about": "Rabbi Palacci's enthusiastic nature and passion for learning and educating is the perfect way to get inspired today!",
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/28/08/40/280840e8-99da-86b8-a8ff-d412af9f768b/mza_6653109976607175375.jpg/600x600bb.jpg",
+   "prevetted": false,
+   "rank": 575,
+   "source": "org:JewishPodcasts.fm",
+   "title": "The Rabbi Palacci Podcast",
+   "topics": [],
+   "url": "https://rss.jewishpodcasts.fm:443/rss/374"
   },
   {
    "about": "Shiurim from Rabbi Yaakov Harari",
@@ -11149,12 +11136,12 @@
   },
   {
    "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/4b/19/9a/4b199a97-de63-8509-bf01-1703fba1183c/mza_12497625634045378893.jpg/600x600bb.jpg",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/83/59/e2/8359e248-3a4b-7334-4061-dddb1da445dc/mza_16591526730357948941.jpg/600x600bb.jpg",
    "prevetted": false,
    "source": "org:JewishPodcasts.fm",
-   "title": "This Week in Torah by Charlie Harary",
+   "title": "Torah Lifeskills",
    "topics": [],
-   "url": "https://rss.jewishpodcasts.fm:443/rss/376"
+   "url": "https://rss.jewishpodcasts.fm:443/rss/425"
   },
   {
    "about": "Torah Today",
@@ -17630,6 +17617,21 @@
    "url": "https://www.torahrecordings.com/show/chumash-rashi/apple_feed/"
   },
   {
+   "about": "Rav Chaim Soloveitchik was one of the greatest Talmudic commentators of all time. His works are studied in-depth in all yeshivot today and he is widely considered the father of modern Talmudic analysi",
+   "author": "JewishPodcasts.fm",
+   "image": "https://s3.jewishpodcasts.fm/img/1125/1642515123899.jpg",
+   "prevetted": false,
+   "rank": 511,
+   "source": "list",
+   "title": "Rav Chaim Soloveitchik - Chidushei HaRambam",
+   "topics": [
+    "mishna",
+    "daf",
+    "halacha"
+   ],
+   "url": "https://rss.jewishpodcasts.fm:443/rss/483"
+  },
+  {
    "about": "R' Nissan Dovid Kivak teaches Likutei Moharan in Hebrew every week. It's around an hour long. where he makes the text come alive explaining it's relevance and applications to our daily",
    "author": "Rav Kivak",
    "image": "https://artwork.captivate.fm/0ea7812d-e382-4e86-af4b-370c88e0f3b3/34472903-1684173071509-5a0f1e67d2a2a.jpg",
@@ -17963,17 +17965,6 @@
    "url": "https://rss.jewishpodcasts.fm:443/rss/223"
   },
   {
-   "about": "Rabbi Palacci's enthusiastic nature and passion for learning and educating is the perfect way to get inspired today!",
-   "author": "JewishPodcasts.fm",
-   "image": "https://s3.jewishpodcasts.fm/img/2/1622060043561.jpg",
-   "prevetted": false,
-   "rank": 575,
-   "source": "list",
-   "title": "The Rabbi Palacci Podcast",
-   "topics": [],
-   "url": "https://rss.jewishpodcasts.fm:443/rss/374"
-  },
-  {
    "about": "Rabbi Yehuda Vale attended Yeshivas Ner Yisrael of Toronto, Rabbi Uren Reich's Yeshiva of Woodlake and the Mir Yeshiva of Yerushalayim. He has studied a wide variety of Torah subjects and written a fe",
    "author": "JewishPodcasts.fm",
    "image": "https://s3.jewishpodcasts.fm/img/2409/1765761898806.jpg",
@@ -18135,5 +18126,5 @@
    "url": "https://media.rss.com/philadelphia-community-kollel-mishna-yomi/feed.xml"
   }
  ],
- "updated": "2026-12-30T15:11:46+00:00"
+ "updated": "2026-12-31T15:24:12+00:00"
 }

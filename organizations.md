@@ -21,7 +21,7 @@ to drop one, add its feed to `blocked.json`.
 | Show | Publisher | Feed |
 |---|---|---|
 
-## Chabad.org / JLI (71)
+## Chabad.org / JLI (72)
 
 | Show | Publisher | Feed |
 |---|---|---|
@@ -38,7 +38,7 @@ to drop one, add its feed to `blocked.json`.
 | Daily Tanya with Rabbi Paltiel | Chabad | https://anchor.fm/s/5525f94/podcast/rss |
 | Hayom Yom with Rabbi Manis Friedman | Chabad.org: Manis Friedman | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/23072/ |
 | Hayom Yom with Rabbi Yosef Katzman | Chabad.org: Yosef Katzman | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/32300 |
-| In-Depth Rambam Insights | Chabad.org: Eli Nosson Silberberg | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31404 |
+| In-Depth Rambam Insights | Chabad.org: Eliyahu Kaminetzky | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31404 |
 | Insights from Chabad House Bowery | Chabad House Bowery | https://anchor.fm/s/e3493ac/podcast/rss |
 | Jewish Stories Podcast | Chabad.org: Rabbi Shlomo Yosef Zevin | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4231258/variant/23041 |
 | Lamplighters | Lubavitch International - Machne Israel | https://rss.buzzsprout.com/1736449.rss |
@@ -53,7 +53,7 @@ to drop one, add its feed to `blocked.json`.
 | Mitzvas HaAmanas Elokus | Chabad.org: Yitzchok Kaufmann | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/6550931/variant/32451 |
 | Ordinary People, Extraordinary Stories | Chabad.org: Chana Weisberg | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/5107014/variant/24145 |
 | Ordinary People, Extraordinary Stories | Chabad.org: Chana Weisberg | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4993001/variant/32114 |
-| Our 613 | Chabad.org: Chana Margulies | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/29119 |
+| Our 613 | Chabad.org: Chana Vigler | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/29119 |
 | Parsha & the Weekly Story | Chabad.org: Zalman Tiechtel | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/5543837/variant/31369 |
 | Parshah With Rabbi Gordon | Chabad.org: Yehoshua B. Gordon | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/chumash/variant/21297 |
 | Parshah With Rabbi Gordon | Chabad.org: Yehoshua B. Gordon | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/chumash/variant/21298 |
@@ -96,6 +96,7 @@ to drop one, add its feed to `blocked.json`.
 | לומדים תניא - עם הרב שניאור אשכנזי | Chabad.org: הרב שניאור אשכנזי | https://he.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/5287961/variant/30977 |
 | ציפורי לילה מ770 | chabad show | https://anchor.fm/s/10d7a4398/podcast/rss |
 | קער א וועלט | chabad show | https://anchor.fm/s/11a2d4e64/podcast/rss |
+| תמים במעשיו | chabad show | https://anchor.fm/s/10568b07c/podcast/rss |
 
 ## Chazaq (1)
 
@@ -119,7 +120,7 @@ to drop one, add its feed to `blocked.json`.
 |---|---|---|
 | הידברות | Hidabroot | HidabrootTV | https://anchor.fm/s/66848c4c/podcast/rss |
 
-## JewishPodcasts.fm (99)
+## JewishPodcasts.fm (97)
 
 | Show | Publisher | Feed |
 |---|---|---|
@@ -140,11 +141,11 @@ to drop one, add its feed to `blocked.json`.
 | Daily Bitachon | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/33 |
 | Daily Bitachon with Michael Safdie | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/635 |
 | Daily Boost with Charlie Harary | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/202 |
+| Daily Holy Story  by Rabbi Eli Ben Haim | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/267 |
 | Deepening Our Relationship with Hashem with Naomi Shulman | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/270 |
 | Dr. Jack Cohen | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/43 |
 | Great Jewish Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/352 |
 | Hebrew Bible to the World | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/157 |
-| INSPIRATIONAL SPIRITUAL TIDBITS  BY RABBI YAAKOV SINGER | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/647 |
 | Instant Insight with Rabbi Y. Feigenbaum | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/132 |
 | It's Genius | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/484 |
 | Jewish Stories and More! | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/544 |
@@ -162,7 +163,6 @@ to drop one, add its feed to `blocked.json`.
 | Parsha Shiur by R' Chaim Ozer Geldzahler | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/937 |
 | Parsha with Rabbi David Bibi | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/405 |
 | Pirkei Avot  (Ethics of Our Fathers) | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/883 |
-| Questions and Answers with Rabbi Yossi Paltiel | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/537 |
 | Rabbi Aaron L Raskin | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/142 |
 | Rabbi Avi Wiesenfeld | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/250 |
 | Rabbi Daniel Glatstein Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/222 |
@@ -170,15 +170,14 @@ to drop one, add its feed to `blocked.json`.
 | Rabbi Gershon Schaffel's Shiurim | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/268 |
 | Rabbi Goldwasser Shuirim | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/182 |
 | Rabbi Nachman's Stories - By Breslov Research Institute | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/563 |
-| Rabbi Ozer Yonah Kushner ZTL Shiurim | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/512 |
 | Rabbi Roizman Thursday Night Shiur | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/650 |
 | Rabbi Shay Tahan | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/426 |
 | Rabbi Uri Yehuda Greenspan - 1st Seder Bais Medrash | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/396 |
 | Rabbi Zvi Zimmerman's Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/247 |
-| Rav Chaim Soloveitchik - Chidushei HaRambam | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/483 |
 | Rav Weinfeld on Parshah | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/454 |
 | REAL Bitachon Series - Shaar HaBitachon | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/861 |
 | Rebbe's Mussar Stories | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/410 |
+| Right For America With Cindy Grosz | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/316 |
 | Rise. Shine. Grow | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/631 |
 | Sailing Relationships - A  Jewish Marriage /Parenting Guide | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/632 |
 | Sammy Adventures by Rabbi Yudkowsky | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/526 |
@@ -198,7 +197,6 @@ to drop one, add its feed to `blocked.json`.
 | The Bais Yisroel Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/486 |
 | The Believe in Yourself Show with Rabbi Yisroel Roll | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/148 |
 | The DataBeis with Rabbi Yehoshua Eisenberg | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/194 |
-| THE DEFINITIVE RAP | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/179 |
 | The Inner Edge Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/824 |
 | The Light by Rav Dovid Hekmatjah Braum | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/428 |
 | The Neveh Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/342 |
@@ -206,6 +204,7 @@ to drop one, add its feed to `blocked.json`.
 | The Pardes Moshe Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/558 |
 | The Path of the Just: RaMCHal - Mesillat Yesharim | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/876 |
 | The Rabbi Berel Wein Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/277 |
+| The Rabbi Palacci Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/374 |
 | The Rabbi Yaakov Harari Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/407 |
 | The Rabbi Yonah Sklare Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/434 |
 | The Rabbi Zecharia Wallerstein Show | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/164 |
@@ -213,8 +212,8 @@ to drop one, add its feed to `blocked.json`.
 | The Torah thru Traffic Minute | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/629 |
 | The Zichru Podcast with Rabbi Avraham Goldhar | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/312 |
 | Think Smart. Act Smart.  A Shidduch Podcast powered by PartnersInShidduchim.com | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/172 |
-| This Week in Torah by Charlie Harary | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/376 |
 | TO TORAH - Rabbi Steinhauers shiurim | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/256 |
+| Torah Lifeskills | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/425 |
 | Torah Today | JewishPodcasts.fm | https://torahtoday.jewishpodcasts.org/feed/podcast |
 | Toras Avigdor | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/228 |
 | Torá en español con Yosef Romano | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/218 |
