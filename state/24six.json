@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-31T15:24:12.305121+00:00",
+ "last_run": "2027-01-01T15:55:40.641733+00:00",
  "last_scan": "2026-12-12T23:10:00.490697+00:00",
  "orgs": {
   "Agudath Israel": [],
@@ -104,7 +104,7 @@
     "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/32300"
    },
    {
-    "author": "Chabad.org: Eliyahu Kaminetzky",
+    "author": "Chabad.org: Mendy Cohen",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/3c/c1/8f/3cc18fe6-5369-3101-6b0e-a970d5d25461/mza_736934474475276792.png/600x600bb.jpg",
     "title": "In-Depth Rambam Insights",
     "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31404"
@@ -521,6 +521,12 @@
    },
    {
     "author": "JewishPodcasts.fm",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts113/v4/1a/b1/d1/1ab1d145-65b8-353c-aac3-5f81591a0601/mza_4089370289500201721.jpg/600x600bb.jpg",
+    "title": "Chazaq's Torah Talks",
+    "url": "https://rss.jewishpodcasts.fm:443/rss/353"
+   },
+   {
+    "author": "JewishPodcasts.fm",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts126/v4/75/1a/d0/751ad067-75c5-fc9d-4fd3-4b585d684b9d/mza_10103124740755519157.png/600x600bb.jpg",
     "title": "Chumash Rashi In Yiddish",
     "url": "https://rss.jewishpodcasts.fm:443/rss/615"
@@ -653,7 +659,7 @@
    },
    {
     "author": "JewishPodcasts.fm",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts114/v4/7f/11/a1/7f11a1ee-3e59-dda5-de3a-84c62e5fa09f/mza_17565899086535288143.jpeg/600x600bb.jpg",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/19/33/74/193374ce-7aef-3c63-d930-32bd52c11019/mza_4706760882512650347.jpeg/600x600bb.jpg",
     "title": "Magen Avot Halacha  & Parasha by Rabbi Lebhar",
     "url": "https://rss.jewishpodcasts.fm:443/rss/146"
    },
@@ -683,12 +689,6 @@
    },
    {
     "author": "JewishPodcasts.fm",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts114/v4/81/1b/86/811b86c3-06fd-4328-e12e-d077a1a295f8/mza_12829894000087782597.jpg/600x600bb.jpg",
-    "title": "Monday Morning Motivation with Mordy Lyss, LMFT CHT",
-    "url": "https://rss.jewishpodcasts.fm:443/rss/197"
-   },
-   {
-    "author": "JewishPodcasts.fm",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/eb/91/fa/eb91fa13-6025-b180-ac37-4121e8fc49e7/mza_15957195124720032631.jpg/600x600bb.jpg",
     "title": "Navi Shiur by R' Chaim Ozer Geldzahler",
     "url": "https://rss.jewishpodcasts.fm/rss/922"
@@ -710,6 +710,24 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/e3/f7/78/e3f77895-729c-c7b7-6842-0d6eafa38a72/mza_4965781671203184213.jpg/600x600bb.jpg",
     "title": "Pirkei Avot  (Ethics of Our Fathers)",
     "url": "https://rss.jewishpodcasts.fm/rss/883"
+   },
+   {
+    "author": "JewishPodcasts.fm",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/57/b2/ff/57b2ffab-5097-f191-9a10-f7f44a22e307/mza_16902778533178912621.jpg/600x600bb.jpg",
+    "title": "Practical Parenting with Yael Bertram",
+    "url": "https://rss.jewishpodcasts.fm/rss/843"
+   },
+   {
+    "author": "JewishPodcasts.fm",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts122/v4/39/e1/4c/39e14c7c-85cb-e8cc-753a-f4a3396dc3e1/mza_1701674157631776167.jpg/600x600bb.jpg",
+    "title": "Questions and Answers with Rabbi Yossi Paltiel",
+    "url": "https://rss.jewishpodcasts.fm:443/rss/537"
+   },
+   {
+    "author": "JewishPodcasts.fm",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/12/28/15/12281549-8c34-d85b-fd36-c7bc1fa19ee0/mza_15471801539989295982.jpg/600x600bb.jpg",
+    "title": "R' Menachem Tendler and Shiurim from U. City Shul",
+    "url": "https://rss.jewishpodcasts.fm:443/rss/257"
    },
    {
     "author": "JewishPodcasts.fm",
@@ -788,12 +806,6 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/6c/87/fe/6c87fea2-e31e-db5c-bacc-14bb04b85578/mza_10527526865957666104.jpg/600x600bb.jpg",
     "title": "REAL Bitachon Series - Shaar HaBitachon",
     "url": "https://rss.jewishpodcasts.fm/rss/861"
-   },
-   {
-    "author": "JewishPodcasts.fm",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/3f/ed/92/3fed9268-99a0-c3ed-7ef8-680260840e81/mza_2688971384715046883.jpg/600x600bb.jpg",
-    "title": "Rebbe's Mussar Stories",
-    "url": "https://rss.jewishpodcasts.fm:443/rss/410"
    },
    {
     "author": "JewishPodcasts.fm",
@@ -920,12 +932,6 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a9/ab/90/a9ab9065-e91a-53aa-4c63-76a6731cf34e/mza_16183952457383010099.jpg/600x600bb.jpg",
     "title": "The Inner Edge Podcast",
     "url": "https://rss.jewishpodcasts.fm/rss/824"
-   },
-   {
-    "author": "JewishPodcasts.fm",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/c7/c5/89/c7c58994-2e01-3262-9be9-65a20f2571f7/mza_13556482281006243840.jpg/600x600bb.jpg",
-    "title": "The Light by Rav Dovid Hekmatjah Braum",
-    "url": "https://rss.jewishpodcasts.fm:443/rss/428"
    },
    {
     "author": "JewishPodcasts.fm",
