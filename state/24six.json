@@ -1,5 +1,5 @@
 {
- "last_run": "2027-01-01T15:55:40.641733+00:00",
+ "last_run": "2027-01-02T14:35:15.545589+00:00",
  "last_scan": "2026-12-12T23:10:00.490697+00:00",
  "orgs": {
   "Agudath Israel": [],
@@ -104,7 +104,7 @@
     "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/32300"
    },
    {
-    "author": "Chabad.org: Mendy Cohen",
+    "author": "Chabad.org: Eliyahu Kaminetzky",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/3c/c1/8f/3cc18fe6-5369-3101-6b0e-a970d5d25461/mza_736934474475276792.png/600x600bb.jpg",
     "title": "In-Depth Rambam Insights",
     "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31404"
@@ -194,7 +194,7 @@
     "url": "https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4993001/variant/32114"
    },
    {
-    "author": "Chabad.org: Chana Vigler",
+    "author": "Chabad.org: Rachel Jacobs",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/67/af/4b/67af4bac-f3fa-162e-cdb5-8a4e13768cc6/mza_292799938449222330.png/600x600bb.jpg",
     "title": "Our 613",
     "url": "https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/29119"
@@ -665,6 +665,12 @@
    },
    {
     "author": "JewishPodcasts.fm",
+    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/e3/53/54/e35354c8-bc71-beb2-50d1-97a2025c3cb6/mza_7825431679778155242.jpg/600x600bb.jpg",
+    "title": "Making \"It\" Meaningful with Rabbi Malitzky",
+    "url": "https://rss.jewishpodcasts.fm:443/rss/606"
+   },
+   {
+    "author": "JewishPodcasts.fm",
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b4/ce/17/b4ce1732-88cd-64fe-4799-c209ce6e1757/mza_4663697506191162181.jpg/600x600bb.jpg",
     "title": "Marriage Pro with Rabbi Reuven Epstein",
     "url": "https://rss.jewishpodcasts.fm:443/rss/24"
@@ -926,12 +932,6 @@
     "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/2e/d2/c6/2ed2c6aa-0819-3de6-2dce-7d5c6d6dca70/mza_2270451261071385486.jpg/600x600bb.jpg",
     "title": "The DataBeis with Rabbi Yehoshua Eisenberg",
     "url": "https://rss.jewishpodcasts.fm/rss/194"
-   },
-   {
-    "author": "JewishPodcasts.fm",
-    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a9/ab/90/a9ab9065-e91a-53aa-4c63-76a6731cf34e/mza_16183952457383010099.jpg/600x600bb.jpg",
-    "title": "The Inner Edge Podcast",
-    "url": "https://rss.jewishpodcasts.fm/rss/824"
    },
    {
     "author": "JewishPodcasts.fm",

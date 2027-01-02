@@ -9674,7 +9674,7 @@
   },
   {
    "about": "Learn a halacha of Rambam in-depth from a variety of noted Torah scholars, who delve deeper into words of the Rambam to understand them in the context of the other sources and commentaries.",
-   "author": "Chabad.org: Mendy Cohen",
+   "author": "Chabad.org: Eliyahu Kaminetzky",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/3c/c1/8f/3cc18fe6-5369-3101-6b0e-a970d5d25461/mza_736934474475276792.png/600x600bb.jpg",
    "prevetted": false,
    "rank": 557,
@@ -9824,7 +9824,7 @@
   },
   {
    "about": "The 613 mitzvos",
-   "author": "Chabad.org: Chana Vigler",
+   "author": "Chabad.org: Rachel Jacobs",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts112/v4/67/af/4b/67af4bac-f3fa-162e-cdb5-8a4e13768cc6/mza_292799938449222330.png/600x600bb.jpg",
    "prevetted": false,
    "rank": 126,
@@ -10617,6 +10617,15 @@
    "url": "https://rss.jewishpodcasts.fm:443/rss/371"
   },
   {
+   "author": "JewishPodcasts.fm",
+   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/e3/53/54/e35354c8-bc71-beb2-50d1-97a2025c3cb6/mza_7825431679778155242.jpg/600x600bb.jpg",
+   "prevetted": false,
+   "source": "org:JewishPodcasts.fm",
+   "title": "Making \"It\" Meaningful with Rabbi Malitzky",
+   "topics": [],
+   "url": "https://rss.jewishpodcasts.fm:443/rss/606"
+  },
+  {
    "about": "Marriage Pro with Rabbi Reuven Epstein",
    "author": "JewishPodcasts.fm",
    "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/b4/ce/17/b4ce1732-88cd-64fe-4799-c209ce6e1757/mza_4663697506191162181.jpg/600x600bb.jpg",
@@ -11035,15 +11044,6 @@
     "daf"
    ],
    "url": "https://rss.jewishpodcasts.fm/rss/194"
-  },
-  {
-   "author": "JewishPodcasts.fm",
-   "image": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a9/ab/90/a9ab9065-e91a-53aa-4c63-76a6731cf34e/mza_16183952457383010099.jpg/600x600bb.jpg",
-   "prevetted": false,
-   "source": "org:JewishPodcasts.fm",
-   "title": "The Inner Edge Podcast",
-   "topics": [],
-   "url": "https://rss.jewishpodcasts.fm/rss/824"
   },
   {
    "author": "JewishPodcasts.fm",
@@ -18137,5 +18137,5 @@
    "url": "https://media.rss.com/philadelphia-community-kollel-mishna-yomi/feed.xml"
   }
  ],
- "updated": "2027-01-01T15:55:41+00:00"
+ "updated": "2027-01-02T14:35:15+00:00"
 }

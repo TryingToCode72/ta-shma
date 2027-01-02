@@ -38,7 +38,7 @@ to drop one, add its feed to `blocked.json`.
 | Daily Tanya with Rabbi Paltiel | Chabad | https://anchor.fm/s/5525f94/podcast/rss |
 | Hayom Yom with Rabbi Manis Friedman | Chabad.org: Manis Friedman | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/23072/ |
 | Hayom Yom with Rabbi Yosef Katzman | Chabad.org: Yosef Katzman | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/hayomyom/variant/32300 |
-| In-Depth Rambam Insights | Chabad.org: Mendy Cohen | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31404 |
+| In-Depth Rambam Insights | Chabad.org: Eliyahu Kaminetzky | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/rambam3/variant/31404 |
 | Insights from Chabad House Bowery | Chabad House Bowery | https://anchor.fm/s/e3493ac/podcast/rss |
 | Jewish Stories Podcast | Chabad.org: Rabbi Shlomo Yosef Zevin | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4231258/variant/23041 |
 | Lamplighters | Lubavitch International - Machne Israel | https://rss.buzzsprout.com/1736449.rss |
@@ -53,7 +53,7 @@ to drop one, add its feed to `blocked.json`.
 | Mitzvas HaAmanas Elokus | Chabad.org: Yitzchok Kaufmann | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/6550931/variant/32451 |
 | Ordinary People, Extraordinary Stories | Chabad.org: Chana Weisberg | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/5107014/variant/24145 |
 | Ordinary People, Extraordinary Stories | Chabad.org: Chana Weisberg | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/4993001/variant/32114 |
-| Our 613 | Chabad.org: Chana Vigler | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/29119 |
+| Our 613 | Chabad.org: Rachel Jacobs | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/mitzvah/variant/29119 |
 | Parsha & the Weekly Story | Chabad.org: Zalman Tiechtel | https://www.chabad.org/tools/rss/itunes/seriesrss_cdo/scope/5543837/variant/31369 |
 | Parshah With Rabbi Gordon | Chabad.org: Yehoshua B. Gordon | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/chumash/variant/21297 |
 | Parshah With Rabbi Gordon | Chabad.org: Yehoshua B. Gordon | https://www.chabad.org/tools/rss/itunes/dailylessonrss_cdo/lesson/chumash/variant/21298 |
@@ -155,6 +155,7 @@ to drop one, add its feed to `blocked.json`.
 | Let's Kvetch | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/822 |
 | Living Torah with Rabbi Yehoshua Zitron | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/371 |
 | Magen Avot Halacha  & Parasha by Rabbi Lebhar | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/146 |
+| Making "It" Meaningful with Rabbi Malitzky | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/606 |
 | Marriage Pro with Rabbi Reuven Epstein | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/24 |
 | MASK Family Matters Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/759 |
 | Mental Health Decoded with Mordechai | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/825 |
@@ -199,7 +200,6 @@ to drop one, add its feed to `blocked.json`.
 | The Bais Yisroel Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/486 |
 | The Believe in Yourself Show with Rabbi Yisroel Roll | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/148 |
 | The DataBeis with Rabbi Yehoshua Eisenberg | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/194 |
-| The Inner Edge Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm/rss/824 |
 | The Neveh Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/342 |
 | The Oraysa Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/504 |
 | The Pardes Moshe Podcast | JewishPodcasts.fm | https://rss.jewishpodcasts.fm:443/rss/558 |
